@@ -1267,7 +1267,7 @@
 
   PV.add('philimite', {
     sec: '4.33',
-    short: 'I tre strumenti della dimostrazione del teorema limite centrale',
+    short: 'Tre strumenti per la prova del TLC',
     title: 'Gli strumenti per i teoremi limite: continuità di Lévy, il lemma e lo sviluppo vicino a 0',
     alt: 'Animazione: le binomiali Bin(n, 2/n) tendono alla Poisson(2) e le loro funzioni caratteristiche, curve nel piano complesso, si srotolano fino a quella della Poisson; a t fissato, φ_n(t) = (1 + z/n)^n è un cammino di n passi che arriva in e^z; infine, per le monete ±1, φ vicino a 0 è 1 − t²/2 e cos(t/√n)^n si avvicina a e^(−t²/2), la φ della normale standard: lo schema del teorema limite centrale.',
     dur: 60,
