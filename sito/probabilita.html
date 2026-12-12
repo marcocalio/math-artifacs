@@ -152,7 +152,12 @@ a{color:var(--inchiostro)}
 /* ---------- indice laterale sempre visibile ---------- */
 .pagina{display:grid;grid-template-columns:292px minmax(0,1fr);min-height:100vh}
 .laterale{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow-y:auto;background:var(--lato);border-right:1px solid var(--riga);padding:26px 20px 48px;font-family:var(--sans);font-size:.85rem;line-height:1.4;scrollbar-width:thin}
-.laterale .chiudi{display:inline-block;font:inherit;font-weight:600;background:transparent;color:var(--inchiostro);border:1.4px solid var(--inchiostro);border-radius:3px;padding:6px 12px;margin:0 0 18px;cursor:pointer}
+.laterale .chiudi,.laterale .tema{display:inline-block;font:inherit;font-weight:600;background:transparent;color:var(--inchiostro);border:1.4px solid var(--inchiostro);border-radius:3px;padding:6px 12px;margin:0 0 18px;cursor:pointer}
+.laterale .tema{margin-left:8px}
+/* l'etichetta del pulsante dice il tema a cui si passa, e la decide il CSS: giusta dal primo istante */
+.tema::after{content:"Tema scuro"}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tema::after{content:"Tema chiaro"}}
+:root[data-theme="dark"] .tema::after{content:"Tema chiaro"}
 .laterale .titolo-guida{font-family:var(--serif);font-size:1.05rem;font-weight:700;line-height:1.25;margin:0 0 4px}
 .laterale .titolo-guida a{color:inherit;text-decoration:none}
 .laterale .recap-link{font-family:var(--sans);font-size:.85rem;margin:2px 0 14px}
@@ -185,7 +190,7 @@ a{color:var(--inchiostro)}
 @media (max-width:960px){
   .pagina{display:block}
   .barra{display:flex;position:fixed;top:0;left:0;right:0;height:54px;align-items:center;justify-content:space-between;gap:12px;padding:0 14px;background:var(--foglio);border-bottom:1px solid var(--riga);z-index:30;font-family:var(--sans);font-size:.92rem}
-  .barra .tit{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .barra .tit{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:auto}
   .barra button{font:inherit;font-weight:600;background:var(--inchiostro);color:var(--carta);border:0;border-radius:3px;padding:8px 14px;cursor:pointer;flex:none}
   .laterale{position:fixed;top:0;left:0;bottom:0;height:auto;width:min(330px,88vw);transform:translateX(-104%);transition:transform .22s ease;z-index:40;box-shadow:0 0 0 1px var(--riga)}
   body.indice-aperto .laterale{transform:none}
@@ -259,15 +264,15 @@ pre code{white-space:pre;overflow-wrap:normal}
 .risorse li b{font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--inchiostro2)}
 .risorse .fonte{color:var(--inchiostro2);font-size:.9em}
 </style>
-<script>try{if(localStorage.getItem('analisi-indice')==='chiuso')document.documentElement.classList.add('senza-indice')}catch(e){}</script>
+<script>try{if(localStorage.getItem('analisi-indice')==='chiuso')document.documentElement.classList.add('senza-indice');var t=localStorage.getItem('analisi-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
-<div class="barra"><span class="tit">Calcolo delle probabilità da zero</span><button type="button" aria-controls="indice-laterale" aria-expanded="false">Indice</button></div>
+<div class="barra"><span class="tit">Calcolo delle probabilità da zero</span><button class="tema" type="button" aria-label="Cambia tema chiaro/scuro"></button><button type="button" aria-controls="indice-laterale" aria-expanded="false">Indice</button></div>
 <div class="scrim"></div>
 <button class="riapri" type="button" aria-controls="indice-laterale" aria-expanded="false">Indice</button>
 <div class="pagina">
 <aside class="laterale" id="indice-laterale" aria-label="Indice degli argomenti">
-  <button class="chiudi" type="button" aria-label="Chiudi indice">Chiudi</button>
+  <button class="chiudi" type="button" aria-label="Chiudi indice">Chiudi</button><button class="tema" type="button" aria-label="Cambia tema chiaro/scuro"></button>
   <p class="titolo-guida"><a href="#inizio">Calcolo delle probabilità, partendo da zero</a></p>
   <p class="corso">Insegnamento 01736, Informatica, UniPa</p>
   <p class="recap-link"><a href="probabilita-recap.html">⚡ RECAP veloce: formule ed esempi</a></p>
@@ -22720,7 +22725,7 @@ il massimo comun divisore dei tempi in cui è possibile tornare in <var>i</var>.
 <script>
 (function(){
   var body=document.body, lat=document.getElementById('indice-laterale');
-  var apriBtn=document.querySelector('.barra button'), chiudiBtn=lat.querySelector('.chiudi'), scrim=document.querySelector('.scrim');
+  var apriBtn=document.querySelector('.barra [aria-controls]'), chiudiBtn=lat.querySelector('.chiudi'), scrim=document.querySelector('.scrim');
   function apri(){body.classList.add('indice-aperto');apriBtn.setAttribute('aria-expanded','true');}
   function chiudi(){body.classList.remove('indice-aperto');apriBtn.setAttribute('aria-expanded','false');}
   apriBtn.addEventListener('click',apri);
@@ -22737,6 +22742,13 @@ il massimo comun divisore dei tempi in cui è possibile tornare in <var>i</var>.
   riapri.addEventListener('click',function(){nascondi(false);});
   scrim.addEventListener('click',chiudi);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')chiudi();});
+
+  /* tema chiaro/scuro: senza scelta segue il sistema; la scelta si ricorda (stessa chiave delle altre pagine del sito) */
+  document.querySelectorAll('.tema').forEach(function(b){b.addEventListener('click',function(){
+    var r=document.documentElement, scuro=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches, t=scuro?'light':'dark';
+    r.dataset.theme=t;
+    try{localStorage.setItem('analisi-theme',t);}catch(e){}
+  });});
   lat.querySelectorAll('a').forEach(function(a){a.addEventListener('click',chiudi);});
 
   /* evidenzia nell'indice il paragrafo che stai leggendo */
