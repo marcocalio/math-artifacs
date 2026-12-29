@@ -812,14 +812,14 @@
       [0, 'Un valore X = 3 contribuisce con 1 a ogni soglia t fra 0 e 3, e con 0 oltre: in totale 3, proprio il suo valore.'],
       [7, 'Con tanti valori, qui sei strisce lunghe 0,5, 1, 1,5, 2, 3 e 4, P(X > t) è la frazione di strisce più lunghe di t.'],
       [14.5, 'L’area sotto questa scala è la lunghezza media delle strisce: 2. La media è l’area sotto la curva P(X > t).'],
-      [21, 'Una sessione su un sito, con densità f(x) = 2/x³ per x ≥ 1 ora: P(X > t) vale 1 fino a t = 1 e poi 1/t².'],
+      [21, 'Una visita al museo, con densità f(x) = 2/x³ per x ≥ 1 ora: P(X > t) vale 1 fino a t = 1 e poi 1/t².'],
       [28, 'Area: il rettangolo da 0 a 1 vale 1, la coda da 1 all’infinito vale ancora 1. In tutto E[X] = 2 ore.'],
       [35.5, 'Nella dimostrazione scrivo x = ∫ dt da 0 a x: E[X] diventa un integrale doppio sulla regione 0 < t < x.'],
       [42, 'Leggo la regione per righe: per ogni x, t va da 0 a x; l’integrale interno vale x e restituisce x f(x) dx.'],
       [49, 'Oppure per colonne: per ogni t, x va da t a ∞; l’integrale interno è l’area a destra di t, cioè P(X > t).'],
     ],
     frame(t) {
-      let o = heading(t, 0.2, 20.6, 'Un valore, tante soglie', 'ogni soglia *t* che *X* supera aggiunge 1') + heading(t, 21.2, 35.2, 'Un esempio continuo', '*f*(*x*) = 2/*x*³ per *x* ≥ 1: durata di una sessione, in ore') + heading(t, 35.9, 56.4, 'Perché funziona', 'la regione 0 < *t* < *x*, letta in due modi');
+      let o = heading(t, 0.2, 20.6, 'Un valore, tante soglie', 'ogni soglia *t* che *X* supera aggiunge 1') + heading(t, 21.2, 35.2, 'Un esempio continuo', '*f*(*x*) = 2/*x*³ per *x* ≥ 1: durata di una visita, in ore') + heading(t, 35.9, 56.4, 'Perché funziona', 'la regione 0 < *t* < *x*, letta in due modi');
 
       /* capitolo 1: un valore, poi sei strisce */
       const c1 = vis(t, 0.4, 21.4, 0.8, 0.9);
@@ -934,7 +934,7 @@
     poster: 31,
     chap: [[0, 'Passo 1: l’area fa 1'], [18.5, 'Passo 2: la media'], [32.5, 'Passo 3: la ripartizione'], [46.5, 'Passo 4: la mediana']],
     caps: [
-      [0, 'La densità del tempo di avvio sale da 0 a 1/2 in un secondo, poi resta piatta fino a un limite a incognito.'],
+      [0, 'Il tempo per fare un caffè: la densità sale da 0 a 1/2 in un secondo, poi resta piatta fino a un limite a incognito.'],
       [6.5, 'L’area totale deve fare 1. Rampa: triangolo di area 1/4. Pezzo piatto: rettangolo di base a − 1 e altezza 1/2.'],
       [13.5, '1/4 + (a − 1)/2 = 1 dà a − 1 = 3/2, cioè a = 5/2: maggiore di 1, come richiesto.'],
       [18.5, 'Per la media uso i baricentri: il triangolo pesa 1/4 e sta in 2/3; il rettangolo pesa 3/4 e sta a metà, in 7/4.'],

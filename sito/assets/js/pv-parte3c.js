@@ -875,16 +875,16 @@
     sec: '3.17',
     short: 'La densità condizionale',
     title: 'Densità condizionale: restringi e rinormalizza la fetta',
-    alt: 'Animazione: tagliando la densità congiunta con il piano di altezza Y = y si ottiene una fetta x ↦ f(x, y), che si divide per la sua area f_Y(y) per avere una densità; sul triangolo con densità 2 è uniforme su (0, y), alta 1/y, con media y/2. Con variabili indipendenti tutte le fette hanno la stessa forma e f(x | y) = f_X(x); sul triangolo no.',
+    alt: 'Animazione: tagliando la densità congiunta con un piano verticale, a y fissato, si ottiene una fetta x ↦ f(x, y), che si divide per la sua area f_Y(y) per avere una densità; sul triangolo con densità 2 è uniforme su (0, y), alta 1/y, con media y/2. Con variabili indipendenti tutte le fette hanno la stessa forma e f(x | y) = f_X(x); sul triangolo no.',
     dur: 58,
     poster: 21,
     chap: [[0, 'Una fetta della superficie'], [26.2, 'Uniforme su (0, y)'], [39.8, 'Indipendenza: fette uguali']],
     caps: [
-      [0, 'Come si condiziona una variabile continua a un’altra? Si taglia la superficie con il piano di altezza *Y* = *y*: la fetta è *x* ↦ *f*(*x*, *y*).'],
+      [0, 'Come si condiziona una variabile continua a un’altra? Si taglia la superficie con un piano verticale, a *y* fissato: la fetta è *x* ↦ *f*(*x*, *y*).'],
       [9.3, 'Sul triangolo, con densità 2, a *y* = 0,4 la fetta è un rettangolo alto 2 e largo 0,4: la sua area è 0,8, cioè *f*_Y(0,4).'],
       [17.3, 'Dividendo per quest’area si ottiene una fetta di area 1, cioè una densità: *f*(*x* | *y*) = *f*(*x*, *y*)/*f*_Y(*y*). Restringi e rinormalizza.'],
       [26.2, 'Per ogni *y* la fetta è uniforme su (0, *y*), alta 1/*y*. Al crescere di *y* diventa più larga e più bassa.'],
-      [33.4, 'Il valore atteso condizionato è il punto medio della fetta: *E*[*X* | *Y* = *y*] = *y*/2, e cresce con *y*.'],
+      [33.4, 'La media di *X*, quando sai che *Y* vale *y*, è il punto medio della fetta: *y*/2. Cresce con *y*.'],
       [39.8, 'Se *X* e *Y* sono indipendenti, sapere *Y* non cambia niente: tutte le fette hanno la stessa forma, quella di *f*_X.'],
       [49.4, 'Sul triangolo le fette hanno forme diverse, più larghe e più basse al crescere di *y*: *X* e *Y* sono dipendenti.'],
     ],
@@ -958,7 +958,7 @@
       o += T1('b', 320, 314, 'divido per 0,8: altezza 2/0,8 = 2,5 e area 1', 18.4, 26.2);
       o += T1('c', 320, 346, '*f*(*x* | *y*) = *f*(*x*, *y*) / *f*_Y(*y*)', 22.4, 26.2, { size: 24 });
       o += T1('d', 190, 314, '*f*(*x* | *y*) = 2/(2*y*) = 1/*y*', 27.4, 39.2) + T1('e', 190, 344, 'per 0 < *x* < *y*', 28.8, 39.2, { size: 20 });
-      o += T1('f', 450, 314, 'uniforme su (0, *y*)', 30, 39.2) + T1('g', 450, 344, '*E*[*X* | *Y* = *y*] = *y*/2', 34.6, 39.2);
+      o += T1('f', 450, 314, 'uniforme su (0, *y*)', 30, 39.2) + T1('g', 450, 344, 'media di *X*: *y*/2', 34.6, 39.2);
       const rd = live * Math.min(1, vis3) * (t < 39.4 ? 1 - p(t, 38.8, 39.6) : 1);
       if (t >= 26.4 && rd > 0.004) o += tx(526, 150, '*y* = ' + fmt2(yv), { size: 20, ta: 'start', op: rd }) + tx(526, 180, (tri ? '1/*y* = ' + fmt2(1 / yv) : 'altezza 1'), { size: 20, ta: 'start', fill: C.A, op: rd });
       const pa = p(t, 47.6, 48.4) * (1 - p(t, 48.8, 49.4)), pb = p(t, 56.2, 57) ;

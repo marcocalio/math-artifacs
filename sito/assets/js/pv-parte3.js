@@ -181,7 +181,7 @@
       [0, 'Gli atomi sono i valori *x* con *P*(*X* = *x*) > 0. Sono pochi: la probabilità totale è una barra lunga 1.'],
       [6, 'I valori con probabilità almeno 1/4 sono al più quattro: il quinto sforerebbe la barra.'],
       [11, 'Quelli con almeno 1/10 sono al più dieci, e per ogni *n*: al più *n* valori con *P* ≥ 1/*n*.'],
-      [16.4, 'Gli atomi sono l’unione di questi insiemi finiti, quindi sono numerabili.'],
+      [16.4, 'Gli atomi sono l’unione di questi insiemi finiti, quindi sono al più numerabili.'],
       [21, 'Quindi ci sono tre situazioni. Variabili discrete: tutta la probabilità sta sui punti, gli atomi pesano 1 in tutto.'],
       [28, 'Variabili continue, cioè con densità: nessun atomo, *P*(*X* = *x*) = 0 per ogni *x*.'],
       [33, 'In mezzo le variabili miste: un po’ di probabilità sui punti, il resto distribuito lungo un intervallo.'],
@@ -220,7 +220,7 @@
         const l2 = p(t, 14.6, 15.4) * c1;
         o += on(l2, tx(bx + 200, 270, 'al più 10 con *P* ≥ 1/10', { size: 22, op: l2 }));
         const un = p(t, 17.2, 18) * c1;
-        o += on(un, pills(322, [{ s: 'atomi = unione numerabile di insiemi finiti = numerabile', op: un }]));
+        o += on(un, pills(322, [{ s: 'atomi = unione numerabile di insiemi finiti: al più numerabile', op: un }]));
       }
 
       /* capitolo 2: discreta, continua, mista */
@@ -386,7 +386,7 @@
       [26.4, 'Controllo con *a* = 0 e *b* = 1: sotto 2*x* c’è un triangolo di base 1 e altezza 2, area 1. E *F*(1) − *F*(0) = 1 − 0 = 1.'],
       [35.4, 'Così si riempie la tabella. Una costante *c* ha primitiva *cx*: l’area è un rettangolo, *c*(*b* − *a*).'],
       [41.4, 'La funzione *x* ha primitiva *x*²/2: un triangolo. In generale *x**^n* ha primitiva *x**^{n+1}*/(*n* + 1).'],
-      [48.2, 'L’esponenziale λ*e**^{−λx}* ha primitiva −*e**^{−λx}*: da 0 a ∞ l’area vale 1, ed è una densità.'],
+      [48.2, 'L’esponenziale λ*e**^{−λx}* ha primitiva −*e**^{−λx}*: fra *a* e *b* l’area è *e**^{−λa}* − *e**^{−λb}*.'],
     ],
     frame(t) {
       let o = heading(t, 0.2, 16.6, 'Derivata e primitiva', '*F*′ = *f*: la pendenza di *F* è l’altezza di *f*') + heading(t, 17.2, 34.8, 'Il teorema fondamentale', '∫_a^b *f*(*x*) d*x* = *F*(*b*) − *F*(*a*)') + heading(t, 35.4, 56.4, 'Le primitive da conoscere', 'una riga per ogni funzione');
