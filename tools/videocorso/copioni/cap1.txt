@@ -1,0 +1,725 @@
+=== inizio Spazi di probabilità, probabilità condizionale e indipendenza
+
+--- Che cosa impari in questo capitolo
+[] Tutto il corso è costruito sopra tre idee.
+> Questo capitolo è il più importante del corso, perché tutto quello che viene dopo poggia su tre idee che si vedono qui.
+[li] <b>Scrivere un modello</b>: esiti, eventi, probabilità, conteggio.
+> La prima idea è come si scrive un modello dell'incertezza: quali sono gli esiti, quali sono gli eventi, come si assegna una probabilità e come si contano i casi.
+[li] <b>Aggiornarlo</b>: probabilità condizionale e formula di Bayes.
+> La seconda idea è come si aggiorna il modello quando arriva un'informazione nuova. Qui entrano la probabilità condizionale e la formula di Bayes.
+[li] <b>Riconoscere quando un'informazione non cambia niente</b>: l'indipendenza.
+> La terza è capire quando due informazioni non si influenzano: è l'indipendenza. Le vediamo una alla volta, e ciascuna si usa subito.
+
+=== 1.1
+--- clip: esiti
+@0 > Partiamo dall'inizio. Un esperimento aleatorio è una procedura che puoi ripetere, ma di cui non riesci a prevedere l'esito. La parola aleatorio viene dal latino alea, il dado, e infatti il lancio di un dado è l'esempio più semplice.
+@1 > Lo lanci una volta ed esce 4, poi 1, poi 6. Dell'esperimento conosci tutto, eppure non sai dire che cosa uscirà la prossima volta.
+@2 > Il primo passo, sempre, è scrivere l'elenco di tutti gli esiti possibili. Questo elenco si chiama spazio campionario e si indica con la lettera greca {Ω}.
+@3 > Ogni elemento dell'elenco è un esito, e si indica con {ω::omega minuscolo}. Per il dado gli esiti sono sei, e si scrive {|Ω| = 6::cardinalità di omega uguale a 6}, cioè omega ha sei elementi.
+@4 > L'elenco deve avere due proprietà. Deve essere esaustivo: qualunque cosa succeda, uno degli esiti dell'elenco si è verificato. E gli esiti devono essere mutuamente esclusivi: ne esce uno solo, mai due insieme.
+
+--- Lo spazio campionario fuori dal laboratorio
+[tab] Esperimento | Spazio campionario // partita di calcio | {vittoria, pareggio, sconfitta} // cliente in negozio | {compra, non compra} // consegna di un pacco | {in orario, in ritardo, smarrito}
+> Dadi, monete e urne servono da laboratorio, perché lì gli esiti si contano con precisione. Ma il metodo è identico in qualunque situazione. Per una partita di calcio gli esiti sono vittoria, pareggio e sconfitta. Per un cliente che entra in negozio sono due: compra oppure non compra. Per un pacco: in orario, in ritardo, smarrito.
+
+--- Esperimenti con più prove: quanti sono gli esiti
+[def:Principio moltiplicativo] Se l'esperimento ha più stadi, un esito è la <b>sequenza</b> dei risultati. Per contare gli esiti si moltiplicano i risultati possibili di ogni stadio.
+> Se l'esperimento ha più stadi, un esito è la sequenza dei risultati dei singoli stadi. Per contare gli esiti si moltiplicano i risultati possibili di ogni stadio: è il principio moltiplicativo.
+[li] Due monete: $2 \times 2 = 4$ esiti, cioè TT, TC, CT, CC.
+> Con due monete ogni moneta dà due risultati, quindi gli esiti sono {2 × 2 = 4::due per due, cioè 4}: testa testa, testa croce, croce testa, croce croce.
+[li] Due dadi: $6 \times 6 = 36$ coppie ordinate (primo dado, secondo dado).
+> Con due dadi gli esiti sono {6 × 6 = 36::sei per sei, cioè 36} coppie ordinate: il primo numero è il primo dado, il secondo numero è il secondo dado.
+[li] Tre server che rispondono (1) oppure no (0): $2 \times 2 \times 2 = 8$ terne. La terna 101 vuol dire «rispondono il primo e il terzo».
+> Con tre server, ciascuno dei quali risponde oppure no, un esito è una terna di uno e di zero. Per esempio {101::uno zero uno} vuol dire che rispondono il primo e il terzo. Le terne possibili sono {2 × 2 × 2 = 8::due per due per due, cioè 8}.
+[att] TC e CT sono esiti <b>diversi</b>: l'esito è la sequenza, non l'insieme dei risultati.
+> Attenzione a un punto che torna spesso: testa croce e croce testa sono due esiti diversi, perché la prima e la seconda moneta si distinguono. L'esito è la sequenza, non l'insieme dei risultati.
+[es] Moneta e poi dado: $2 \times 6 = 12$ esiti. Codice di due cifre: $10 \times 10 = 100$ esiti, da 00 a 99.
+> Due esempi per fissare il conteggio. Se lanci una moneta e poi un dado, gli esiti sono {2 × 6 = 12::due per sei, cioè 12}. Se scegli le due cifre di un codice, da zero a nove, gli esiti sono {10 × 10 = 100::dieci per dieci, cioè 100}.
+
+=== 1.2
+--- clip: evento
+@0 > Un evento è un sottoinsieme di {Ω}, cioè un gruppo di esiti che, presi insieme, descrivono qualcosa che ti interessa. Esce un numero pari non è un esito singolo: è l'evento {A = {2, 4, 6}::a, formato dai tre esiti 2, 4 e 6}.
+@1 > Come si stabilisce se un evento si è verificato? Lanci il dado e guardi se l'esito uscito sta dentro quell'insieme.
+@2 > Se esce 4, il 4 appartiene ad {A}, quindi l'evento si è verificato.
+@3 > Se invece esce 3, il 3 non appartiene ad {A}, quindi l'evento non si è verificato.
+@4 > Ci sono poi i casi limite. {Ω} stesso è un evento, l'evento certo: qualcosa esce di sicuro. L'insieme vuoto è l'evento impossibile, che non si verifica mai. E anche un singolo esito, come il 6 da solo, è un evento.
+
+--- Gli eventi sono insiemi
+[idea] Le frasi in italiano si traducono in operazioni fra insiemi. Un problema di probabilità diventa un problema di insiemi più un po' di aritmetica.
+> Questo è il punto che sblocca tutto: gli eventi sono insiemi. Le frasi in italiano su cui ragioni, per esempio non esce 6, oppure esce almeno un asso, si traducono in operazioni fra insiemi. Una volta che sai fare la traduzione, un problema di probabilità diventa un problema di insiemi, più un po' di aritmetica.
+
+--- clip: operazioni
+@0 > Impariamo il dizionario su un dado, con due eventi. {A} è l'evento esce un numero pari, cioè 2, 4, 6. {B} è l'evento esce un numero maggiore di 4, cioè 5 e 6.
+@1 > Il 6 sta in tutti e due, perché è pari ed è maggiore di 4.
+@2 > Disegniamo un diagramma di Venn: un cerchio per ogni evento, e il 6 nella zona comune.
+@3 > L'unione, {A ∪ B}, si legge {A} oppure {B}, e contiene gli esiti che stanno in almeno uno dei due. Vale anche quando si verificano entrambi. Qui è formata da 2, 4, 5 e 6, e il 6 si conta una volta sola.
+@4 > L'intersezione, {A ∩ B}, si legge {A} e {B} insieme, e contiene gli esiti in comune. Qui c'è soltanto il 6.
+@5 > Il complementare, {Aᶜ}, è l'evento non {A}: tutti gli esiti che non stanno in {A}. Qui sono i dispari: 1, 3 e 5.
+@6 > Infine {A} meno {B}, che è l'intersezione fra {A} e il complementare di {B}: si verifica {A} ma non {B}. Qui restano 2 e 4.
+
+--- Inclusione, eventi disgiunti, almeno uno
+[tab] In italiano | In simboli | Sul dado // se succede A, è successo anche B | $A \subseteq B$ | $\{6\} \subseteq \{2,4,6\}$ // A e B non possono succedere insieme | $A \cap B = \varnothing$ | pari e dispari // almeno uno fra A₁, …, Aₙ | $A_1 \cup \dots \cup A_n$ | almeno un 6 in più lanci // nessuno fra A₁, …, Aₙ | $A_1^c \cap \dots \cap A_n^c$ | nessun 6 in più lanci
+> Completiamo il dizionario. Dire che {A} è contenuto in {B} significa che, se succede {A}, allora è successo anche {B}: se esce 6, è uscito un numero pari. Se due eventi non possono succedere insieme, la loro intersezione è l'insieme vuoto, e si dicono disgiunti, o incompatibili. Almeno uno fra tanti eventi è la loro unione. Nessuno è l'intersezione dei complementari.
+[def:Eventi a due a due disgiunti] Più eventi sono <b>a due a due disgiunti</b> se due qualsiasi di loro non hanno esiti in comune.
+> Più eventi si dicono a due a due disgiunti se, comunque ne prendi due, non hanno esiti in comune. È un'espressione che useremo di continuo.
+
+--- clip: demorgan
+@0 > Le ultime due righe, almeno uno e nessuno, sono legate dalle leggi di De Morgan, che in pratica sono la tecnica più usata di tutto il corso. Cominciamo dal complementare dell'unione: non succede {A} oppure {B}. Sono gli esiti fuori da tutti e due i cerchi, cioè 1 e 3.
+@1 > Guardiamo ora i due complementari separati: fuori da {A}, e fuori da {B}. La zona in cui si sovrappongono contiene proprio 1 e 3.
+@2 > Quindi sono lo stesso insieme: il complementare dell'unione è l'intersezione dei complementari. Nella vita di tutti i giorni, non è vero che domani piove o nevica vuol dire: domani non piove e non nevica.
+@3 > La seconda legge parte dal complementare dell'intersezione, cioè tutto tranne la zona comune. Sono 1, 2, 3, 4 e 5.
+@4 > Se prendi gli esiti fuori da {A} oppure fuori da {B}, trovi gli stessi cinque esiti.
+@5 > Quindi il complementare dell'intersezione è l'unione dei complementari. Non è vero che ho superato sia analisi sia fisica significa: almeno una delle due non l'ho superata.
+@6 > Vediamo a che cosa serve, con tre server e otto stati possibili. L'evento almeno uno risponde contiene tutti gli stati, tranne {000::zero zero zero}.
+@7 > È quindi il contrario di nessuno risponde. Ecco la strategia da ricordare: ogni volta che leggi almeno uno, calcola nessuno, che di solito è facile, e poi passa al contrario.
+
+--- De Morgan con un numero qualsiasi di eventi
+[f] (A_1 \cup \dots \cup A_n)^c = A_1^c \cap \dots \cap A_n^c
+> Le leggi di De Morgan valgono per quanti eventi vuoi. Il complementare di un'unione è l'intersezione di tutti i complementari.
+[f] (A_1 \cap \dots \cap A_n)^c = A_1^c \cup \dots \cup A_n^c
+> E il complementare di un'intersezione è l'unione di tutti i complementari.
+[dim] Un esito sta fuori dall'unione se e solo se non sta in nessuno degli $A_i$, cioè se e solo se sta in tutti i complementari. La seconda legge si ottiene applicando la prima agli $A_i^c$ e passando al complementare.
+> La dimostrazione sta in una riga. Un esito sta fuori dall'unione se e solo se non sta in nessuno degli eventi, cioè se e solo se sta in tutti i complementari. La seconda legge si ricava dalla prima, applicandola ai complementari.
+
+--- Frasi con tre eventi: tre server A, B, C
+[tab] In italiano | In simboli | Esiti // risponde solo il primo | $A \cap B^c \cap C^c$ | {100} // esattamente un server | tre pezzi disgiunti | {100, 010, 001} // almeno due server | $(A\cap B)\cup(A\cap C)\cup(B\cap C)$ | {110, 101, 011, 111} // almeno un server | $A \cup B \cup C$ | tutti tranne 000 // nessuno | $A^c \cap B^c \cap C^c$ | {000}
+> Con tre eventi le frasi si complicano, e conviene avere un esempio sotto mano. {A}, {B} e {C} sono gli eventi: risponde il primo server, risponde il secondo, risponde il terzo. Se risponde solo il primo, allora {A} si verifica, mentre {B} e {C} no. Se rispondono almeno due server, si verifica almeno una delle tre coppie. Almeno un server è l'unione, e nessuno è il suo complementare.
+[ric:Il metodo per «esattamente k»] Elenca i modi in cui può succedere, uno per ogni scelta di <b>quali</b> eventi si verificano, e uniscili: i pezzi sono a due a due disgiunti.
+> Quando leggi la parola esattamente, il metodo è sempre lo stesso: elenchi i modi in cui può succedere, uno per ogni scelta di quali eventi si verificano, e poi li unisci. Quei pezzi sono a due a due disgiunti, cioè nessun esito sta in due pezzi insieme, e questo fra poco ci permetterà di sommare le probabilità.
+
+=== 1.3
+--- clip: uniformi
+@0 > Finora abbiamo solo elencato cose che possono succedere. Adesso associamo a ogni evento un numero: la sua probabilità. Il caso più semplice è quello in cui gli esiti sono in numero finito e hanno tutti la stessa probabilità. Se sono {n}, ognuno vale {1/n::uno fratto enne}. Con un dado, un sesto ciascuno.
+@1 > Allora la probabilità di un evento è il numero dei casi favorevoli diviso il numero dei casi possibili. È la definizione classica di Laplace. Per esce pari i casi favorevoli sono 3 su 6, cioè un mezzo.
+@2 > Con due dadi gli esiti sono le coppie: primo dado, secondo dado. Sono 36, tutte con la stessa probabilità.
+@3 > Quanto vale la probabilità che la somma faccia 7? Le coppie giuste sono 6 su 36, quindi un sesto.
+@4 > Ed ecco l'errore che fanno tutti. Le somme possibili sono undici, da 2 a 12, ma non per questo ognuna ha probabilità {1/11::un undicesimo}. Vediamo perché.
+@5 > Facciamo cadere le 36 caselle sulla loro somma. Il 7 ne raccoglie sei, mentre il 2 e il 12 ne raccolgono una sola.
+@6 > Le coppie sono equiprobabili, le somme no. Partendo da 2 e arrivando a 12, valgono 1, 2, 3, 4, 5, 6, e poi di nuovo 5, 4, 3, 2, 1 trentaseiesimi.
+@7 > Prima di dividere, quindi, chiediti sempre se gli oggetti che stai contando sono davvero tutti equiprobabili. Le coppie ordinate sì, le somme no.
+
+--- Quando si può usare la formula
+[def:Spazio uniforme] $P(A) = \dfrac{|A|}{|\Omega|} = \dfrac{\text{casi favorevoli}}{\text{casi possibili}}$
+> Riassumendo, in uno spazio uniforme la probabilità di {A} è il numero dei casi favorevoli fratto il numero dei casi possibili.
+[att] L'equiprobabilità è un'<b>ipotesi del modello</b> (dado equo, mazzo ben mescolato, estrazione a caso), non un teorema.
+> L'equiprobabilità però è un'ipotesi del modello, non un teorema. Vale se il dado è equo, se il mazzo è ben mescolato, se l'estrazione è a caso. Quando il testo non lo dice, lo dichiari tu. E se il dado è truccato, la formula non si può usare.
+[es] Il primo dado supera il secondo? Delle 36 coppie, 6 sono pari merito e le altre 30 si dividono a metà: $P = \dfrac{15}{36} = \dfrac{5}{12}$
+> Un esempio in cui la simmetria evita il conteggio. Con che probabilità il primo dado supera il secondo? Delle 36 coppie, 6 hanno i due numeri uguali. Le altre 30 si dividono a metà, perché scambiando i dadi ogni coppia favorevole ne diventa una sfavorevole. Quindi la probabilità è {15/36}, cioè {5/12::cinque dodicesimi}.
+[es] Due monete: con che probabilità una testa e una croce? Esiti TT, TC, CT, CC: $P = \dfrac24 = \dfrac12$, non $\dfrac13$.
+> E un'altra trappola. Lanci due monete: con che probabilità escono una testa e una croce, in qualunque ordine? Gli esiti equiprobabili sono quattro e quelli favorevoli sono due, quindi un mezzo. Se invece conti come casi due teste, una testa e una croce, due croci, trovi un terzo, ed è sbagliato, perché una testa e una croce si ottiene in due modi.
+
+=== 1.4
+--- clip: assiomi
+@0 > Finora abbiamo contato casi. Adesso cerchiamo le regole generali del calcolo. Immagina la probabilità come una torta che vale 1, da spartire fra gli esiti.
+@1 > Con un dado equo le fette sono sei, tutte uguali: un sesto per ogni esito.
+@2 > La probabilità di un evento è la quantità di torta che sta sui suoi esiti. All'evento esce pari toccano tre fette, cioè tre sesti.
+@3 > Per fare i conti srotoliamo la torta in una barra lunga 1, con una casella per ogni fetta.
+@4 > Prima regola: nessuna fetta è negativa. La probabilità di un evento è sempre maggiore o uguale a zero.
+@5 > Seconda regola: la torta intera vale 1, cioè la probabilità di {Ω} è 1.
+@6 > Terza regola: se due eventi non hanno esiti in comune, le loro probabilità si sommano. Qui {A} è l'evento esce pari e {B} è l'evento esce 1: sono disgiunti.
+@7 > Basta mettere le fette una dopo l'altra: tre sesti più un sesto fa quattro sesti.
+
+--- Dalle tre regole si ricava tutto il resto
+[f] \begin{gathered}P(A)\ge 0 \qquad\qquad P(\Omega)=1\\ A\cap B=\varnothing\ \Longrightarrow\ P(A\cup B)=P(A)+P(B)\end{gathered}
+> Le tre regole le abbiamo trovate contando, ma da qui in poi le usiamo da sole. Ogni conseguenza vale quindi per qualunque modo di assegnare le probabilità che le rispetti, anche per un dado truccato.
+[dim:1. L'evento impossibile] $\Omega$ e $\varnothing$ sono disgiunti e la loro unione è $\Omega$, quindi $P(\Omega)=P(\Omega)+P(\varnothing)$ e $P(\varnothing)=0$.
+> Prima conseguenza: l'evento impossibile ha probabilità zero. Infatti {Ω} e l'insieme vuoto non hanno esiti in comune e la loro unione è {Ω}. Per la terza regola, aggiungere l'insieme vuoto non cambia la somma.
+[dim:2. Più eventi disgiunti] Se $A_1,\dots,A_n$ sono a due a due disgiunti: $P(A_1\cup\dots\cup A_n)=P(A_1)+\dots+P(A_n)$.
+> Seconda: la somma vale anche per tre, quattro, {n} eventi, purché siano a due a due disgiunti. Si applica la terza regola un passo alla volta, aggiungendo un evento per volta.
+[es:Al bar] Carta 55%, contanti 30%, smartphone 15%. Carta oppure contanti: $55\%+30\%=85\%$.
+> Per esempio, in un bar il 55% dei clienti paga con la carta e il 30% in contanti. La probabilità che il prossimo paghi in uno di questi due modi è 85%. Puoi sommare perché nessuno paga lo stesso caffè in due modi.
+
+--- clip: conseguenze
+@0 > Terza conseguenza, il complementare. Prendiamo {A}, esce pari.
+@1 > Mettiamo le caselle di {A} da una parte e le altre dall'altra. Insieme fanno tutta la barra, che vale 1.
+@2 > Quindi la probabilità del complementare è 1 meno la probabilità di {A}. Qui è 1 meno tre sesti, cioè tre sesti.
+@3 > È comodo ogni volta che il contrario è più facile da calcolare dell'evento.
+@4 > Passiamo all'unione di due eventi qualsiasi. {A} è esce pari, {B} è esce più di 4, e il 6 sta in tutti e due.
+@5 > Se sommi le due probabilità trovi tre sesti più due sesti, cioè cinque sesti.
+@6 > Ma nell'unione ci sono quattro caselle: 2, 4, 5 e 6. Il valore giusto è quattro sesti.
+@7 > Il motivo è che il 6 è stato contato due volte, una in {A} e una in {B}.
+@8 > Allora lo togliamo una volta, sottraendo la probabilità dell'intersezione, che è un sesto.
+@9 > Ecco la formula: la probabilità dell'unione è la somma delle due probabilità, meno la probabilità dell'intersezione. Se gli eventi sono disgiunti l'ultimo termine è zero, e si ritrova la terza regola.
+
+--- Complementare, monotonia, unione: le dimostrazioni
+[dim:3. Complementare] $A$ e $A^c$ sono disgiunti e la loro unione è $\Omega$: $P(A)+P(A^c)=1$. Quindi $P(A^c)=1-P(A)$ e $0\le P(A)\le 1$.
+> Rivediamo i passaggi. {A} e il suo complementare sono disgiunti e insieme fanno {Ω}, quindi le due probabilità hanno somma 1. E poiché nessuna delle due è negativa, nessuna probabilità può superare 1.
+[teo:4. Monotonia] Se $A\subseteq B$, allora $P(B\setminus A)=P(B)-P(A)$ e quindi $P(A)\le P(B)$.
+> Quarta conseguenza, la monotonia: se {A} è contenuto in {B}, la probabilità di {A} non supera quella di {B}. Si dimostra spezzando {B} in due pezzi disgiunti: {A} e quello che resta fuori da {A}. La probabilità di quel resto non è mai negativa. Per questo esce 6 non può essere più probabile di esce pari.
+[dim:5. Unione] $A\cup B=A\cup(B\setminus A)$, con pezzi disgiunti, e $P(B\setminus A)=P(B)-P(A\cap B)$. Quindi $P(A\cup B)=P(A)+P(B)-P(A\cap B)$.
+> Anche la formula dell'unione si dimostra spezzando. L'unione è {A} più la parte di {B} che sta fuori da {A}. Quella parte vale la probabilità di {B} meno quella dell'intersezione. Sommi, e hai la formula.
+
+--- Come si usano
+[es:Almeno una testa in tre lanci] $P(\text{almeno una})=1-P(\text{nessuna})=1-\frac18=\frac78$
+> Tre lanci di moneta: con che probabilità esce almeno una testa? Il contrario è nessuna testa, cioè una sola sequenza su otto. Quindi 1 meno un ottavo, cioè sette ottavi.
+[es:Un negozio online] Carta 70%, smartphone 45%, entrambe le cose 30%. Almeno una: $0{,}70+0{,}45-0{,}30=0{,}85$. Nessuna: $1-0{,}85=0{,}15$.
+> In un negozio online il 70% dei clienti paga con la carta, il 45% usa lo smartphone e il 30% fa entrambe le cose. Almeno una delle due: 0,70 più 0,45 meno 0,30, cioè 0,85. Nessuna delle due è il contrario, quindi 0,15.
+[ric:Quanto può valere l'intersezione] $P(A)+P(B)-1\ \le\ P(A\cap B)\ \le\ $ la più piccola fra $P(A)$ e $P(B)$
+> C'è anche un controllo utile. L'intersezione non può superare nessuno dei due eventi: qui al massimo 0,45. E poiché l'unione non supera 1, l'intersezione vale almeno la somma delle due probabilità meno 1: qui 0,15. Il valore 0,30 è in regola, 0,50 sarebbe impossibile.
+[att] Sommare $P(A)+P(B)$ si può <b>solo</b> se gli eventi sono disgiunti.
+> L'errore tipico è sommare senza chiedersi se gli eventi si sovrappongono. Se la somma supera 1 te ne accorgi subito, ma se resta sotto 1 l'errore passa inosservato.
+
+=== 1.5
+--- Tre eventi
+[f] \begin{aligned}P(A\cup B\cup C)=\ &P(A)+P(B)+P(C)\\ &-P(A\cap B)-P(A\cap C)-P(B\cap C)\\ &+P(A\cap B\cap C)\end{aligned}
+> Con tre eventi le sovrapposizioni sono di più tipi. La regola è: si aggiungono i singoli, si tolgono le coppie, si rimette la terna.
+[dim] Si applica due volte la formula per due eventi: prima ad $A\cup B$ e $C$, poi ad $A\cap C$ e $B\cap C$, la cui unione è $(A\cup B)\cap C$.
+> La formula si ottiene applicando due volte quella per due eventi: prima all'unione di {A} e {B} insieme a {C}, poi alla parte in comune. Il senso è questo: la zona che sta in tutti e tre è stata sommata tre volte e tolta tre volte, quindi va rimessa una volta.
+[es:Tre funzioni di un'app] Ricerca 50%, filtri 40%, preferiti 30%. Coppie: 20%, 15%, 10%. Tutte e tre: 5%.
+> Esempio. In un'app il 50% degli utenti usa la ricerca, il 40% i filtri, il 30% i preferiti. Le coppie valgono 20, 15 e 10%, e il 5% usa tutte e tre le funzioni. Con che probabilità un utente non ne usa nessuna?
+[f] 1{,}20-0{,}45+0{,}05=0{,}80 \qquad P(\text{nessuna})=1-0{,}80=0{,}20
+> I singoli hanno somma 1,20, le coppie 0,45, la terna 0,05. L'unione vale 0,80, e nessuna è il contrario: 0,20.
+
+--- Il teorema per n eventi
+[teo:Inclusione-esclusione] Per ogni lista di eventi $A_1,\dots,A_n$, anche non disgiunti: $P(A_1\cup\dots\cup A_n)=S_1-S_2+S_3-\dots+(-1)^{n+1}S_n$
+> Lo schema vale per qualunque numero di eventi, senza ipotesi: si alternano somme e sottrazioni.
+[] $S_k$ è la somma delle probabilità di tutte le intersezioni di $k$ fra gli eventi.
+> {S₁} è la somma dei singoli, {S₂} la somma di tutte le coppie, {S₃} di tutte le terne, e così via. I termini dispari si aggiungono, i pari si tolgono.
+[dim:Per induzione su n] Sia $U=A_1\cup\dots\cup A_n$: $P(U\cup A_{n+1})=P(U)+P(A_{n+1})-P(U\cap A_{n+1})$
+> La dimostrazione è per induzione. Supponi la formula vera per {n} eventi e aggiungine uno. Chiama {U} l'unione dei primi {n} e usa la formula per due eventi.
+[] $U\cap A_{n+1}$ è l'unione degli $n$ eventi $A_i\cap A_{n+1}$: l'ipotesi induttiva vale anche per questa unione.
+> L'ultimo termine è a sua volta un'unione di {n} eventi, quindi l'ipotesi induttiva si applica anche lì. Un'intersezione di {k} eventi o non contiene quello nuovo, e viene dal primo termine, o lo contiene, e viene dall'ultimo con il segno cambiato. Raccogliendo si ritrova la stessa formula con un evento in più.
+
+--- Quando non sai come si legano: la disuguaglianza di Boole
+[teo:Subadditività, o disuguaglianza di Boole] Per ogni lista di eventi, anche non disgiunti: $P(A_1\cup\dots\cup A_n)\le P(A_1)+\dots+P(A_n)$
+> Spesso le intersezioni non le conosci. Allora serve la disuguaglianza di Boole, che in informatica si chiama union bound: la probabilità dell'unione non supera mai la somma delle probabilità. Non chiede nessuna ipotesi sul legame fra gli eventi.
+[dim] $B_i$ = «$A_i$, ma nessuno dei precedenti». I $B_i$ sono disgiunti, hanno la stessa unione e $B_i\subseteq A_i$: la probabilità dell'unione è $\sum P(B_i)\le\sum P(A_i)$.
+> L'idea è rendere disgiunti gli eventi: di ciascuno tieni solo la parte che non stava già nei precedenti. L'unione non cambia, le probabilità dei pezzi si sommano, e ogni pezzo è contenuto nell'evento da cui viene, quindi non pesa di più.
+[es:Cinque componenti, ciascuna guasta con probabilità 0,02] $0{,}02\ \le\ P(\text{almeno un guasto})\ \le\ 5\times0{,}02=0{,}10$
+> Un sistema ha cinque componenti, ciascuna si guasta entro l'anno con probabilità 0,02, e non sai come i guasti dipendano l'uno dall'altro. Per monotonia la probabilità di almeno un guasto è almeno 0,02, per Boole è al più 0,10. Di più non si può dire: 0,02 si ha se si guastano sempre tutte insieme, 0,10 se i guasti sono a due a due disgiunti.
+
+=== 1.6
+--- Quale formula per contare
+[tab] Scelgo k oggetti fra n | senza ripetizione | con ripetizione // l'ordine conta | $\frac{n!}{(n-k)!}$ | $n^k$ // l'ordine non conta | $\binom{n}{k}=\frac{n!}{k!\,(n-k)!}$ | $\binom{n+k-1}{k}$
+> Quando gli esiti sono equiprobabili tutto il lavoro è contare. Prima di scegliere la formula fai due domande: l'ordine conta? Un oggetto si può ripetere? Le risposte ti portano in una di queste quattro caselle. La più usata è il coefficiente binomiale: gruppi senza ordine e senza ripetizioni.
+[ric:Due avvertenze] A stadi si moltiplica. Gli anagrammi di una parola con lettere ripetute sono $n!$ diviso i fattoriali delle ripetizioni.
+> Se la scelta si fa a stadi, i conteggi degli stadi si moltiplicano. E se devi contare gli anagrammi di una parola con lettere ripetute, parti da {n!::enne fattoriale} e dividi per il fattoriale di ogni ripetizione: è il coefficiente multinomiale.
+
+--- Il Superenalotto
+[] Si estraggono 6 numeri diversi fra 1 e 90. L'esito è la <b>sestina</b>: senza ordine, senza ripetizioni.
+> Al Superenalotto si estraggono 6 numeri diversi fra 1 e 90. L'esito è la sestina, le sestine sono tutte equiprobabili, l'ordine non conta e nessun numero si ripete: serve il coefficiente binomiale.
+[f] \binom{90}{6}=\frac{90\cdot89\cdot88\cdot87\cdot86\cdot85}{6!}=\frac{448\,282\,533\,600}{720}=622\,614\,630
+> I casi possibili sono le scelte di 6 numeri su 90: il prodotto di sei fattori che scendono da 90, diviso 6 fattoriale, che è 720. In tutto 622 614 630 sestine.
+[f] P(\text{fare }6)=\frac{1}{622\,614\,630}\approx 0{,}0000000016
+> Il caso favorevole è uno solo, la tua sestina. Per farti un'idea: a scrivere una sestina al secondo, giorno e notte, per scriverle tutte ci vorrebbero quasi vent'anni.
+
+--- Il poker: full e doppia coppia
+[] Mani di 5 carte da 52: $\binom{52}{5}=2\,598\,960$, tutte equiprobabili. Prima si scelgono i <b>valori</b>, poi i <b>semi</b>.
+> Una mano di poker è un gruppo di 5 carte da un mazzo di 52: 13 valori in 4 semi. Le mani sono 2 598 960. Il metodo è sempre lo stesso: descrivi la forma della mano, scegli prima i valori e poi i semi.
+[es:Full (3 + 2)] $13\cdot\binom43\cdot12\cdot\binom42=13\cdot4\cdot12\cdot6=3\,744$, quindi $P\approx0{,}00144$
+> Il full è un tris più una coppia. Il valore del tris si sceglie in 13 modi, i suoi semi in 4. Il valore della coppia in 12 modi, i suoi semi in 6. I due valori hanno ruoli diversi, perché tre re e due 7 non è tre 7 e due re: quindi si scelgono con ordine.
+[es:Doppia coppia (2 + 2 + 1)] $\binom{13}{2}\cdot6\cdot6\cdot44=78\cdot36\cdot44=123\,552$, quindi $P\approx0{,}0475$
+> Nella doppia coppia, invece, i due valori hanno lo stesso ruolo. Una coppia di 7 e una di 9 è la stessa mano, comunque le nomini. Perciò i valori si scelgono senza ordine, in 78 modi. Poi i semi, 6 per 6, e la quinta carta, 11 valori per 4 semi, cioè 44.
+[att] Con $13\cdot12$ valori conteresti ogni doppia coppia due volte. Prova a scambiare i due valori: se la mano non cambia, l'ordine non conta.
+> Il test è lo scambio: scambia i due valori. Se ottieni un'altra mano, l'ordine conta. Se ottieni la stessa, non conta, e contandolo prenderesti ogni mano due volte.
+
+--- Tutte le mani di poker
+[tab] Mano | Conto | Mani | Probabilità // scala colore | $10\cdot4$ | 40 | 0,000015 // poker | $13\cdot12\cdot4$ | 624 | 0,00024 // full | $13\cdot4\cdot12\cdot6$ | 3 744 | 0,00144 // colore (stesso seme) | $4\cdot(1287-10)$ | 5 108 | 0,00197 // scala (5 valori in fila) | $10\cdot(4^5-4)$ | 10 200 | 0,00392 // tris | $13\cdot4\cdot\binom{12}{2}\cdot4^2$ | 54 912 | 0,0211 // doppia coppia | $78\cdot36\cdot44$ | 123 552 | 0,0475 // coppia | $13\cdot6\cdot\binom{12}{3}\cdot4^3$ | 1 098 240 | 0,4226 // carta alta | $1277\cdot1020$ | 1 302 540 | 0,5012
+> Con lo stesso metodo si contano tutte le mani. Il colore sono 5 carte dello stesso seme, la scala 5 valori in fila. Le scale di valori sono 10, perché l'asso può stare in basso o in alto. Dal colore si tolgono le scale colore, e dalla scala si tolgono i 4 casi con un seme solo: così nessuna mano finisce in due righe, e il totale torna 2 598 960.
+[att:L'errore sulla coppia] $13\cdot6\cdot\binom{50}{3}=1\,528\,800$ è troppo: fra le «3 carte qualsiasi» può nascere un'altra coppia o un tris.
+> L'errore classico è sulla coppia: scelgo il valore, i due semi, e poi 3 carte qualsiasi fra le 50 rimaste. È sbagliato, perché fra quelle tre può esserci un'altra coppia, e la stessa mano viene contata più volte. La regola: ogni mano deve nascere in un solo modo.
+
+--- Il Lotto: ambo, terno, quaterna, cinquina
+[] Su una ruota escono 5 numeri fra 1 e 90: $\binom{90}{5}=43\,949\,268$ cinquine equiprobabili.
+> Al Lotto su una ruota escono 5 numeri diversi fra 1 e 90, quindi le cinquine sono 43 949 268. Giochi un ambo, per esempio 1 e 10: vinci se escono tutti e due.
+[f] P(\text{ambo})=\frac{\binom{88}{3}}{\binom{90}{5}}=\frac{109\,736}{43\,949\,268}\approx0{,}0025\approx\frac{1}{400{,}5}
+> I casi favorevoli sono le cinquine che contengono i tuoi due numeri: gli altri 3 si scelgono fra gli 88 rimasti. Viene circa una volta su 400.
+[tab] Giocata | Casi favorevoli | Circa una volta su // ambo | $\binom{88}{3}=109\,736$ | 400,5 // terno | $\binom{87}{2}=3\,741$ | 11 748 // quaterna | $\binom{86}{1}=86$ | 511 038 // cinquina | 1 | 43 949 268
+> In generale, se giochi {k} numeri, gli altri 5 meno {k} si scelgono fra i 90 meno {k} rimasti. Il terno esce circa una volta su 11 748, la quaterna una su 511 038.
+
+--- Gruppi di numeri, e un errore da evitare
+[es:2 numeri sotto 20 e 3 sopra 61] $\binom{19}{2}\cdot\binom{29}{3}=171\cdot3\,654=624\,834$, quindi $P=\frac{624\,834}{43\,949\,268}\approx0{,}0142$
+> Se la popolazione è divisa in gruppi, si sceglie da ogni gruppo e si moltiplica. Per esempio: 2 numeri minori di 20 e 3 maggiori di 61. I primi si scelgono fra 19, gli altri fra 29. La probabilità è circa 0,014, una volta su 70.
+[att] Conta <b>sopra e sotto allo stesso modo</b>: o sempre senza ordine, o sempre con l'ordine. Mescolare i due modi è sbagliato.
+> E ricorda: puoi contare senza ordine oppure con l'ordine, il risultato è lo stesso, ma sopra e sotto la frazione devi usare lo stesso modo.
+
+=== 1.7
+--- Che cos'è, alla fine, una probabilità?
+[def:Classica] Se nulla distingue gli esiti, sono equiprobabili. Vale per dadi, carte, estrazioni; non per una moneta truccata.
+> Prima di dare pesi diversi agli esiti, chiediamoci da dove vengono quei numeri. Le risposte classiche sono tre. La prima è la simmetria: se nulla distingue un esito dall'altro, sono equiprobabili. Funziona con dadi e carte, non con una moneta truccata. E ha un difetto: ugualmente possibili vuol dire già ugualmente probabili.
+[def:Frequentista] $P(E)$ è il limite della frequenza con cui $E$ si verifica, ripetendo l'esperimento tantissime volte.
+> La seconda è la frequenza: la probabilità è la frazione di volte in cui l'evento si verifica ripetendo l'esperimento tantissime volte. Se il 2% dei pezzi è difettoso, su 10 000 pezzi ne aspetti circa 200. Non serve però per ciò che capita una volta sola, e un limite non si verifica con un numero finito di prove.
+[def:Soggettiva] $P(E)$ è il grado di fiducia di una persona ragionevole, misurato da quanto è disposta a scommettere.
+> La terza è soggettiva: la probabilità è il grado di fiducia, e si misura con quanto saresti disposto a scommettere. È l'idea di Bruno de Finetti, e ha senso anche per una partita che si gioca una volta sola. In tutte e tre valgono le stesse regole, quindi i calcoli non cambiano.
+
+--- Un peso per ogni esito
+[teo:Probabilità su uno spazio finito] I valori $p(\omega)=P(\{\omega\})$ sono $\ge 0$ e hanno somma 1, e $P(A)=\sum_{\omega\in A}p(\omega)$. Viceversa, numeri $p(\omega)\ge0$ con somma 1 definiscono una probabilità.
+> Se gli esiti non sono equiprobabili, dai a ciascuno un peso, cioè la fetta di torta che gli tocca. La probabilità di un evento è la somma dei pesi dei suoi esiti. E viceversa: qualunque scelta di pesi non negativi con somma 1 dà una probabilità.
+[dim] Un evento è l'unione disgiunta dei suoi esiti: per la regola 3 i pesi si sommano. Al contrario, le somme di pesi rispettano le tre regole.
+> Il motivo è semplice. Un evento è l'unione dei suoi esiti, che sono disgiunti, quindi per la terza regola i pesi si sommano. Al contrario, sommando pesi non negativi con totale 1 le tre regole sono rispettate. Per questo complementare, unione e Boole valgono anche con pesi diversi.
+[barre] 1:0.1 2:0.1 3:0.1 4:0.1 5:0.1 6:0.5 | evidenzia 2,4,6
+> Un esempio: un dado truccato dà 6 con probabilità un mezzo e ogni altra faccia con probabilità un decimo. Controllo: 5 per un decimo più un mezzo fa 1. La probabilità di un numero pari è un decimo più un decimo più un mezzo, cioè sette decimi, non un mezzo.
+[barre] 2:1 3:2 4:3 5:4 6:5 7:6 8:5 9:4 10:3 11:2 12:1 | evidenzia 10,11,12
+> Anche la somma di due dadi ha pesi diversi: il peso di ogni somma è il numero di coppie che la danno, diviso 36. La probabilità che la somma sia almeno 10 è 3 più 2 più 1, cioè 6 trentaseiesimi: un sesto.
+[es:Un dado con pesi proporzionali al numero] $p(k)=c\cdot k$: la somma dei pesi è $21c=1$, quindi $c=\frac1{21}$ e $P(\text{pari})=\frac{2+4+6}{21}=\frac{12}{21}=\frac47$
+> Spesso i pesi sono dati a meno di una costante, per esempio proporzionali al numero della faccia. La costante si trova imponendo che la somma sia 1. Qui da 1 a 6 la somma è 21, quindi la costante è 1 su 21, e la probabilità di un pari è 12 su 21, cioè quattro settimi.
+
+=== 1.8
+--- Gli assiomi di Kolmogorov
+[def:Probabilità] Sia $\Omega$ finito, con ogni sottoinsieme come evento. Una probabilità è una funzione $P$ che a ogni evento associa un numero, con: (1) $P(A)\ge0$; (2) $P(\Omega)=1$; (3) $P(A\cup B)=P(A)+P(B)$ se $A$ e $B$ sono disgiunti.
+> Le tre regole le abbiamo trovate contando, e poi abbiamo visto che valgono anche con pesi diversi. Tutto il resto lo abbiamo dedotto solo da loro. Allora capovolgiamo il discorso: una probabilità è, per definizione, una funzione che le rispetta. Sono gli assiomi di Kolmogorov, del 1933.
+[def:Spazio di probabilità] La coppia $(\Omega, P)$: quali sono gli esiti, e quanto pesa ciascun evento.
+> Scrivere un modello vuol dire decidere due cose: gli esiti, e quanto pesa ciascun evento. La coppia si chiama spazio di probabilità. Gli assiomi non ti dicono quali numeri scegliere, ma quali scelte sono ammesse.
+[tab] Dichiarati: $P(A),\ P(B),\ P(A\cap B)$ | Possibile? | Perché // 0,7; 0,6; 0,2 | no | $P(A\cup B)=1{,}1>1$ // 0,5; 0,3; 0,4 | no | $P(A\cap B)>P(B)$ // 0,5; 0,3; 0,2 | sì | pesi 0,2; 0,3; 0,1; 0,4
+> Un esercizio tipico: queste tre terne di valori sono possibili? La prima no, perché l'unione varrebbe 1,1. La seconda no, perché l'intersezione supererebbe {B}, contro la monotonia. La terza sì, e per dimostrarlo costruisci il modello: i pesi delle quattro zone sono 0,2, 0,3, 0,1 e 0,4, non negativi e con somma 1.
+
+=== 1.9
+--- Quando gli esiti non finiscono mai
+[es:Lanci fino alla prima testa] $\Omega=\{1,2,3,\dots\}$ e $p(k)=\frac{1}{2^k}$: fra le $2^k$ sequenze di $k$ lanci, una sola ha $k-1$ croci e poi testa.
+> Lanci una moneta equa finché esce testa e conti i lanci. Gli esiti sono 1, 2, 3 e così via, senza un massimo. Un insieme infinito che si può mettere in fila così si dice numerabile. Il peso di {k} è 1 su {2ᵏ::due alla cappa}, perché serve una sola sequenza precisa: tutte croci e poi testa.
+[barre] 1:0.5 2:0.25 3:0.125 4:0.0625 5:0.03125 6:0.015625
+> I pesi sono un mezzo, un quarto, un ottavo: ogni volta la metà.
+[def:Il terzo assioma, forma completa] Se $A_1,A_2,\dots$ sono infiniti eventi a due a due disgiunti ($\sigma$-additività): $P(A_1\cup A_2\cup\dots)=P(A_1)+P(A_2)+\dots$
+> Per calcolare la probabilità di un evento come numero di lanci pari devi sommare infiniti pesi, e la terza regola parla solo di un numero finito di eventi. Serve la sua versione completa, la {σ::sigma} additività: la somma vale anche per una lista infinita di eventi a due a due disgiunti. Con {Ω} infinito, è questo il terzo assioma.
+[f] \tfrac12+\tfrac14+\tfrac18+\dots=1 \qquad P(\text{pari})=\tfrac14+\tfrac1{16}+\dots=\frac{1/4}{1-1/4}=\frac13
+> La somma di tutti i pesi è 1, come deve essere. Per i lanci pari hai una serie geometrica: primo termine un quarto, ragione un quarto. La somma è il primo termine diviso 1 meno la ragione, cioè un terzo. I dispari valgono due terzi.
+
+--- Spazi discreti
+[teo:Probabilità su uno spazio discreto] Sia $\Omega$ finito o numerabile. I pesi $p(\omega)\ge0$ hanno somma 1 e $P(A)=\sum_{\omega\in A}p(\omega)$; viceversa, pesi $\ge0$ con somma 1 definiscono una probabilità.
+> Uno spazio finito o numerabile si dice discreto, e vale lo stesso teorema di prima: si dà un peso a ogni esito, e la probabilità di un evento è la somma dei pesi. La dimostrazione è la stessa, con la {σ::sigma} additività al posto della terza regola. Con termini non negativi, puoi raggruppare gli infiniti addendi come vuoi.
+[att:Nessuna probabilità uniforme su 1, 2, 3, …] Pesi tutti uguali a $c$ avrebbero somma $0$ (se $c=0$) oppure $\infty$, mai 1.
+> Attenzione: su infiniti esiti in fila non esiste una probabilità uniforme. Se tutti i pesi fossero uguali, la somma sarebbe zero oppure infinito, mai 1.
+[att:Probabilità 0 non vuol dire impossibile] La testa può non uscire mai: quell'esito avrebbe peso 0, ma non è impossibile.
+> E probabilità zero non vuol dire impossibile. Se fra gli esiti aggiungi anche: la testa non esce mai, i pesi degli altri hanno già somma 1, quindi a lui resta zero. Ma nessuna regola vieta una sequenza infinita di croci.
+[es:Dado fino al primo 6] $p(k)=\frac{5^{k-1}}{6^k}$. Al massimo 3 lanci: $1-(\frac56)^3=\frac{91}{216}\approx0{,}421$. Lanci pari: $\frac{5/36}{1-25/36}=\frac5{11}\approx0{,}455$
+> Stesso esercizio con un dado, finché esce 6. Le prime prove non sono 6 e l'ultima lo è. Che bastino 3 lanci è il contrario di nessun 6 in 3 lanci: 91 su 216. Un numero pari di lanci è una serie geometrica di primo termine 5 su 36 e ragione 25 su 36: viene cinque undicesimi.
+
+=== 1.10
+--- clip: condizionale
+@0 > Siamo al cuore del corso: come cambia una probabilità quando arriva un'informazione? Lancio un dado e non guardo. La probabilità che sia uscito 6 è un sesto.
+@1 > Adesso qualcuno mi dice: è uscito un numero pari. Questa informazione è l'evento {B}, formato da 2, 4 e 6.
+@2 > I mondi possibili non sono più sei, sono tre. Tutto quello che sta fuori da {B} è escluso, e i pesi rimasti si ricalcolano, perché la torta torni a valere 1.
+@3 > Fra i tre esiti rimasti, quello favorevole è uno solo, il 6. La probabilità è diventata un terzo: il doppio di prima.
+@4 > In formula, la probabilità di {A} dato {B} è la probabilità dell'intersezione divisa per la probabilità di {B}. Un sesto diviso tre sesti fa un terzo. Dividere per la probabilità di {B} serve a riportare la torta a 1.
+@5 > Attenzione all'ordine. La probabilità di {A} dato {B} non è quella di {B} dato {A}. Se so che è uscito 6, il numero è pari di sicuro: qui la probabilità è 1.
+@6 > Il numeratore è lo stesso, ma l'universo è diverso. Un cane ha quasi sempre quattro zampe, ma un animale con quattro zampe spesso non è un cane.
+@7 > Quindi, prima di calcolare, chiediti qual è l'informazione: è lei a decidere in quale universo si conta.
+
+--- La definizione, e perché è una vera probabilità
+[def:Probabilità condizionale] Se $P(B)>0$, per ogni evento $A$: $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$
+> Ecco la definizione. La barra verticale non è una divisione, vuol dire sapendo che. L'ipotesi è che {B} abbia probabilità positiva, altrimenti divideresti per zero e il simbolo non è definito.
+[teo] Se $P(B)>0$, la funzione che a ogni $A$ associa $P(A\mid B)$ è una probabilità.
+> Fissato {B}, la probabilità condizionale è una probabilità a tutti gli effetti. Non è mai negativa, dà 1 a {Ω}, e sui pezzi disgiunti si somma, perché le loro intersezioni con {B} sono ancora disgiunte. Quindi complementare, monotonia e unione valgono anche con la barra.
+[att] $P(A^c\mid B)=1-P(A\mid B)$, ma in generale $P(A\mid B^c)\ne 1-P(A\mid B)$.
+> Il complementare però si fa sull'evento a sinistra della barra, non su quello che conosci. Sul dado, esce 6 sapendo che è pari vale un terzo; sapendo che è dispari vale zero, non due terzi.
+
+--- La regola del prodotto
+[f] P(A\cap B)=P(B)\,P(A\mid B)=P(A)\,P(B\mid A)
+> Moltiplicando la definizione per la probabilità di {B} si ottiene la regola del prodotto: la probabilità che succedano tutti e due è la probabilità del primo, per quella del secondo sapendo che il primo è successo. Puoi partire da quello che preferisci, purché la condizione abbia probabilità positiva.
+[es:Due palline senza rimettere la prima] Urna con 3 rosse e 2 nere: $P(\text{entrambe rosse})=\frac35\cdot\frac24=\frac{6}{20}=0{,}3$
+> Un'urna ha 3 palline rosse e 2 nere, ne estrai due senza rimettere la prima. La prima è rossa con probabilità tre quinti. Se lo era, restano 4 palline, di cui 2 rosse: due quarti. Il prodotto è 0,3.
+[es:200 utenti di un'app] 120 da smartphone ($S$), di cui 30 abbonati ($A$); 80 da desktop, di cui 10 abbonati. $P(A\mid S)=\frac{30}{120}=0{,}25$ e $P(S\mid A)=\frac{30}{40}=0{,}75$.
+> Con i conteggi si vede ancora meglio. Su 200 utenti, 120 usano lo smartphone e 30 di loro sono abbonati; da desktop gli abbonati sono 10. Sapendo che usa lo smartphone, l'abbonamento ha probabilità 30 su 120, cioè 0,25. Sapendo che è abbonato, lo smartphone ha probabilità 30 su 40, cioè 0,75. Stesso numeratore, denominatori diversi.
+
+--- L'informazione è un insieme di esiti
+[es:Due figli] MM, MF, FM, FF equiprobabili. «Almeno uno è maschio»: $P(MM\mid B)=\frac{1/4}{3/4}=\frac13$. «Il maggiore è maschio»: $\frac{1/4}{2/4}=\frac12$.
+> Due frasi quasi uguali possono dare risposte diverse. Una famiglia ha due figli, e i quattro casi sono equiprobabili. Se sai che almeno uno è maschio, restano tre casi, e due maschi hanno probabilità un terzo. Se sai che il maggiore è maschio, restano due casi, e la probabilità è un mezzo.
+[ric] Prima di calcolare, scrivi sempre l'informazione $B$ come elenco di esiti.
+> La regola pratica è questa: prima di calcolare, scrivi l'informazione come elenco di esiti.
+
+=== 1.11
+--- Le probabilità composte
+[teo:Probabilità composte] Se $P(A_1\cap\dots\cap A_{n-1})>0$:
+> La regola del prodotto si applica a catena, condizionando ogni volta a tutto quello che è già successo.
+[f] P(A_1\cap\dots\cap A_n)=P(A_1)\,P(A_2\mid A_1)\cdots P(A_n\mid A_1\cap\dots\cap A_{n-1})
+> La probabilità che succedano tutti è quella del primo, per quella del secondo dato il primo, per quella del terzo dati i primi due, e così via. L'ipotesi garantisce che tutte le condizioni abbiano probabilità positiva.
+[dim] Ogni fattore è il rapporto $P(A_1\cap\dots\cap A_k)\,/\,P(A_1\cap\dots\cap A_{k-1})$: nel prodotto ogni denominatore si cancella con il numeratore precedente.
+> La dimostrazione è una cancellazione. Scrivi ogni fattore come rapporto: ogni denominatore si semplifica con il numeratore del fattore prima, e resta l'intersezione di tutti.
+[es] Tre rosse di fila dalla stessa urna: $\frac35\cdot\frac24\cdot\frac13=\frac1{10}$. L'ambo del Lotto: $\frac5{90}\cdot\frac4{89}=\frac2{801}\approx0{,}0025$.
+> Tre rosse di fila dall'urna di prima: tre quinti, per due quarti, per un terzo, cioè un decimo. E l'ambo del Lotto: il primo numero esce con probabilità 5 su 90, il secondo, sapendo che c'è il primo, 4 su 89. È lo stesso risultato trovato contando le cinquine: due strade diverse, lo stesso numero, è il controllo migliore.
+
+--- Le probabilità totali
+[def:Partizione] Eventi $B_1,B_2,\dots$ a due a due disgiunti e con unione $\Omega$: scenari che coprono tutto, senza sovrapporsi.
+> Per la seconda formula serve una parola nuova: partizione. È un elenco di scenari, finito o infinito, che non si sovrappongono e che insieme coprono tutte le possibilità. La più semplice è: succede {B}, oppure non succede.
+[teo:Probabilità totali] Se $B_1,B_2,\dots$ è una partizione con $P(B_i)>0$: $P(A)=\sum_i P(B_i)\,P(A\mid B_i)$
+> Se gli scenari hanno probabilità positiva, la probabilità di {A} è la somma, su tutti gli scenari, del peso dello scenario per la probabilità di {A} in quello scenario. È una media pesata, quindi sta sempre fra il valore minimo e il massimo.
+[dim] $A$ è l'unione dei pezzi disgiunti $A\cap B_i$, e $P(A\cap B_i)=P(B_i)P(A\mid B_i)$.
+> Il motivo: {A} si spezza in pezzi disgiunti, uno per scenario; le loro probabilità si sommano, e ciascuna si calcola con la regola del prodotto.
+[tab] Corriere | peso | ritardo | prodotto // X | 0,70 | 0,05 | 0,035 // Y | 0,30 | 0,20 | 0,060 // totale | 1 | | 0,095
+> Un negozio spedisce il 70% dei pacchi con il corriere {X}, che ritarda il 5% delle volte, e il 30% con {Y}, che ritarda il 20% delle volte. Ogni riga è uno scenario: moltiplichi lungo la riga e sommi. Un pacco qualunque è in ritardo con probabilità 0,095.
+[ric:Come riconoscerle] «Prima succede questo, <b>e poi</b> quest'altro»: composte. «Dipende da quale caso capita»: totali.
+> Come le distingui? Se devi calcolare la probabilità che succedano più cose in sequenza, servono le composte. Se invece l'evento può capitare passando per scenari diversi, servono le totali.
+
+=== 1.12
+--- Invertire il condizionamento
+[] So $P(\text{ritardo}\mid\text{corriere})$. Voglio $P(\text{corriere}\mid\text{ritardo})$.
+> Un pacco è arrivato in ritardo: con quale corriere è stato spedito? Conosci la probabilità del ritardo sapendo il corriere, e vuoi il contrario. Per invertire una condizionale serve la formula di Bayes.
+[teo:Formula di Bayes] Se $B_1,B_2,\dots$ è una partizione con $P(B_i)>0$ e $P(A)>0$:
+> Le ipotesi sono due: gli scenari formano una partizione e hanno probabilità positiva, e l'evento osservato ha probabilità positiva.
+[f] P(B_i\mid A)=\frac{P(B_i)\,P(A\mid B_i)}{\sum_j P(B_j)\,P(A\mid B_j)}
+> Sopra c'è la riga dello scenario che ti interessa, sotto la somma di tutte le righe. In una frase: la mia riga diviso il totale.
+[dim] $P(B_i\mid A)=\frac{P(A\cap B_i)}{P(A)}$; il numeratore è $P(B_i)P(A\mid B_i)$ (regola del prodotto), il denominatore viene dalle probabilità totali.
+> La dimostrazione usa quello che sai già. Parti dalla definizione, riscrivi il numeratore con la regola del prodotto, condizionando nell'altro verso, e il denominatore con le probabilità totali.
+[es:I corrieri] $P(Y\mid\text{ritardo})=\dfrac{0{,}060}{0{,}095}\approx0{,}632$
+> Sui corrieri: la riga di {Y} vale 0,060 e il totale 0,095, quindi circa 0,63. Il corriere {Y} porta solo il 30% dei pacchi, ma è responsabile del 63% dei ritardi.
+
+--- Le parole di Bayes, e l'albero
+[tab] Simbolo | Nome | Che cos'è // $P(B_i)$ | a priori | quello che credevi prima // $P(A\mid B_i)$ | verosimiglianza | quanto è probabile l'osservazione nello scenario // $P(B_i\mid A)$ | a posteriori | quello che credi dopo
+> Il vocabolario è questo. La probabilità a priori è quello che credevi prima di osservare. La verosimiglianza è la probabilità dell'osservazione in ogni scenario. La probabilità a posteriori è quello che credi dopo.
+[fig] 1.12#1
+> Con tre scenari non cambia niente. Tre stabilimenti producono il 50, il 30 e il 20% delle biciclette, con l'1, il 2 e il 5% di difettose. Si può disegnare un albero: lungo ogni percorso si moltiplica, e si sommano i percorsi che finiscono in difettosa. Il totale è 0,005 più 0,006 più 0,010, cioè 0,021.
+[tab] Stabilimento | riga | riga diviso totale // $S_1$ | 0,005 | 0,238 // $S_2$ | 0,006 | 0,286 // $S_3$ | 0,010 | 0,476
+> Dividendo ogni riga per il totale trovi le probabilità a posteriori, e la loro somma è 1. Il terzo stabilimento produce il 20% delle biciclette, ma quasi il 48% di quelle difettose.
+
+--- clip: bayes
+@0 > Ecco l'esempio più famoso. Una malattia colpisce l'1% della popolazione. Un test è positivo nel 99% dei malati e, per errore, nel 5% dei sani.
+@1 > Fai il test, senza avere sintomi, e risulti positivo. Con che probabilità sei malato? L'istinto risponde 99%. Vediamo.
+@2 > Il trucco è ragionare con i conteggi. Su 10 000 persone i malati sono 100 e i sani 9 900.
+@3 > Fra i 100 malati il test riconosce 99 persone. Fra i 9 900 sani sbaglia nel 5% dei casi: sono 495 falsi positivi.
+@4 > I positivi sono 99 più 495, cioè 594. Di questi, malati davvero sono solo 99.
+@5 > La probabilità è circa un sesto, il 17%. I sani sono così tanti che anche pochi errori su di loro producono più positivi falsi che veri.
+@6 > In formula è Bayes: la riga dei malati, 0,0099, diviso il totale, che è 0,0099 più 0,0495.
+@7 > La probabilità a priori conta quanto la precisione del test. Se hai dei sintomi non parti più dall'1%, e la risposta cambia.
+
+--- Il procedimento, sulle previsioni del tempo
+[] Piove 1 giorno su 5. Annuncio di pioggia: 9 volte su 10 se poi piove, 1 su 10 se non piove. Stasera annunciano pioggia: pioverà?
+> Facciamo un problema dall'inizio. In una città piove un giorno su cinque. Quando poi piove, il meteo lo aveva annunciato 9 volte su 10. Quando non piove, annuncia pioggia per errore 1 volta su 10. Stasera annunciano pioggia: con che probabilità pioverà?
+[li] <b>Nomi e dati</b>: $R$ = piove, $A$ = annuncio; $P(R)=0{,}2$, $P(A\mid R)=0{,}9$, $P(A\mid R^c)=0{,}1$. Cerco $P(R\mid A)$.
+> Primo passo: dai i nomi agli eventi e scrivi i dati, separando le probabilità semplici dalle condizionali. La domanda è la pioggia dato l'annuncio, mentre i dati sono l'annuncio dato il tempo. L'ordine è invertito: serve Bayes.
+[li] <b>Denominatore</b>: $P(A)=0{,}2\cdot0{,}9+0{,}8\cdot0{,}1=0{,}18+0{,}08=0{,}26$
+> Secondo passo, il denominatore con le probabilità totali: 0,18 più 0,08, cioè 0,26.
+[li] <b>Bayes</b>: $P(R\mid A)=\dfrac{0{,}18}{0{,}26}\approx0{,}692$
+> Terzo passo, la riga diviso il totale: circa 0,69. Controllo su 100 giorni: 18 annunci giusti e 8 sbagliati, quindi 18 su 26.
+[ric] Stesso meteo dove piove 2 giorni su 5: $\frac{0{,}36}{0{,}42}\approx0{,}857$. Cambia solo la probabilità a priori.
+> E se piovesse 2 giorni su 5? Lo stesso annuncio varrebbe 0,36 su 0,42, circa l'86%. Dove piove più spesso, lo stesso annuncio è più affidabile.
+
+=== 1.13
+--- Le quattro misure di un test
+[tab] Nome | Che cos'è | In parole // sensibilità | $P(T\mid M)$ | malati riconosciuti // specificità | $P(T^c\mid M^c)$ | sani lasciati in pace // valore predittivo positivo | $P(M\mid T)$ | positivo: è malato? // valore predittivo negativo | $P(M^c\mid T^c)$ | negativo: è sano?
+> Le percentuali di un test hanno un nome. Chiama {M} l'evento la persona è malata, e {T} l'evento il test è positivo. La sensibilità è la probabilità che un malato risulti positivo. La specificità, che un sano risulti negativo. I valori predittivi vanno nell'altro verso: se il test è positivo, quanto è probabile la malattia; se è negativo, quanto è probabile che la persona sia sana.
+[] Falsi negativi: $P(T^c\mid M)=1-\text{sensibilità}$. Falsi positivi: $P(T\mid M^c)=1-\text{specificità}$.
+> Le frazioni di errore sono i complementi: 1 meno la sensibilità dà i falsi negativi, 1 meno la specificità i falsi positivi. Nel test di prima la sensibilità è 0,99, la specificità 0,95 e il valore predittivo positivo solo un sesto.
+
+--- Un esempio con i conteggi
+[tab] 100 000 richieste a un sito | malevola | benigna | totale // segnalata | 95 | 999 | 1 094 // non segnalata | 5 | 98 901 | 98 906 // totale | 100 | 99 900 | 100 000
+> Un sistema controlla 100 000 richieste, e una su mille è malevola. Riconosce il 95% di quelle malevole e segnala per errore l'1% di quelle benigne. Riempiamo la tabella: 95 segnalate giuste, 5 sfuggite, 999 falsi allarmi, tutte le altre a posto.
+[li] Per <b>colonna</b>: sensibilità $\frac{95}{100}=0{,}95$, specificità $\frac{98\,901}{99\,900}=0{,}99$
+> Sensibilità e specificità si leggono per colonna, perché partono da ciò che la richiesta è davvero.
+[li] Per <b>riga</b>: VPP $=\frac{95}{1\,094}\approx0{,}087$, VPN $=\frac{98\,901}{98\,906}\approx0{,}99995$
+> I valori predittivi si leggono per riga, perché partono dalla risposta del sistema. Solo l'8,7% delle segnalazioni è vero, mentre su una richiesta non segnalata ci si può fidare quasi sempre.
+
+--- Dipende da quanti malati ci sono
+[f] \text{VPP}=\frac{\text{sens}\cdot P(M)}{\text{sens}\cdot P(M)+(1-\text{spec})\cdot(1-P(M))}
+> È la formula di Bayes con i nomi nuovi. La probabilità a priori qui si chiama prevalenza: la frazione di malati nella popolazione su cui usi il test.
+[tab] Prevalenza | 0,1% | 1% | 10% | 50% // VPP | 8,7% | 49,0% | 91,3% | 99,0%
+> Lo stesso sistema, identico, ha un valore predittivo dell'8,7% se le richieste malevole sono una su mille, e del 99% se sono la metà. Sensibilità e specificità appartengono al test, i valori predittivi dipendono anche dalla popolazione.
+[es:Un controllo sui chip] Segnala l'85% dei difettosi e il 5% dei buoni; difettoso 1 chip su 1 500. Su 150 000 chip: $\frac{85}{85+7\,495}=\frac{85}{7\,580}\approx0{,}011$
+> Un controllo segnala l'85% dei chip difettosi e, per errore, il 5% di quelli buoni, e solo un chip su 1 500 è difettoso. Su 150 000 chip, i difettosi sono 100, 85 dei quali segnalati; i buoni segnalati sono 7 495. Quindi un chip segnalato è difettoso solo nell'1,1% dei casi. Uno non segnalato, in 15 casi su 142 420, circa uno su 9 500.
+[att] «Affidabile all'85%» non vuol dire niente finché non scrivi quale condizionale è.
+> Quindi diffida di frasi come il test è affidabile all'85%. Scrivi sempre la condizionale con la barra: a destra quello che sai, a sinistra quello che cerchi. In informatica la sensibilità si chiama recall e il valore predittivo positivo precision.
+
+=== 1.14
+--- Il problema di Monty Hall
+[] Tre porte: un'auto e due capre. Scegli la 1. Il conduttore, che <b>sa</b> dov'è l'auto, apre sempre un'altra porta con una capra (a caso, se ne ha due) e ti offre sempre il cambio.
+> A volte l'informazione te la dà qualcuno che sceglie che cosa dirti. Il caso più famoso è Monty Hall. Dietro tre porte ci sono un'auto e due capre. Scegli la porta 1. Il conduttore, che sa dov'è l'auto, apre sempre un'altra porta con una capra, e ti offre sempre di cambiare. Ti conviene?
+[f] P(\text{vinci cambiando})=P(\text{avevi sbagliato})=\frac23
+> Sì. Con probabilità un terzo avevi indovinato, e cambiando perdi. Con probabilità due terzi avevi sbagliato, e allora il conduttore è costretto a mostrare l'altra capra: la porta che lascia chiusa ha l'auto. Cambiando vinci due volte su tre.
+[tab] L'auto è in | a priori | apre la 3 | riga | a posteriori // 1 | 1/3 | 1/2 | 1/6 | 1/3 // 2 | 1/3 | 1 | 1/3 | 2/3 // 3 | 1/3 | 0 | 0 | 0
+> Con Bayes: osservi che ha aperto la 3. Se l'auto è nella 1, sceglie a caso, un mezzo. Se è nella 2, deve aprire la 3. Se è nella 3, non la apre mai. Il totale è un mezzo, e dopo l'osservazione la porta 2 vale due terzi.
+[att] Se aprisse una porta <b>a caso</b> e per caso ci fosse una capra: $\frac12$ e $\frac12$. Con $n$ porte, se ne apre $n-2$: cambiando vinci con probabilità $\frac{n-1}{n}$.
+> Il punto è che il conduttore sa dov'è l'auto. Se aprisse a caso e per caso trovasse una capra, le due porte chiuse varrebbero un mezzo ciascuna. E con 100 porte, 98 delle quali aperte da lui su altrettante capre, cambiando vinci nel 99% dei casi.
+
+--- I tre prigionieri
+[] Alberto, Bruno e Carlo: uno solo, scelto a caso, è graziato. Alberto chiede al carceriere il nome di uno degli altri due che sarà giustiziato. Risposta: «Bruno».
+> Stessa struttura, altra storia. Fra tre condannati uno solo, scelto a caso, è graziato, e il carceriere sa chi. Alberto gli chiede il nome di uno degli altri due che sarà giustiziato. Se Alberto è il graziato, il carceriere sceglie con una moneta. Risponde: Bruno. Alberto pensa: restiamo in due, ora ho un mezzo. Ha ragione?
+[tab] Graziato | a priori | dice «Bruno» | riga | a posteriori // Alberto | 1/3 | 1/2 | 1/6 | 1/3 // Bruno | 1/3 | 0 | 0 | 0 // Carlo | 1/3 | 1 | 1/3 | 2/3
+> No. Alberto condiziona all'evento Bruno non è graziato, che dà davvero un mezzo. Ma lui ha osservato un'altra cosa: il carceriere ha detto Bruno. Con le righe di Bayes Alberto resta a un terzo e Carlo sale a due terzi. È il Monty Hall con altri nomi.
+[ric] Che cosa ho osservato esattamente, e <b>con quale regola</b> mi è stato mostrato?
+> Se il carceriere, quando può scegliere, dicesse Bruno con probabilità {p}, il valore per Alberto sarebbe {p/(p + 1)::pi fratto pi più 1}: dipende dalla regola. Quindi chiediti sempre che cosa hai osservato esattamente, e con quale regola ti è stato mostrato.
+
+--- Due figli e tre carte
+[es:Incontro un figlio a caso, ed è maschio] MM: $\frac14\cdot1$; MF e FM: $\frac14\cdot\frac12$ ciascuno; FF: 0. $P(MM\mid\text{vedo un maschio})=\frac{1/4}{1/2}=\frac12$
+> Torniamo ai due figli. Incontri il signor Smith con uno dei due, scelto a caso, ed è un maschio. Se sono due maschi, lo vedi di sicuro; se sono un maschio e una femmina, una volta su due. Il risultato è un mezzo, non un terzo. Un terzo vale se ti avvisano sempre, quando c'è almeno un maschio.
+[es:Tre carte] Bianca-bianca, rossa-rossa, bianca-rossa. Vedo un lato bianco: $P(\text{bianca-bianca})=\frac{1/3}{1/3+1/6}=\frac23$
+> E tre carte: una bianca da tutti e due i lati, una rossa da tutti e due, una mista. Ne appoggi una a caso, e il lato in vista è bianco. Verrebbe da dire un mezzo, ma è due terzi, perché la carta bianca-bianca mostra bianco sempre, la mista una volta su due. Conta i lati: di 3 lati bianchi, 2 hanno il bianco anche dietro.
+
+=== 1.15
+--- La posizione non conta
+[] Urna con 3 rosse e 2 nere, senza reimmissione. La seconda pallina, senza sapere la prima:
+> Estrai due palline senza rimettere la prima. La prima è rossa con probabilità tre quinti. E la seconda, se non sai com'è andata la prima?
+[f] P(\text{seconda rossa})=\frac35\cdot\frac24+\frac25\cdot\frac34=\frac{6}{20}+\frac{6}{20}=\frac35
+> Usa le probabilità totali sui due scenari. Se la prima era rossa restano 2 rosse su 4, se era nera ne restano 3 su 4. La somma fa ancora tre quinti.
+[ric] Con estrazioni senza reimmissione, e senza informazioni, ogni posizione ha la stessa probabilità.
+> Non è un caso: se non sai che cosa è uscito prima, la seconda pallina è una pallina a caso come la prima. Vale per ogni posizione.
+[es:Roulette russa] 6 colpi, un proiettile, si gira il tamburo una volta sola: $P(E_3)=\frac56\cdot\frac45\cdot\frac14=\frac16$
+> Esempio famoso, la roulette russa: 6 colpi, un proiettile, il tamburo si gira una volta sola. Che parta al terzo colpo vuol dire due colpi a vuoto e poi il proiettile: cinque sesti, per quattro quinti, per un quarto. I numeri si cancellano a catena e resta un sesto. Vale per ogni turno: nessuno è avvantaggiato.
+
+--- Un asso prima di una figura
+[] Mazzo da 40 carte: 4 assi, 12 figure, 24 neutre. Pesco finché esce un asso o una figura. Prima un asso?
+> Da un mazzo di 40 carte, con 4 assi e 12 figure, peschi finché esce un asso o una figura. Con che probabilità esce prima un asso?
+[f] P_n=\frac{4}{16+n}\cdot1+\frac{12}{16+n}\cdot0+\frac{n}{16+n}\cdot P_{n-1}
+> Chiama {Pₙ::pi enne} la probabilità quando le carte neutre sono {n}, e condiziona sulla prima carta: con un asso hai vinto, con una figura hai perso, con una neutra il gioco ricomincia con una neutra in meno.
+[dim:Per induzione] $P_0=\frac4{16}=\frac14$; se $P_{n-1}=\frac14$, allora $P_n=\frac{4+n/4}{16+n}=\frac14$.
+> Senza carte neutre la probabilità è 4 su 16, un quarto. Se è un quarto con una neutra in meno, il conto dà ancora un quarto. Le carte neutre non contano: contano solo assi e figure.
+
+--- Il prigioniero e le due urne
+[tab] Urna 1 | Urna 2 | P(salvo) // 1 nera | 2 bianche, 1 nera | 1/3 // 2 nere | 2 bianche | 1/2 // 1 bianca, 1 nera | 1 bianca, 1 nera | 1/2 // 1 bianca | 1 bianca, 2 nere | 2/3
+> Un prigioniero mette 2 palline bianche e 2 nere in due urne, come vuole, senza lasciarne una vuota. Si sceglie un'urna a caso e una pallina a caso: con la bianca è salvo. Le probabilità totali danno questi valori. Conviene mettere una bianca da sola: quell'urna salva sempre, e l'altra una volta su tre. In tutto due terzi.
+
+=== 1.16
+--- clip: indipendenza
+@0 > Passiamo alla terza idea del capitolo. Lanci due monete: sapere com'è andato il primo lancio non cambia le probabilità del secondo.
+@1 > Disegniamo un quadrato di area 1. Testa al primo lancio occupa metà della larghezza, testa al secondo metà dell'altezza.
+@2 > Dove si incrociano c'è un rettangolo: l'area è base per altezza, un mezzo per un mezzo, cioè un quarto. Per eventi indipendenti la probabilità dell'intersezione è il prodotto delle due probabilità.
+@3 > Se guardi solo la parte di {A}, l'evento {B} occupa ancora metà. Sapere che è successo {A} non cambia la probabilità di {B}.
+@4 > Un caso diverso: i 200 utenti dell'app. {A} è usa lo smartphone, 120 persone; {B} è ha l'abbonamento, 30 fra gli smartphone e 10 fra i desktop.
+@5 > Qui {B} occupa il 25% di {A} e il 12,5% del resto. L'intersezione vale 0,15, mentre il prodotto sarebbe 0,12: i due eventi sono dipendenti.
+
+--- La definizione
+[def:Eventi indipendenti] $A$ e $B$ sono indipendenti se $P(A\cap B)=P(A)\,P(B)$.
+> Due eventi sono indipendenti se la probabilità dell'intersezione è il prodotto delle probabilità. Se {B} ha probabilità positiva, è lo stesso che dire che la probabilità di {A} dato {B} è quella di {A}. La forma con il prodotto è simmetrica e non chiede di dividere.
+[ric:Come si usa] O la supponi, perché le due cose non si influenzano (lanci, estrazioni con reimmissione), o la <b>verifichi</b> calcolando i tre numeri.
+> L'indipendenza non si vede a occhio. O la supponi, perché fisicamente le due cose non si influenzano, come due lanci o due estrazioni con reimmissione. Oppure la verifichi: calcoli i tre numeri e guardi se il prodotto torna. E ricorda che l'urna del Lotto non ha memoria: un numero che non esce da cento estrazioni non è più probabile degli altri.
+[att:Indipendenti non vuol dire incompatibili] Se $A\cap B=\varnothing$ e le due probabilità sono positive, il prodotto è positivo e l'intersezione vale 0: gli eventi sono <b>dipendenti</b>.
+> L'errore più comune è confondere indipendenti con incompatibili. È quasi il contrario: se due eventi non possono capitare insieme, sapere che è successo uno ti dice con certezza che l'altro non è successo.
+
+--- Complementari e indizi
+[teo] Se $A$ e $B$ sono indipendenti, lo sono anche $A$ e $B^c$, $A^c$ e $B$, $A^c$ e $B^c$.
+> Un teorema che si usa sempre: se due eventi sono indipendenti, lo restano sostituendo uno o tutti e due con il complementare.
+[dim] $P(A\cap B^c)=P(A)-P(A)P(B)=P(A)\,(1-P(B))=P(A)\,P(B^c)$
+> Per dimostrarlo togli da {A} la parte in comune con {B}, usa l'indipendenza e metti in evidenza la probabilità di {A}. Gli altri casi seguono scambiando i ruoli.
+[def:Indizio a favore] $P(A\mid B)>P(A)$. Contro: $P(A\mid B)<P(A)$. Con probabilità positive la relazione è simmetrica.
+> Se due eventi non sono indipendenti, conviene sapere in che direzione. Se {B} rende {A} più probabile, è un indizio a favore; se lo rende meno probabile, è un indizio contro. E vale anche al contrario: se {B} è un indizio a favore di {A}, {A} lo è di {B}.
+[es:La trattoria] Dolce ($D$) 60%, cliente nuovo ($N$) 30%, entrambi 20%: $0{,}60\cdot0{,}30=0{,}18\ne0{,}20$. Inoltre $P(D\mid N)=\frac{0{,}20}{0{,}30}\approx0{,}667>0{,}60$.
+> Il 60% dei clienti ordina il dolce, il 30% è nuovo, il 20% entrambe le cose. Il prodotto è 0,18, non 0,20: non sono indipendenti. Fra i clienti nuovi il dolce ha probabilità circa 0,67, più di 0,60: essere nuovo è un indizio a favore.
+[es:Due casi curiosi] $A$ indipendente da sé stesso: $p=p^2$, solo se $p=0$ o $p=1$. Con due dadi, «somma 7» è indipendente dal primo dado: $\frac16$ qualunque esso sia.
+> Due curiosità. Un evento di probabilità 0 o 1 è indipendente da qualunque altro, e solo un evento così è indipendente anche da sé stesso. E con due dadi la somma 7 non dipende dal primo dado: qualunque numero sia uscito, serve una sola faccia del secondo. Con la somma 6 non è così.
+
+=== 1.17
+--- Più di due eventi
+[def:Eventi indipendenti] $A_1,\dots,A_n$ sono indipendenti se, per <b>ogni</b> gruppo di almeno due eventi, la probabilità dell'intersezione è il prodotto delle probabilità.
+> Con più eventi la definizione è più esigente: il prodotto deve valere per ogni gruppo, cioè per tutte le coppie, tutte le terne, e così via. Per {n} eventi le condizioni sono {2ⁿ − n − 1::due alla enne, meno enne, meno uno}: per tre eventi, quattro.
+[es:A coppie sì, tutti e tre no] Due monete. $A$: testa al primo; $B$: testa al secondo; $C$: risultati uguali. Ogni coppia: $\frac14=\frac12\cdot\frac12$. Tutti e tre: $\frac14\ne\frac18$.
+> Le coppie non bastano. Due monete: testa al primo lancio, testa al secondo, lanci uguali. Ognuno vale un mezzo, e ogni coppia di eventi si verifica solo con testa testa, un quarto: il prodotto torna. Ma tutti e tre insieme valgono ancora un quarto, non un ottavo. Se sai che sono uscite due teste, i lanci sono uguali per forza.
+[es:La terna sì, le coppie no] Due dadi. $A$: primo dado 1, 2, 3; $B$: primo dado 3, 4, 5; $C$: somma 9. $P(A\cap B\cap C)=\frac1{36}=\frac12\cdot\frac12\cdot\frac19$, ma $P(A\cap B)=\frac16\ne\frac14$.
+> Può capitare anche il contrario. Con due dadi, tutti e tre questi eventi si verificano solo con 3 e 6: un trentaseiesimo, che è proprio il prodotto. Ma i primi due insieme vogliono dire che il primo dado è 3: un sesto, non un quarto. Nessuna condizione basta da sola, e la definizione le chiede tutte.
+
+--- Almeno uno, con eventi indipendenti
+[f] P(\text{almeno uno})=1-(1-P(A_1))\cdot(1-P(A_2))\cdots(1-P(A_n))
+> Anche con {n} eventi indipendenti puoi passare ai complementari, uno o più di uno. Da qui la formula che userai di più: nessuno si verifica con probabilità uguale al prodotto dei complementari, e almeno uno è 1 meno quel prodotto. Vale solo se gli eventi sono indipendenti.
+[es:Tre amici e un rebus] Ci riescono, indipendentemente, con probabilità 0,5, 0,4 e 0,2.
+> Esempio: tre amici provano a risolvere un rebus, ognuno per conto suo. Ci riescono con probabilità 0,5, 0,4 e 0,2.
+[f] \begin{aligned}P(\text{esattamente uno})&=0{,}5\cdot0{,}6\cdot0{,}8+0{,}5\cdot0{,}4\cdot0{,}8+0{,}5\cdot0{,}6\cdot0{,}2\\&=0{,}24+0{,}16+0{,}06=0{,}46\end{aligned}
+> Esattamente uno: sommi i tre casi, uno per ciascun amico che riesce, con gli altri due che falliscono. Viene 0,46.
+[f] P(\text{almeno due})=1-0{,}5\cdot0{,}6\cdot0{,}8-0{,}46=1-0{,}24-0{,}46=0{,}30
+> Almeno due è il contrario di nessuno o esattamente uno: 1 meno 0,24 meno 0,46, cioè 0,30.
+[es:La giuria] Due giurati assolvono con probabilità 0,8, il terzo lancia una moneta; servono due voti. $0{,}64+0{,}32\cdot\frac12=0{,}80$
+> Una giuria di tre assolve se almeno due votano per l'assoluzione. Due giurati assolvono con probabilità 0,8, il terzo tira una moneta. Se i primi due assolvono, e succede con probabilità 0,64, il terzo non conta. Se sono divisi, con probabilità 0,32, decide la moneta. Totale 0,80, come un giurato da solo. Al posto della moneta, un giurato fa salire la probabilità di assoluzione solo se vota per assolvere più di una volta su due.
+
+=== 1.18
+--- Prove ripetute: perché si moltiplica
+[def:Spazio prodotto] Le $n$ prove hanno per esiti le $n$-uple, e l'esito $(\omega_1,\dots,\omega_n)$ pesa $p_1(\omega_1)\cdot p_2(\omega_2)\cdots p_n(\omega_n)$.
+> Lanci ripetuti, estrazioni con reimmissione, prove indipendenti: in tutti questi casi il modello è lo spazio prodotto. L'esito è la lista dei risultati e il suo peso è il prodotto dei pesi. La somma di tutti i pesi è 1, quindi il modello è in regola.
+[dim] $E$ riguarda la prima prova, $F$ la seconda: $\displaystyle\sum_{\omega_1\in E}\sum_{\omega_2\in F}p_1(\omega_1)p_2(\omega_2)=P_1(E)\cdot P_2(F)$
+> Con questi pesi, due eventi che riguardano prove diverse sono davvero indipendenti nel senso della definizione, perché la somma dei prodotti si spezza nel prodotto delle due somme. Ecco perché si può moltiplicare.
+[es] Moneta con $P(T)=p$: la sequenza TTC pesa $p^2(1-p)$, come ogni sequenza con due teste e una croce.
+> Con una moneta che dà testa con probabilità {p}, testa testa croce pesa {p²(1 − p)::pi al quadrato per 1 meno pi}, e lo stesso vale per ogni ordine. Senza reimmissione invece lo spazio non è un prodotto, perché la seconda estrazione dipende dalla prima.
+
+--- Sistemi in serie e in parallelo
+[f] \text{serie: } r_1\cdot r_2\cdots r_n \qquad\qquad \text{parallelo: } 1-(1-r_1)(1-r_2)\cdots(1-r_n)
+> Un sistema ha componenti indipendenti, ciascuno funziona con una certa probabilità, l'affidabilità. In serie funziona solo se funzionano tutti: si moltiplicano le affidabilità. In parallelo basta che ne funzioni uno: 1 meno il prodotto delle probabilità di guasto.
+[es:Impianto di irrigazione] Quadro 0,999 in serie con tre pompe in parallelo da 0,9: $0{,}999\cdot(1-0{,}1^3)=0{,}999\cdot0{,}999=0{,}998001$
+> Un quadro elettrico con affidabilità 0,999 è in serie con tre pompe in parallelo, ciascuna da 0,9. Prima il blocco delle pompe: 1 meno 0,1 al cubo, cioè 0,999. Poi la serie: 0,998. La regola generale: la serie peggiora, il parallelo migliora.
+[es:Quanti gruppi elettrogeni?] Ognuno parte con probabilità 0,95: $P=1-0{,}05^n\ge0{,}999999$. Con 4: $0{,}99999375$, no. Con 5: $0{,}9999996875$, sì.
+> Un ospedale ha gruppi elettrogeni indipendenti, ognuno parte con probabilità 0,95, e ne basta uno. Quanti ne servono per avere almeno 0,999999? Serve che 0,05 alla {n} non superi un milionesimo. Con 4 gruppi non basta, con 5 sì.
+[att] Se i componenti condividono la linea elettrica o il locale, i guasti non sono indipendenti: la formula del parallelo <b>sovrastima</b> l'affidabilità.
+> Attenzione: l'indipendenza è un'ipotesi forte. Se i componenti sono sulla stessa linea elettrica, tendono a guastarsi insieme. Allora il parallelo aiuta meno di quanto dice la formula, e quella della serie è pessimista.
+
+=== 1.19
+--- Indipendenti dentro uno scenario
+[def:Indipendenza condizionale] Dato $C$ con $P(C)>0$: $P(A\cap B\mid C)=P(A\mid C)\,P(B\mid C)$
+> Due eventi possono non influenzarsi solo dentro uno scenario. È l'indipendenza condizionale: dato {C}, la probabilità dell'intersezione è il prodotto. Serve quando un'informazione si ripete: due test, due sensori sullo stesso oggetto.
+[att] Nessuna delle due implica l'altra. Due test ripetuti: $P(T_1\cap T_2)=0{,}012276$, ma $P(T_1)P(T_2)=0{,}0594^2\approx0{,}00353$.
+> Non è la stessa cosa dell'indipendenza, e nessuna delle due implica l'altra. Due test ripetuti sono indipendenti se sai già se la persona è malata, ma non in assoluto: un primo positivo rende più probabile la malattia, e quindi anche il secondo positivo. Infatti la probabilità di due positivi è molto più grande del prodotto. 
+[es:Il caso opposto] Due monete, $C$ = «lanci uguali»: $P(A\cap B\mid C)=\frac{1/4}{1/2}=\frac12$, ma $P(A\mid C)\,P(B\mid C)=\frac12\cdot\frac12=\frac14$.
+> Al contrario, testa al primo e testa al secondo lancio sono indipendenti, ma non più se sai che i due lanci sono uguali: la probabilità di due teste diventa un mezzo, mentre il prodotto resta un quarto.
+
+--- Aggiornare due volte: Bayes ripetuto
+[ric] La probabilità a posteriori del primo test diventa la probabilità a priori del secondo.
+> Torniamo al test medico. Sei risultato positivo, e la probabilità di essere malato è un sesto. Ripeti il test, ed è di nuovo positivo. Il trucco: la probabilità a posteriori del primo diventa la probabilità a priori del secondo.
+[f] P(M\mid T_1\cap T_2)=\frac{\frac16\cdot0{,}99}{\frac16\cdot0{,}99+\frac56\cdot0{,}05}\approx0{,}798
+> Stesso calcolo di prima, ma partendo da un sesto invece che dall'1%. Con due positivi si sale a circa l'80%. L'ipotesi è che, sapendo se sei malato o sano, il secondo test non dipenda dal primo. Se sbagliassero sempre per lo stesso motivo, il conto sarebbe troppo ottimista.
+[es:Tre urne] 1, 2 e 3 rosse su 4. Dopo una rossa: $P(U_3)=\frac12$. Rimetto la pallina, esce ancora rossa: $P(U_3)=\frac{9}{14}\approx0{,}643$
+> Altro esempio: tre urne con 1, 2 e 3 palline rosse su 4, scelte a caso. Dopo una rossa, la terza urna sale da un terzo a un mezzo. Rimetti la pallina e ne esce ancora una rossa: i pesi diventano proporzionali a 1, 4 e 9, e la terza urna sale a {9/14::nove quattordicesimi}. Aggiornare una volta sola con tutte e due le estrazioni dà lo stesso risultato.
+
+=== 1.20
+--- I compleanni
+[] 23 persone, giorni uniformi e indipendenti. Almeno due compiono gli anni lo stesso giorno?
+> In un'aula ci sono 23 persone. Con che probabilità almeno due compiono gli anni lo stesso giorno? Leggi almeno, quindi passa al contrario: tutti i compleanni sono diversi.
+[f] P(\text{tutti diversi})=\frac{364}{365}\cdot\frac{363}{365}\cdots\frac{343}{365}\approx0{,}4927
+> Metti le persone in fila. La seconda deve evitare un giorno, la terza due, fino alla ventitreesima che ne evita 22. Ogni fattore è condizionato ai precedenti: sono probabilità composte, non un prodotto di eventi indipendenti.
+[f] P(\text{almeno due uguali})=1-0{,}4927=0{,}5073
+> Quindi una coincidenza è più probabile che no, già con 23 persone. L'intuito sbaglia perché pensa a qualcuno nato il mio giorno, mentre conta qualunque coppia, e in 23 persone le coppie sono 253.
+[barre] 10:0.117 23:0.507 30:0.706 50:0.97 70:0.999 | evidenzia 23
+> Con 50 persone si arriva al 97%, con 70 è quasi certo.
+
+--- Quante persone servono, e gli hash
+[f] P(\text{almeno due uguali})=1-\frac{N(N-1)\cdots(N-n+1)}{N^n}
+> In generale, chiama {N::enne maiuscolo} il numero dei valori possibili e {n::enne minuscolo} il numero delle scelte, uniformi e indipendenti. La formula è la stessa, con {N::enne maiuscolo} al posto di 365.
+[dim:Una stima a mano] $1-\frac kN\approx e^{-k/N}$, quindi $P(\text{tutti diversi})\approx e^{-(1+2+\dots+(n-1))/N}=e^{-n(n-1)/(2N)}$
+> Quante scelte servono per arrivare a una probabilità {p}? Per una stima a mano, ogni fattore si approssima con un esponenziale. Nel prodotto gli esponenti si sommano, e la somma dei numeri da 1 a {n − 1} è {n} per {n − 1}, diviso 2.
+[f] \begin{gathered}n\approx\sqrt{2N\ln\tfrac1{1-p}}\\ p=\tfrac12:\ \ n\approx1{,}1774\sqrt N \qquad\quad p=0{,}9:\ \ n\approx2{,}146\sqrt N\end{gathered}
+> Uguagliando questa probabilità a 1 meno {p} e passando ai logaritmi trovi la stima. Conta la radice del numero dei valori possibili, non il numero stesso. Poi controlla con il prodotto esatto i valori vicini, perché la stima può sbagliare di una o due unità.
+[grafico] 0 70 | 1-Math.exp(-x*(x-1)/730) | segna 23:23 41:41 | ymax 1
+> Con 365 giorni il minimo è 23 per superare un mezzo e 41 per superare 0,9.
+[es:Hash a 32 bit] $N=2^{32}$: una collisione con probabilità $\frac12$ dopo circa $1{,}1774\cdot2^{16}\approx77\,000$ chiavi.
+> Una funzione hash assegna a ogni dato un codice, e una collisione sono due dati con lo stesso codice. Con 32 bit i codici sono più di 4 miliardi, ma bastano circa 77 000 chiavi perché una collisione abbia probabilità un mezzo. Per questo gli hash sono lunghi.
+
+--- Il Cavalier de Méré
+[li] Almeno un 6 in 4 lanci: $1-\left(\frac56\right)^4\approx0{,}5177$
+> Nel Seicento il Cavalier de Méré confrontava due scommesse. La prima: almeno un 6 in 4 lanci. Il contrario è nessun 6, cinque sesti alla quarta, quindi circa 0,52.
+[li] Almeno un doppio 6 in 24 lanci di due dadi: $1-\left(\frac{35}{36}\right)^{24}\approx0{,}4914$
+> La seconda: almeno un doppio 6 in 24 lanci di due dadi. Con lo stesso ragionamento viene circa 0,49. Una conviene, l'altra no.
+[att] Il suo errore: $4\cdot\frac16=\frac23$ e $24\cdot\frac1{36}=\frac23$. Sommava probabilità di eventi che si sovrappongono.
+> Lui sommava: 4 per un sesto e 24 per un trentaseiesimo, due terzi in entrambi i casi. Ma un 6 al primo e un 6 al secondo lancio possono capitare insieme, e la somma non vale. Prova con 7 lanci: farebbe sette sesti, più di 1.
+[f] 1-(1-p)^n>\tfrac12 \iff n>\frac{\ln2}{-\ln(1-p)}
+> Quante prove servono per almeno un successo con probabilità più di un mezzo? Imponi che la probabilità di nessun successo sia minore di un mezzo e passa ai logaritmi. Quando dividi per il logaritmo di 1 meno {p}, che è negativo, il verso si gira. Per il doppio 6 servono 25 lanci: a de Méré ne mancava uno. Se i pezzi difettosi sono l'1%, devi controllarne 69. In generale, un evento di probabilità 1 su {N} va tentato circa 0,7 per {N} volte.
+
+--- Galileo e il gioco della zara
+[] Tre dadi: è più probabile 9 o 10? Per entrambi ci sono 6 gruppi di valori, ma i gruppi non sono equiprobabili.
+> Con tre dadi, è più probabile una somma di 9 o di 10? In entrambi i casi i gruppi di valori sono sei. Ma gli esiti equiprobabili sono le 216 terne ordinate, non i gruppi.
+[tab] Gruppo | terne ordinate // tre valori diversi, come 1+2+6 | 6 // due valori uguali, come 1+4+4 | 3 // tre valori uguali, 3+3+3 | 1
+> Un gruppo con tre valori diversi si ottiene in 6 ordini, uno con due valori uguali in 3, uno con tre valori uguali in 1.
+[f] P(9)=\frac{25}{216}\approx0{,}116 \qquad P(10)=\frac{27}{216}=0{,}125
+> Il 9 ha 25 terne, il 10 ne ha 27: vince il 10. È lo stesso errore delle somme di due dadi: prima di contare, controlla che gli oggetti siano equiprobabili.
+
+=== 1.21
+--- La probabilità come prezzo di una scommessa
+[] Un biglietto paga 1 euro se $E$ accade, niente altrimenti. $P(E)=p$: per te $p$ euro è il prezzo giusto, sia per comprare sia per vendere.
+> Questi cinque approfondimenti sono facoltativi, e seguono l'impostazione di de Finetti. La probabilità è un prezzo. Un biglietto paga 1 euro se l'evento accade: dire che la probabilità è {p} vuol dire che {p} euro è per te il prezzo giusto, sia per comprarlo sia per venderlo.
+[def:Coerenza] Con posta $S$, positiva o negativa, il guadagno è $G=S\,(|E|-p)$, dove $|E|$ vale 1 se $E$ accade e 0 altrimenti. Sei coerente se nessuna scelta delle poste ti fa perdere <b>con certezza</b>.
+> Un avversario sceglie quanti biglietti farti comprare o vendere. Sei coerente se nessuna sua scelta ti fa perdere con certezza. E questo basta per ritrovare gli assiomi.
+[li] $0\le p\le1$. Su una partizione le probabilità hanno somma 1. Per eventi incompatibili si sommano.
+> Se il prezzo fosse 1,2 pagheresti sempre più di quanto incassi. Se compri un biglietto per ogni caso di una partizione, uno solo paga, sempre 1 euro: se i prezzi non hanno somma 1, un avversario può farti perdere di sicuro. Da qui segue anche l'additività.
+[es:Le quote del calcio] Quote 3,5, 3,3 e 2,05: $\frac1{3{,}5}+\frac1{3{,}3}+\frac1{2{,}05}\approx1{,}0765>1$
+> Le quote di una partita, 3,5, 3,3 e 2,05, corrispondono a probabilità con somma 1,0765. Chi comprasse a quei prezzi un biglietto per ciascun esito perderebbe sempre. L'eccesso su 1 è il margine del banco, che non è incoerente perché vende a quei prezzi ma non ricompra.
+
+--- La condizionale come scommessa annullata
+[def] $P(E\mid H)=p$: paghi $p$ e ricevi 1 se accadono $E$ e $H$; se $H$ non accade, la scommessa è <b>annullata</b> e riprendi i soldi.
+> La probabilità condizionale diventa il prezzo di una scommessa annullata se {H} non accade. L'evento condizionato ha tre valori: vero, falso, oppure indeterminato se {H} è falso.
+[dim] Con $p_1=P(H)$, $p_2=P(E\mid H)$, $p_3=P(E\cap H)$: scommetti $p_2$ su $H$, $1$ su $E\mid H$ e $-1$ su $E\cap H$. Il guadagno è $p_3-p_1p_2$ in <b>ogni</b> caso.
+> Così la regola del prodotto diventa un teorema. Si combinano tre scommesse, con poste scelte in modo che il guadagno sia lo stesso in tutti i casi.
+[tab] Se succede | su $H$ | su $E\mid H$ | su $E\cap H$ | totale // $E\cap H$ | $p_2(1-p_1)$ | $1-p_2$ | $-(1-p_3)$ | $p_3-p_1p_2$ // $E^c\cap H$ | $p_2(1-p_1)$ | $-p_2$ | $p_3$ | $p_3-p_1p_2$ // $H^c$ | $-p_1p_2$ | 0 | $p_3$ | $p_3-p_1p_2$
+> Ecco i guadagni, riga per riga: il totale è sempre lo stesso. Se non fosse zero, con queste poste o con le poste opposte perderesti di sicuro. La coerenza impone quindi che sia zero: la probabilità che accadano sia {E} sia {H} è la probabilità di {H} per quella di {E} dato {H}.
+[nota] Qui $P(E\mid H)$ è un prezzo assegnato direttamente: ha senso anche se $P(H)=0$. Nella definizione con il rapporto, invece, no.
+> La differenza con la nostra definizione è una sola: qui la condizionale si può assegnare anche quando {H} ha probabilità zero.
+
+--- Costituenti e indipendenza logica
+[def:Costituenti] Le intersezioni possibili in cui ogni evento compare così com'è oppure con il complementare: al più $2^n$, e formano una partizione.
+> I costituenti sono i casi elementari: prendi ogni evento, così com'è oppure negato, e intersechi. Per due eventi sono le quattro zone del diagramma di Venn. Quelli impossibili non si contano.
+[def:Logicamente indipendenti] Tutti i $2^n$ costituenti sono possibili.
+> Se tutte le combinazioni sono possibili, gli eventi si dicono logicamente indipendenti. Riguarda che cosa può accadere, non i numeri. Eventi indipendenti, con probabilità diverse da 0 e da 1, lo sono anche logicamente. Il contrario è falso: sul dado, 1 o 2 e 2 o 3 sono logicamente indipendenti, ma l'intersezione vale un sesto e il prodotto un nono.
+[es:Una rete di interruttori] $s_1$ in serie con $s_2$, $s_3$ in parallelo: $C=A_1\cap(A_2\cup A_3)$. Con 0,9 ciascuno: $0{,}9\cdot(1-0{,}1^2)=0{,}891$
+> Le reti di interruttori si scrivono così: in serie l'intersezione, in parallelo l'unione. Con un interruttore in serie con due in parallelo, chiusi in modo indipendente con probabilità 0,9, passa corrente con probabilità 0,891. La rete aperta si scrive con De Morgan.
+
+--- Una valutazione è coerente?
+[teo] Una valutazione è coerente se e solo se esistono pesi $\lambda_h\ge0$ dei costituenti, con somma 1, che danno le probabilità dichiarate.
+> Se qualcuno ti dà le probabilità di alcuni eventi, esiste davvero un modello con quei valori? Scrivi i costituenti, dai a ciascuno un peso incognito, e risolvi il sistema. La valutazione è coerente se e solo se c'è una soluzione con pesi non negativi e somma 1.
+[es] $P(A)=0{,}5$, $P(B)=0{,}4$, $P(A\cap B)=0{,}1$, $P(A^c\cap B^c)=0{,}3$. Pesi: $0{,}1+0{,}4+0{,}3+0{,}3=1{,}1$
+> Con questi valori i quattro pesi sono 0,1, 0,4, 0,3 e 0,3, e la loro somma è 1,1: la valutazione non è coerente. Lo diventa se la probabilità che non si verifichi nessuno dei due scende a 0,2.
+[es:Un legame logico] $A$ = treno ad alta velocità, $B$ = puntuale, $C$ = ferma in tutte le stazioni: $A\cap C=\varnothing$, quindi i costituenti sono 6 e non 8.
+> Se fra gli eventi c'è un legame logico, alcuni costituenti spariscono. Un treno ad alta velocità non ferma in tutte le stazioni: con l'evento è puntuale, i casi possibili sono 6 invece di 8, e il sistema ha 6 incognite.
+
+--- Quanto può valere un altro evento? La propagazione
+[f] \max(0,\,P(A)+P(B)-1)\ \le\ P(A\cap B)\ \le\ \min(P(A),P(B))
+> Ultimo argomento: assegnate le probabilità di alcuni eventi, che valori può avere quella di un altro? Di solito la risposta è un intervallo. Per l'intersezione è questo.
+[f] \max(P(A),P(B))\ \le\ P(A\cup B)\ \le\ \min(1,\,P(A)+P(B))
+> E questo è quello per l'unione. Gli estremi si raggiungono davvero, e l'ipotesi di indipendenza sceglie un solo valore dentro l'intervallo.
+[es:In vacanza] Hotel 70%, gita in motoscafo 40%. Entrambi: fra 0,1 e 0,4. Con l'indipendenza: $0{,}7\cdot0{,}4=0{,}28$.
+> Se il 70% dei turisti sta in hotel e il 40% fa la gita, chi fa entrambe le cose è fra il 10 e il 40%. Con l'indipendenza sarebbe il 28%.
+[fig] 1.21#1
+> In un disegno, le coppie possibili di probabilità per {A} e {B} riempiono il quadrato. Se {A} è contenuto in {B} resta solo il triangolo in cui la probabilità di {A} non supera quella di {B}. Il punto in cui {A} vale 0,7 e {B} vale 0,6 va bene nel quadrato, ma non nel triangolo.
+
+=== 1.23
+--- Cinque domande
+[] <b>1.</b> Quando puoi usare «casi favorevoli su casi possibili»?
+> Adesso tocca a te: dopo ogni domanda metti in pausa e rispondi a voce. Prima domanda: quando puoi usare casi favorevoli su casi possibili?
+[nota:Risposta] Solo se gli esiti che conti sono equiprobabili: le 36 coppie sì, le 11 somme no.
+> Solo se gli oggetti che conti sono tutti equiprobabili. Le 36 coppie di due dadi sì, le 11 somme no.
+[] <b>2.</b> $P(A)=0{,}3$, $P(B)=0{,}5$, incompatibili. Quanto vale $P(A\cup B)$? Sono indipendenti?
+> Seconda domanda: {A} ha probabilità 0,3, {B} ha probabilità 0,5 e non possono capitare insieme. Quanto vale l'unione? Sono indipendenti?
+[nota:Risposta] $P(A\cup B)=0{,}8$. No: $P(A\cap B)=0\ne0{,}15$.
+> L'unione vale 0,8. Indipendenti no, perché l'intersezione vale 0 e il prodotto 0,15.
+[] <b>3.</b> Che cos'è una partizione, e perché serve nelle probabilità totali?
+> Terza domanda: che cos'è una partizione, e perché serve nelle probabilità totali?
+[nota:Risposta] Scenari disgiunti che coprono $\Omega$: così nessun pezzo di $A$ si conta due volte e nessuno si perde.
+> Scenari disgiunti che insieme coprono tutto. Se si sovrapponessero conteresti qualcosa due volte, se non coprissero tutto perderesti dei pezzi.
+[] <b>4.</b> Un esempio in cui $P(A\mid B)$ è vicina a 0 e $P(B\mid A)$ a 1?
+> Quarta domanda: sai fare un esempio in cui una condizionale è quasi 0 e quella invertita è quasi 1?
+[nota:Risposta] $A$ = pilota di linea, $B$ = sa guidare l'auto. Il ponte fra le due è Bayes.
+> Un pilota di linea sa quasi sempre guidare l'auto, ma pochissimi di quelli che guidano sono piloti di linea.
+[] <b>5.</b> Cinque teste di fila con una moneta equa: al sesto lancio la croce è più probabile?
+> Quinta domanda: cinque teste di fila con una moneta equa. Al sesto lancio la croce è più probabile?
+[nota:Risposta] No: i lanci sono indipendenti, la moneta non ha memoria. È la fallacia del giocatore.
+> No, vale sempre un mezzo. La moneta non ha memoria: è la fallacia del giocatore, la stessa dei numeri ritardatari del Lotto.
+
+=== 1.24
+--- Esercizio: due dadi e una condizione
+[] Due dadi equi. (a) $P(\text{somma}=8)$? (b) E sapendo che il primo dado ha dato 3?
+> Ogni esercizio comincia con la stessa domanda: che problema è? Due dadi: con che probabilità la somma è 8? E se il primo dado ha dato 3? Spazio uniforme sulle coppie, poi una condizionale.
+[f] \text{(a) } (2,6),(3,5),(4,4),(5,3),(6,2):\ \ P=\frac5{36}\approx0{,}139
+> Le coppie con somma 8 sono 5 su 36, quindi circa 0,139.
+[f] \text{(b) } P(\text{somma}=8\mid\text{primo}=3)=\frac{1/36}{6/36}=\frac16\approx0{,}167
+> Se il primo dado ha dato 3, restano 6 coppie e solo una va bene, 3 e 5: un sesto. L'informazione ha aumentato la probabilità, perché ha escluso il primo dado uguale a 1, con cui 8 è impossibile.
+
+--- Esercizio: carte e numeri
+[] (a) 5 carte da 52: esattamente 2 assi? (b) Superenalotto: indovinare esattamente 3 numeri su 6?
+> Problemi di conteggio. Cinque carte: con che probabilità hai esattamente 2 assi? E al Superenalotto, con che probabilità indovini esattamente 3 dei 6 numeri?
+[f] \text{(a) } \frac{\binom42\binom{48}3}{\binom{52}5}=\frac{6\cdot17\,296}{2\,598\,960}\approx0{,}0399
+> L'ordine non conta. Scegli 2 assi fra 4 e 3 carte fra le 48 che non sono assi, e moltiplichi. Circa il 4%.
+[f] \text{(b) } \frac{\binom63\binom{84}3}{\binom{90}6}=\frac{20\cdot95\,284}{622\,614\,630}\approx0{,}00306
+> Stessa struttura: 3 dei tuoi 6 numeri e 3 degli altri 84. Circa una volta su 327.
+
+--- Esercizio: il filtro antispam
+[] Spam 40%. «Gratis» compare nel 30% dello spam e nel 2% delle mail legittime. Arriva una mail con «gratis»: è spam?
+> Il 40% delle mail è spam. La parola gratis compare nel 30% dello spam e nel 2% delle mail legittime. Arriva una mail con quella parola: con che probabilità è spam? I dati vanno dallo stato alla parola, la domanda dalla parola allo stato: Bayes.
+[f] P(S\mid G)=\frac{0{,}4\cdot0{,}3}{0{,}4\cdot0{,}3+0{,}6\cdot0{,}02}=\frac{0{,}12}{0{,}132}\approx0{,}909
+> Riga dello spam 0,12, riga delle legittime 0,012: circa il 91%. Nel test medico si arrivava al 17% partendo dall'1%; qui si parte dal 40%. La formula è la stessa, la partenza no.
+
+--- Esercizio: solo con le regole
+[] $P(A)=0{,}6$, $P(B)=0{,}5$, $P(A\cup B)=0{,}8$. Trova $P(A\cap B)$ e $P(A\mid B)$. Sono indipendenti?
+> Ultimo tipo: solo numeri, senza spazio degli esiti. Hai le due probabilità e quella dell'unione, e cerchi l'intersezione.
+[f] P(A\cap B)=0{,}6+0{,}5-0{,}8=0{,}3 \qquad P(A\mid B)=\frac{0{,}3}{0{,}5}=0{,}6=P(A)
+> Usi la formula dell'unione al contrario: 0,3. La condizionale è 0,3 diviso 0,5, cioè 0,6, uguale alla probabilità di {A}: sono indipendenti. Controprova: 0,6 per 0,5 fa 0,3.
+[es] Dado: $A$ dispari, $B$ minore di 3. $P(A)P(B)=\frac12\cdot\frac13=\frac16=P(A\cap B)$: indipendenti.
+> Anche sul dado può capitare: numero dispari e numero minore di 3 sono indipendenti, perché fra 1 e 2 i dispari sono la metà, come fra tutti e sei. L'indipendenza sta nei numeri, non per forza in una separazione fisica.
+
+=== 1.25
+--- Compito 1: la moneta truccata
+[] Una moneta equa e una che dà testa con probabilità 0,8. Ne scegli una a caso e la lanci tre volte: tre teste. (a) È quella truccata? (b) Il quarto lancio darà testa?
+> Un compito che mette insieme quasi tutto. Hai due monete, una equa e una che dà testa con probabilità 0,8. Ne scegli una a caso, la lanci tre volte ed escono tre teste. Con che probabilità è quella truccata? E con che probabilità anche il quarto lancio dà testa?
+[li] $P(S\mid U)=0{,}8^3=0{,}512$, $P(S\mid E)=0{,}5^3=0{,}125$
+> Chiama {U} l'evento la moneta è truccata, {E} l'evento la moneta è equa, {S} l'evento tre teste. Dentro ogni scenario i lanci sono indipendenti, quindi si moltiplica: 0,512 e 0,125.
+[f] P(U\mid S)=\frac{0{,}5\cdot0{,}512}{0{,}5\cdot0{,}512+0{,}5\cdot0{,}125}=\frac{0{,}256}{0{,}3185}\approx0{,}804
+> Le probabilità totali danno 0,3185, e Bayes circa 0,80. Prima dei lanci era un mezzo.
+[f] P(T_4\mid S)\approx0{,}804\cdot0{,}8+0{,}196\cdot0{,}5\approx0{,}741
+> Per il quarto lancio usi le probabilità totali con i pesi aggiornati: circa 0,74. Prima di vedere i lanci era 0,65. Se non sai quale moneta hai, i lanci non sono indipendenti: lo sono solo dentro ogni scenario.
+
+--- Compito 2: tre carte da un mazzo di 40
+[] Tre carte da un mazzo di 40, con 4 semi da 10. $A$: almeno un asso; $B$: tutte dello stesso seme. Sono indipendenti?
+> Secondo compito. Peschi tre carte da un mazzo di 40, 4 semi da 10 carte. {A} è c'è almeno un asso, {B} è le tre carte hanno lo stesso seme.
+[f] P(A)=1-\frac{\binom{36}3}{\binom{40}3}=1-\frac{7\,140}{9\,880}\approx0{,}2773
+> Le mani di tre carte sono 9 880, tutte equiprobabili. Per {A} passi al contrario, nessun asso: le tre carte vengono dalle altre 36. Viene 0,2773.
+[f] P(B)=\frac{4\cdot\binom{10}3}{\binom{40}3}=\frac{480}{9\,880}\approx0{,}0486
+> Per {B} scegli il seme, in 4 modi, e tre carte fra le 10 di quel seme: 480 mani, cioè circa 0,0486.
+[f] P(A\cap B)=\frac{4\binom92}{9\,880}=\frac{144}{9\,880}\approx0{,}0146\ \ne\ P(A)P(B)\approx0{,}0135
+> L'intersezione: scegli il seme, prendi l'asso di quel seme e altre due carte fra le nove rimaste. Viene 0,0146, contro un prodotto di 0,0135: non sono indipendenti. Dato {B}, almeno un asso vale 144 su 480, cioè 0,3, più di 0,2773: lo stesso seme è un debole indizio a favore dell'asso.
+[f] P(\text{esattamente un asso}\mid A)=\frac{4\binom{36}2}{2\,740}=\frac{2\,520}{2\,740}\approx0{,}920
+> E se c'è almeno un asso, ce n'è esattamente uno nel 92% dei casi: 2 520 mani su 2 740.
+
+=== 1.26
+--- Che cosa cerchi, e che formula usi
+[tab] Leggi… | Usi… // esiti equiprobabili | favorevoli su possibili: conta // «almeno uno» | $1-P(\text{nessuno})$ // «A oppure B» | $P(A)+P(B)-P(A\cap B)$ // «sapendo che è successo B» | $P(A\cap B)/P(B)$ // «prima… e poi…» | probabilità composte // «dipende dal caso» | probabilità totali // la condizione è invertita | Bayes: la mia riga diviso il totale // «indipendenti», «ripetute» | si moltiplica
+> Riassumiamo. Leggendo un problema chiediti che cosa ti chiede. Esiti equiprobabili: conta. Almeno uno: 1 meno nessuno. Oppure: la formula dell'unione. Sapendo che: la condizionale. Cose in sequenza: le composte. Più scenari: le totali. Condizione invertita: Bayes. Prove indipendenti: si moltiplica.
+
+--- Gli errori che costano di più
+[li] Favorevoli su possibili con casi non equiprobabili.
+> E gli errori che costano di più. Uno: dividere favorevoli per possibili quando i casi non sono equiprobabili.
+[li] Sommare le probabilità di eventi che si sovrappongono.
+> Due: sommare probabilità di eventi che si sovrappongono.
+[li] Scambiare $P(A\mid B)$ con $P(B\mid A)$.
+> Tre: scambiare una condizionale con quella invertita.
+[li] Condizionare a un evento più comodo di quello che hai osservato.
+> Quattro: condizionare a un evento più comodo di quello che hai osservato davvero, come nel Monty Hall.
+[li] Confondere indipendenti con incompatibili, o moltiplicare eventi che si influenzano.
+> Cinque: confondere indipendenti con incompatibili, o moltiplicare eventi che si influenzano. Se eviti questi errori e sai scegliere la formula giusta, hai le basi per tutto il resto del corso.

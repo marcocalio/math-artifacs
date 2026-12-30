@@ -1,0 +1,3484 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:01.225
+Capitolo 1.
+
+00:00:01.265 --> 00:00:05.251
+Spazi di probabilità, probabilità condizionale e indipendenza.
+
+00:00:06.299 --> 00:00:08.720
+Questo capitolo è il più importante del corso,
+
+00:00:08.760 --> 00:00:12.460
+perché tutto quello che viene dopo poggia su tre idee che si vedono qui.
+
+00:00:13.169 --> 00:00:16.390
+La prima idea è come si scrive un modello dell'incertezza:
+
+00:00:16.430 --> 00:00:18.914
+quali sono gli esiti, quali sono gli eventi,
+
+00:00:18.954 --> 00:00:22.122
+come si assegna una probabilità e come si contano i casi.
+
+00:00:22.850 --> 00:00:27.259
+La seconda idea è come si aggiorna il modello quando arriva un'informazione nuova.
+
+00:00:27.299 --> 00:00:30.674
+Qui entrano la probabilità condizionale e la formula di Bayes.
+
+00:00:31.370 --> 00:00:34.917
+La terza è capire quando due informazioni non si influenzano:
+
+00:00:34.957 --> 00:00:36.077
+è l'indipendenza.
+
+00:00:36.117 --> 00:00:39.168
+Le vediamo una alla volta, e ciascuna si usa subito.
+
+00:00:40.350 --> 00:00:41.430
+Sezione 1.1.
+
+00:00:41.470 --> 00:00:44.512
+Esperimenti, esiti e spazio campionario.
+
+00:00:45.539 --> 00:00:46.794
+Partiamo dall'inizio.
+
+00:00:46.834 --> 00:00:50.056
+Un esperimento aleatorio è una procedura che puoi ripetere,
+
+00:00:50.096 --> 00:00:52.387
+ma di cui non riesci a prevedere l'esito.
+
+00:00:52.427 --> 00:00:55.235
+La parola aleatorio viene dal latino alea, il dado,
+
+00:00:55.275 --> 00:00:58.341
+e infatti il lancio di un dado è l'esempio più semplice.
+
+00:00:58.799 --> 00:01:01.686
+Lo lanci una volta ed esce 4, poi 1, poi 6.
+
+00:01:01.726 --> 00:01:07.289
+Dell'esperimento conosci tutto, eppure non sai dire che cosa uscirà la prossima volta.
+
+00:01:07.760 --> 00:01:12.145
+Il primo passo, sempre, è scrivere l'elenco di tutti gli esiti possibili.
+
+00:01:12.185 --> 00:01:16.858
+Questo elenco si chiama spazio campionario e si indica con la lettera greca Ω.
+
+00:01:17.319 --> 00:01:21.539
+Ogni elemento dell'elenco è un esito, e si indica con ω.
+
+00:01:21.579 --> 00:01:27.502
+Per il dado gli esiti sono sei, e si scrive |Ω| = 6, cioè omega ha sei elementi.
+
+00:01:27.959 --> 00:01:30.032
+L'elenco deve avere due proprietà.
+
+00:01:30.072 --> 00:01:31.477
+Deve essere esaustivo:
+
+00:01:31.517 --> 00:01:35.479
+qualunque cosa succeda, uno degli esiti dell'elenco si è verificato.
+
+00:01:35.519 --> 00:01:38.313
+E gli esiti devono essere mutuamente esclusivi:
+
+00:01:38.353 --> 00:01:40.425
+ne esce uno solo, mai due insieme.
+
+00:01:41.539 --> 00:01:46.873
+Dadi, monete e urne servono da laboratorio, perché lì gli esiti si contano con precisione.
+
+00:01:46.913 --> 00:01:49.846
+Ma il metodo è identico in qualunque situazione.
+
+00:01:49.886 --> 00:01:54.191
+Per una partita di calcio gli esiti sono vittoria, pareggio e sconfitta.
+
+00:01:54.231 --> 00:01:56.992
+Per un cliente che entra in negozio sono due:
+
+00:01:57.032 --> 00:01:59.450
+compra oppure non compra. Per un pacco:
+
+00:01:59.490 --> 00:02:01.508
+in orario, in ritardo, smarrito.
+
+00:02:02.619 --> 00:02:07.389
+Se l'esperimento ha più stadi, un esito è la sequenza dei risultati dei singoli stadi.
+
+00:02:07.429 --> 00:02:11.611
+Per contare gli esiti si moltiplicano i risultati possibili di ogni stadio:
+
+00:02:11.651 --> 00:02:13.428
+è il principio moltiplicativo.
+
+00:02:14.129 --> 00:02:19.933
+Con due monete ogni moneta dà due risultati, quindi gli esiti sono 2 × 2 = 4:
+
+00:02:19.973 --> 00:02:23.901
+testa testa, testa croce, croce testa, croce croce.
+
+00:02:24.610 --> 00:02:28.131
+Con due dadi gli esiti sono 6 × 6 = 36 coppie ordinate:
+
+00:02:28.171 --> 00:02:32.538
+il primo numero è il primo dado, il secondo numero è il secondo dado.
+
+00:02:33.250 --> 00:02:39.038
+Con tre server, ciascuno dei quali risponde oppure no, un esito è una terna di uno e di zero.
+
+00:02:39.078 --> 00:02:42.943
+Per esempio 101 vuol dire che rispondono il primo e il terzo.
+
+00:02:42.983 --> 00:02:45.467
+Le terne possibili sono 2 × 2 × 2 = 8.
+
+00:02:46.169 --> 00:02:48.542
+Attenzione a un punto che torna spesso:
+
+00:02:48.582 --> 00:02:51.515
+testa croce e croce testa sono due esiti diversi,
+
+00:02:51.555 --> 00:02:54.600
+perché la prima e la seconda moneta si distinguono.
+
+00:02:54.640 --> 00:02:57.685
+L'esito è la sequenza, non l'insieme dei risultati.
+
+00:02:58.409 --> 00:03:01.084
+Due esempi per fissare il conteggio.
+
+00:03:01.124 --> 00:03:05.494
+Se lanci una moneta e poi un dado, gli esiti sono 2 × 6 = 12.
+
+00:03:05.534 --> 00:03:11.329
+Se scegli le due cifre di un codice, da zero a nove, gli esiti sono 10 × 10 = 100.
+
+00:03:12.509 --> 00:03:15.870
+Sezione 1.2. Eventi e operazioni fra eventi.
+
+00:03:16.900 --> 00:03:21.144
+Un evento è un sottoinsieme di Ω, cioè un gruppo di esiti che,
+
+00:03:21.184 --> 00:03:24.779
+presi insieme, descrivono qualcosa che ti interessa.
+
+00:03:24.819 --> 00:03:27.830
+Esce un numero pari non è un esito singolo:
+
+00:03:27.870 --> 00:03:29.713
+è l'evento A = {2, 4, 6}.
+
+00:03:30.159 --> 00:03:32.856
+Come si stabilisce se un evento si è verificato?
+
+00:03:32.896 --> 00:03:36.539
+Lanci il dado e guardi se l'esito uscito sta dentro quell'insieme.
+
+00:03:37.000 --> 00:03:41.551
+Se esce 4, il 4 appartiene ad A, quindi l'evento si è verificato.
+
+00:03:42.000 --> 00:03:46.802
+Se invece esce 3, il 3 non appartiene ad A, quindi l'evento non si è verificato.
+
+00:03:47.280 --> 00:03:48.972
+Ci sono poi i casi limite.
+
+00:03:49.012 --> 00:03:51.340
+Ω stesso è un evento, l'evento certo:
+
+00:03:51.380 --> 00:03:52.957
+qualcosa esce di sicuro.
+
+00:03:52.997 --> 00:03:56.883
+L'insieme vuoto è l'evento impossibile, che non si verifica mai.
+
+00:03:56.923 --> 00:04:00.406
+E anche un singolo esito, come il 6 da solo, è un evento.
+
+00:04:01.540 --> 00:04:03.719
+Questo è il punto che sblocca tutto:
+
+00:04:03.759 --> 00:04:05.273
+gli eventi sono insiemi.
+
+00:04:05.313 --> 00:04:08.825
+Le frasi in italiano su cui ragioni, per esempio non esce 6,
+
+00:04:08.865 --> 00:04:12.765
+oppure esce almeno un asso, si traducono in operazioni fra insiemi.
+
+00:04:12.805 --> 00:04:15.040
+Una volta che sai fare la traduzione,
+
+00:04:15.080 --> 00:04:19.923
+un problema di probabilità diventa un problema di insiemi, più un po' di aritmetica.
+
+00:04:21.060 --> 00:04:24.412
+Impariamo il dizionario su un dado, con due eventi.
+
+00:04:24.452 --> 00:04:27.557
+A è l'evento esce un numero pari, cioè 2, 4, 6.
+
+00:04:27.597 --> 00:04:31.134
+B è l'evento esce un numero maggiore di 4, cioè 5 e 6.
+
+00:04:31.600 --> 00:04:35.108
+Il 6 sta in tutti e due, perché è pari ed è maggiore di 4.
+
+00:04:35.560 --> 00:04:37.462
+Disegniamo un diagramma di Venn:
+
+00:04:37.502 --> 00:04:40.537
+un cerchio per ogni evento, e il 6 nella zona comune.
+
+00:04:41.000 --> 00:04:47.125
+L'unione, A ∪ B, si legge A oppure B, e contiene gli esiti che stanno in almeno uno dei due.
+
+00:04:47.165 --> 00:04:50.015
+Vale anche quando si verificano entrambi.
+
+00:04:50.055 --> 00:04:54.189
+Qui è formata da 2, 4, 5 e 6, e il 6 si conta una volta sola.
+
+00:04:54.639 --> 00:04:59.964
+L'intersezione, A ∩ B, si legge A e B insieme, e contiene gli esiti in comune.
+
+00:05:00.004 --> 00:05:01.665
+Qui c'è soltanto il 6.
+
+00:05:02.319 --> 00:05:05.295
+Il complementare, Aᶜ, è l'evento non A:
+
+00:05:05.335 --> 00:05:08.101
+tutti gli esiti che non stanno in A.
+
+00:05:08.141 --> 00:05:10.415
+Qui sono i dispari: 1, 3 e 5.
+
+00:05:10.879 --> 00:05:14.990
+Infine A meno B, che è l'intersezione fra A e il complementare di B:
+
+00:05:15.030 --> 00:05:17.641
+si verifica A ma non B. Qui restano 2 e 4.
+
+00:05:18.819 --> 00:05:20.468
+Completiamo il dizionario.
+
+00:05:20.508 --> 00:05:25.365
+Dire che A è contenuto in B significa che, se succede A, allora è successo anche B:
+
+00:05:25.405 --> 00:05:27.560
+se esce 6, è uscito un numero pari.
+
+00:05:27.600 --> 00:05:30.262
+Se due eventi non possono succedere insieme,
+
+00:05:30.302 --> 00:05:34.934
+la loro intersezione è l'insieme vuoto, e si dicono disgiunti, o incompatibili.
+
+00:05:34.974 --> 00:05:37.692
+Almeno uno fra tanti eventi è la loro unione.
+
+00:05:37.732 --> 00:05:40.338
+Nessuno è l'intersezione dei complementari.
+
+00:05:41.050 --> 00:05:43.537
+Più eventi si dicono a due a due disgiunti se,
+
+00:05:43.577 --> 00:05:46.267
+comunque ne prendi due, non hanno esiti in comune.
+
+00:05:46.307 --> 00:05:48.542
+È un'espressione che useremo di continuo.
+
+00:05:49.660 --> 00:05:54.212
+Le ultime due righe, almeno uno e nessuno, sono legate dalle leggi di De Morgan,
+
+00:05:54.252 --> 00:05:57.656
+che in pratica sono la tecnica più usata di tutto il corso.
+
+00:05:57.696 --> 00:06:00.117
+Cominciamo dal complementare dell'unione:
+
+00:06:00.157 --> 00:06:01.593
+non succede A oppure B.
+
+00:06:01.633 --> 00:06:04.928
+Sono gli esiti fuori da tutti e due i cerchi, cioè 1 e 3.
+
+00:06:05.399 --> 00:06:07.979
+Guardiamo ora i due complementari separati:
+
+00:06:08.019 --> 00:06:09.596
+fuori da A, e fuori da B.
+
+00:06:09.636 --> 00:06:12.884
+La zona in cui si sovrappongono contiene proprio 1 e 3.
+
+00:06:13.360 --> 00:06:15.075
+Quindi sono lo stesso insieme:
+
+00:06:15.115 --> 00:06:18.587
+il complementare dell'unione è l'intersezione dei complementari.
+
+00:06:18.627 --> 00:06:22.769
+Nella vita di tutti i giorni, non è vero che domani piove o nevica vuol dire:
+
+00:06:22.809 --> 00:06:24.525
+domani non piove e non nevica.
+
+00:06:25.000 --> 00:06:31.677
+La seconda legge parte dal complementare dell'intersezione, cioè tutto tranne la zona comune.
+
+00:06:31.717 --> 00:06:33.338
+Sono 1, 2, 3, 4 e 5.
+
+00:06:33.800 --> 00:06:38.362
+Se prendi gli esiti fuori da A oppure fuori da B, trovi gli stessi cinque esiti.
+
+00:06:38.839 --> 00:06:42.553
+Quindi il complementare dell'intersezione è l'unione dei complementari.
+
+00:06:42.593 --> 00:06:45.755
+Non è vero che ho superato sia analisi sia fisica significa:
+
+00:06:45.795 --> 00:06:47.907
+almeno una delle due non l'ho superata.
+
+00:06:48.360 --> 00:06:52.450
+Vediamo a che cosa serve, con tre server e otto stati possibili.
+
+00:06:52.490 --> 00:06:56.703
+L'evento almeno uno risponde contiene tutti gli stati, tranne 000.
+
+00:06:57.160 --> 00:06:59.693
+È quindi il contrario di nessuno risponde.
+
+00:06:59.733 --> 00:07:01.651
+Ecco la strategia da ricordare:
+
+00:07:01.691 --> 00:07:04.616
+ogni volta che leggi almeno uno, calcola nessuno,
+
+00:07:04.656 --> 00:07:07.580
+che di solito è facile, e poi passa al contrario.
+
+00:07:08.699 --> 00:07:11.554
+Le leggi di De Morgan valgono per quanti eventi vuoi.
+
+00:07:11.594 --> 00:07:15.414
+Il complementare di un'unione è l'intersezione di tutti i complementari.
+
+00:07:16.129 --> 00:07:19.887
+E il complementare di un'intersezione è l'unione di tutti i complementari.
+
+00:07:20.610 --> 00:07:22.492
+La dimostrazione sta in una riga.
+
+00:07:22.532 --> 00:07:26.650
+Un esito sta fuori dall'unione se e solo se non sta in nessuno degli eventi,
+
+00:07:26.690 --> 00:07:29.300
+cioè se e solo se sta in tutti i complementari.
+
+00:07:29.340 --> 00:07:33.146
+La seconda legge si ricava dalla prima, applicandola ai complementari.
+
+00:07:34.259 --> 00:07:38.871
+Con tre eventi le frasi si complicano, e conviene avere un esempio sotto mano.
+
+00:07:38.911 --> 00:07:40.516
+A, B e C sono gli eventi:
+
+00:07:40.556 --> 00:07:44.430
+risponde il primo server, risponde il secondo, risponde il terzo.
+
+00:07:44.470 --> 00:07:48.344
+Se risponde solo il primo, allora A si verifica, mentre B e C no.
+
+00:07:48.384 --> 00:07:52.711
+Se rispondono almeno due server, si verifica almeno una delle tre coppie.
+
+00:07:52.751 --> 00:07:56.455
+Almeno un server è l'unione, e nessuno è il suo complementare.
+
+00:07:57.170 --> 00:08:00.870
+Quando leggi la parola esattamente, il metodo è sempre lo stesso:
+
+00:08:00.910 --> 00:08:03.039
+elenchi i modi in cui può succedere,
+
+00:08:03.079 --> 00:08:06.888
+uno per ogni scelta di quali eventi si verificano, e poi li unisci.
+
+00:08:06.928 --> 00:08:11.551
+Quei pezzi sono a due a due disgiunti, cioè nessun esito sta in due pezzi insieme,
+
+00:08:11.591 --> 00:08:14.912
+e questo fra poco ci permetterà di sommare le probabilità.
+
+00:08:16.070 --> 00:08:17.102
+Sezione 1.3.
+
+00:08:17.142 --> 00:08:19.650
+Casi favorevoli su casi possibili.
+
+00:08:20.699 --> 00:08:24.027
+Finora abbiamo solo elencato cose che possono succedere.
+
+00:08:24.067 --> 00:08:26.552
+Adesso associamo a ogni evento un numero:
+
+00:08:26.592 --> 00:08:27.843
+la sua probabilità.
+
+00:08:27.883 --> 00:08:31.098
+Il caso più semplice è quello in cui gli esiti sono in
+
+00:08:31.138 --> 00:08:34.128
+numero finito e hanno tutti la stessa probabilità.
+
+00:08:34.168 --> 00:08:35.868
+Se sono n, ognuno vale 1/n.
+
+00:08:35.908 --> 00:08:37.832
+Con un dado, un sesto ciascuno.
+
+00:08:38.279 --> 00:08:41.406
+Allora la probabilità di un evento è il numero dei casi
+
+00:08:41.446 --> 00:08:44.144
+favorevoli diviso il numero dei casi possibili.
+
+00:08:44.184 --> 00:08:46.344
+È la definizione classica di Laplace.
+
+00:08:46.384 --> 00:08:49.726
+Per esce pari i casi favorevoli sono 3 su 6, cioè un mezzo.
+
+00:08:50.200 --> 00:08:52.729
+Con due dadi gli esiti sono le coppie:
+
+00:08:52.769 --> 00:08:54.503
+primo dado, secondo dado.
+
+00:08:54.543 --> 00:08:57.256
+Sono 36, tutte con la stessa probabilità.
+
+00:08:57.720 --> 00:09:01.027
+Quanto vale la probabilità che la somma faccia 7?
+
+00:09:01.067 --> 00:09:04.249
+Le coppie giuste sono 6 su 36, quindi un sesto.
+
+00:09:04.720 --> 00:09:06.923
+Ed ecco l'errore che fanno tutti.
+
+00:09:06.963 --> 00:09:12.502
+Le somme possibili sono undici, da 2 a 12, ma non per questo ognuna ha probabilità 1/11.
+
+00:09:12.542 --> 00:09:13.654
+Vediamo perché.
+
+00:09:14.120 --> 00:09:17.190
+Facciamo cadere le 36 caselle sulla loro somma.
+
+00:09:17.230 --> 00:09:21.459
+Il 7 ne raccoglie sei, mentre il 2 e il 12 ne raccolgono una sola.
+
+00:09:21.919 --> 00:09:25.742
+Le coppie sono equiprobabili, le somme no.
+
+00:09:25.782 --> 00:09:30.864
+Partendo da 2 e arrivando a 12, valgono 1, 2, 3, 4, 5, 6,
+
+00:09:30.904 --> 00:09:34.894
+e poi di nuovo 5, 4, 3, 2, 1 trentaseiesimi.
+
+00:09:35.360 --> 00:09:38.692
+Prima di dividere, quindi, chiediti sempre se gli oggetti
+
+00:09:38.732 --> 00:09:41.732
+che stai contando sono davvero tutti equiprobabili.
+
+00:09:41.772 --> 00:09:43.888
+Le coppie ordinate sì, le somme no.
+
+00:09:45.019 --> 00:09:48.630
+Riassumendo, in uno spazio uniforme la probabilità di A è il numero
+
+00:09:48.670 --> 00:09:51.715
+dei casi favorevoli fratto il numero dei casi possibili.
+
+00:09:52.409 --> 00:09:56.213
+L'equiprobabilità però è un'ipotesi del modello, non un teorema.
+
+00:09:56.253 --> 00:10:00.849
+Vale se il dado è equo, se il mazzo è ben mescolato, se l'estrazione è a caso.
+
+00:10:00.889 --> 00:10:03.562
+Quando il testo non lo dice, lo dichiari tu.
+
+00:10:03.602 --> 00:10:06.784
+E se il dado è truccato, la formula non si può usare.
+
+00:10:07.490 --> 00:10:10.731
+Un esempio in cui la simmetria evita il conteggio.
+
+00:10:10.771 --> 00:10:14.134
+Con che probabilità il primo dado supera il secondo?
+
+00:10:14.174 --> 00:10:17.112
+Delle 36 coppie, 6 hanno i due numeri uguali.
+
+00:10:17.152 --> 00:10:19.238
+Le altre 30 si dividono a metà,
+
+00:10:19.278 --> 00:10:24.039
+perché scambiando i dadi ogni coppia favorevole ne diventa una sfavorevole.
+
+00:10:24.079 --> 00:10:26.774
+Quindi la probabilità è 15/36, cioè 5/12.
+
+00:10:27.490 --> 00:10:29.896
+E un'altra trappola. Lanci due monete:
+
+00:10:29.936 --> 00:10:34.206
+con che probabilità escono una testa e una croce, in qualunque ordine?
+
+00:10:34.246 --> 00:10:39.273
+Gli esiti equiprobabili sono quattro e quelli favorevoli sono due, quindi un mezzo.
+
+00:10:39.313 --> 00:10:44.516
+Se invece conti come casi due teste, una testa e una croce, due croci, trovi un terzo,
+
+00:10:44.556 --> 00:10:48.709
+ed è sbagliato, perché una testa e una croce si ottiene in due modi.
+
+00:10:49.870 --> 00:10:53.036
+Sezione 1.4. Le regole del calcolo.
+
+00:10:54.059 --> 00:10:55.819
+Finora abbiamo contato casi.
+
+00:10:55.859 --> 00:10:58.743
+Adesso cerchiamo le regole generali del calcolo.
+
+00:10:58.783 --> 00:11:03.298
+Immagina la probabilità come una torta che vale 1, da spartire fra gli esiti.
+
+00:11:03.759 --> 00:11:06.734
+Con un dado equo le fette sono sei, tutte uguali:
+
+00:11:06.774 --> 00:11:08.326
+un sesto per ogni esito.
+
+00:11:08.799 --> 00:11:13.108
+La probabilità di un evento è la quantità di torta che sta sui suoi esiti.
+
+00:11:13.148 --> 00:11:16.397
+All'evento esce pari toccano tre fette, cioè tre sesti.
+
+00:11:16.840 --> 00:11:21.856
+Per fare i conti srotoliamo la torta in una barra lunga 1, con una casella per ogni fetta.
+
+00:11:22.320 --> 00:11:24.545
+Prima regola: nessuna fetta è negativa.
+
+00:11:24.585 --> 00:11:28.022
+La probabilità di un evento è sempre maggiore o uguale a zero.
+
+00:11:29.200 --> 00:11:30.324
+Seconda regola:
+
+00:11:30.364 --> 00:11:33.816
+la torta intera vale 1, cioè la probabilità di Ω è 1.
+
+00:11:36.840 --> 00:11:37.727
+Terza regola:
+
+00:11:37.767 --> 00:11:41.875
+se due eventi non hanno esiti in comune, le loro probabilità si sommano.
+
+00:11:41.915 --> 00:11:44.768
+Qui A è l'evento esce pari e B è l'evento esce 1:
+
+00:11:44.808 --> 00:11:45.805
+sono disgiunti.
+
+00:11:46.279 --> 00:11:48.676
+Basta mettere le fette una dopo l'altra:
+
+00:11:48.716 --> 00:11:51.113
+tre sesti più un sesto fa quattro sesti.
+
+00:11:52.219 --> 00:11:56.527
+Le tre regole le abbiamo trovate contando, ma da qui in poi le usiamo da sole.
+
+00:11:56.567 --> 00:12:00.079
+Ogni conseguenza vale quindi per qualunque modo di assegnare le
+
+00:12:00.119 --> 00:12:03.260
+probabilità che le rispetti, anche per un dado truccato.
+
+00:12:03.970 --> 00:12:05.142
+Prima conseguenza:
+
+00:12:05.182 --> 00:12:07.621
+l'evento impossibile ha probabilità zero.
+
+00:12:07.661 --> 00:12:11.974
+Infatti Ω e l'insieme vuoto non hanno esiti in comune e la loro unione è Ω.
+
+00:12:12.014 --> 00:12:15.941
+Per la terza regola, aggiungere l'insieme vuoto non cambia la somma.
+
+00:12:16.649 --> 00:12:17.319
+Seconda:
+
+00:12:17.359 --> 00:12:22.461
+la somma vale anche per tre, quattro, n eventi, purché siano a due a due disgiunti.
+
+00:12:22.501 --> 00:12:27.427
+Si applica la terza regola un passo alla volta, aggiungendo un evento per volta.
+
+00:12:28.129 --> 00:12:33.700
+Per esempio, in un bar il 55% dei clienti paga con la carta e il 30% in contanti.
+
+00:12:33.740 --> 00:12:38.519
+La probabilità che il prossimo paghi in uno di questi due modi è 85%.
+
+00:12:38.559 --> 00:12:42.809
+Puoi sommare perché nessuno paga lo stesso caffè in due modi.
+
+00:12:43.939 --> 00:12:46.527
+Terza conseguenza, il complementare.
+
+00:12:46.567 --> 00:12:48.300
+Prendiamo A, esce pari.
+
+00:12:49.799 --> 00:12:53.244
+Mettiamo le caselle di A da una parte e le altre dall'altra.
+
+00:12:53.284 --> 00:12:55.694
+Insieme fanno tutta la barra, che vale 1.
+
+00:12:56.159 --> 00:13:00.186
+Quindi la probabilità del complementare è 1 meno la probabilità di A.
+
+00:13:00.226 --> 00:13:02.581
+Qui è 1 meno tre sesti, cioè tre sesti.
+
+00:13:03.039 --> 00:13:07.095
+È comodo ogni volta che il contrario è più facile da calcolare dell'evento.
+
+00:13:07.559 --> 00:13:10.126
+Passiamo all'unione di due eventi qualsiasi.
+
+00:13:10.166 --> 00:13:13.602
+A è esce pari, B è esce più di 4, e il 6 sta in tutti e due.
+
+00:13:14.080 --> 00:13:18.907
+Se sommi le due probabilità trovi tre sesti più due sesti, cioè cinque sesti.
+
+00:13:19.360 --> 00:13:22.304
+Ma nell'unione ci sono quattro caselle:
+
+00:13:22.344 --> 00:13:25.774
+2, 4, 5 e 6. Il valore giusto è quattro sesti.
+
+00:13:26.240 --> 00:13:29.922
+Il motivo è che il 6 è stato contato due volte, una in A e una in B.
+
+00:13:30.840 --> 00:13:36.071
+Allora lo togliamo una volta, sottraendo la probabilità dell'intersezione, che è un sesto.
+
+00:13:36.519 --> 00:13:37.555
+Ecco la formula:
+
+00:13:37.595 --> 00:13:40.995
+la probabilità dell'unione è la somma delle due probabilità,
+
+00:13:41.035 --> 00:13:43.252
+meno la probabilità dell'intersezione.
+
+00:13:43.292 --> 00:13:47.929
+Se gli eventi sono disgiunti l'ultimo termine è zero, e si ritrova la terza regola.
+
+00:13:49.059 --> 00:13:50.340
+Rivediamo i passaggi.
+
+00:13:50.380 --> 00:13:53.614
+A e il suo complementare sono disgiunti e insieme fanno Ω,
+
+00:13:53.654 --> 00:13:55.938
+quindi le due probabilità hanno somma 1.
+
+00:13:55.978 --> 00:14:00.058
+E poiché nessuna delle due è negativa, nessuna probabilità può superare 1.
+
+00:14:00.769 --> 00:14:02.746
+Quarta conseguenza, la monotonia:
+
+00:14:02.786 --> 00:14:06.560
+se A è contenuto in B, la probabilità di A non supera quella di B.
+
+00:14:06.600 --> 00:14:09.339
+Si dimostra spezzando B in due pezzi disgiunti:
+
+00:14:09.379 --> 00:14:11.301
+A e quello che resta fuori da A.
+
+00:14:11.341 --> 00:14:14.135
+La probabilità di quel resto non è mai negativa.
+
+00:14:14.175 --> 00:14:17.622
+Per questo esce 6 non può essere più probabile di esce pari.
+
+00:14:18.330 --> 00:14:21.218
+Anche la formula dell'unione si dimostra spezzando.
+
+00:14:21.258 --> 00:14:24.093
+L'unione è A più la parte di B che sta fuori da A.
+
+00:14:24.133 --> 00:14:27.927
+Quella parte vale la probabilità di B meno quella dell'intersezione.
+
+00:14:27.967 --> 00:14:29.418
+Sommi, e hai la formula.
+
+00:14:30.539 --> 00:14:31.885
+Tre lanci di moneta:
+
+00:14:31.925 --> 00:14:34.541
+con che probabilità esce almeno una testa?
+
+00:14:34.581 --> 00:14:38.294
+Il contrario è nessuna testa, cioè una sola sequenza su otto.
+
+00:14:38.334 --> 00:14:41.008
+Quindi 1 meno un ottavo, cioè sette ottavi.
+
+00:14:41.730 --> 00:14:47.263
+In un negozio online il 70% dei clienti paga con la carta,
+
+00:14:47.303 --> 00:14:52.477
+il 45% usa lo smartphone e il 30% fa entrambe le cose.
+
+00:14:52.517 --> 00:14:54.725
+Almeno una delle due:
+
+00:14:54.765 --> 00:14:58.231
+0,70 più 0,45 meno 0,30, cioè 0,85.
+
+00:14:58.271 --> 00:15:02.726
+Nessuna delle due è il contrario, quindi 0,15.
+
+00:15:03.450 --> 00:15:05.654
+C'è anche un controllo utile.
+
+00:15:05.694 --> 00:15:09.667
+L'intersezione non può superare nessuno dei due eventi:
+
+00:15:09.707 --> 00:15:11.299
+qui al massimo 0,45.
+
+00:15:11.339 --> 00:15:13.680
+E poiché l'unione non supera 1,
+
+00:15:13.720 --> 00:15:18.373
+l'intersezione vale almeno la somma delle due probabilità meno 1:
+
+00:15:18.413 --> 00:15:19.257
+qui 0,15.
+
+00:15:19.297 --> 00:15:23.134
+Il valore 0,30 è in regola, 0,50 sarebbe impossibile.
+
+00:15:23.850 --> 00:15:28.059
+L'errore tipico è sommare senza chiedersi se gli eventi si sovrappongono.
+
+00:15:28.099 --> 00:15:33.248
+Se la somma supera 1 te ne accorgi subito, ma se resta sotto 1 l'errore passa inosservato.
+
+00:15:34.430 --> 00:15:36.795
+Sezione 1.5. Più di due eventi:
+
+00:15:36.835 --> 00:15:39.132
+inclusione-esclusione e Boole.
+
+00:15:40.179 --> 00:15:43.162
+Con tre eventi le sovrapposizioni sono di più tipi.
+
+00:15:43.202 --> 00:15:44.042
+La regola è:
+
+00:15:44.082 --> 00:15:47.944
+si aggiungono i singoli, si tolgono le coppie, si rimette la terna.
+
+00:15:48.649 --> 00:15:52.238
+La formula si ottiene applicando due volte quella per due eventi:
+
+00:15:52.278 --> 00:15:55.813
+prima all'unione di A e B insieme a C, poi alla parte in comune.
+
+00:15:55.853 --> 00:15:56.970
+Il senso è questo:
+
+00:15:57.010 --> 00:16:00.230
+la zona che sta in tutti e tre è stata sommata tre volte e
+
+00:16:00.270 --> 00:16:02.807
+tolta tre volte, quindi va rimessa una volta.
+
+00:16:03.529 --> 00:16:04.411
+Esempio.
+
+00:16:04.451 --> 00:16:11.015
+In un'app il 50% degli utenti usa la ricerca, il 40% i filtri, il 30% i preferiti.
+
+00:16:11.055 --> 00:16:16.543
+Le coppie valgono 20, 15 e 10%, e il 5% usa tutte e tre le funzioni.
+
+00:16:16.583 --> 00:16:20.613
+Con che probabilità un utente non ne usa nessuna?
+
+00:16:21.330 --> 00:16:27.545
+I singoli hanno somma 1,20, le coppie 0,45, la terna 0,05.
+
+00:16:27.585 --> 00:16:32.489
+L'unione vale 0,80, e nessuna è il contrario:
+
+00:16:32.529 --> 00:16:33.397
+0,20.
+
+00:16:34.500 --> 00:16:38.138
+Lo schema vale per qualunque numero di eventi, senza ipotesi:
+
+00:16:38.178 --> 00:16:40.233
+si alternano somme e sottrazioni.
+
+00:16:40.929 --> 00:16:47.090
+S₁ è la somma dei singoli, S₂ la somma di tutte le coppie, S₃ di tutte le terne, e così via.
+
+00:16:47.130 --> 00:16:50.643
+I termini dispari si aggiungono, i pari si tolgono.
+
+00:16:51.370 --> 00:16:53.291
+La dimostrazione è per induzione.
+
+00:16:53.331 --> 00:16:56.366
+Supponi la formula vera per n eventi e aggiungine uno.
+
+00:16:56.406 --> 00:16:59.865
+Chiama U l'unione dei primi n e usa la formula per due eventi.
+
+00:17:00.570 --> 00:17:03.614
+L'ultimo termine è a sua volta un'unione di n eventi,
+
+00:17:03.654 --> 00:17:06.373
+quindi l'ipotesi induttiva si applica anche lì.
+
+00:17:06.413 --> 00:17:11.081
+Un'intersezione di k eventi o non contiene quello nuovo, e viene dal primo termine,
+
+00:17:11.121 --> 00:17:14.382
+o lo contiene, e viene dall'ultimo con il segno cambiato.
+
+00:17:14.422 --> 00:17:18.007
+Raccogliendo si ritrova la stessa formula con un evento in più.
+
+00:17:19.139 --> 00:17:21.343
+Spesso le intersezioni non le conosci.
+
+00:17:21.383 --> 00:17:25.936
+Allora serve la disuguaglianza di Boole, che in informatica si chiama union bound:
+
+00:17:25.976 --> 00:17:29.836
+la probabilità dell'unione non supera mai la somma delle probabilità.
+
+00:17:29.876 --> 00:17:32.880
+Non chiede nessuna ipotesi sul legame fra gli eventi.
+
+00:17:33.609 --> 00:17:35.831
+L'idea è rendere disgiunti gli eventi:
+
+00:17:35.871 --> 00:17:39.546
+di ciascuno tieni solo la parte che non stava già nei precedenti.
+
+00:17:39.586 --> 00:17:42.831
+L'unione non cambia, le probabilità dei pezzi si sommano,
+
+00:17:42.871 --> 00:17:47.031
+e ogni pezzo è contenuto nell'evento da cui viene, quindi non pesa di più.
+
+00:17:47.730 --> 00:17:53.551
+Un sistema ha cinque componenti, ciascuna si guasta entro l'anno con probabilità 0,02,
+
+00:17:53.591 --> 00:17:57.133
+e non sai come i guasti dipendano l'uno dall'altro.
+
+00:17:57.173 --> 00:18:03.125
+Per monotonia la probabilità di almeno un guasto è almeno 0,02, per Boole è al più 0,10.
+
+00:18:03.165 --> 00:18:04.883
+Di più non si può dire:
+
+00:18:04.923 --> 00:18:11.135
+0,02 si ha se si guastano sempre tutte insieme, 0,10 se i guasti sono a due a due disgiunti.
+
+00:18:12.309 --> 00:18:14.629
+Sezione 1.6. Contare i casi:
+
+00:18:14.669 --> 00:18:17.063
+Superenalotto, Lotto e poker.
+
+00:18:18.099 --> 00:18:21.648
+Quando gli esiti sono equiprobabili tutto il lavoro è contare.
+
+00:18:21.688 --> 00:18:24.367
+Prima di scegliere la formula fai due domande:
+
+00:18:24.407 --> 00:18:26.923
+l'ordine conta? Un oggetto si può ripetere?
+
+00:18:26.963 --> 00:18:30.186
+Le risposte ti portano in una di queste quattro caselle.
+
+00:18:30.226 --> 00:18:32.633
+La più usata è il coefficiente binomiale:
+
+00:18:32.673 --> 00:18:35.025
+gruppi senza ordine e senza ripetizioni.
+
+00:18:35.730 --> 00:18:39.698
+Se la scelta si fa a stadi, i conteggi degli stadi si moltiplicano.
+
+00:18:39.738 --> 00:18:44.385
+E se devi contare gli anagrammi di una parola con lettere ripetute, parti da n!
+
+00:18:44.425 --> 00:18:47.264
+e dividi per il fattoriale di ogni ripetizione:
+
+00:18:47.304 --> 00:18:49.240
+è il coefficiente multinomiale.
+
+00:18:50.379 --> 00:18:53.905
+Al Superenalotto si estraggono 6 numeri diversi fra 1 e 90.
+
+00:18:53.945 --> 00:18:57.414
+L'esito è la sestina, le sestine sono tutte equiprobabili,
+
+00:18:57.454 --> 00:19:00.188
+l'ordine non conta e nessun numero si ripete:
+
+00:19:00.228 --> 00:19:02.225
+serve il coefficiente binomiale.
+
+00:19:02.930 --> 00:19:07.430
+I casi possibili sono le scelte di 6 numeri su 90:
+
+00:19:07.470 --> 00:19:14.325
+il prodotto di sei fattori che scendono da 90, diviso 6 fattoriale, che è 720.
+
+00:19:14.365 --> 00:19:17.100
+In tutto 622 614 630 sestine.
+
+00:19:17.809 --> 00:19:20.533
+Il caso favorevole è uno solo, la tua sestina.
+
+00:19:20.573 --> 00:19:21.749
+Per farti un'idea:
+
+00:19:21.789 --> 00:19:24.734
+a scrivere una sestina al secondo, giorno e notte,
+
+00:19:24.774 --> 00:19:27.718
+per scriverle tutte ci vorrebbero quasi vent'anni.
+
+00:19:28.819 --> 00:19:33.477
+Una mano di poker è un gruppo di 5 carte da un mazzo di 52:
+
+00:19:33.517 --> 00:19:37.056
+13 valori in 4 semi. Le mani sono 2 598 960.
+
+00:19:37.096 --> 00:19:39.516
+Il metodo è sempre lo stesso:
+
+00:19:39.556 --> 00:19:44.661
+descrivi la forma della mano, scegli prima i valori e poi i semi.
+
+00:19:45.369 --> 00:19:47.476
+Il full è un tris più una coppia.
+
+00:19:47.516 --> 00:19:51.132
+Il valore del tris si sceglie in 13 modi, i suoi semi in 4.
+
+00:19:51.172 --> 00:19:54.381
+Il valore della coppia in 12 modi, i suoi semi in 6.
+
+00:19:54.421 --> 00:19:59.080
+I due valori hanno ruoli diversi, perché tre re e due 7 non è tre 7 e due re:
+
+00:19:59.120 --> 00:20:01.053
+quindi si scelgono con ordine.
+
+00:20:01.769 --> 00:20:06.394
+Nella doppia coppia, invece, i due valori hanno lo stesso ruolo.
+
+00:20:06.434 --> 00:20:11.058
+Una coppia di 7 e una di 9 è la stessa mano, comunque le nomini.
+
+00:20:11.098 --> 00:20:14.968
+Perciò i valori si scelgono senza ordine, in 78 modi.
+
+00:20:15.008 --> 00:20:20.044
+Poi i semi, 6 per 6, e la quinta carta, 11 valori per 4 semi, cioè 44.
+
+00:20:20.769 --> 00:20:23.583
+Il test è lo scambio: scambia i due valori.
+
+00:20:23.623 --> 00:20:26.315
+Se ottieni un'altra mano, l'ordine conta.
+
+00:20:26.355 --> 00:20:31.294
+Se ottieni la stessa, non conta, e contandolo prenderesti ogni mano due volte.
+
+00:20:32.419 --> 00:20:35.664
+Con lo stesso metodo si contano tutte le mani.
+
+00:20:35.704 --> 00:20:40.393
+Il colore sono 5 carte dello stesso seme, la scala 5 valori in fila.
+
+00:20:40.433 --> 00:20:45.319
+Le scale di valori sono 10, perché l'asso può stare in basso o in alto.
+
+00:20:45.359 --> 00:20:51.493
+Dal colore si tolgono le scale colore, e dalla scala si tolgono i 4 casi con un seme solo:
+
+00:20:51.533 --> 00:20:56.222
+così nessuna mano finisce in due righe, e il totale torna 2 598 960.
+
+00:20:56.930 --> 00:20:59.014
+L'errore classico è sulla coppia:
+
+00:20:59.054 --> 00:21:03.377
+scelgo il valore, i due semi, e poi 3 carte qualsiasi fra le 50 rimaste.
+
+00:21:03.417 --> 00:21:07.223
+È sbagliato, perché fra quelle tre può esserci un'altra coppia,
+
+00:21:07.263 --> 00:21:09.806
+e la stessa mano viene contata più volte.
+
+00:21:09.846 --> 00:21:10.610
+La regola:
+
+00:21:10.650 --> 00:21:13.078
+ogni mano deve nascere in un solo modo.
+
+00:21:14.180 --> 00:21:21.764
+Al Lotto su una ruota escono 5 numeri diversi fra 1 e 90, quindi le cinquine sono 43 949 268.
+
+00:21:21.804 --> 00:21:24.830
+Giochi un ambo, per esempio 1 e 10:
+
+00:21:24.870 --> 00:21:27.345
+vinci se escono tutti e due.
+
+00:21:28.049 --> 00:21:32.227
+I casi favorevoli sono le cinquine che contengono i tuoi due numeri:
+
+00:21:32.267 --> 00:21:34.980
+gli altri 3 si scelgono fra gli 88 rimasti.
+
+00:21:35.020 --> 00:21:36.913
+Viene circa una volta su 400.
+
+00:21:37.609 --> 00:21:45.338
+In generale, se giochi k numeri, gli altri 5 meno k si scelgono fra i 90 meno k rimasti.
+
+00:21:45.378 --> 00:21:51.417
+Il terno esce circa una volta su 11 748, la quaterna una su 511 038.
+
+00:21:52.539 --> 00:21:58.346
+Se la popolazione è divisa in gruppi, si sceglie da ogni gruppo e si moltiplica.
+
+00:21:58.386 --> 00:21:59.460
+Per esempio:
+
+00:21:59.500 --> 00:22:02.592
+2 numeri minori di 20 e 3 maggiori di 61.
+
+00:22:02.632 --> 00:22:06.002
+I primi si scelgono fra 19, gli altri fra 29.
+
+00:22:06.042 --> 00:22:09.482
+La probabilità è circa 0,014, una volta su 70.
+
+00:22:10.210 --> 00:22:10.942
+E ricorda:
+
+00:22:10.982 --> 00:22:15.137
+puoi contare senza ordine oppure con l'ordine, il risultato è lo stesso,
+
+00:22:15.177 --> 00:22:18.393
+ma sopra e sotto la frazione devi usare lo stesso modo.
+
+00:22:19.549 --> 00:22:22.876
+Sezione 1.7. Esiti con pesi diversi.
+
+00:22:23.899 --> 00:22:28.486
+Prima di dare pesi diversi agli esiti, chiediamoci da dove vengono quei numeri.
+
+00:22:28.526 --> 00:22:30.437
+Le risposte classiche sono tre.
+
+00:22:30.477 --> 00:22:31.998
+La prima è la simmetria:
+
+00:22:32.038 --> 00:22:35.510
+se nulla distingue un esito dall'altro, sono equiprobabili.
+
+00:22:35.550 --> 00:22:38.799
+Funziona con dadi e carte, non con una moneta truccata.
+
+00:22:38.839 --> 00:22:39.914
+E ha un difetto:
+
+00:22:39.954 --> 00:22:43.259
+ugualmente possibili vuol dire già ugualmente probabili.
+
+00:22:43.970 --> 00:22:45.647
+La seconda è la frequenza:
+
+00:22:45.687 --> 00:22:49.081
+la probabilità è la frazione di volte in cui l'evento si
+
+00:22:49.121 --> 00:22:52.171
+verifica ripetendo l'esperimento tantissime volte.
+
+00:22:52.211 --> 00:22:56.349
+Se il 2% dei pezzi è difettoso, su 10 000 pezzi ne aspetti circa 200.
+
+00:22:56.389 --> 00:22:59.383
+Non serve però per ciò che capita una volta sola,
+
+00:22:59.423 --> 00:23:02.931
+e un limite non si verifica con un numero finito di prove.
+
+00:23:03.650 --> 00:23:05.036
+La terza è soggettiva:
+
+00:23:05.076 --> 00:23:10.304
+la probabilità è il grado di fiducia, e si misura con quanto saresti disposto a scommettere.
+
+00:23:10.344 --> 00:23:15.517
+È l'idea di Bruno de Finetti, e ha senso anche per una partita che si gioca una volta sola.
+
+00:23:15.557 --> 00:23:19.633
+In tutte e tre valgono le stesse regole, quindi i calcoli non cambiano.
+
+00:23:20.740 --> 00:23:24.134
+Se gli esiti non sono equiprobabili, dai a ciascuno un peso,
+
+00:23:24.174 --> 00:23:26.335
+cioè la fetta di torta che gli tocca.
+
+00:23:26.375 --> 00:23:29.930
+La probabilità di un evento è la somma dei pesi dei suoi esiti.
+
+00:23:29.970 --> 00:23:30.789
+E viceversa:
+
+00:23:30.829 --> 00:23:34.707
+qualunque scelta di pesi non negativi con somma 1 dà una probabilità.
+
+00:23:35.410 --> 00:23:36.775
+Il motivo è semplice.
+
+00:23:36.815 --> 00:23:40.150
+Un evento è l'unione dei suoi esiti, che sono disgiunti,
+
+00:23:40.190 --> 00:23:42.905
+quindi per la terza regola i pesi si sommano.
+
+00:23:42.945 --> 00:23:47.854
+Al contrario, sommando pesi non negativi con totale 1 le tre regole sono rispettate.
+
+00:23:47.894 --> 00:23:52.128
+Per questo complementare, unione e Boole valgono anche con pesi diversi.
+
+00:23:52.849 --> 00:23:53.672
+Un esempio:
+
+00:23:53.712 --> 00:23:59.251
+un dado truccato dà 6 con probabilità un mezzo e ogni altra faccia con probabilità un decimo.
+
+00:23:59.291 --> 00:24:02.069
+Controllo: 5 per un decimo più un mezzo fa 1.
+
+00:24:02.109 --> 00:24:05.635
+La probabilità di un numero pari è un decimo più un decimo
+
+00:24:05.675 --> 00:24:08.511
+più un mezzo, cioè sette decimi, non un mezzo.
+
+00:24:09.210 --> 00:24:11.930
+Anche la somma di due dadi ha pesi diversi:
+
+00:24:11.970 --> 00:24:16.159
+il peso di ogni somma è il numero di coppie che la danno, diviso 36.
+
+00:24:16.199 --> 00:24:21.151
+La probabilità che la somma sia almeno 10 è 3 più 2 più 1, cioè 6 trentaseiesimi:
+
+00:24:21.191 --> 00:24:21.915
+un sesto.
+
+00:24:22.609 --> 00:24:25.592
+Spesso i pesi sono dati a meno di una costante,
+
+00:24:25.632 --> 00:24:28.733
+per esempio proporzionali al numero della faccia.
+
+00:24:28.773 --> 00:24:31.933
+La costante si trova imponendo che la somma sia 1.
+
+00:24:31.973 --> 00:24:35.548
+Qui da 1 a 6 la somma è 21, quindi la costante è 1 su 21,
+
+00:24:35.588 --> 00:24:39.400
+e la probabilità di un pari è 12 su 21, cioè quattro settimi.
+
+00:24:40.589 --> 00:24:43.727
+Sezione 1.8. Gli assiomi di Kolmogorov.
+
+00:24:44.779 --> 00:24:47.437
+Le tre regole le abbiamo trovate contando,
+
+00:24:47.477 --> 00:24:50.896
+e poi abbiamo visto che valgono anche con pesi diversi.
+
+00:24:50.936 --> 00:24:53.887
+Tutto il resto lo abbiamo dedotto solo da loro.
+
+00:24:53.927 --> 00:24:55.998
+Allora capovolgiamo il discorso:
+
+00:24:56.038 --> 00:25:00.044
+una probabilità è, per definizione, una funzione che le rispetta.
+
+00:25:00.084 --> 00:25:02.683
+Sono gli assiomi di Kolmogorov, del 1933.
+
+00:25:03.410 --> 00:25:06.267
+Scrivere un modello vuol dire decidere due cose:
+
+00:25:06.307 --> 00:25:08.720
+gli esiti, e quanto pesa ciascun evento.
+
+00:25:08.760 --> 00:25:11.283
+La coppia si chiama spazio di probabilità.
+
+00:25:11.323 --> 00:25:15.909
+Gli assiomi non ti dicono quali numeri scegliere, ma quali scelte sono ammesse.
+
+00:25:16.609 --> 00:25:18.234
+Un esercizio tipico:
+
+00:25:18.274 --> 00:25:21.426
+queste tre terne di valori sono possibili?
+
+00:25:21.466 --> 00:25:24.617
+La prima no, perché l'unione varrebbe 1,1.
+
+00:25:24.657 --> 00:25:29.889
+La seconda no, perché l'intersezione supererebbe B, contro la monotonia.
+
+00:25:29.929 --> 00:25:33.844
+La terza sì, e per dimostrarlo costruisci il modello:
+
+00:25:33.884 --> 00:25:39.602
+i pesi delle quattro zone sono 0,2, 0,3, 0,1 e 0,4, non negativi e con somma 1.
+
+00:25:40.789 --> 00:25:43.651
+Sezione 1.9. Infiniti esiti numerabili:
+
+00:25:43.691 --> 00:25:45.945
+i lanci fino alla prima testa.
+
+00:25:46.980 --> 00:25:50.675
+Lanci una moneta equa finché esce testa e conti i lanci.
+
+00:25:50.715 --> 00:25:54.161
+Gli esiti sono 1, 2, 3 e così via, senza un massimo.
+
+00:25:54.201 --> 00:25:58.830
+Un insieme infinito che si può mettere in fila così si dice numerabile.
+
+00:25:58.870 --> 00:26:03.001
+Il peso di k è 1 su 2ᵏ, perché serve una sola sequenza precisa:
+
+00:26:03.041 --> 00:26:04.744
+tutte croci e poi testa.
+
+00:26:05.450 --> 00:26:08.298
+I pesi sono un mezzo, un quarto, un ottavo:
+
+00:26:08.338 --> 00:26:09.712
+ogni volta la metà.
+
+00:26:10.410 --> 00:26:15.820
+Per calcolare la probabilità di un evento come numero di lanci pari devi sommare infiniti pesi,
+
+00:26:15.860 --> 00:26:19.288
+e la terza regola parla solo di un numero finito di eventi.
+
+00:26:19.328 --> 00:26:22.151
+Serve la sua versione completa, la σ additività:
+
+00:26:22.191 --> 00:26:26.501
+la somma vale anche per una lista infinita di eventi a due a due disgiunti.
+
+00:26:26.541 --> 00:26:29.033
+Con Ω infinito, è questo il terzo assioma.
+
+00:26:29.730 --> 00:26:32.581
+La somma di tutti i pesi è 1, come deve essere.
+
+00:26:32.621 --> 00:26:35.190
+Per i lanci pari hai una serie geometrica:
+
+00:26:35.230 --> 00:26:37.855
+primo termine un quarto, ragione un quarto.
+
+00:26:37.895 --> 00:26:41.938
+La somma è il primo termine diviso 1 meno la ragione, cioè un terzo.
+
+00:26:41.978 --> 00:26:43.752
+I dispari valgono due terzi.
+
+00:26:44.859 --> 00:26:49.587
+Uno spazio finito o numerabile si dice discreto, e vale lo stesso teorema di prima:
+
+00:26:49.627 --> 00:26:54.080
+si dà un peso a ogni esito, e la probabilità di un evento è la somma dei pesi.
+
+00:26:54.120 --> 00:26:58.573
+La dimostrazione è la stessa, con la σ additività al posto della terza regola.
+
+00:26:58.613 --> 00:27:02.847
+Con termini non negativi, puoi raggruppare gli infiniti addendi come vuoi.
+
+00:27:03.569 --> 00:27:04.398
+Attenzione:
+
+00:27:04.438 --> 00:27:08.217
+su infiniti esiti in fila non esiste una probabilità uniforme.
+
+00:27:08.257 --> 00:27:12.905
+Se tutti i pesi fossero uguali, la somma sarebbe zero oppure infinito, mai 1.
+
+00:27:13.609 --> 00:27:16.240
+E probabilità zero non vuol dire impossibile.
+
+00:27:16.280 --> 00:27:18.201
+Se fra gli esiti aggiungi anche:
+
+00:27:18.241 --> 00:27:23.051
+la testa non esce mai, i pesi degli altri hanno già somma 1, quindi a lui resta zero.
+
+00:27:23.091 --> 00:27:26.266
+Ma nessuna regola vieta una sequenza infinita di croci.
+
+00:27:26.970 --> 00:27:30.110
+Stesso esercizio con un dado, finché esce 6.
+
+00:27:30.150 --> 00:27:33.159
+Le prime prove non sono 6 e l'ultima lo è.
+
+00:27:33.199 --> 00:27:37.267
+Che bastino 3 lanci è il contrario di nessun 6 in 3 lanci:
+
+00:27:37.307 --> 00:27:38.195
+91 su 216.
+
+00:27:38.235 --> 00:27:44.491
+Un numero pari di lanci è una serie geometrica di primo termine 5 su 36 e ragione 25 su 36:
+
+00:27:44.531 --> 00:27:46.346
+viene cinque undicesimi.
+
+00:27:47.509 --> 00:27:50.853
+Sezione 1.10. Probabilità condizionale.
+
+00:27:51.899 --> 00:27:53.407
+Siamo al cuore del corso:
+
+00:27:53.447 --> 00:27:56.716
+come cambia una probabilità quando arriva un'informazione?
+
+00:27:56.756 --> 00:27:58.423
+Lancio un dado e non guardo.
+
+00:27:58.463 --> 00:28:00.931
+La probabilità che sia uscito 6 è un sesto.
+
+00:28:01.400 --> 00:28:03.094
+Adesso qualcuno mi dice:
+
+00:28:03.134 --> 00:28:04.828
+è uscito un numero pari.
+
+00:28:04.868 --> 00:28:08.421
+Questa informazione è l'evento B, formato da 2, 4 e 6.
+
+00:28:08.880 --> 00:28:11.522
+I mondi possibili non sono più sei, sono tre.
+
+00:28:11.562 --> 00:28:14.040
+Tutto quello che sta fuori da B è escluso,
+
+00:28:14.080 --> 00:28:17.872
+e i pesi rimasti si ricalcolano, perché la torta torni a valere 1.
+
+00:28:18.319 --> 00:28:22.064
+Fra i tre esiti rimasti, quello favorevole è uno solo, il 6.
+
+00:28:22.104 --> 00:28:24.429
+La probabilità è diventata un terzo:
+
+00:28:24.469 --> 00:28:25.789
+il doppio di prima.
+
+00:28:26.240 --> 00:28:29.409
+In formula, la probabilità di A dato B è la probabilità
+
+00:28:29.449 --> 00:28:32.293
+dell'intersezione divisa per la probabilità di B.
+
+00:28:32.333 --> 00:28:34.578
+Un sesto diviso tre sesti fa un terzo.
+
+00:28:34.618 --> 00:28:38.277
+Dividere per la probabilità di B serve a riportare la torta a 1.
+
+00:28:38.720 --> 00:28:40.087
+Attenzione all'ordine.
+
+00:28:40.127 --> 00:28:43.119
+La probabilità di A dato B non è quella di B dato A.
+
+00:28:43.159 --> 00:28:45.988
+Se so che è uscito 6, il numero è pari di sicuro:
+
+00:28:46.028 --> 00:28:47.450
+qui la probabilità è 1.
+
+00:28:47.920 --> 00:28:50.948
+Il numeratore è lo stesso, ma l'universo è diverso.
+
+00:28:50.988 --> 00:28:56.304
+Un cane ha quasi sempre quattro zampe, ma un animale con quattro zampe spesso non è un cane.
+
+00:28:56.759 --> 00:29:00.295
+Quindi, prima di calcolare, chiediti qual è l'informazione:
+
+00:29:00.335 --> 00:29:03.020
+è lei a decidere in quale universo si conta.
+
+00:29:04.139 --> 00:29:05.389
+Ecco la definizione.
+
+00:29:05.429 --> 00:29:08.935
+La barra verticale non è una divisione, vuol dire sapendo che.
+
+00:29:08.975 --> 00:29:11.567
+L'ipotesi è che B abbia probabilità positiva,
+
+00:29:11.607 --> 00:29:15.005
+altrimenti divideresti per zero e il simbolo non è definito.
+
+00:29:15.730 --> 00:29:20.339
+Fissato B, la probabilità condizionale è una probabilità a tutti gli effetti.
+
+00:29:20.379 --> 00:29:24.070
+Non è mai negativa, dà 1 a Ω, e sui pezzi disgiunti si somma,
+
+00:29:24.110 --> 00:29:27.513
+perché le loro intersezioni con B sono ancora disgiunte.
+
+00:29:27.553 --> 00:29:31.646
+Quindi complementare, monotonia e unione valgono anche con la barra.
+
+00:29:32.369 --> 00:29:37.780
+Il complementare però si fa sull'evento a sinistra della barra, non su quello che conosci.
+
+00:29:37.820 --> 00:29:40.911
+Sul dado, esce 6 sapendo che è pari vale un terzo;
+
+00:29:40.951 --> 00:29:43.868
+sapendo che è dispari vale zero, non due terzi.
+
+00:29:44.980 --> 00:29:49.643
+Moltiplicando la definizione per la probabilità di B si ottiene la regola del prodotto:
+
+00:29:49.683 --> 00:29:53.365
+la probabilità che succedano tutti e due è la probabilità del primo,
+
+00:29:53.405 --> 00:29:56.415
+per quella del secondo sapendo che il primo è successo.
+
+00:29:56.455 --> 00:30:01.119
+Puoi partire da quello che preferisci, purché la condizione abbia probabilità positiva.
+
+00:30:01.809 --> 00:30:06.806
+Un'urna ha 3 palline rosse e 2 nere, ne estrai due senza rimettere la prima.
+
+00:30:06.846 --> 00:30:09.827
+La prima è rossa con probabilità tre quinti.
+
+00:30:09.867 --> 00:30:12.912
+Se lo era, restano 4 palline, di cui 2 rosse:
+
+00:30:12.952 --> 00:30:15.052
+due quarti. Il prodotto è 0,3.
+
+00:30:15.769 --> 00:30:18.698
+Con i conteggi si vede ancora meglio.
+
+00:30:18.738 --> 00:30:23.766
+Su 200 utenti, 120 usano lo smartphone e 30 di loro sono abbonati;
+
+00:30:23.806 --> 00:30:26.372
+da desktop gli abbonati sono 10.
+
+00:30:26.412 --> 00:30:32.526
+Sapendo che usa lo smartphone, l'abbonamento ha probabilità 30 su 120, cioè 0,25.
+
+00:30:32.566 --> 00:30:38.101
+Sapendo che è abbonato, lo smartphone ha probabilità 30 su 40, cioè 0,75.
+
+00:30:38.141 --> 00:30:41.286
+Stesso numeratore, denominatori diversi.
+
+00:30:42.419 --> 00:30:45.619
+Due frasi quasi uguali possono dare risposte diverse.
+
+00:30:45.659 --> 00:30:49.427
+Una famiglia ha due figli, e i quattro casi sono equiprobabili.
+
+00:30:49.467 --> 00:30:54.827
+Se sai che almeno uno è maschio, restano tre casi, e due maschi hanno probabilità un terzo.
+
+00:30:54.867 --> 00:30:59.601
+Se sai che il maggiore è maschio, restano due casi, e la probabilità è un mezzo.
+
+00:31:00.329 --> 00:31:02.049
+La regola pratica è questa:
+
+00:31:02.089 --> 00:31:05.851
+prima di calcolare, scrivi l'informazione come elenco di esiti.
+
+00:31:07.029 --> 00:31:08.186
+Sezione 1.11.
+
+00:31:08.226 --> 00:31:11.425
+Probabilità composte e probabilità totali.
+
+00:31:12.460 --> 00:31:14.779
+La regola del prodotto si applica a catena,
+
+00:31:14.819 --> 00:31:17.942
+condizionando ogni volta a tutto quello che è già successo.
+
+00:31:18.650 --> 00:31:21.689
+La probabilità che succedano tutti è quella del primo,
+
+00:31:21.729 --> 00:31:26.575
+per quella del secondo dato il primo, per quella del terzo dati i primi due, e così via.
+
+00:31:26.615 --> 00:31:30.716
+L'ipotesi garantisce che tutte le condizioni abbiano probabilità positiva.
+
+00:31:31.410 --> 00:31:33.603
+La dimostrazione è una cancellazione.
+
+00:31:33.643 --> 00:31:35.673
+Scrivi ogni fattore come rapporto:
+
+00:31:35.713 --> 00:31:39.595
+ogni denominatore si semplifica con il numeratore del fattore prima,
+
+00:31:39.635 --> 00:31:41.556
+e resta l'intersezione di tutti.
+
+00:31:42.250 --> 00:31:44.800
+Tre rosse di fila dall'urna di prima:
+
+00:31:44.840 --> 00:31:48.654
+tre quinti, per due quarti, per un terzo, cioè un decimo.
+
+00:31:48.694 --> 00:31:50.107
+E l'ambo del Lotto:
+
+00:31:50.147 --> 00:31:56.173
+il primo numero esce con probabilità 5 su 90, il secondo, sapendo che c'è il primo, 4 su 89.
+
+00:31:56.213 --> 00:31:59.647
+È lo stesso risultato trovato contando le cinquine:
+
+00:31:59.687 --> 00:32:03.817
+due strade diverse, lo stesso numero, è il controllo migliore.
+
+00:32:04.940 --> 00:32:07.663
+Per la seconda formula serve una parola nuova:
+
+00:32:07.703 --> 00:32:08.492
+partizione.
+
+00:32:08.532 --> 00:32:11.035
+È un elenco di scenari, finito o infinito,
+
+00:32:11.075 --> 00:32:15.014
+che non si sovrappongono e che insieme coprono tutte le possibilità.
+
+00:32:15.054 --> 00:32:16.230
+La più semplice è:
+
+00:32:16.270 --> 00:32:18.109
+succede B, oppure non succede.
+
+00:32:18.809 --> 00:32:24.200
+Se gli scenari hanno probabilità positiva, la probabilità di A è la somma, su tutti gli scenari,
+
+00:32:24.240 --> 00:32:28.056
+del peso dello scenario per la probabilità di A in quello scenario.
+
+00:32:28.096 --> 00:32:32.183
+È una media pesata, quindi sta sempre fra il valore minimo e il massimo.
+
+00:32:32.890 --> 00:32:33.649
+Il motivo:
+
+00:32:33.689 --> 00:32:36.675
+A si spezza in pezzi disgiunti, uno per scenario;
+
+00:32:36.715 --> 00:32:41.529
+le loro probabilità si sommano, e ciascuna si calcola con la regola del prodotto.
+
+00:32:42.250 --> 00:32:46.513
+Un negozio spedisce il 70% dei pacchi con il corriere X,
+
+00:32:46.553 --> 00:32:52.394
+che ritarda il 5% delle volte, e il 30% con Y, che ritarda il 20% delle volte.
+
+00:32:52.434 --> 00:32:54.474
+Ogni riga è uno scenario:
+
+00:32:54.514 --> 00:32:57.199
+moltiplichi lungo la riga e sommi.
+
+00:32:57.239 --> 00:33:01.359
+Un pacco qualunque è in ritardo con probabilità 0,095.
+
+00:33:02.049 --> 00:33:03.299
+Come le distingui?
+
+00:33:03.339 --> 00:33:08.748
+Se devi calcolare la probabilità che succedano più cose in sequenza, servono le composte.
+
+00:33:08.788 --> 00:33:13.671
+Se invece l'evento può capitare passando per scenari diversi, servono le totali.
+
+00:33:14.829 --> 00:33:17.936
+Sezione 1.12. Formula di Bayes.
+
+00:33:18.980 --> 00:33:20.859
+Un pacco è arrivato in ritardo:
+
+00:33:20.899 --> 00:33:22.997
+con quale corriere è stato spedito?
+
+00:33:23.037 --> 00:33:27.384
+Conosci la probabilità del ritardo sapendo il corriere, e vuoi il contrario.
+
+00:33:27.424 --> 00:33:30.730
+Per invertire una condizionale serve la formula di Bayes.
+
+00:33:31.450 --> 00:33:32.691
+Le ipotesi sono due:
+
+00:33:32.731 --> 00:33:36.321
+gli scenari formano una partizione e hanno probabilità positiva,
+
+00:33:36.361 --> 00:33:38.937
+e l'evento osservato ha probabilità positiva.
+
+00:33:39.650 --> 00:33:44.317
+Sopra c'è la riga dello scenario che ti interessa, sotto la somma di tutte le righe.
+
+00:33:44.357 --> 00:33:46.832
+In una frase: la mia riga diviso il totale.
+
+00:33:47.529 --> 00:33:49.877
+La dimostrazione usa quello che sai già.
+
+00:33:49.917 --> 00:33:54.165
+Parti dalla definizione, riscrivi il numeratore con la regola del prodotto,
+
+00:33:54.205 --> 00:33:58.506
+condizionando nell'altro verso, e il denominatore con le probabilità totali.
+
+00:33:59.210 --> 00:34:00.750
+Sui corrieri:
+
+00:34:00.790 --> 00:34:06.792
+la riga di Y vale 0,060 e il totale 0,095, quindi circa 0,63.
+
+00:34:06.832 --> 00:34:14.787
+Il corriere Y porta solo il 30% dei pacchi, ma è responsabile del 63% dei ritardi.
+
+00:34:15.900 --> 00:34:17.297
+Il vocabolario è questo.
+
+00:34:17.337 --> 00:34:20.789
+La probabilità a priori è quello che credevi prima di osservare.
+
+00:34:20.829 --> 00:34:24.640
+La verosimiglianza è la probabilità dell'osservazione in ogni scenario.
+
+00:34:24.680 --> 00:34:27.515
+La probabilità a posteriori è quello che credi dopo.
+
+00:34:28.210 --> 00:34:31.195
+Con tre scenari non cambia niente.
+
+00:34:31.235 --> 00:34:36.770
+Tre stabilimenti producono il 50, il 30 e il 20% delle biciclette,
+
+00:34:36.810 --> 00:34:39.875
+con l'1, il 2 e il 5% di difettose.
+
+00:34:39.915 --> 00:34:42.344
+Si può disegnare un albero:
+
+00:34:42.384 --> 00:34:49.511
+lungo ogni percorso si moltiplica, e si sommano i percorsi che finiscono in difettosa.
+
+00:34:49.551 --> 00:34:53.811
+Il totale è 0,005 più 0,006 più 0,010, cioè 0,021.
+
+00:34:54.530 --> 00:35:00.481
+Dividendo ogni riga per il totale trovi le probabilità a posteriori, e la loro somma è 1.
+
+00:35:00.521 --> 00:35:06.601
+Il terzo stabilimento produce il 20% delle biciclette, ma quasi il 48% di quelle difettose.
+
+00:35:07.740 --> 00:35:09.848
+Ecco l'esempio più famoso.
+
+00:35:09.888 --> 00:35:13.357
+Una malattia colpisce l'1% della popolazione.
+
+00:35:13.397 --> 00:35:18.585
+Un test è positivo nel 99% dei malati e, per errore, nel 5% dei sani.
+
+00:35:19.039 --> 00:35:23.058
+Fai il test, senza avere sintomi, e risulti positivo.
+
+00:35:23.098 --> 00:35:25.550
+Con che probabilità sei malato?
+
+00:35:25.590 --> 00:35:28.113
+L'istinto risponde 99%. Vediamo.
+
+00:35:28.559 --> 00:35:31.154
+Il trucco è ragionare con i conteggi.
+
+00:35:31.194 --> 00:35:34.688
+Su 10 000 persone i malati sono 100 e i sani 9 900.
+
+00:35:35.159 --> 00:35:39.324
+Fra i 100 malati il test riconosce 99 persone.
+
+00:35:39.364 --> 00:35:43.107
+Fra i 9 900 sani sbaglia nel 5% dei casi:
+
+00:35:43.147 --> 00:35:45.461
+sono 495 falsi positivi.
+
+00:35:45.920 --> 00:35:50.124
+I positivi sono 99 più 495, cioè 594.
+
+00:35:50.164 --> 00:35:54.576
+Di questi, malati davvero sono solo 99.
+
+00:35:55.039 --> 00:35:57.705
+La probabilità è circa un sesto, il 17%.
+
+00:35:57.745 --> 00:36:03.793
+I sani sono così tanti che anche pochi errori su di loro producono più positivi falsi che veri.
+
+00:36:04.239 --> 00:36:07.115
+In formula è Bayes:
+
+00:36:07.155 --> 00:36:16.496
+la riga dei malati, 0,0099, diviso il totale, che è 0,0099 più 0,0495.
+
+00:36:16.960 --> 00:36:20.662
+La probabilità a priori conta quanto la precisione del test.
+
+00:36:20.702 --> 00:36:24.580
+Se hai dei sintomi non parti più dall'1%, e la risposta cambia.
+
+00:36:25.700 --> 00:36:27.779
+Facciamo un problema dall'inizio.
+
+00:36:27.819 --> 00:36:30.242
+In una città piove un giorno su cinque.
+
+00:36:30.282 --> 00:36:33.965
+Quando poi piove, il meteo lo aveva annunciato 9 volte su 10.
+
+00:36:34.005 --> 00:36:37.631
+Quando non piove, annuncia pioggia per errore 1 volta su 10.
+
+00:36:37.671 --> 00:36:39.406
+Stasera annunciano pioggia:
+
+00:36:39.446 --> 00:36:41.239
+con che probabilità pioverà?
+
+00:36:41.929 --> 00:36:42.791
+Primo passo:
+
+00:36:42.831 --> 00:36:48.258
+dai i nomi agli eventi e scrivi i dati, separando le probabilità semplici dalle condizionali.
+
+00:36:48.298 --> 00:36:53.273
+La domanda è la pioggia dato l'annuncio, mentre i dati sono l'annuncio dato il tempo.
+
+00:36:53.313 --> 00:36:55.415
+L'ordine è invertito: serve Bayes.
+
+00:36:56.130 --> 00:37:01.861
+Secondo passo, il denominatore con le probabilità totali:
+
+00:37:01.901 --> 00:37:04.605
+0,18 più 0,08, cioè 0,26.
+
+00:37:05.329 --> 00:37:08.623
+Terzo passo, la riga diviso il totale:
+
+00:37:08.663 --> 00:37:11.797
+circa 0,69. Controllo su 100 giorni:
+
+00:37:11.837 --> 00:37:16.003
+18 annunci giusti e 8 sbagliati, quindi 18 su 26.
+
+00:37:16.730 --> 00:37:19.218
+E se piovesse 2 giorni su 5?
+
+00:37:19.258 --> 00:37:23.800
+Lo stesso annuncio varrebbe 0,36 su 0,42, circa l'86%.
+
+00:37:23.840 --> 00:37:28.778
+Dove piove più spesso, lo stesso annuncio è più affidabile.
+
+00:37:29.949 --> 00:37:31.170
+Sezione 1.13.
+
+00:37:31.210 --> 00:37:34.803
+Sensibilità, specificità e valori predittivi.
+
+00:37:35.860 --> 00:37:38.287
+Le percentuali di un test hanno un nome.
+
+00:37:38.327 --> 00:37:42.492
+Chiama M l'evento la persona è malata, e T l'evento il test è positivo.
+
+00:37:42.532 --> 00:37:46.248
+La sensibilità è la probabilità che un malato risulti positivo.
+
+00:37:46.288 --> 00:37:48.996
+La specificità, che un sano risulti negativo.
+
+00:37:49.036 --> 00:37:51.631
+I valori predittivi vanno nell'altro verso:
+
+00:37:51.671 --> 00:37:54.883
+se il test è positivo, quanto è probabile la malattia;
+
+00:37:54.923 --> 00:37:58.359
+se è negativo, quanto è probabile che la persona sia sana.
+
+00:37:59.050 --> 00:38:01.979
+Le frazioni di errore sono i complementi:
+
+00:38:02.019 --> 00:38:07.655
+1 meno la sensibilità dà i falsi negativi, 1 meno la specificità i falsi positivi.
+
+00:38:07.695 --> 00:38:10.558
+Nel test di prima la sensibilità è 0,99,
+
+00:38:10.598 --> 00:38:15.178
+la specificità 0,95 e il valore predittivo positivo solo un sesto.
+
+00:38:16.300 --> 00:38:21.288
+Un sistema controlla 100 000 richieste, e una su mille è malevola.
+
+00:38:21.328 --> 00:38:27.323
+Riconosce il 95% di quelle malevole e segnala per errore l'1% di quelle benigne.
+
+00:38:27.363 --> 00:38:29.119
+Riempiamo la tabella:
+
+00:38:29.159 --> 00:38:34.794
+95 segnalate giuste, 5 sfuggite, 999 falsi allarmi, tutte le altre a posto.
+
+00:38:35.489 --> 00:38:38.189
+Sensibilità e specificità si leggono per colonna,
+
+00:38:38.229 --> 00:38:40.928
+perché partono da ciò che la richiesta è davvero.
+
+00:38:41.650 --> 00:38:46.888
+I valori predittivi si leggono per riga, perché partono dalla risposta del sistema.
+
+00:38:46.928 --> 00:38:49.436
+Solo l'8,7% delle segnalazioni è vero,
+
+00:38:49.476 --> 00:38:53.804
+mentre su una richiesta non segnalata ci si può fidare quasi sempre.
+
+00:38:54.940 --> 00:38:57.170
+È la formula di Bayes con i nomi nuovi.
+
+00:38:57.210 --> 00:38:59.969
+La probabilità a priori qui si chiama prevalenza:
+
+00:39:00.009 --> 00:39:03.296
+la frazione di malati nella popolazione su cui usi il test.
+
+00:39:04.010 --> 00:39:08.634
+Lo stesso sistema, identico, ha un valore predittivo dell'8,7% se le
+
+00:39:08.674 --> 00:39:13.040
+richieste malevole sono una su mille, e del 99% se sono la metà.
+
+00:39:13.080 --> 00:39:16.344
+Sensibilità e specificità appartengono al test,
+
+00:39:16.384 --> 00:39:20.101
+i valori predittivi dipendono anche dalla popolazione.
+
+00:39:20.809 --> 00:39:26.261
+Un controllo segnala l'85% dei chip difettosi e, per errore,
+
+00:39:26.301 --> 00:39:31.666
+il 5% di quelli buoni, e solo un chip su 1 500 è difettoso.
+
+00:39:31.706 --> 00:39:37.329
+Su 150 000 chip, i difettosi sono 100, 85 dei quali segnalati;
+
+00:39:37.369 --> 00:39:40.160
+i buoni segnalati sono 7 495.
+
+00:39:40.200 --> 00:39:45.737
+Quindi un chip segnalato è difettoso solo nell'1,1% dei casi.
+
+00:39:45.777 --> 00:39:51.314
+Uno non segnalato, in 15 casi su 142 420, circa uno su 9 500.
+
+00:39:52.010 --> 00:39:55.602
+Quindi diffida di frasi come il test è affidabile all'85%.
+
+00:39:55.642 --> 00:39:58.355
+Scrivi sempre la condizionale con la barra:
+
+00:39:58.395 --> 00:40:01.753
+a destra quello che sai, a sinistra quello che cerchi.
+
+00:40:01.793 --> 00:40:07.201
+In informatica la sensibilità si chiama recall e il valore predittivo positivo precision.
+
+00:40:08.389 --> 00:40:09.515
+Sezione 1.14.
+
+00:40:09.555 --> 00:40:12.668
+Quando l'informazione la sceglie qualcuno.
+
+00:40:13.700 --> 00:40:17.671
+A volte l'informazione te la dà qualcuno che sceglie che cosa dirti.
+
+00:40:17.711 --> 00:40:19.677
+Il caso più famoso è Monty Hall.
+
+00:40:19.717 --> 00:40:22.407
+Dietro tre porte ci sono un'auto e due capre.
+
+00:40:22.447 --> 00:40:23.632
+Scegli la porta 1.
+
+00:40:23.672 --> 00:40:25.805
+Il conduttore, che sa dov'è l'auto,
+
+00:40:25.845 --> 00:40:30.039
+apre sempre un'altra porta con una capra, e ti offre sempre di cambiare.
+
+00:40:30.079 --> 00:40:30.931
+Ti conviene?
+
+00:40:31.650 --> 00:40:31.988
+Sì.
+
+00:40:32.028 --> 00:40:35.501
+Con probabilità un terzo avevi indovinato, e cambiando perdi.
+
+00:40:35.541 --> 00:40:37.988
+Con probabilità due terzi avevi sbagliato,
+
+00:40:38.028 --> 00:40:41.447
+e allora il conduttore è costretto a mostrare l'altra capra:
+
+00:40:41.487 --> 00:40:43.663
+la porta che lascia chiusa ha l'auto.
+
+00:40:43.703 --> 00:40:45.663
+Cambiando vinci due volte su tre.
+
+00:40:46.369 --> 00:40:48.806
+Con Bayes: osservi che ha aperto la 3.
+
+00:40:48.846 --> 00:40:51.755
+Se l'auto è nella 1, sceglie a caso, un mezzo.
+
+00:40:51.795 --> 00:40:53.819
+Se è nella 2, deve aprire la 3.
+
+00:40:53.859 --> 00:40:55.824
+Se è nella 3, non la apre mai.
+
+00:40:55.864 --> 00:41:00.188
+Il totale è un mezzo, e dopo l'osservazione la porta 2 vale due terzi.
+
+00:41:00.889 --> 00:41:03.760
+Il punto è che il conduttore sa dov'è l'auto.
+
+00:41:03.800 --> 00:41:06.849
+Se aprisse a caso e per caso trovasse una capra,
+
+00:41:06.889 --> 00:41:09.997
+le due porte chiuse varrebbero un mezzo ciascuna.
+
+00:41:10.037 --> 00:41:14.214
+E con 100 porte, 98 delle quali aperte da lui su altrettante capre,
+
+00:41:14.254 --> 00:41:16.412
+cambiando vinci nel 99% dei casi.
+
+00:41:17.539 --> 00:41:19.592
+Stessa struttura, altra storia.
+
+00:41:19.632 --> 00:41:24.555
+Fra tre condannati uno solo, scelto a caso, è graziato, e il carceriere sa chi.
+
+00:41:24.595 --> 00:41:29.039
+Alberto gli chiede il nome di uno degli altri due che sarà giustiziato.
+
+00:41:29.079 --> 00:41:33.045
+Se Alberto è il graziato, il carceriere sceglie con una moneta.
+
+00:41:33.085 --> 00:41:35.137
+Risponde: Bruno. Alberto pensa:
+
+00:41:35.177 --> 00:41:38.067
+restiamo in due, ora ho un mezzo. Ha ragione?
+
+00:41:38.769 --> 00:41:39.093
+No.
+
+00:41:39.133 --> 00:41:43.247
+Alberto condiziona all'evento Bruno non è graziato, che dà davvero un mezzo.
+
+00:41:43.287 --> 00:41:45.221
+Ma lui ha osservato un'altra cosa:
+
+00:41:45.261 --> 00:41:46.934
+il carceriere ha detto Bruno.
+
+00:41:46.974 --> 00:41:50.881
+Con le righe di Bayes Alberto resta a un terzo e Carlo sale a due terzi.
+
+00:41:50.921 --> 00:41:52.698
+È il Monty Hall con altri nomi.
+
+00:41:53.409 --> 00:41:57.664
+Se il carceriere, quando può scegliere, dicesse Bruno con probabilità p,
+
+00:41:57.704 --> 00:42:00.150
+il valore per Alberto sarebbe p/(p + 1):
+
+00:42:00.190 --> 00:42:01.563
+dipende dalla regola.
+
+00:42:01.603 --> 00:42:05.066
+Quindi chiediti sempre che cosa hai osservato esattamente,
+
+00:42:05.106 --> 00:42:07.496
+e con quale regola ti è stato mostrato.
+
+00:42:08.620 --> 00:42:10.078
+Torniamo ai due figli.
+
+00:42:10.118 --> 00:42:14.515
+Incontri il signor Smith con uno dei due, scelto a caso, ed è un maschio.
+
+00:42:14.555 --> 00:42:16.935
+Se sono due maschi, lo vedi di sicuro;
+
+00:42:16.975 --> 00:42:20.104
+se sono un maschio e una femmina, una volta su due.
+
+00:42:20.144 --> 00:42:22.525
+Il risultato è un mezzo, non un terzo.
+
+00:42:22.565 --> 00:42:26.558
+Un terzo vale se ti avvisano sempre, quando c'è almeno un maschio.
+
+00:42:27.250 --> 00:42:28.133
+E tre carte:
+
+00:42:28.173 --> 00:42:32.404
+una bianca da tutti e due i lati, una rossa da tutti e due, una mista.
+
+00:42:32.444 --> 00:42:35.578
+Ne appoggi una a caso, e il lato in vista è bianco.
+
+00:42:35.618 --> 00:42:38.233
+Verrebbe da dire un mezzo, ma è due terzi,
+
+00:42:38.273 --> 00:42:42.966
+perché la carta bianca-bianca mostra bianco sempre, la mista una volta su due.
+
+00:42:43.006 --> 00:42:43.947
+Conta i lati:
+
+00:42:43.987 --> 00:42:47.064
+di 3 lati bianchi, 2 hanno il bianco anche dietro.
+
+00:42:48.230 --> 00:42:51.664
+Sezione 1.15. Estrazioni senza reimmissione:
+
+00:42:51.704 --> 00:42:53.619
+la posizione non conta.
+
+00:42:54.660 --> 00:42:57.292
+Estrai due palline senza rimettere la prima.
+
+00:42:57.332 --> 00:42:59.965
+La prima è rossa con probabilità tre quinti.
+
+00:43:00.005 --> 00:43:02.804
+E la seconda, se non sai com'è andata la prima?
+
+00:43:03.530 --> 00:43:06.315
+Usa le probabilità totali sui due scenari.
+
+00:43:06.355 --> 00:43:11.105
+Se la prima era rossa restano 2 rosse su 4, se era nera ne restano 3 su 4.
+
+00:43:11.145 --> 00:43:13.193
+La somma fa ancora tre quinti.
+
+00:43:13.889 --> 00:43:14.828
+Non è un caso:
+
+00:43:14.868 --> 00:43:19.938
+se non sai che cosa è uscito prima, la seconda pallina è una pallina a caso come la prima.
+
+00:43:19.978 --> 00:43:21.460
+Vale per ogni posizione.
+
+00:43:22.170 --> 00:43:24.359
+Esempio famoso, la roulette russa:
+
+00:43:24.399 --> 00:43:27.996
+6 colpi, un proiettile, il tamburo si gira una volta sola.
+
+00:43:28.036 --> 00:43:32.513
+Che parta al terzo colpo vuol dire due colpi a vuoto e poi il proiettile:
+
+00:43:32.553 --> 00:43:35.564
+cinque sesti, per quattro quinti, per un quarto.
+
+00:43:35.604 --> 00:43:38.673
+I numeri si cancellano a catena e resta un sesto.
+
+00:43:38.713 --> 00:43:41.548
+Vale per ogni turno: nessuno è avvantaggiato.
+
+00:43:42.660 --> 00:43:48.373
+Da un mazzo di 40 carte, con 4 assi e 12 figure, peschi finché esce un asso o una figura.
+
+00:43:48.413 --> 00:43:51.033
+Con che probabilità esce prima un asso?
+
+00:43:51.730 --> 00:43:56.730
+Chiama Pₙ la probabilità quando le carte neutre sono n, e condiziona sulla prima carta:
+
+00:43:56.770 --> 00:43:59.610
+con un asso hai vinto, con una figura hai perso,
+
+00:43:59.650 --> 00:44:03.044
+con una neutra il gioco ricomincia con una neutra in meno.
+
+00:44:03.769 --> 00:44:07.296
+Senza carte neutre la probabilità è 4 su 16, un quarto.
+
+00:44:07.336 --> 00:44:11.649
+Se è un quarto con una neutra in meno, il conto dà ancora un quarto.
+
+00:44:11.689 --> 00:44:13.583
+Le carte neutre non contano:
+
+00:44:13.623 --> 00:44:15.457
+contano solo assi e figure.
+
+00:44:16.580 --> 00:44:20.046
+Un prigioniero mette 2 palline bianche e 2 nere in due urne,
+
+00:44:20.086 --> 00:44:22.347
+come vuole, senza lasciarne una vuota.
+
+00:44:22.387 --> 00:44:25.141
+Si sceglie un'urna a caso e una pallina a caso:
+
+00:44:25.181 --> 00:44:26.566
+con la bianca è salvo.
+
+00:44:26.606 --> 00:44:29.086
+Le probabilità totali danno questi valori.
+
+00:44:29.126 --> 00:44:31.278
+Conviene mettere una bianca da sola:
+
+00:44:31.318 --> 00:44:34.346
+quell'urna salva sempre, e l'altra una volta su tre.
+
+00:44:34.386 --> 00:44:35.606
+In tutto due terzi.
+
+00:44:36.789 --> 00:44:40.255
+Sezione 1.16. Indipendenza di due eventi.
+
+00:44:41.300 --> 00:44:43.518
+Passiamo alla terza idea del capitolo.
+
+00:44:43.558 --> 00:44:44.647
+Lanci due monete:
+
+00:44:44.687 --> 00:44:48.841
+sapere com'è andato il primo lancio non cambia le probabilità del secondo.
+
+00:44:49.320 --> 00:44:51.302
+Disegniamo un quadrato di area 1.
+
+00:44:51.342 --> 00:44:56.221
+Testa al primo lancio occupa metà della larghezza, testa al secondo metà dell'altezza.
+
+00:44:58.880 --> 00:45:01.035
+Dove si incrociano c'è un rettangolo:
+
+00:45:01.075 --> 00:45:04.729
+l'area è base per altezza, un mezzo per un mezzo, cioè un quarto.
+
+00:45:04.769 --> 00:45:09.923
+Per eventi indipendenti la probabilità dell'intersezione è il prodotto delle due probabilità.
+
+00:45:10.400 --> 00:45:13.887
+Se guardi solo la parte di A, l'evento B occupa ancora metà.
+
+00:45:13.927 --> 00:45:17.139
+Sapere che è successo A non cambia la probabilità di B.
+
+00:45:17.599 --> 00:45:20.366
+Un caso diverso: i 200 utenti dell'app.
+
+00:45:20.406 --> 00:45:22.912
+A è usa lo smartphone, 120 persone;
+
+00:45:22.952 --> 00:45:27.284
+B è ha l'abbonamento, 30 fra gli smartphone e 10 fra i desktop.
+
+00:45:27.760 --> 00:45:31.957
+Qui B occupa il 25% di A e il 12,5% del resto.
+
+00:45:31.997 --> 00:45:37.211
+L'intersezione vale 0,15, mentre il prodotto sarebbe 0,12:
+
+00:45:37.251 --> 00:45:40.007
+i due eventi sono dipendenti.
+
+00:45:41.140 --> 00:45:43.646
+Due eventi sono indipendenti se la probabilità
+
+00:45:43.686 --> 00:45:46.397
+dell'intersezione è il prodotto delle probabilità.
+
+00:45:46.437 --> 00:45:51.491
+Se B ha probabilità positiva, è lo stesso che dire che la probabilità di A dato B è quella di A.
+
+00:45:51.531 --> 00:45:54.904
+La forma con il prodotto è simmetrica e non chiede di dividere.
+
+00:45:55.610 --> 00:45:57.641
+L'indipendenza non si vede a occhio.
+
+00:45:57.681 --> 00:46:01.162
+O la supponi, perché fisicamente le due cose non si influenzano,
+
+00:46:01.202 --> 00:46:03.907
+come due lanci o due estrazioni con reimmissione.
+
+00:46:03.947 --> 00:46:05.150
+Oppure la verifichi:
+
+00:46:05.190 --> 00:46:07.998
+calcoli i tre numeri e guardi se il prodotto torna.
+
+00:46:08.038 --> 00:46:10.587
+E ricorda che l'urna del Lotto non ha memoria:
+
+00:46:10.627 --> 00:46:14.678
+un numero che non esce da cento estrazioni non è più probabile degli altri.
+
+00:46:15.369 --> 00:46:18.943
+L'errore più comune è confondere indipendenti con incompatibili.
+
+00:46:18.983 --> 00:46:20.271
+È quasi il contrario:
+
+00:46:20.311 --> 00:46:22.768
+se due eventi non possono capitare insieme,
+
+00:46:22.808 --> 00:46:26.912
+sapere che è successo uno ti dice con certezza che l'altro non è successo.
+
+00:46:28.019 --> 00:46:29.761
+Un teorema che si usa sempre:
+
+00:46:29.801 --> 00:46:35.105
+se due eventi sono indipendenti, lo restano sostituendo uno o tutti e due con il complementare.
+
+00:46:35.809 --> 00:46:38.641
+Per dimostrarlo togli da A la parte in comune con B,
+
+00:46:38.681 --> 00:46:41.871
+usa l'indipendenza e metti in evidenza la probabilità di A.
+
+00:46:41.911 --> 00:46:44.229
+Gli altri casi seguono scambiando i ruoli.
+
+00:46:44.929 --> 00:46:49.026
+Se due eventi non sono indipendenti, conviene sapere in che direzione.
+
+00:46:49.066 --> 00:46:52.044
+Se B rende A più probabile, è un indizio a favore;
+
+00:46:52.084 --> 00:46:54.951
+se lo rende meno probabile, è un indizio contro.
+
+00:46:54.991 --> 00:46:56.628
+E vale anche al contrario:
+
+00:46:56.668 --> 00:46:59.367
+se B è un indizio a favore di A, A lo è di B.
+
+00:47:00.090 --> 00:47:06.610
+Il 60% dei clienti ordina il dolce, il 30% è nuovo, il 20% entrambe le cose.
+
+00:47:06.650 --> 00:47:09.316
+Il prodotto è 0,18, non 0,20:
+
+00:47:09.356 --> 00:47:11.448
+non sono indipendenti.
+
+00:47:11.488 --> 00:47:17.352
+Fra i clienti nuovi il dolce ha probabilità circa 0,67, più di 0,60:
+
+00:47:17.392 --> 00:47:20.550
+essere nuovo è un indizio a favore.
+
+00:47:21.250 --> 00:47:22.221
+Due curiosità.
+
+00:47:22.261 --> 00:47:26.099
+Un evento di probabilità 0 o 1 è indipendente da qualunque altro,
+
+00:47:26.139 --> 00:47:29.470
+e solo un evento così è indipendente anche da sé stesso.
+
+00:47:29.510 --> 00:47:32.673
+E con due dadi la somma 7 non dipende dal primo dado:
+
+00:47:32.713 --> 00:47:36.439
+qualunque numero sia uscito, serve una sola faccia del secondo.
+
+00:47:36.479 --> 00:47:38.124
+Con la somma 6 non è così.
+
+00:47:39.309 --> 00:47:42.965
+Sezione 1.17. Indipendenza di più eventi.
+
+00:47:44.019 --> 00:47:47.147
+Con più eventi la definizione è più esigente:
+
+00:47:47.187 --> 00:47:53.482
+il prodotto deve valere per ogni gruppo, cioè per tutte le coppie, tutte le terne, e così via.
+
+00:47:53.522 --> 00:47:56.520
+Per n eventi le condizioni sono 2ⁿ − n − 1:
+
+00:47:56.560 --> 00:47:58.330
+per tre eventi, quattro.
+
+00:47:59.050 --> 00:48:01.304
+Le coppie non bastano. Due monete:
+
+00:48:01.344 --> 00:48:04.806
+testa al primo lancio, testa al secondo, lanci uguali.
+
+00:48:04.846 --> 00:48:10.482
+Ognuno vale un mezzo, e ogni coppia di eventi si verifica solo con testa testa, un quarto:
+
+00:48:10.522 --> 00:48:11.811
+il prodotto torna.
+
+00:48:11.851 --> 00:48:15.857
+Ma tutti e tre insieme valgono ancora un quarto, non un ottavo.
+
+00:48:15.897 --> 00:48:19.963
+Se sai che sono uscite due teste, i lanci sono uguali per forza.
+
+00:48:20.690 --> 00:48:22.660
+Può capitare anche il contrario.
+
+00:48:22.700 --> 00:48:26.738
+Con due dadi, tutti e tre questi eventi si verificano solo con 3 e 6:
+
+00:48:26.778 --> 00:48:29.475
+un trentaseiesimo, che è proprio il prodotto.
+
+00:48:29.515 --> 00:48:32.995
+Ma i primi due insieme vogliono dire che il primo dado è 3:
+
+00:48:33.035 --> 00:48:34.559
+un sesto, non un quarto.
+
+00:48:34.599 --> 00:48:38.525
+Nessuna condizione basta da sola, e la definizione le chiede tutte.
+
+00:48:39.660 --> 00:48:44.128
+Anche con n eventi indipendenti puoi passare ai complementari, uno o più di uno.
+
+00:48:44.168 --> 00:48:46.274
+Da qui la formula che userai di più:
+
+00:48:46.314 --> 00:48:50.407
+nessuno si verifica con probabilità uguale al prodotto dei complementari,
+
+00:48:50.447 --> 00:48:52.554
+e almeno uno è 1 meno quel prodotto.
+
+00:48:52.594 --> 00:48:55.022
+Vale solo se gli eventi sono indipendenti.
+
+00:48:55.730 --> 00:48:56.636
+Esempio:
+
+00:48:56.676 --> 00:49:01.766
+tre amici provano a risolvere un rebus, ognuno per conto suo.
+
+00:49:01.806 --> 00:49:05.474
+Ci riescono con probabilità 0,5, 0,4 e 0,2.
+
+00:49:06.170 --> 00:49:07.431
+Esattamente uno:
+
+00:49:07.471 --> 00:49:13.222
+sommi i tre casi, uno per ciascun amico che riesce, con gli altri due che falliscono.
+
+00:49:13.262 --> 00:49:14.199
+Viene 0,46.
+
+00:49:14.889 --> 00:49:19.989
+Almeno due è il contrario di nessuno o esattamente uno:
+
+00:49:20.029 --> 00:49:23.211
+1 meno 0,24 meno 0,46, cioè 0,30.
+
+00:49:23.929 --> 00:49:28.469
+Una giuria di tre assolve se almeno due votano per l'assoluzione.
+
+00:49:28.509 --> 00:49:33.248
+Due giurati assolvono con probabilità 0,8, il terzo tira una moneta.
+
+00:49:33.288 --> 00:49:38.625
+Se i primi due assolvono, e succede con probabilità 0,64, il terzo non conta.
+
+00:49:38.665 --> 00:49:42.541
+Se sono divisi, con probabilità 0,32, decide la moneta.
+
+00:49:42.581 --> 00:49:45.262
+Totale 0,80, come un giurato da solo.
+
+00:49:45.302 --> 00:49:49.576
+Al posto della moneta, un giurato fa salire la probabilità di
+
+00:49:49.616 --> 00:49:54.023
+assoluzione solo se vota per assolvere più di una volta su due.
+
+00:49:55.190 --> 00:49:56.325
+Sezione 1.18.
+
+00:49:56.365 --> 00:49:59.919
+Prove ripetute, sistemi in serie e in parallelo.
+
+00:50:00.940 --> 00:50:04.601
+Lanci ripetuti, estrazioni con reimmissione, prove indipendenti:
+
+00:50:04.641 --> 00:50:07.704
+in tutti questi casi il modello è lo spazio prodotto.
+
+00:50:07.744 --> 00:50:11.732
+L'esito è la lista dei risultati e il suo peso è il prodotto dei pesi.
+
+00:50:11.772 --> 00:50:15.215
+La somma di tutti i pesi è 1, quindi il modello è in regola.
+
+00:50:15.929 --> 00:50:19.312
+Con questi pesi, due eventi che riguardano prove diverse sono
+
+00:50:19.352 --> 00:50:22.103
+davvero indipendenti nel senso della definizione,
+
+00:50:22.143 --> 00:50:25.895
+perché la somma dei prodotti si spezza nel prodotto delle due somme.
+
+00:50:25.935 --> 00:50:27.790
+Ecco perché si può moltiplicare.
+
+00:50:28.489 --> 00:50:31.367
+Con una moneta che dà testa con probabilità p,
+
+00:50:31.407 --> 00:50:35.510
+testa testa croce pesa p²(1 − p), e lo stesso vale per ogni ordine.
+
+00:50:35.550 --> 00:50:38.895
+Senza reimmissione invece lo spazio non è un prodotto,
+
+00:50:38.935 --> 00:50:41.988
+perché la seconda estrazione dipende dalla prima.
+
+00:50:43.100 --> 00:50:45.351
+Un sistema ha componenti indipendenti,
+
+00:50:45.391 --> 00:50:48.842
+ciascuno funziona con una certa probabilità, l'affidabilità.
+
+00:50:48.882 --> 00:50:51.406
+In serie funziona solo se funzionano tutti:
+
+00:50:51.446 --> 00:50:53.370
+si moltiplicano le affidabilità.
+
+00:50:53.410 --> 00:50:55.716
+In parallelo basta che ne funzioni uno:
+
+00:50:55.756 --> 00:50:58.498
+1 meno il prodotto delle probabilità di guasto.
+
+00:50:59.210 --> 00:51:03.839
+Un quadro elettrico con affidabilità 0,999 è in serie
+
+00:51:03.879 --> 00:51:07.770
+con tre pompe in parallelo, ciascuna da 0,9.
+
+00:51:07.810 --> 00:51:10.392
+Prima il blocco delle pompe:
+
+00:51:10.432 --> 00:51:14.405
+1 meno 0,1 al cubo, cioè 0,999. Poi la serie:
+
+00:51:14.445 --> 00:51:16.863
+0,998. La regola generale:
+
+00:51:16.903 --> 00:51:20.549
+la serie peggiora, il parallelo migliora.
+
+00:51:21.250 --> 00:51:25.244
+Un ospedale ha gruppi elettrogeni indipendenti,
+
+00:51:25.284 --> 00:51:29.515
+ognuno parte con probabilità 0,95, e ne basta uno.
+
+00:51:29.555 --> 00:51:33.312
+Quanti ne servono per avere almeno 0,999999?
+
+00:51:33.352 --> 00:51:37.425
+Serve che 0,05 alla n non superi un milionesimo.
+
+00:51:37.465 --> 00:51:40.352
+Con 4 gruppi non basta, con 5 sì.
+
+00:51:41.050 --> 00:51:43.807
+Attenzione: l'indipendenza è un'ipotesi forte.
+
+00:51:43.847 --> 00:51:48.450
+Se i componenti sono sulla stessa linea elettrica, tendono a guastarsi insieme.
+
+00:51:48.490 --> 00:51:53.820
+Allora il parallelo aiuta meno di quanto dice la formula, e quella della serie è pessimista.
+
+00:51:54.989 --> 00:51:56.148
+Sezione 1.19.
+
+00:51:56.188 --> 00:51:59.460
+Indipendenza condizionale e Bayes ripetuto.
+
+00:52:00.500 --> 00:52:04.185
+Due eventi possono non influenzarsi solo dentro uno scenario.
+
+00:52:04.225 --> 00:52:06.133
+È l'indipendenza condizionale:
+
+00:52:06.173 --> 00:52:09.514
+dato C, la probabilità dell'intersezione è il prodotto.
+
+00:52:09.554 --> 00:52:11.979
+Serve quando un'informazione si ripete:
+
+00:52:12.019 --> 00:52:14.672
+due test, due sensori sullo stesso oggetto.
+
+00:52:15.369 --> 00:52:19.702
+Non è la stessa cosa dell'indipendenza, e nessuna delle due implica l'altra.
+
+00:52:19.742 --> 00:52:24.841
+Due test ripetuti sono indipendenti se sai già se la persona è malata, ma non in assoluto:
+
+00:52:24.881 --> 00:52:29.760
+un primo positivo rende più probabile la malattia, e quindi anche il secondo positivo.
+
+00:52:29.800 --> 00:52:33.860
+Infatti la probabilità di due positivi è molto più grande del prodotto.
+
+00:52:34.570 --> 00:52:38.751
+Al contrario, testa al primo e testa al secondo lancio sono indipendenti,
+
+00:52:38.791 --> 00:52:41.492
+ma non più se sai che i due lanci sono uguali:
+
+00:52:41.532 --> 00:52:46.151
+la probabilità di due teste diventa un mezzo, mentre il prodotto resta un quarto.
+
+00:52:47.260 --> 00:52:48.792
+Torniamo al test medico.
+
+00:52:48.832 --> 00:52:52.890
+Sei risultato positivo, e la probabilità di essere malato è un sesto.
+
+00:52:52.930 --> 00:52:55.304
+Ripeti il test, ed è di nuovo positivo.
+
+00:52:55.344 --> 00:52:56.090
+Il trucco:
+
+00:52:56.130 --> 00:53:00.919
+la probabilità a posteriori del primo diventa la probabilità a priori del secondo.
+
+00:53:01.610 --> 00:53:06.022
+Stesso calcolo di prima, ma partendo da un sesto invece che dall'1%.
+
+00:53:06.062 --> 00:53:08.681
+Con due positivi si sale a circa l'80%.
+
+00:53:08.721 --> 00:53:14.185
+L'ipotesi è che, sapendo se sei malato o sano, il secondo test non dipenda dal primo.
+
+00:53:14.225 --> 00:53:19.317
+Se sbagliassero sempre per lo stesso motivo, il conto sarebbe troppo ottimista.
+
+00:53:20.010 --> 00:53:21.096
+Altro esempio:
+
+00:53:21.136 --> 00:53:24.852
+tre urne con 1, 2 e 3 palline rosse su 4, scelte a caso.
+
+00:53:24.892 --> 00:53:28.733
+Dopo una rossa, la terza urna sale da un terzo a un mezzo.
+
+00:53:28.773 --> 00:53:31.863
+Rimetti la pallina e ne esce ancora una rossa:
+
+00:53:31.903 --> 00:53:36.558
+i pesi diventano proporzionali a 1, 4 e 9, e la terza urna sale a 9/14.
+
+00:53:36.598 --> 00:53:41.754
+Aggiornare una volta sola con tutte e due le estrazioni dà lo stesso risultato.
+
+00:53:42.909 --> 00:53:45.543
+Sezione 1.20. Problemi classici:
+
+00:53:45.583 --> 00:53:48.513
+compleanni, hash, de Méré e Galileo.
+
+00:53:49.539 --> 00:53:51.409
+In un'aula ci sono 23 persone.
+
+00:53:51.449 --> 00:53:55.339
+Con che probabilità almeno due compiono gli anni lo stesso giorno?
+
+00:53:55.379 --> 00:53:57.810
+Leggi almeno, quindi passa al contrario:
+
+00:53:57.850 --> 00:53:59.831
+tutti i compleanni sono diversi.
+
+00:54:00.530 --> 00:54:02.175
+Metti le persone in fila.
+
+00:54:02.215 --> 00:54:07.581
+La seconda deve evitare un giorno, la terza due, fino alla ventitreesima che ne evita 22.
+
+00:54:07.621 --> 00:54:10.254
+Ogni fattore è condizionato ai precedenti:
+
+00:54:10.294 --> 00:54:14.323
+sono probabilità composte, non un prodotto di eventi indipendenti.
+
+00:54:15.050 --> 00:54:19.354
+Quindi una coincidenza è più probabile che no, già con 23 persone.
+
+00:54:19.394 --> 00:54:23.387
+L'intuito sbaglia perché pensa a qualcuno nato il mio giorno,
+
+00:54:23.427 --> 00:54:27.731
+mentre conta qualunque coppia, e in 23 persone le coppie sono 253.
+
+00:54:28.449 --> 00:54:33.440
+Con 50 persone si arriva al 97%, con 70 è quasi certo.
+
+00:54:34.580 --> 00:54:39.036
+In generale, chiama N il numero dei valori possibili e n
+
+00:54:39.076 --> 00:54:42.934
+il numero delle scelte, uniformi e indipendenti.
+
+00:54:42.974 --> 00:54:46.681
+La formula è la stessa, con N al posto di 365.
+
+00:54:47.409 --> 00:54:50.803
+Quante scelte servono per arrivare a una probabilità p?
+
+00:54:50.843 --> 00:54:55.050
+Per una stima a mano, ogni fattore si approssima con un esponenziale.
+
+00:54:55.090 --> 00:54:57.494
+Nel prodotto gli esponenti si sommano,
+
+00:54:57.534 --> 00:55:01.160
+e la somma dei numeri da 1 a n − 1 è n per n − 1, diviso 2.
+
+00:55:01.889 --> 00:55:06.294
+Uguagliando questa probabilità a 1 meno p e passando ai logaritmi trovi la stima.
+
+00:55:06.334 --> 00:55:10.163
+Conta la radice del numero dei valori possibili, non il numero stesso.
+
+00:55:10.203 --> 00:55:13.144
+Poi controlla con il prodotto esatto i valori vicini,
+
+00:55:13.184 --> 00:55:15.915
+perché la stima può sbagliare di una o due unità.
+
+00:55:16.610 --> 00:55:22.917
+Con 365 giorni il minimo è 23 per superare un mezzo e 41 per superare 0,9.
+
+00:55:23.610 --> 00:55:26.535
+Una funzione hash assegna a ogni dato un codice,
+
+00:55:26.575 --> 00:55:29.729
+e una collisione sono due dati con lo stesso codice.
+
+00:55:29.769 --> 00:55:32.410
+Con 32 bit i codici sono più di 4 miliardi,
+
+00:55:32.450 --> 00:55:37.201
+ma bastano circa 77 000 chiavi perché una collisione abbia probabilità un mezzo.
+
+00:55:37.241 --> 00:55:39.254
+Per questo gli hash sono lunghi.
+
+00:55:40.380 --> 00:55:44.683
+Nel Seicento il Cavalier de Méré confrontava due scommesse.
+
+00:55:44.723 --> 00:55:47.234
+La prima: almeno un 6 in 4 lanci.
+
+00:55:47.274 --> 00:55:52.267
+Il contrario è nessun 6, cinque sesti alla quarta, quindi circa 0,52.
+
+00:55:52.969 --> 00:55:53.953
+La seconda:
+
+00:55:53.993 --> 00:55:57.161
+almeno un doppio 6 in 24 lanci di due dadi.
+
+00:55:57.201 --> 00:56:00.437
+Con lo stesso ragionamento viene circa 0,49.
+
+00:56:00.477 --> 00:56:02.416
+Una conviene, l'altra no.
+
+00:56:03.130 --> 00:56:04.086
+Lui sommava:
+
+00:56:04.126 --> 00:56:08.817
+4 per un sesto e 24 per un trentaseiesimo, due terzi in entrambi i casi.
+
+00:56:08.857 --> 00:56:14.544
+Ma un 6 al primo e un 6 al secondo lancio possono capitare insieme, e la somma non vale.
+
+00:56:14.584 --> 00:56:15.913
+Prova con 7 lanci:
+
+00:56:15.953 --> 00:56:18.030
+farebbe sette sesti, più di 1.
+
+00:56:18.730 --> 00:56:23.572
+Quante prove servono per almeno un successo con probabilità più di un mezzo?
+
+00:56:23.612 --> 00:56:29.247
+Imponi che la probabilità di nessun successo sia minore di un mezzo e passa ai logaritmi.
+
+00:56:29.287 --> 00:56:34.190
+Quando dividi per il logaritmo di 1 meno p, che è negativo, il verso si gira.
+
+00:56:34.230 --> 00:56:36.448
+Per il doppio 6 servono 25 lanci:
+
+00:56:36.488 --> 00:56:38.218
+a de Méré ne mancava uno.
+
+00:56:38.258 --> 00:56:41.696
+Se i pezzi difettosi sono l'1%, devi controllarne 69.
+
+00:56:41.736 --> 00:56:46.700
+In generale, un evento di probabilità 1 su N va tentato circa 0,7 per N volte.
+
+00:56:47.820 --> 00:56:51.230
+Con tre dadi, è più probabile una somma di 9 o di 10?
+
+00:56:51.270 --> 00:56:54.317
+In entrambi i casi i gruppi di valori sono sei.
+
+00:56:54.357 --> 00:56:58.676
+Ma gli esiti equiprobabili sono le 216 terne ordinate, non i gruppi.
+
+00:56:59.369 --> 00:57:02.512
+Un gruppo con tre valori diversi si ottiene in 6 ordini,
+
+00:57:02.552 --> 00:57:06.065
+uno con due valori uguali in 3, uno con tre valori uguali in 1.
+
+00:57:06.769 --> 00:57:09.881
+Il 9 ha 25 terne, il 10 ne ha 27: vince il 10.
+
+00:57:09.921 --> 00:57:12.844
+È lo stesso errore delle somme di due dadi:
+
+00:57:12.884 --> 00:57:17.131
+prima di contare, controlla che gli oggetti siano equiprobabili.
+
+00:57:18.309 --> 00:57:19.414
+Sezione 1.21.
+
+00:57:19.454 --> 00:57:22.375
+Approfondimenti facoltativi dalle slide.
+
+00:57:23.420 --> 00:57:28.248
+Questi cinque approfondimenti sono facoltativi, e seguono l'impostazione di de Finetti.
+
+00:57:28.288 --> 00:57:29.906
+La probabilità è un prezzo.
+
+00:57:29.946 --> 00:57:32.474
+Un biglietto paga 1 euro se l'evento accade:
+
+00:57:32.514 --> 00:57:35.897
+dire che la probabilità è p vuol dire che p euro è per te il
+
+00:57:35.937 --> 00:57:38.786
+prezzo giusto, sia per comprarlo sia per venderlo.
+
+00:57:39.489 --> 00:57:43.073
+Un avversario sceglie quanti biglietti farti comprare o vendere.
+
+00:57:43.113 --> 00:57:46.591
+Sei coerente se nessuna sua scelta ti fa perdere con certezza.
+
+00:57:46.631 --> 00:57:48.989
+E questo basta per ritrovare gli assiomi.
+
+00:57:49.690 --> 00:57:53.562
+Se il prezzo fosse 1,2 pagheresti sempre più di quanto incassi.
+
+00:57:53.602 --> 00:57:58.759
+Se compri un biglietto per ogni caso di una partizione, uno solo paga, sempre 1 euro:
+
+00:57:58.799 --> 00:58:03.255
+se i prezzi non hanno somma 1, un avversario può farti perdere di sicuro.
+
+00:58:03.295 --> 00:58:05.357
+Da qui segue anche l'additività.
+
+00:58:06.050 --> 00:58:12.461
+Le quote di una partita, 3,5, 3,3 e 2,05, corrispondono a probabilità con somma 1,0765.
+
+00:58:12.501 --> 00:58:18.204
+Chi comprasse a quei prezzi un biglietto per ciascun esito perderebbe sempre.
+
+00:58:18.244 --> 00:58:21.182
+L'eccesso su 1 è il margine del banco,
+
+00:58:21.222 --> 00:58:26.003
+che non è incoerente perché vende a quei prezzi ma non ricompra.
+
+00:58:27.140 --> 00:58:32.663
+La probabilità condizionale diventa il prezzo di una scommessa annullata se H non accade.
+
+00:58:32.703 --> 00:58:35.056
+L'evento condizionato ha tre valori:
+
+00:58:35.096 --> 00:58:38.106
+vero, falso, oppure indeterminato se H è falso.
+
+00:58:38.809 --> 00:58:41.399
+Così la regola del prodotto diventa un teorema.
+
+00:58:41.439 --> 00:58:42.998
+Si combinano tre scommesse,
+
+00:58:43.038 --> 00:58:46.865
+con poste scelte in modo che il guadagno sia lo stesso in tutti i casi.
+
+00:58:47.570 --> 00:58:49.462
+Ecco i guadagni, riga per riga:
+
+00:58:49.502 --> 00:58:51.285
+il totale è sempre lo stesso.
+
+00:58:51.325 --> 00:58:55.924
+Se non fosse zero, con queste poste o con le poste opposte perderesti di sicuro.
+
+00:58:55.964 --> 00:58:58.298
+La coerenza impone quindi che sia zero:
+
+00:58:58.338 --> 00:59:03.213
+la probabilità che accadano sia E sia H è la probabilità di H per quella di E dato H.
+
+00:59:03.929 --> 00:59:06.714
+La differenza con la nostra definizione è una sola:
+
+00:59:06.754 --> 00:59:10.617
+qui la condizionale si può assegnare anche quando H ha probabilità zero.
+
+00:59:11.740 --> 00:59:13.946
+I costituenti sono i casi elementari:
+
+00:59:13.986 --> 00:59:17.399
+prendi ogni evento, così com'è oppure negato, e intersechi.
+
+00:59:17.439 --> 00:59:20.797
+Per due eventi sono le quattro zone del diagramma di Venn.
+
+00:59:20.837 --> 00:59:22.879
+Quelli impossibili non si contano.
+
+00:59:23.570 --> 00:59:28.911
+Se tutte le combinazioni sono possibili, gli eventi si dicono logicamente indipendenti.
+
+00:59:28.951 --> 00:59:31.809
+Riguarda che cosa può accadere, non i numeri.
+
+00:59:31.849 --> 00:59:37.013
+Eventi indipendenti, con probabilità diverse da 0 e da 1, lo sono anche logicamente.
+
+00:59:37.053 --> 00:59:38.491
+Il contrario è falso:
+
+00:59:38.531 --> 00:59:41.921
+sul dado, 1 o 2 e 2 o 3 sono logicamente indipendenti,
+
+00:59:41.961 --> 00:59:45.351
+ma l'intersezione vale un sesto e il prodotto un nono.
+
+00:59:46.050 --> 00:59:48.784
+Le reti di interruttori si scrivono così:
+
+00:59:48.824 --> 00:59:51.928
+in serie l'intersezione, in parallelo l'unione.
+
+00:59:51.968 --> 00:59:55.257
+Con un interruttore in serie con due in parallelo,
+
+00:59:55.297 --> 01:00:00.805
+chiusi in modo indipendente con probabilità 0,9, passa corrente con probabilità 0,891.
+
+01:00:00.845 --> 01:00:03.456
+La rete aperta si scrive con De Morgan.
+
+01:00:04.580 --> 01:00:09.907
+Se qualcuno ti dà le probabilità di alcuni eventi, esiste davvero un modello con quei valori?
+
+01:00:09.947 --> 01:00:14.390
+Scrivi i costituenti, dai a ciascuno un peso incognito, e risolvi il sistema.
+
+01:00:14.430 --> 01:00:19.536
+La valutazione è coerente se e solo se c'è una soluzione con pesi non negativi e somma 1.
+
+01:00:20.250 --> 01:00:26.614
+Con questi valori i quattro pesi sono 0,1, 0,4, 0,3 e 0,3, e la loro somma è 1,1:
+
+01:00:26.654 --> 01:00:29.176
+la valutazione non è coerente.
+
+01:00:29.216 --> 01:00:35.429
+Lo diventa se la probabilità che non si verifichi nessuno dei due scende a 0,2.
+
+01:00:36.130 --> 01:00:40.420
+Se fra gli eventi c'è un legame logico, alcuni costituenti spariscono.
+
+01:00:40.460 --> 01:00:43.990
+Un treno ad alta velocità non ferma in tutte le stazioni:
+
+01:00:44.030 --> 01:00:49.491
+con l'evento è puntuale, i casi possibili sono 6 invece di 8, e il sistema ha 6 incognite.
+
+01:00:50.620 --> 01:00:51.722
+Ultimo argomento:
+
+01:00:51.762 --> 01:00:56.453
+assegnate le probabilità di alcuni eventi, che valori può avere quella di un altro?
+
+01:00:56.493 --> 01:00:58.738
+Di solito la risposta è un intervallo.
+
+01:00:58.778 --> 01:01:00.478
+Per l'intersezione è questo.
+
+01:01:01.170 --> 01:01:02.872
+E questo è quello per l'unione.
+
+01:01:02.912 --> 01:01:04.813
+Gli estremi si raggiungono davvero,
+
+01:01:04.853 --> 01:01:08.547
+e l'ipotesi di indipendenza sceglie un solo valore dentro l'intervallo.
+
+01:01:09.250 --> 01:01:13.553
+Se il 70% dei turisti sta in hotel e il 40% fa la gita,
+
+01:01:13.593 --> 01:01:17.161
+chi fa entrambe le cose è fra il 10 e il 40%.
+
+01:01:17.201 --> 01:01:19.958
+Con l'indipendenza sarebbe il 28%.
+
+01:01:20.650 --> 01:01:25.683
+In un disegno, le coppie possibili di probabilità per A e B riempiono il quadrato.
+
+01:01:25.723 --> 01:01:31.583
+Se A è contenuto in B resta solo il triangolo in cui la probabilità di A non supera quella di B.
+
+01:01:31.623 --> 01:01:36.715
+Il punto in cui A vale 0,7 e B vale 0,6 va bene nel quadrato, ma non nel triangolo.
+
+01:01:37.869 --> 01:01:40.926
+Sezione 1.23. Domande di verifica.
+
+01:01:41.980 --> 01:01:43.134
+Adesso tocca a te:
+
+01:01:43.174 --> 01:01:46.119
+dopo ogni domanda metti in pausa e rispondi a voce.
+
+01:01:46.159 --> 01:01:47.096
+Prima domanda:
+
+01:01:47.136 --> 01:01:50.135
+quando puoi usare casi favorevoli su casi possibili?
+
+01:01:50.849 --> 01:01:54.370
+Solo se gli oggetti che conti sono tutti equiprobabili.
+
+01:01:54.410 --> 01:01:57.266
+Le 36 coppie di due dadi sì, le 11 somme no.
+
+01:01:57.969 --> 01:01:59.323
+Seconda domanda:
+
+01:01:59.363 --> 01:02:04.756
+A ha probabilità 0,3, B ha probabilità 0,5 e non possono capitare insieme.
+
+01:02:04.796 --> 01:02:07.821
+Quanto vale l'unione? Sono indipendenti?
+
+01:02:08.530 --> 01:02:10.181
+L'unione vale 0,8.
+
+01:02:10.221 --> 01:02:15.487
+Indipendenti no, perché l'intersezione vale 0 e il prodotto 0,15.
+
+01:02:16.210 --> 01:02:17.185
+Terza domanda:
+
+01:02:17.225 --> 01:02:21.136
+che cos'è una partizione, e perché serve nelle probabilità totali?
+
+01:02:21.849 --> 01:02:24.424
+Scenari disgiunti che insieme coprono tutto.
+
+01:02:24.464 --> 01:02:27.475
+Se si sovrapponessero conteresti qualcosa due volte,
+
+01:02:27.515 --> 01:02:30.144
+se non coprissero tutto perderesti dei pezzi.
+
+01:02:30.849 --> 01:02:31.838
+Quarta domanda:
+
+01:02:31.878 --> 01:02:36.546
+sai fare un esempio in cui una condizionale è quasi 0 e quella invertita è quasi 1?
+
+01:02:37.250 --> 01:02:39.989
+Un pilota di linea sa quasi sempre guidare l'auto,
+
+01:02:40.029 --> 01:02:43.129
+ma pochissimi di quelli che guidano sono piloti di linea.
+
+01:02:43.849 --> 01:02:44.857
+Quinta domanda:
+
+01:02:44.897 --> 01:02:47.337
+cinque teste di fila con una moneta equa.
+
+01:02:47.377 --> 01:02:49.817
+Al sesto lancio la croce è più probabile?
+
+01:02:50.530 --> 01:02:52.081
+No, vale sempre un mezzo.
+
+01:02:52.121 --> 01:02:53.672
+La moneta non ha memoria:
+
+01:02:53.712 --> 01:02:57.843
+è la fallacia del giocatore, la stessa dei numeri ritardatari del Lotto.
+
+01:02:59.029 --> 01:03:01.949
+Sezione 1.24. Esercizi.
+
+01:03:02.980 --> 01:03:05.760
+Ogni esercizio comincia con la stessa domanda:
+
+01:03:05.800 --> 01:03:07.396
+che problema è? Due dadi:
+
+01:03:07.436 --> 01:03:09.483
+con che probabilità la somma è 8?
+
+01:03:09.523 --> 01:03:11.344
+E se il primo dado ha dato 3?
+
+01:03:11.384 --> 01:03:14.447
+Spazio uniforme sulle coppie, poi una condizionale.
+
+01:03:15.170 --> 01:03:20.792
+Le coppie con somma 8 sono 5 su 36, quindi circa 0,139.
+
+01:03:21.489 --> 01:03:25.870
+Se il primo dado ha dato 3, restano 6 coppie e solo una va bene, 3 e 5:
+
+01:03:25.910 --> 01:03:26.636
+un sesto.
+
+01:03:26.676 --> 01:03:29.406
+L'informazione ha aumentato la probabilità,
+
+01:03:29.446 --> 01:03:33.650
+perché ha escluso il primo dado uguale a 1, con cui 8 è impossibile.
+
+01:03:34.780 --> 01:03:37.054
+Problemi di conteggio. Cinque carte:
+
+01:03:37.094 --> 01:03:39.775
+con che probabilità hai esattamente 2 assi?
+
+01:03:39.815 --> 01:03:44.404
+E al Superenalotto, con che probabilità indovini esattamente 3 dei 6 numeri?
+
+01:03:45.130 --> 01:03:46.748
+L'ordine non conta.
+
+01:03:46.788 --> 01:03:52.302
+Scegli 2 assi fra 4 e 3 carte fra le 48 che non sono assi, e moltiplichi.
+
+01:03:52.342 --> 01:03:53.456
+Circa il 4%.
+
+01:03:54.170 --> 01:03:55.699
+Stessa struttura:
+
+01:03:55.739 --> 01:03:58.912
+3 dei tuoi 6 numeri e 3 degli altri 84.
+
+01:03:58.952 --> 01:04:00.930
+Circa una volta su 327.
+
+01:04:02.060 --> 01:04:03.780
+Il 40% delle mail è spam.
+
+01:04:03.820 --> 01:04:08.515
+La parola gratis compare nel 30% dello spam e nel 2% delle mail legittime.
+
+01:04:08.555 --> 01:04:10.821
+Arriva una mail con quella parola:
+
+01:04:10.861 --> 01:04:12.703
+con che probabilità è spam?
+
+01:04:12.743 --> 01:04:17.377
+I dati vanno dallo stato alla parola, la domanda dalla parola allo stato:
+
+01:04:17.417 --> 01:04:17.984
+Bayes.
+
+01:04:18.690 --> 01:04:23.162
+Riga dello spam 0,12, riga delle legittime 0,012:
+
+01:04:23.202 --> 01:04:24.609
+circa il 91%.
+
+01:04:24.649 --> 01:04:29.377
+Nel test medico si arrivava al 17% partendo dall'1%;
+
+01:04:29.417 --> 01:04:31.506
+qui si parte dal 40%.
+
+01:04:31.546 --> 01:04:35.167
+La formula è la stessa, la partenza no.
+
+01:04:36.300 --> 01:04:37.180
+Ultimo tipo:
+
+01:04:37.220 --> 01:04:39.595
+solo numeri, senza spazio degli esiti.
+
+01:04:39.635 --> 01:04:43.793
+Hai le due probabilità e quella dell'unione, e cerchi l'intersezione.
+
+01:04:44.489 --> 01:04:48.791
+Usi la formula dell'unione al contrario: 0,3.
+
+01:04:48.831 --> 01:04:55.613
+La condizionale è 0,3 diviso 0,5, cioè 0,6, uguale alla probabilità di A:
+
+01:04:55.653 --> 01:04:58.714
+sono indipendenti. Controprova:
+
+01:04:58.754 --> 01:05:00.752
+0,6 per 0,5 fa 0,3.
+
+01:05:01.449 --> 01:05:03.204
+Anche sul dado può capitare:
+
+01:05:03.244 --> 01:05:06.458
+numero dispari e numero minore di 3 sono indipendenti,
+
+01:05:06.498 --> 01:05:10.160
+perché fra 1 e 2 i dispari sono la metà, come fra tutti e sei.
+
+01:05:10.200 --> 01:05:14.367
+L'indipendenza sta nei numeri, non per forza in una separazione fisica.
+
+01:05:15.549 --> 01:05:19.155
+Sezione 1.25. Compiti sul capitolo 1.
+
+01:05:20.180 --> 01:05:22.748
+Un compito che mette insieme quasi tutto.
+
+01:05:22.788 --> 01:05:26.689
+Hai due monete, una equa e una che dà testa con probabilità 0,8.
+
+01:05:26.729 --> 01:05:30.456
+Ne scegli una a caso, la lanci tre volte ed escono tre teste.
+
+01:05:30.496 --> 01:05:32.890
+Con che probabilità è quella truccata?
+
+01:05:32.930 --> 01:05:36.252
+E con che probabilità anche il quarto lancio dà testa?
+
+01:05:36.969 --> 01:05:43.937
+Chiama U l'evento la moneta è truccata, E l'evento la moneta è equa, S l'evento tre teste.
+
+01:05:43.977 --> 01:05:49.379
+Dentro ogni scenario i lanci sono indipendenti, quindi si moltiplica:
+
+01:05:49.419 --> 01:05:50.720
+0,512 e 0,125.
+
+01:05:51.449 --> 01:05:56.541
+Le probabilità totali danno 0,3185, e Bayes circa 0,80.
+
+01:05:56.581 --> 01:05:59.412
+Prima dei lanci era un mezzo.
+
+01:06:00.130 --> 01:06:05.014
+Per il quarto lancio usi le probabilità totali con i pesi aggiornati:
+
+01:06:05.054 --> 01:06:08.319
+circa 0,74. Prima di vedere i lanci era 0,65.
+
+01:06:08.359 --> 01:06:12.569
+Se non sai quale moneta hai, i lanci non sono indipendenti:
+
+01:06:12.609 --> 01:06:15.133
+lo sono solo dentro ogni scenario.
+
+01:06:16.260 --> 01:06:17.447
+Secondo compito.
+
+01:06:17.487 --> 01:06:21.068
+Peschi tre carte da un mazzo di 40, 4 semi da 10 carte.
+
+01:06:21.108 --> 01:06:25.118
+A è c'è almeno un asso, B è le tre carte hanno lo stesso seme.
+
+01:06:25.809 --> 01:06:30.463
+Le mani di tre carte sono 9 880, tutte equiprobabili.
+
+01:06:30.503 --> 01:06:33.922
+Per A passi al contrario, nessun asso:
+
+01:06:33.962 --> 01:06:37.216
+le tre carte vengono dalle altre 36.
+
+01:06:37.256 --> 01:06:38.615
+Viene 0,2773.
+
+01:06:39.329 --> 01:06:46.080
+Per B scegli il seme, in 4 modi, e tre carte fra le 10 di quel seme:
+
+01:06:46.120 --> 01:06:49.098
+480 mani, cioè circa 0,0486.
+
+01:06:49.809 --> 01:06:51.375
+L'intersezione:
+
+01:06:51.415 --> 01:06:58.555
+scegli il seme, prendi l'asso di quel seme e altre due carte fra le nove rimaste.
+
+01:06:58.595 --> 01:07:02.526
+Viene 0,0146, contro un prodotto di 0,0135:
+
+01:07:02.566 --> 01:07:04.722
+non sono indipendenti.
+
+01:07:04.762 --> 01:07:10.467
+Dato B, almeno un asso vale 144 su 480, cioè 0,3, più di 0,2773:
+
+01:07:10.507 --> 01:07:15.367
+lo stesso seme è un debole indizio a favore dell'asso.
+
+01:07:16.090 --> 01:07:22.217
+E se c'è almeno un asso, ce n'è esattamente uno nel 92% dei casi:
+
+01:07:22.257 --> 01:07:24.362
+2 520 mani su 2 740.
+
+01:07:25.549 --> 01:07:28.616
+Sezione 1.26. Il capitolo in breve.
+
+01:07:29.660 --> 01:07:30.641
+Riassumiamo.
+
+01:07:30.681 --> 01:07:34.025
+Leggendo un problema chiediti che cosa ti chiede.
+
+01:07:34.065 --> 01:07:36.770
+Esiti equiprobabili: conta. Almeno uno:
+
+01:07:36.810 --> 01:07:38.493
+1 meno nessuno. Oppure:
+
+01:07:38.533 --> 01:07:41.047
+la formula dell'unione. Sapendo che:
+
+01:07:41.087 --> 01:07:43.473
+la condizionale. Cose in sequenza:
+
+01:07:43.513 --> 01:07:46.027
+le composte. Più scenari: le totali.
+
+01:07:46.067 --> 01:07:48.070
+Condizione invertita: Bayes.
+
+01:07:48.110 --> 01:07:50.495
+Prove indipendenti: si moltiplica.
+
+01:07:51.620 --> 01:07:53.701
+E gli errori che costano di più. Uno:
+
+01:07:53.741 --> 01:07:57.583
+dividere favorevoli per possibili quando i casi non sono equiprobabili.
+
+01:07:58.289 --> 01:07:58.694
+Due:
+
+01:07:58.734 --> 01:08:01.747
+sommare probabilità di eventi che si sovrappongono.
+
+01:08:02.449 --> 01:08:02.830
+Tre:
+
+01:08:02.870 --> 01:08:05.561
+scambiare una condizionale con quella invertita.
+
+01:08:06.289 --> 01:08:06.858
+Quattro:
+
+01:08:06.898 --> 01:08:11.779
+condizionare a un evento più comodo di quello che hai osservato davvero, come nel Monty Hall.
+
+01:08:12.489 --> 01:08:13.052
+Cinque:
+
+01:08:13.092 --> 01:08:17.874
+confondere indipendenti con incompatibili, o moltiplicare eventi che si influenzano.
+
+01:08:17.914 --> 01:08:21.217
+Se eviti questi errori e sai scegliere la formula giusta,
+
+01:08:21.257 --> 01:08:23.682
+hai le basi per tutto il resto del corso.

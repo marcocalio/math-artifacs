@@ -1,0 +1,1030 @@
+=== inizio Modelli continui
+
+--- Dal contare al misurare
+[] Un'attesa, un peso, una temperatura non si contano: si <b>misurano</b>.
+> Nei primi due capitoli tutto si contava: teste, clienti, successi. Ma il tempo passato ad aspettare l'autobus, il peso di un pacco, la temperatura di domani si misurano, e possono prendere qualunque valore su una scala continua.
+[idea] La tabella «valori → probabilità» lascia il posto a una <b>densità</b>: una probabilità per unità di lunghezza.
+> La tabella dei valori con le loro probabilità non funziona più. Serve una densità, cioè una probabilità per unità di lunghezza, e al posto delle somme ci sono gli integrali.
+[li] La densità, con probabilità, medie e varianze; poi due variabili insieme.
+> Il percorso è questo. Prima la densità, con probabilità, medie e varianze. Poi due variabili insieme.
+[li] Le leggi che compaiono ovunque: uniforme, esponenziale, Gamma, normale. Infine la funzione caratteristica.
+> Poi le leggi che compaiono ovunque: uniforme, esponenziale, Gamma e normale. Infine la funzione caratteristica, che serve per le somme.
+
+=== 3.1
+--- clip: puntiintervalli
+@0 > Scelgo un numero a caso fra 0 e 1, senza favorire nessuna zona, come una freccetta lanciata su un segmento. Quanto vale la probabilità che esca esattamente 0,5?
+@1 > Se nessun valore è favorito, tutti hanno la stessa probabilità, che chiamo {ε}. Se valesse 0,001, mille valori peserebbero già 1 in tutto.
+@2 > Duemila valori peserebbero 2, che è impossibile. E fra 0 e 1 i valori sono infiniti. Quindi {ε} non può essere positivo: ogni singolo valore ha probabilità zero.
+@3 > La probabilità sta sugli intervalli. Quella di cadere fra 0,4 e 0,6 è 0,2, cioè la lunghezza dell'intervallo.
+@4 > Se stringo l'intervallo attorno a 0,5, la probabilità scende a 0,1, a 0,01, a 0,001. In un punto solo è zero.
+@5 > Attenzione: probabilità zero non vuol dire impossibile. La freccetta si pianta da qualche parte, ma centrare un punto fissato prima ha probabilità zero.
+@6 > Con le lunghezze succede lo stesso: ogni punto ha lunghezza zero, eppure il segmento è lungo 1.
+@7 > Per descrivere la legge serve una densità: la probabilità di un intervallino è circa densità per lunghezza, e per un intervallo grande si sommano gli intervallini.
+
+--- Due conseguenze
+[f] P(X=x)=0\ \text{ per ogni } x\quad\Longrightarrow\quad P(X\le x)=P(X<x)
+> Se ogni punto ha probabilità zero, minore e minore o uguale diventano intercambiabili. Nel discreto, invece, bisognava distinguerli.
+[att] Probabilità 0 non vuol dire impossibile, e probabilità 1 non vuol dire certo.
+> Vale anche il caso gemello: un evento di probabilità 1 non è per forza certo. Se fissi un punto prima del lancio, la freccetta non lo centra con probabilità 1. Eppure potrebbe centrarlo.
+
+=== 3.2
+--- clip: mista
+@0 > I valori con probabilità positiva si chiamano atomi. Quanti possono essere? La probabilità totale è una barra lunga 1.
+@1 > I valori con probabilità almeno un quarto sono al più quattro: il quinto uscirebbe dalla barra.
+@2 > Quelli con almeno un decimo sono al più dieci. In generale, quelli con almeno {1/n::uno fratto enne} sono al più {n}.
+@3 > Gli atomi sono l'unione di questi insiemi finiti, uno per ogni {n}: sono in numero finito, oppure numerabili.
+@4 > Le situazioni possibili sono tre. Nelle variabili discrete gli atomi, insieme, pesano 1: tutta la probabilità sta sui punti.
+@5 > Nelle variabili continue, cioè quelle con densità, non c'è nessun atomo: ogni valore ha probabilità zero.
+@6 > In mezzo ci sono le variabili miste: un po' di probabilità sui punti, e il resto distribuito lungo un intervallo.
+@7 > Per esempio, l'attesa al telefono {X} è uniforme fra 0 e 10 minuti, ma dopo 6 minuti cade la linea. Il tempo passato è il minimo fra {X} e 6.
+@8 > I casi in cui l'attesa supererebbe 6, che pesano quattro decimi, si raccolgono sul punto 6: un atomo di probabilità 0,4.
+@9 > Il resto, 0,6, è distribuito fra 0 e 6 senza atomi. La variabile non è né discreta né continua: è mista.
+
+--- Riconoscere il tipo di variabile
+[teo:Gli atomi] Per ogni variabile aleatoria l'insieme dei valori $x$ con $P(X=x)>0$ è finito oppure numerabile.
+> L'enunciato generale: gli atomi di una variabile sono in numero finito, oppure si possono mettere in fila.
+[att] Avere infiniti valori non basta per essere continua: la geometrica ne ha infiniti, ma è discreta.
+> Attenzione: avere infiniti valori non basta. La geometrica ne ha infiniti, ma è discreta. In pratica tratti come continua una quantità i cui valori riempiono un intervallo, come un tempo, un peso, un'altezza.
+[es:L'ascensore] Arriva dopo un tempo $X$ uniforme fra 0 e 10 secondi, ma le porte non si aprono mai prima di 2 secondi: l'attesa è $Y=\max(X,2)$.
+> Un esercizio. L'ascensore arriva dopo un tempo uniforme fra 0 e 10 secondi, ma le porte non si aprono prima di 2. L'attesa {Y} è il massimo fra {X} e 2. Di che tipo è?
+[f] \begin{gathered}P(Y=2)=P(X\le 2)=0{,}2\qquad P(Y=3)=0\\[8pt] P(Y\le 3)=P(X\le 3)=0{,}3\end{gathered}
+> {Y} vale 2 ogni volta che {X} non supera 2: probabilità 0,2, quindi 2 è un atomo. Ogni altro valore ha probabilità zero: {Y} è mista. Non superare 3 ha probabilità 0,3: 0,2 dell'atomo, più 0,1 dell'intervallo da 2 a 3.
+
+=== 3.3 Quali insiemi sono eventi: la sigma algebra
+--- Una famiglia di eventi
+[] Se $\Omega$ è finito o numerabile, ogni sottoinsieme è un evento. Con $\Omega=[0,1]$ bisogna scegliere una famiglia $\mathcal F$ di eventi.
+> Alla prima lettura questa sezione si può saltare: gli esercizi non la usano. Finora ogni sottoinsieme di {Ω} era un evento. Con un intervallo di numeri reali bisogna scegliere a quali sottoinsiemi dare una probabilità.
+[def:σ-algebra] $\mathcal F$ è una σ-algebra se: $\Omega\in\mathcal F$; se $A\in\mathcal F$, allora $A^c\in\mathcal F$; se $A_1,A_2,\dots\in\mathcal F$, allora $A_1\cup A_2\cup\dots\in\mathcal F$.
+> La famiglia scelta deve essere una sigma algebra, cioè avere tre proprietà. Contiene {Ω}. Se contiene un evento, contiene il suo complementare. Se contiene una successione di eventi, contiene la loro unione.
+[f] \varnothing=\Omega^c\qquad A_1\cap A_2\cap\dots=(A_1^c\cup A_2^c\cup\dots)^c\qquad A\setminus B=A\cap B^c
+> Il resto segue da qui: l'insieme vuoto, le intersezioni anche infinite, che si ottengono con De Morgan, e le differenze. Ogni frase costruita con non, e, oppure su una lista di eventi è ancora un evento.
+[li] Esempi: tutte le parti $\mathcal P(\Omega)$; $\{\varnothing,\Omega\}$; $\{\varnothing,A,A^c,\Omega\}$; su $[0,1]$ o su $\mathbb R$, la σ-algebra di <b>Borel</b>.
+> Alcuni esempi. Tutte le parti di {Ω}, la scelta normale nel caso finito o numerabile. Vuoto, {A}, il suo complementare e {Ω}: puoi osservare soltanto se {A} è successo. Sui reali si usa quella di Borel, la più piccola che contiene tutti gli intervalli. Contiene anche i singoli punti.
+
+--- Il modello completo, e perché serve
+[def:Spazio di probabilità] Una terna $(\Omega,\mathcal F,P)$: gli esiti, la σ-algebra degli eventi, e $P$ con $P(A)\ge0$, $P(\Omega)=1$ e σ-additività.
+> Ora il modello è completo: gli esiti, la sigma algebra degli eventi, e una probabilità non negativa, che vale 1 su {Ω} ed è sigma additiva.
+[def:Variabile aleatoria] $X:\Omega\to\mathbb R$ tale che, per ogni $x$ reale, $\{X\le x\}\in\mathcal F$.
+> Una variabile aleatoria è una funzione per cui, fissato un numero qualunque, l'insieme in cui {X} non lo supera è un evento. Altrimenti non avrebbe senso chiederne la probabilità.
+[teo:Vitali, 1905] Nessuna probabilità definita su <b>tutte</b> le parti di $[0,1)$ resta invariata per traslazioni modulo 1.
+> Perché non prendere sempre tutte le parti? Perché con la probabilità uniforme è impossibile: è il teorema di Vitali. Nessuna probabilità su tutte le parti resta invariata quando si traslano gli insiemi. Per quelle discrete il problema non c'è.
+[dim] $V$ contiene un rappresentante per ogni classe di numeri che differiscono per un razionale. Le traslazioni $V_q$, con $q$ razionale, sono disgiunte e coprono $[0,1)$. Hanno tutte la stessa probabilità $c$, ma $c+c+c+\dots$ vale $0$ oppure $\infty$, mai $1$.
+> L'idea: raggruppa i numeri che differiscono per un razionale, e scegli un rappresentante per gruppo. Le traslazioni razionali di questo insieme sono numerabili, disgiunte, coprono tutto e hanno la stessa probabilità. Ma una somma infinita di numeri uguali fa zero oppure infinito, mai 1.
+
+=== 3.4
+--- Dalla densità all'area
+[idea] Una sbarra non ha massa in un punto: ha una densità, in chilogrammi al metro. La probabilità vicino a $x$ è circa $f(x)\,dx$.
+> Come si descrive una variabile senza atomi? Pensa a una sbarra: in un punto non c'è massa, c'è una densità, in chilogrammi al metro.
+[grafico] 0 6 | x*Math.exp(-x) | area 1.9 2.2 | segna 2.05:x
+> Qui è uguale: la probabilità di un intervallino è circa densità per lunghezza, e la somma di tanti intervallini si chiama integrale.
+
+--- clip: area
+@0 > L'integrale di una funzione fra {a} e {b} è l'area fra il suo grafico e l'asse. Prendo {x²} fra 0 e 1.
+@1 > Approssimo l'area con rettangolini di base {dx::de ics} e altezza {f(x)}. Con 4 rettangoli la somma è 0,469.
+@2 > Con 8 rettangoli è 0,398, con 16 è 0,365, con 64 è 0,341. Più sono stretti, più la somma si avvicina all'area.
+@3 > Al limite si trova l'area esatta, un terzo. Il simbolo di integrale è una esse allungata, da somma.
+@4 > Dove la funzione è negativa, l'area conta con il segno meno: si parla di area con segno.
+@5 > Per la funzione {x} fra meno 1 e 1, il triangolo a destra vale un mezzo, quello a sinistra meno un mezzo, e l'integrale è zero.
+@6 > Un integrale si può spezzare: quello da {a} a {c} è la somma di quello da {a} a {b} e di quello da {b} a {c}.
+@7 > Per {x²}, tagliando a metà, un ventiquattresimo più sette ventiquattresimi fa un terzo. Serve per le funzioni a pezzi.
+
+--- clip: primitiva
+@0 > Per calcolare le aree senza rettangolini serve la derivata, cioè la pendenza in ogni punto. Per {x²} la pendenza è {2x}, e cresce verso destra.
+@1 > Se derivando una funzione ne ottieni un'altra, la prima si chiama primitiva della seconda. Qui {x²} è una primitiva di {2x}.
+@2 > Teorema fondamentale del calcolo: se la funzione è continua, l'area fra {a} e {b} è la primitiva calcolata in {b}, meno la primitiva calcolata in {a}.
+@3 > Controllo fra 0 e 1. Sotto {2x} c'è un triangolo di base 1 e altezza 2, che ha area 1. Con la primitiva trovo 1 meno 0, cioè 1.
+@4 > Così si riempie la tabella. Una costante {c} dà un rettangolo: {c} per la lunghezza dell'intervallo.
+@5 > Una primitiva di {x} è {x²/2::ics al quadrato mezzi}. In generale alzi l'esponente di uno, e dividi per il nuovo esponente.
+@6 > Per l'esponenziale, una primitiva di {λe^{−λx}::lambda, e alla meno lambda ics,} è {−e^{−λx}::meno e alla meno lambda ics}.
+
+--- Gli integrali di base
+[tab] Funzione | Integrale da $a$ a $b$ | Derivate utili // costante $c$ | $c\,(b-a)$ | $(x^n)'=n\,x^{n-1}$ // $x^n$ | $\frac{b^{n+1}-a^{n+1}}{n+1}$ | $(1/x)'=-1/x^2$ // $\lambda e^{-\lambda x}$ | $e^{-\lambda a}-e^{-\lambda b}$ | $(e^{-\lambda x})'=-\lambda e^{-\lambda x}$
+> Questa tabella basta per quasi tutti gli esercizi. Con {x} positivo, la regola della potenza vale per ogni esponente diverso da meno 1. Per esempio, una primitiva di {1/x²::uno fratto ics al quadrato} è {−1/x::meno uno fratto ics}.
+[li] Linearità, additività sugli intervalli, confronto: se $f\le g$ allora $\int f\le\int g$.
+> Tre proprietà. L'integrale di una somma è la somma degli integrali, e le costanti escono. L'intervallo si può spezzare, per esempio dove la funzione fa un salto. E se una funzione sta sotto un'altra, anche il suo integrale.
+[es] $\int_0^1(3x^2+2)\,dx=3\cdot\frac13+2\cdot1=3$
+> Un esempio: {3x² + 2} fra 0 e 1 dà 3 per un terzo, più 2 per 1, cioè 3.
+
+=== 3.5
+--- clip: improprio
+@0 > Se un estremo dell'integrale è infinito, si calcola l'area fino a {b}, e si guarda che cosa succede quando {b} cresce. Prendo {e^{−x}}.
+@1 > Fino a 1 l'area vale 0,632, fino a 2 vale 0,865, fino a 5 vale 0,9933, fino a 10 vale 0,99995.
+@2 > Il limite è 1. Con {λ} qualunque, purché positivo, l'area sotto {e^{−λx}} è {1/λ}, e quindi quella sotto {λe^{−λx}::lambda, e alla meno lambda ics,} è 1.
+@3 > Su tutta la retta l'integrale si spezza in due, e ciascun pezzo deve avere un limite finito.
+@4 > Tagliare in modo simmetrico non basta. Per la funzione {x}, fra {−M} e {M} l'integrale è sempre zero, ma ogni metà cresce senza limite.
+@5 > Quindi l'integrale di {x} su tutta la retta non esiste.
+@6 > Se la funzione non è negativa il limite esiste sempre, finito o infinito. Confrontiamo {1/x²::uno fratto ics al quadrato} e {1/x}, che tendono a zero tutte e due.
+@7 > L'area della prima, da 1 a {b}, è {1 − 1/b::1 meno uno fratto bi}. Si ferma a 1: l'integrale converge.
+@8 > L'area della seconda è il logaritmo di {b}: sale piano, ma non si ferma mai, e l'integrale diverge. Tendere a zero, quindi, non basta.
+
+--- Quando un integrale improprio esiste
+[def:Convergenza assoluta] Se $f$ cambia segno si chiede che $\int|f(x)|\,dx<\infty$.
+> Se la funzione cambia segno, chiediamo che converga l'integrale del suo valore assoluto, come per le serie.
+[li] Confronto: se $0\le f\le g$ e $\int g<\infty$, allora $\int f<\infty$.
+> Vale anche il confronto: se una funzione non negativa sta sotto un'altra con integrale finito, anche il suo è finito.
+[f] \int_0^1\frac{dx}{\sqrt x}=\lim_{a\to0^+}\bigl(2-2\sqrt a\bigr)=2
+> Si usa un limite anche quando è la funzione a diventare infinita in un estremo. {1/√x::Uno fratto radice di ics} esplode vicino a zero, ma la sua area fra 0 e 1 è finita, e vale 2.
+
+=== 3.6
+--- clip: istogramma
+@0 > Da dove viene la densità? Misuro l'altezza di 10 000 persone, e divido le altezze in fasce larghe 10 centimetri.
+@1 > Su ogni fascia disegno un rettangolo la cui area è la frazione di persone che ci cadono. Fra 170 e 180 cade il 35%: l'area è 0,35.
+@2 > La base è 10 centimetri, quindi l'altezza è 0,035 per centimetro. Tutte le aree insieme fanno 1. Questo è un istogramma.
+@3 > Rifaccio il disegno con fasce di 5 centimetri. L'area di ogni rettangolo è ancora la frazione di persone.
+@4 > Poi fasce di 2 e di 1 centimetro, con sempre più persone: i rettangoli si stringono, e i tetti diventano regolari.
+@5 > I tetti disegnano una curva sempre più liscia. Al limite, quella curva è la densità.
+@6 > Per questo l'altezza della curva si misura in probabilità per centimetro, e non in probabilità.
+@7 > Un rettangolino largo 1 centimetro e alto 0,04 ha area 0,04. In quella fascia sta circa il 4% delle persone.
+
+--- La definizione
+[def:Variabile con densità] $X$ ha densità $f$ se $f\ge0$ è continua a tratti e, per ogni $a<b$: $\;{P(a<X\le b)=\int_a^b f(x)\,dx}$.
+> Una variabile ha densità {f} se {f} è non negativa, continua a tratti, e la probabilità di ogni intervallo è l'area sotto {f}.
+[grafico] 0 6 | x*Math.exp(-x) | area 1 2.5 | segna 1:a 2.5:b
+> Le variabili con densità si chiamano continue.
+
+--- clip: ripc
+@0 > La ripartizione è, come sempre, la probabilità che {X} non superi un dato valore. Con una densità, quella probabilità è un'area.
+@1 > Per l'uniforme fra 0 e 1 la densità vale 1. Un cursore scorre, accumula l'area, e sotto si disegna la ripartizione.
+@2 > L'area accumulata è un rettangolo di base {x} e altezza 1, quindi la ripartizione è {F(x) = x}.
+@3 > Con la densità triangolare {f(x) = 2x}, l'area accumulata è un triangolo che cresce.
+@4 > In 0,5 ha base 0,5 e altezza 1, quindi area 0,25. In generale ha base {x} e altezza {2x}, e la ripartizione è {x²}.
+@5 > La pendenza della ripartizione è l'altezza della densità: dove la densità è continua, si ottiene derivando la ripartizione.
+@6 > Dove la densità fa un salto, come in 0 e in 1 per l'uniforme, la ripartizione ha uno spigolo, e lì non è derivabile.
+@7 > La probabilità fra 0,2 e 0,5 è una differenza di ripartizioni: 0,3. E un punto ha area zero, quindi includere gli estremi non cambia nulla.
+
+--- Le proprietà della densità
+[f] \begin{gathered}\int_{-\infty}^{+\infty}f(x)\,dx=1\qquad F(x)=\int_{-\infty}^{x}f(t)\,dt\\[8pt] F'(x)=f(x)\ \text{ dove } f \text{ è continua}\end{gathered}
+> Riassumo: l'area totale è 1, la ripartizione è l'area accumulata ed è continua, e la sua derivata è la densità, nei punti in cui la densità è continua.
+[f] P(a<X\le b)=P(a\le X<b)=F(b)-F(a)
+> La probabilità di un intervallo è una differenza di ripartizioni, con gli estremi inclusi oppure no.
+[teo:Viceversa] Ogni $f\ge0$ con area totale 1 è la densità di una legge. Se $g\ge0$ ha area finita $k>0$, allora $g/k$ è una densità.
+> Viceversa, ogni funzione non negativa con area totale 1 è la densità di qualche variabile. Se l'area è un altro numero positivo {k}, basta dividere per {k}.
+[nota] $f$ non è unica: cambiarla in un punto non cambia le aree. E la sola continuità di $F$ non garantisce una densità (funzione di Cantor).
+> Due sottigliezze. La densità non è unica: cambiandola in un punto, le aree restano uguali. E la continuità della ripartizione non basta: la funzione di Cantor sale da 0 a 1 senza salti, ma non è l'integrale di nessuna funzione. È un caso patologico.
+
+=== 3.7
+--- clip: normalizza
+@0 > La ripartizione è una probabilità, la densità no. Parto dall'uniforme fra 0 e 1: base 1, altezza 1, area 1.
+@1 > Restringo il campo fra 0 e un mezzo. L'area deve restare 1, quindi l'altezza sale a 2.
+@2 > Una densità può quindi superare 1, perché è una probabilità per unità di lunghezza. Un tratto lungo 0,1 ha probabilità 0,2.
+@3 > Se trovi una densità che vale 3, va bene. Se trovi un'area totale diversa da 1, c'è un errore.
+@4 > Spesso la densità è nota a meno di una costante. Qui è {c} per {x(1 − x)::ics per 1 meno ics}, e l'area dell'arco non è 1.
+@5 > L'area è un mezzo meno un terzo, cioè un sesto. Moltiplicare per {c} moltiplica l'area per {c}, quindi serve {c = 6}.
+@6 > Nel punto un mezzo la densità vale 1,5, più di 1, e va bene. La ripartizione è {3x² − 2x³}, e in 1 vale 1.
+@7 > In generale, se una funzione non negativa ha area {k}, la dividi per {k} e ottieni una densità.
+@8 > Per esempio {x}, fra 0 e 2, ha area 2: basta dimezzarla. La costante è sempre uno fratto l'area.
+
+--- Due esempi con la ripartizione
+[grafico] 0 1 | 2*x | area 0.5 1 | segna 0 0.5 1
+> Torniamo alla densità triangolare, {2x} fra 0 e 1. Cresce, quindi è più probabile cadere vicino a 1 che vicino a 0.
+[f] F(x)=x^2\qquad P(X\le0{,}5)=0{,}25\qquad P(X>0{,}5)=1-0{,}25=0{,}75
+> La ripartizione è {x²}. La metà sinistra ha probabilità 0,25, e quella destra, colorata, tre quarti.
+[es] $f(x)=6x(1-x)$: $\;P(X>0{,}8)=1-F(0{,}8)=1-(1{,}92-1{,}024)=0{,}104$
+> E la densità ad arco di prima? Supera 0,8 con probabilità 0,104.
+
+--- Dalla ripartizione alla densità
+[es:Attesa a uno sportello] $F(x)=1-\left(1-\frac x2\right)^2$ per $0\le x\le2$ minuti. Trova $f$, $P(X>1)$ e $P(0{,}5<X\le1{,}5)$.
+> Ora il percorso inverso: dalla ripartizione di un'attesa, fra 0 e 2 minuti, alla densità.
+[f] f(x)=F'(x)=-2\left(1-\frac x2\right)\cdot\left(-\frac12\right)=1-\frac x2\qquad(0\le x\le2)
+> Derivo con la regola della catena, e trovo {1 − x/2::1 meno ics mezzi}. Controllo: è un triangolo di base 2 e altezza 1, quindi ha area 1.
+[f] P(X>1)=\left(\frac12\right)^2=\frac14\qquad P(0{,}5<X\le1{,}5)=\frac{15}{16}-\frac7{16}=\frac12
+> Dalla ripartizione, aspettare più di un minuto ha probabilità un quarto. Fra mezzo minuto e un minuto e mezzo, la probabilità è un mezzo.
+[att] In 0 la ripartizione non è derivabile (pendenza 0 a sinistra, 1 a destra). In 2 sì: la densità arriva a zero senza salti.
+> In 0 la densità salta da 0 a 1, e la ripartizione ha uno spigolo. In 2 la densità arriva a zero senza salti, e la ripartizione è derivabile.
+
+=== 3.8
+--- clip: quantili
+@0 > La mediana {m} è il valore che divide la probabilità a metà: metà dell'area sta a sinistra, metà a destra.
+@1 > Sulla ripartizione parti dall'altezza un mezzo, vai a destra fino alla curva, e scendi sull'asse.
+@2 > Per la triangolare la ripartizione è {x²}. Risolvo {x² = 1/2::ics al quadrato uguale a un mezzo}, e la mediana è circa 0,707.
+@3 > Il quantile di livello {q} è il valore in cui la ripartizione vale {q}. Con 0,9 è il novantesimo percentile: sotto sta il 90% dell'area.
+@4 > Più il livello è alto, più il quantile si sposta a destra: 0,25 dà 0,5, un mezzo dà 0,707, 0,9 dà 0,949.
+@5 > Per la triangolare la formula è semplice: il quantile è la radice di {q}.
+@6 > Se la ripartizione ha tratti piatti o salti, si prende il più piccolo {x} in cui la ripartizione è almeno {q}.
+@7 > Qui, tutti i punti fra un quarto e tre quarti hanno ripartizione un mezzo. La mediana è il più piccolo, un quarto.
+
+--- Due esercizi sui quantili
+[es:Lo sportello] $F(x)=1-\left(1-\frac x2\right)^2$ su $[0,2]$ minuti: mediana e 90° percentile.
+> Torniamo allo sportello. Entro quanto tempo è servita metà dei clienti? E il 90%?
+[f] \left(1-\frac m2\right)^2=\frac12\;\Rightarrow\;m=2\left(1-\sqrt{0{,}5}\right)\approx0{,}586\text{ min}
+> Per la mediana il quadrato deve valere un mezzo. Si trova 0,586 minuti, circa 35 secondi: metà dei clienti aspetta meno.
+[f] \left(1-\frac x2\right)^2=0{,}1\;\Rightarrow\;x=2\left(1-\sqrt{0{,}1}\right)\approx1{,}368\text{ min}
+> Per il novantesimo percentile il quadrato deve valere 0,1. Si trova 1,368 minuti, circa 82 secondi: solo il 10% dei clienti aspetta di più.
+[es:Il dado] Mediana $3$; quantile di livello $0{,}9$: $6$.
+> Con un dado ci sono i salti. La ripartizione vale un mezzo da 3 a 4 escluso: la mediana è il più piccolo, 3. Il livello 0,9 viene saltato, perché in 6 si passa da cinque sesti a 1: il quantile è 6.
+
+=== 3.9
+--- Da somma a integrale
+[def:Valore atteso] Se $\int|x|\,f(x)\,dx<\infty$, allora $E[X]=\int x\,f(x)\,dx$. Altrimenti si dice che $X$ non ha valore atteso.
+> Nelle formule del discreto metti l'integrale al posto della somma, e la densità per {dx::de ics} al posto della probabilità. C'è una condizione: deve convergere l'integrale con il valore assoluto. Altrimenti il valore atteso non esiste.
+[f] \begin{gathered}E[g(X)]=\int g(x)f(x)\,dx\\[8pt] \mathrm{Var}(X)=E\bigl[(X-\mu)^2\bigr]=E[X^2]-(E[X])^2\end{gathered}
+> La media di una funzione di {X} si calcola integrando la funzione per la densità. La varianza è la media dei quadrati meno il quadrato della media, ed esiste se la media dei quadrati è finita.
+[f] \begin{gathered}E[aX+b]=a\,E[X]+b\qquad\mathrm{Var}(aX+b)=a^2\,\mathrm{Var}(X)\\[8pt] \text{se } E[X^2]<\infty,\text{ esiste anche } E[X],\text{ perché } |x|\le\tfrac{1+x^2}2\end{gathered}
+> Le regole del capitolo 2 restano vere, perché anche l'integrale è lineare.
+
+--- clip: baricentro
+@0 > Taglio l'area in strisce: ognuna ha una posizione {x} e una probabilità, la sua area. La media è la somma di posizione per probabilità.
+@1 > Con 5 strisce la somma dà 0,660, con 10 dà 0,665, con 20 dà 0,666.
+@2 > Al limite la somma diventa l'integrale di {x} per la densità.
+@3 > Il valore atteso è ancora il baricentro: l'area, appoggiata su un fulcro, sta in equilibrio solo nel punto giusto.
+@4 > Sposto il fulcro verso destra, e la sbarra si raddrizza quando arriva in due terzi.
+@5 > L'integrale dà lo stesso numero, due terzi. La mediana, 0,707, è un'altra cosa.
+@6 > La media dei quadrati è un mezzo. La varianza è un mezzo meno quattro noni, cioè un diciottesimo, circa 0,0556.
+@7 > La deviazione standard è la radice, circa 0,236: misura la fascia attorno a due terzi in cui si concentra la legge.
+@8 > Per l'uniforme fra 0 e 1 la media è un mezzo, la media dei quadrati è un terzo, e la varianza è un dodicesimo.
+
+--- clip: cauchy
+@0 > Non tutte le leggi hanno una media. Questa è la densità di Cauchy, uno fratto pi greco per {1 + x²}: una campana con le code molto lunghe.
+@1 > Allargo una finestra attorno a zero. L'area è 0,50, poi 0,89, poi 0,99, e tende a 1: è davvero una densità.
+@2 > Una primitiva di {1/(1 + x²)::uno fratto 1 più ics al quadrato} è l'arcotangente, che cresce in tutto di pi greco. Divisa per pi greco, l'area è 1.
+@3 > Per la media integro {x} per la densità, da 0 a {M}. Trovo un logaritmo, e faccio crescere {M}.
+@4 > Cresce pianissimo, ma senza limite: per {M} uguale a mille vale 2,2, per un milione vale 4,4.
+@5 > Quindi l'integrale con il valore assoluto è infinito, e la variabile non ha valore atteso.
+@6 > La parte positiva vale più infinito, quella negativa meno infinito, e la loro somma non significa niente.
+@7 > Non barare tagliando in modo simmetrico: fra {−M} e {M} le due parti si cancellano, ma quello zero non è la media.
+@8 > Se tagli da {−M} a {2M}, infatti, trovi 0,22. Il risultato dipende da come tagli.
+
+--- Esistono la media e la varianza?
+[es:Una visita al museo] La durata, in ore, ha densità $f(x)=\dfrac2{x^3}$ per $x\ge1$.
+> Un caso intermedio: la durata di una visita al museo, in ore, con densità {2/x³::2 fratto ics al cubo}, da 1 in poi.
+[f] \begin{gathered}\int_1^\infty\frac2{x^3}\,dx=1\qquad E[X]=\int_1^\infty\frac2{x^2}\,dx=2\\[8pt] E[X^2]=\int_1^\infty\frac2x\,dx=\infty\end{gathered}
+> L'area è 1, quindi è una densità. Per la media resta {2/x²::2 fratto ics al quadrato}, e l'integrale converge: 2 ore. Per la media dei quadrati resta {2/x::2 fratto ics}, e l'integrale diverge. La media esiste, la varianza è infinita.
+[tab] | Discreto | Continuo // la legge | $p(x)=P(X=x)$ | $f(x)$, probabilità per unità di lunghezza // totale | $\sum p(x)=1$ | $\int f(x)\,dx=1$ // ripartizione | a scalini, con salti $p(x)$ | continua, area accumulata // media | $\sum x\,p(x)$ | $\int x\,f(x)\,dx$
+> Ecco il confronto: le idee sono le stesse, cambiano gli strumenti.
+[nota:La teoria generale] $E[X]=\int X\,dP$ (integrale di Lebesgue): diventa $\sum x\,p(x)$ oppure $\int x\,f(x)\,dx$.
+> Una curiosità. Nella teoria generale, fondata da Kolmogorov nel 1933, la media è un unico integrale, quello di Lebesgue. Nel caso discreto diventa la somma, con una densità diventa il nostro integrale.
+
+=== 3.10
+--- clip: pezzi
+@0 > Un problema completo. Il tempo per servire un caffè ha una densità che sale da 0 a un mezzo nel primo secondo, poi resta piatta fino a un limite {a} sconosciuto.
+@1 > L'area totale deve essere 1. La rampa è un triangolo di area un quarto. Il pezzo piatto ha base {a − 1} e altezza un mezzo.
+@2 > Un quarto, più la metà di {a − 1}, deve fare 1. Quindi {a} è cinque mezzi, maggiore di 1 come richiesto.
+@3 > Per la media uso i baricentri. Il triangolo pesa un quarto e sta in due terzi, il rettangolo pesa tre quarti e sta in sette quarti.
+@4 > La media pesata è {71/48::71 quarantottesimi}, circa 1,479 secondi: il fulcro che equilibra le due masse.
+@5 > Ora la ripartizione, un pezzo alla volta. Nel primo pezzo è {x²/4::ics al quadrato quarti}, e in 1 vale un quarto, l'area della rampa.
+@6 > Nel secondo pezzo si parte da quel quarto. È la trappola tipica: se lo dimentichi, alla fine arrivi a tre quarti invece che a 1.
+@7 > La mediana: in 1 la ripartizione è solo un quarto, quindi la mediana sta nel secondo pezzo, e vale 1,5.
+@8 > È appena sopra la media, perché la rampa, dove la densità è bassa, tira la media un po' in basso.
+
+--- Il metodo, un pezzo alla volta
+[f] \begin{gathered}F(x)=\frac{x^2}4\ \ (0\le x<1)\\[8pt] F(x)=\frac14+\frac{x-1}2=\frac{2x-1}4\ \ \left(1\le x\le\tfrac52\right)\end{gathered}
+> Questa è la ripartizione. Controlla sempre il raccordo: in 1 i due pezzi valgono tutti e due un quarto, e alla fine si arriva a 1.
+[f] P(X>2)=1-\frac34=\frac14\qquad P(0{,}5<X\le1{,}5)=0{,}5-\frac{0{,}5^2}4=0{,}4375
+> Per usarla, guarda prima in quale pezzo cade ogni numero: 0,5 sta nel primo, 1,5 e 2 nel secondo.
+[es:Una trasmissione] Densità $\frac15$ su $[0,2)$ e $\frac1{10}$ su $[2,a]$. $\;\frac25+\frac{a-2}{10}=1\Rightarrow a=8$.
+> Un altro esempio: densità un quinto fra 0 e 2, poi un decimo fino ad {a}. Le due aree devono fare 1, quindi {a} è 8.
+[f] \begin{gathered}E[X]=0{,}4\cdot1+0{,}6\cdot5=3{,}4\qquad P(X>5)=\frac3{10}\\[8pt] \frac25+\frac{m-2}{10}=\frac12\Rightarrow m=3\end{gathered}
+> Con i baricentri la media è 3,4. La mediana è 3, stavolta sotto la media, perché la coda lunga a destra tira la media in su.
+
+=== 3.11
+--- clip: uniformec
+@0 > Un amico scrive: arrivo tra le 9 e le 9 e 10. Può arrivare in qualunque istante. Segno i suoi arrivi, giorno dopo giorno.
+@1 > Le colonne diventano uguali: la densità è un rettangolo, con la stessa altezza su tutto l'intervallo.
+@2 > La base è lunga {b − a} e l'area è 1, quindi l'altezza è {1/(b − a)::uno fratto bi meno a}. Qui è un decimo. Con base 5 sarebbe un quinto.
+@3 > La probabilità di un sottointervallo è la sua lunghezza divisa per quella totale. Tre minuti su dieci pesano tre decimi.
+@4 > La ripartizione cresce in linea retta: è la frazione di intervallo già percorsa. Fra le 9 e 2 e le 9 e 5: 0,5 meno 0,2, cioè 0,3.
+@5 > La media è il punto di mezzo: alle 9 e 5 il rettangolo sta in equilibrio.
+@6 > L'uniforme fra 0 e 1 ha varianza un dodicesimo. Se l'intervallo è lungo {b − a}, la deviazione standard si moltiplica per {b − a}.
+@7 > E la varianza per il suo quadrato: {(b − a)²/12::bi meno a al quadrato, diviso 12}.
+
+--- Le formule, e come usarle al contrario
+[def:Uniforme] $X\sim U(a,b)$: $\;f(x)=\frac1{b-a}$, $\;F(x)=\frac{x-a}{b-a}$ su $[a,b]$, $\;E[X]=\frac{a+b}2$, $\;\mathrm{Var}(X)=\frac{(b-a)^2}{12}$
+> Ecco le formule della legge uniforme fra {a} e {b}, da sapere.
+[es:La serra] La temperatura è $U(a,b)$ con media 20 e varianza 3. $\;(b-a)^2=36\Rightarrow b-a=6\Rightarrow a=17,\ b=23$.
+> Ora al contrario. Una temperatura è uniforme, con media 20 e varianza 3. La lunghezza al quadrato è 36, quindi la lunghezza è 6. La media è il punto di mezzo: gli estremi sono 17 e 23.
+[f] P(X>22)=\frac16\qquad P(X>22\mid X>20)=\frac{1/6}{3/6}=\frac13
+> Superare 22 gradi ha probabilità un sesto. Se sai che ha superato 20, restano possibili tre gradi, e quelli sopra 22 sono uno: un terzo.
+
+=== 3.12 La legge di una funzione di ics
+--- Il metodo in tre passi
+[att] Per la <b>legge</b> di $Y=g(X)$ non basta sostituire nella densità: la trasformazione cambia le lunghezze, e la densità si stira.
+> Per la media di una funzione di {X} basta integrare. Per la sua legge, invece, sostituire nella densità è sbagliato: la trasformazione cambia le lunghezze, e la densità si stira.
+[ric:Tre passi] <b>1.</b> Scrivi $F_Y(y)=P(g(X)\le y)$. <b>2.</b> Risolvi la disuguaglianza rispetto a $X$ e usa $F_X$. <b>3.</b> Deriva: $f_Y(y)=F_Y'(y)$.
+> La strada sicura è la ripartizione, che è una probabilità vera e non si stira. Primo: scrivi la ripartizione di {Y} per definizione. Secondo: risolvi la disuguaglianza rispetto a {X}. Terzo: deriva, e trovi la densità.
+
+--- clip: lineare
+@0 > La temperatura di domani è uniforme fra 20 e 30 gradi Celsius. In Fahrenheit è 1,8 per {X}, più 32. Che legge ha?
+@1 > Passo 1. Prendo 77 gradi Fahrenheit: la ripartizione di {Y} in 77 è la probabilità che {Y} non lo superi.
+@2 > Passo 2. {Y} non supera 77 quando {X} non supera 25. È lo stesso evento, quindi ha la stessa probabilità, un mezzo.
+@3 > Con un {y} qualunque, la ripartizione viene {(y − 68)/18::ipsilon meno 68, diviso 18}.
+@4 > Passo 3. Derivo: la densità è la costante un diciottesimo. Quindi {Y} è uniforme fra 68 e 86.
+@5 > La probabilità non si stira, la densità sì. L'intervallo si allarga da 10 a 18, e l'altezza scende da un decimo a un diciottesimo.
+@6 > Tenendo un decimo l'area sarebbe 1,8: sbagliato. La regola generale divide per il valore assoluto di {a}, lo stiramento.
+@7 > Se {a} è negativo l'asse si capovolge. Con {Y = −2X}, {Y} è al più meno 50 quando {X} è almeno 25.
+@8 > Nel passo 2 la disuguaglianza si gira, e compare 1 meno la ripartizione di {X}.
+@9 > Derivando, il segno meno sparisce, e la densità è un ventesimo. Una densità non è mai negativa: ecco perché c'è il valore assoluto.
+
+--- clip: quadrato
+@0 > Secondo esempio: scelgo un numero a caso fra 0 e 1, e lo elevo al quadrato. Anche {Y} sta fra 0 e 1, ma è ancora uniforme?
+@1 > Elevare al quadrato rimpicciolisce un numero fra 0 e 1: 0,5 diventa 0,25, e 0,1 diventa 0,01.
+@2 > Faccio cadere cento numeri a caso: i quadrati si ammassano verso lo zero.
+@3 > Il quadrato non supera 0,25 esattamente quando {X} non supera 0,5. Sono gli stessi punti, e sono la metà.
+@4 > Passi 1 e 2: {X} non è mai negativo, quindi il quadrato è al più {y} quando {X} è al più radice di {y}.
+@5 > Per l'uniforme la probabilità è la lunghezza, quindi la ripartizione è radice di {y}. In 0,25 vale 0,5.
+@6 > Passo 3: derivo, e la densità è {1/(2√y)::uno fratto 2 radice di ipsilon}. Altissima vicino a zero, poi sempre più bassa.
+@7 > Sovrapposta ai cento punti, la curva coincide con il mucchio che si era formato.
+@8 > L'area totale è 1, e metà dell'area sta già entro 0,25.
+
+--- La regola lineare, e una funzione che scende e sale
+[f] Y=aX+b,\ a\neq0:\qquad f_Y(y)=\frac1{|a|}\;f_X\!\left(\frac{y-b}a\right)
+> Questa è la regola per le trasformazioni lineari: torni indietro al valore di {X}, e dividi per il valore assoluto di {a}.
+[es] $f_X(x)=2x$ su $[0,1]$, $Y=1-2X$: $\;f_Y(y)=\frac12\cdot2\cdot\frac{1-y}2=\frac{1-y}2$ su $[-1,1]$, e ${P(Y>0)=P\left(X<\frac12\right)=\frac14}$.
+> Per esempio, se {X} ha densità {2x}, la variabile {1 − 2X} va da meno 1 a 1, con densità {(1 − y)/2::1 meno ipsilon, diviso 2}. Supera zero quando {X} sta sotto un mezzo: probabilità un quarto.
+[es] $X\sim U(0,1)$, $Y=\left(X-\frac12\right)^2$: $\;F_Y(y)=P\left(\frac12-\sqrt y\le X\le\frac12+\sqrt y\right)=2\sqrt y$, $\;f_Y(y)=\frac1{\sqrt y}$ per $0<y<\frac14$.
+> Il metodo funziona anche se la funzione scende e poi sale. Il quadrato della distanza da un mezzo è al più {y} su un intervallo centrato in un mezzo, lungo 2 radice di {y}. Questa è la ripartizione, poi si deriva.
+
+=== 3.13
+--- Il teorema del cambio di variabile
+[teo:Cambio di variabile] $X$ ha densità $f_X$ e cade con probabilità 1 in un intervallo $I$; $g$ è strettamente monotona e derivabile su $I$, con inversa derivabile. Allora $Y=g(X)$ ha densità $f_Y(y)=f_X\bigl(g^{-1}(y)\bigr)\cdot\bigl|(g^{-1})'(y)\bigr|$ per $y\in g(I)$, e $0$ altrove.
+> Se la funzione è strettamente monotona e derivabile, con inversa derivabile, i tre passi si fanno una volta per tutte. La densità di {Y} in un punto è la densità di {X} nel punto da cui proviene, per il valore assoluto della derivata dell'inversa.
+[dim] $g$ crescente: $F_Y(y)=F_X(g^{-1}(y))$. $g$ decrescente: $F_Y(y)=1-F_X(g^{-1}(y))$. Si deriva con la catena; nel secondo caso $(g^{-1})'\le0$, e il segno meno rende tutto non negativo.
+> È il metodo in tre passi. Se {g} cresce, la ripartizione di {Y} è quella di {X} calcolata nell'inversa. Se {g} decresce, la disuguaglianza si gira, e compare 1 meno. Derivando esce in ogni caso il valore assoluto.
+
+--- clip: monotona
+@0 > Un esempio importante: {U} uniforme fra 0 e 1, e {Y} uguale a meno il logaritmo di {U}, che è positivo. Divido l'intervallo in dieci fettine di probabilità un decimo.
+@1 > Ogni fettina segue la curva e scende sull'asse di {Y}, dove diventa una colonna con la stessa area, un decimo.
+@2 > Dove la curva è ripida la colonna è stretta e alta, dove è piatta è larga e bassa: l'altezza è 0,1 diviso la larghezza.
+@3 > La curva liscia sopra le colonne è la densità di {Y}, quella data dal teorema.
+@4 > Il fattore del teorema è uno fratto la derivata di {g}, in valore assoluto: dove {g} stira di più, la densità si abbassa.
+@5 > In questo esempio il fattore, nel punto 0,9, vale 0,9, e nel punto 0,2 vale 0,2.
+@6 > La funzione decresce, quindi la disuguaglianza si gira: {Y} non supera un certo valore quando {U} è abbastanza grande, almeno {e^{−y}}.
+@7 > La ripartizione è allora {1 − e^{−y}}, e in 1 vale 0,632. Derivando, la densità è {e^{−y}}: si chiama esponenziale.
+@8 > Un numero a caso, passato per meno logaritmo, diventa così un'attesa esponenziale, una legge che studieremo fra poco.
+
+--- clip: sostituzione
+@0 > Il cambio di variabile serve anche negli integrali, e si chiama sostituzione. È la regola della catena letta al contrario. Chiami {u} la funzione {g(x)}, scrivi {du::de u} al posto di {g′(x) dx::gi primo di ics de ics}, e cambi gli estremi, che diventano {g(a)} e {g(b)}.
+@1 > Per esempio, con {u = λx} l'area sotto {λe^{−λx}::lambda, e alla meno lambda ics,} diventa l'area sotto {e^{−u}}, che è 1. È come cambiare unità di misura: il grafico si allunga e si abbassa, ma l'area resta la stessa.
+
+--- Se la funzione non è monotona: i rami
+[f] f_Y(y)=\sum_i\frac{f_X(x_i)}{|g'(x_i)|}\qquad\text{su tutti gli } x_i \text{ con } g(x_i)=y
+> Se {g} non è monotona, allo stesso {y} possono corrispondere più punti di partenza, i rami, e i loro contributi si sommano.
+[grafico] 0 1 | (x-0.5)*(x-0.5) | 0.1 | segna 0 0.184:x₁ 0.816:x₂ 1
+> Con il quadrato della distanza da un mezzo erano due, uguali fra loro.
+
+--- Un viaggio di 120 chilometri
+[es] La velocità è $V\sim U(60,120)$ km/h, il tempo è $T=120/V$ ore. Trova la legge di $T$, $P(T>1{,}5)$ ed $E[T]$.
+> Devi fare 120 chilometri, a una velocità uniforme fra 60 e 120 all'ora. Che legge ha il tempo? La funzione è decrescente, e il tempo va da 1 a 2 ore.
+[f] f_T(t)=\frac1{60}\cdot\frac{120}{t^2}=\frac2{t^2}\qquad(1<t<2)
+> L'inversa è {120/t::120 fratto ti}, e la sua derivata in valore assoluto è {120/t²::120 fratto ti al quadrato}. Moltiplicata per un sessantesimo, dà {2/t²::2 fratto ti al quadrato}.
+[f] P(T>1{,}5)=P(V<80)=\frac{20}{60}=\frac13
+> Impiegare più di un'ora e mezza vuol dire andare a meno di 80 all'ora: probabilità un terzo.
+[f] E[T]=\int_1^2t\cdot\frac2{t^2}\,dt=2\ln2\approx1{,}386\qquad\text{ma}\qquad\frac{120}{E[V]}=\frac{120}{90}\approx1{,}333
+> Il tempo medio è circa un'ora e 23 minuti. Andando sempre alla velocità media, 90 all'ora, impiegheresti un'ora e 20. La media di una funzione, in generale, non è la funzione della media.
+
+=== 3.14
+--- Il teorema dell'inversione
+[teo:Inversione] $F$ è continua e strettamente crescente dove $0<F<1$. <b>(a)</b> Se $X$ ha ripartizione $F$, allora $F(X)$ è uniforme su $[0,1]$. <b>(b)</b> Se $U$ è uniforme su $[0,1]$, allora $F^{-1}(U)$ ha ripartizione $F$.
+> Un computer genera numeri uniformi. Come ottieni una legge qualunque? Se applichi a {X} la sua ripartizione, ottieni un'uniforme. Se applichi a un'uniforme la ripartizione inversa, ottieni la legge che volevi.
+[dim] (a) $P(F(X)\le u)=P(X\le F^{-1}(u))=u$.<br>(b) ${P(F^{-1}(U)\le x)=P(U\le F(x))=F(x)}$.
+> La dimostrazione è una riga per parte: applichi una funzione crescente ai due membri, e il verso non cambia.
+
+--- clip: inversione
+@0 > Per esempio, l'attesa fra due clienti, di media 4 minuti, ha ripartizione {1 − e^{−x/4}::1 meno e alla meno ics quarti}. Il computer mi dà solo numeri uniformi.
+@1 > Prendo un numero {u}, lo porto fino alla curva e scendo sull'asse dei minuti. Da 0,5 ottengo 2,77 minuti, da 0,9 ne ottengo 9,21.
+@2 > Faccio cadere sessanta numeri uniformi: i tempi si addensano dove la curva è ripida, vicino a zero, e si diradano dove è piatta.
+@3 > Percorso inverso: prendo i tempi, li porto sulla curva, e poi a sinistra. Si distribuiscono in modo uniforme.
+@4 > È la parte a del teorema: la probabilità che {F(X)} non superi {u} è proprio {u}.
+@5 > Per costruire la regola risolvo rispetto a {x} l'equazione {u = F(x)}. Trovo meno 4 per il logaritmo di {1 − u}.
+@6 > Ecco la riga di codice. Con 0,5 esce la mediana, 2,77 minuti. I numeri vicini a 1 danno le attese lunghe, che sono rare.
+@7 > In generale si calcola meno il logaritmo di {1 − U}, diviso {λ}. Meglio {1 − U} che {U}, perché il computer può restituire 0, e il logaritmo di 0 non esiste.
+
+--- Un secondo esempio
+[es] $f(x)=2x$ su $[0,1]$: $\;F(x)=x^2$, $\;F^{-1}(u)=\sqrt u$. Quindi $\sqrt U$ ha densità $2x$, e $X^2$ è uniforme.
+> Per la densità {2x} la ripartizione è {x²}, e l'inversa è la radice. Quindi la radice di un numero uniforme ha densità {2x}. Serve però saper scrivere l'inversa.
+
+=== 3.15
+--- clip: doppi
+@0 > Per studiare due variabili insieme servono gli integrali doppi, cioè dei volumi: quello sotto una superficie, sopra una regione del piano.
+@1 > Per esempio, la regione è il triangolo dei punti con {x} compreso fra 0 e {y}, e {y} minore di 1. La funzione è la costante 2.
+@2 > Il solido è un prisma, con base di area un mezzo e altezza 2: volume 1. Ora lo calcolo con due integrali, uno dentro l'altro.
+@3 > Primo modo: tengo fermo {y}, e {x} va da 0 a {y}. L'integrale interno vale {2y}.
+@4 > Poi integro {2y} fra 0 e 1, e trovo 1.
+@5 > Secondo modo: tengo fermo {x}, e {y} va da {x} a 1. L'integrale interno vale {2(1 − x)::2 per 1 meno ics}.
+@6 > Integro anche questo fra 0 e 1, e trovo di nuovo 1. Stesso volume, come deve essere.
+@7 > Se la funzione non è mai negativa, o se l'integrale del valore assoluto è finito, l'ordine si può scambiare: è il teorema di Fubini e Tonelli.
+
+--- Prima disegna la regione, poi scrivi gli estremi
+[es:Il cumulo di sabbia] Copre il triangolo di vertici $(0,0)$, $(2,0)$, $(0,2)$, in metri, ed è alto $2-x-y$.
+> Prima di scrivere gli estremi, disegna sempre la regione. Un cumulo di sabbia copre questo triangolo, e nel punto {(x, y)} è alto {2 − x − y} metri. Fissata {x}, la {y} va da 0 a {2 − x}.
+[f] \int_0^2\!\left(\int_0^{2-x}(2-x-y)\,dy\right)dx=\int_0^2\frac{(2-x)^2}2\,dx=\frac43\text{ m}^3
+> Il volume è quattro terzi di metro cubo. Torna: è una piramide, con base di area 2 e altezza 2.
+[f] \begin{gathered}\int_0^1\!\left(\int_x^1e^{y^2}dy\right)dx=\int_0^1\!\left(\int_0^ye^{y^2}dx\right)dy\\[8pt] =\int_0^1y\,e^{y^2}dy=\frac{e-1}2\approx0{,}859\end{gathered}
+> A volte scambiare l'ordine è l'unica via. Qui l'integrale interno non ha una primitiva scrivibile. Scambiando l'ordine compare un fattore {y}, e la primitiva diventa facile.
+
+=== 3.16
+--- clip: congiuntac
+@0 > Due quantità continue osservate insieme, come altezza e peso, si descrivono con una densità sul piano: una superficie mai negativa.
+@1 > Scelgo una regione. La probabilità che il punto {(X, Y)} cada lì dentro è il volume sotto la superficie, sopra la regione.
+@2 > In formula è un integrale doppio. Su tutto il piano il volume è 1.
+@3 > Il dominio conta. Se {X} e {Y} sono uniformi fra 0 e 1 e indipendenti, la densità è 1 su tutto il quadrato, e le probabilità sono aree.
+@4 > Una densità costante su un triangolo sembra un prodotto, ma il dominio non è un rettangolo: sapere {x} restringe i valori possibili di {y}.
+@5 > Le marginali si ottengono integrando rispetto all'altra variabile. Sul triangolo, fissata {x}, la fetta va da {x} a 1.
+@6 > La marginale di {X} è {2(1 − x)::2 per 1 meno ics}, che scende. Per {Y} la fetta va da 0 a {y}, e la marginale {2y} sale. Ognuna ha area 1.
+@7 > È la coppia formata dal più piccolo e dal più grande di due numeri a caso: il primo sta vicino a 0, il secondo vicino a 1.
+
+--- Densità congiunta: le formule
+[def:Densità congiunta] $f\ge0$ tale che $P((X,Y)\in B)=\iint_Bf(x,y)\,dx\,dy$ per ogni regione $B$. In particolare $\iint f=1$.
+> La probabilità di una regione è l'integrale doppio della densità su quella regione.
+[f] \begin{gathered}f_X(x)=\int f(x,y)\,dy\qquad f_Y(y)=\int f(x,y)\,dx\\[8pt] E[g(X,Y)]=\iint g\,f\,dx\,dy\end{gathered}
+> Le marginali sono l'analogo dei totali di riga e di colonna. La media di una funzione delle due variabili si calcola integrando la funzione per la densità.
+[def:Indipendenza] $P(X\in A,\,Y\in B)=P(X\in A)\,P(Y\in B)$ per ogni coppia di intervalli. Con una densità congiunta equivale a $f(x,y)=f_X(x)\,f_Y(y)$, a meno di insiemi di area zero.
+> L'indipendenza, con le densità, equivale a dire che la congiunta è il prodotto delle marginali.
+[ric:Test rapido] Sono indipendenti se $f(x,y)=a(x)\,b(y)$ <b>e</b> la zona in cui $f>0$ è un rettangolo, anche illimitato.
+> In pratica controlla che la formula sia un prodotto, e che la zona dove la densità è positiva sia un rettangolo. Dimenticare la seconda condizione è l'errore tipico.
+[f] \begin{gathered}E[X+Y]=E[X]+E[Y]\\[8pt] \mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)+2\,\mathrm{Cov}(X,Y)\end{gathered}
+> Il resto è come nel capitolo 2. Le medie si sommano sempre. Con l'indipendenza la media del prodotto è il prodotto delle medie, la covarianza è nulla, e si sommano le varianze.
+
+--- clip: appuntamento
+@0 > Un classico. Anna e Bruno si danno appuntamento tra mezzogiorno e l'una. Ciascuno arriva a caso, indipendentemente dall'altro, e aspetta al massimo 15 minuti.
+@1 > Se arrivano alle 12 e 20 e alle 12 e 30, si incontrano. Se arrivano alle 12 e 10 e alle 12 e 50, no.
+@2 > Ogni coppia di arrivi è un punto nel quadrato. La densità vale 1, quindi la probabilità di una zona è la sua area.
+@3 > Si incontrano se i due arrivi distano al più un quarto d'ora: sono i punti vicini alla diagonale.
+@4 > È una fascia attorno alla diagonale. Nei due triangoli bianchi, invece, uno arriva quando l'altro se n'è già andato.
+@5 > Ogni triangolo ha i cateti lunghi tre quarti, quindi area {9/32::9 trentaduesimi}. Insieme fanno {9/16::9 sedicesimi}.
+@6 > La fascia è il quadrato meno i due triangoli: {7/16::7 sedicesimi}, cioè 0,4375.
+@7 > Meno di una volta su due. Con due uniformi indipendenti il metodo è sempre questo: disegna la zona e calcola l'area.
+
+--- E se aspettassero solo 10 minuti?
+[f] |X-Y|\le\frac16:\qquad P=1-\left(\frac56\right)^2=\frac{11}{36}\approx0{,}306
+> Con 10 minuti di attesa la distanza massima è un sesto d'ora. I triangoli hanno cateti lunghi cinque sesti, e insieme hanno area {25/36::25 trentaseiesimi}. La probabilità scende a {11/36::11 trentaseiesimi}, circa 0,306.
+
+=== 3.17
+--- La definizione
+[def:Densità condizionale] Per ogni $y$ con $f_Y(y)>0$: $\;f(x\mid y)=\dfrac{f(x,y)}{f_Y(y)}$
+> Come si aggiorna la legge di {X}, quando conosci il valore di {Y}? Con la formula solita si dividerebbe per zero. Si condiziona allora a un intervallino di valori di {Y}, si passa al limite, e il risultato si prende come definizione: congiunta fratto marginale.
+
+--- clip: condizc
+@0 > Taglio la superficie con un piano verticale, a {y} fissato. Ottengo una fetta, che è una funzione di {x}.
+@1 > Sul triangolo con densità 2, a {y} uguale a 0,4 la fetta è un rettangolo alto 2 e largo 0,4. L'area è 0,8: la marginale di {Y} in quel punto.
+@2 > Dividendo per quest'area ottengo una fetta di area 1, cioè una densità. È sempre la stessa ricetta: restringi e rinormalizza.
+@3 > Per ogni {y} la fetta è uniforme fra 0 e {y}, con altezza {1/y}. Se {y} cresce, diventa più larga e più bassa.
+@4 > La media di {X}, sapendo il valore di {Y}, è il punto medio della fetta: {y/2::ipsilon mezzi}.
+@5 > Se {X} e {Y} sono indipendenti, sapere {Y} non cambia niente: tutte le fette hanno la stessa forma, quella della marginale.
+@6 > Sul triangolo le fette hanno forme diverse: {X} e {Y} sono dipendenti.
+
+--- La regola del prodotto
+[f] f(x,y)=f(x\mid y)\,f_Y(y)
+> Letta al contrario, la formula costruisce la congiunta in due stadi: prima {Y}, poi {X} sapendo {Y}.
+
+=== 3.18
+--- Un punto a caso nel triangolo
+[es] $(X,Y)$ a caso in $T=\{0<x<y<1\}$. L'area è $\frac12$, quindi $f(x,y)=2$ su $T$.
+> Rimettiamo tutto insieme sul triangolo. A caso vuol dire densità costante. L'area è un mezzo e il volume deve essere 1, quindi la densità è 2.
+[f] \begin{gathered}f_X(x)=\int_x^12\,dy=2(1-x)\qquad f_Y(y)=\int_0^y2\,dx=2y\\[8pt] f(x\mid y)=\frac2{2y}=\frac1y\end{gathered}
+> Le marginali: per {X} integri in {y}, da {x} a 1. Per {Y} integri in {x}, da 0 a {y}. La condizionale è uniforme fra 0 e {y}.
+[f] \begin{gathered}E[X]=\frac13\qquad E[Y]=\frac23\\[8pt] E[XY]=\int_0^1\!\left(\int_0^y2xy\,dx\right)dy=\int_0^1y^3\,dy=\frac14\end{gathered}
+> Le medie sono un terzo e due terzi. Per la media del prodotto serve l'integrale doppio, che si riduce a quello di {y³}, cioè un quarto.
+[f] \mathrm{Cov}(X,Y)=\frac14-\frac13\cdot\frac23=\frac1{36}>0
+> La covarianza è {1/36::un trentaseiesimo}. Non è zero, quindi le variabili sono dipendenti. È positiva: se il più piccolo dei due numeri è grande, il più grande lo è ancora di più.
+[f] P(X+Y<1)=2\cdot\text{area}=2\cdot\frac14=\frac12
+> Con la densità costante le probabilità sono aree moltiplicate per 2. La parte del triangolo in cui la somma è minore di 1 ha area un quarto: probabilità un mezzo.
+
+--- Una densità non costante
+[es] $f(x,y)=x+y$ sul quadrato $[0,1]\times[0,1]$: $\;f_X(x)=\int_0^1(x+y)\,dy=x+\frac12$, e l'area sotto $f_X$ è 1.
+> Un altro caso: densità {x + y} sul quadrato. La marginale di {X} è {x + 1/2::ics più un mezzo}, e la sua area è 1, quindi è davvero una densità.
+[att] Il dominio è un rettangolo, ma $x+y\neq\left(x+\frac12\right)\left(y+\frac12\right)$: sono dipendenti.
+> Il dominio è un rettangolo, ma la somma non è il prodotto delle marginali. In {(0, 0)::zero zero}, per esempio, la densità vale 0 e il prodotto un quarto. Le variabili sono dipendenti.
+[f] P(X+Y\le1)=\int_0^1\!\left(\int_0^{1-x}(x+y)\,dy\right)dx=\int_0^1\!\left(\frac12-\frac{x^2}2\right)dx=\frac13
+> Per la probabilità che la somma sia al più 1, fissata {x} la {y} va da 0 a {1 − x}. Il risultato è un terzo.
+
+=== 3.19
+--- clip: parti
+@0 > Per l'esponenziale serve l'integrazione per parti, che nasce dalla derivata di un prodotto. Nel disegno una curva divide un rettangolo in due aree.
+@1 > Sotto la curva c'è l'integrale di {u} per la derivata di {v}. A sinistra c'è l'integrale di {v} per la derivata di {u}.
+@2 > Insieme riempiono il rettangolo, che ha area {u} per {v}. Quindi un integrale è il prodotto meno l'altro integrale.
+@3 > Esempio: {x} per {e^{−x}}, da 0 a infinito. Come {u} scelgo {x}, che derivando si semplifica. Il resto è la derivata di {v}.
+@4 > Il termine fra parentesi vale zero: in 0 c'è il fattore {x}, e all'infinito l'esponenziale batte qualunque potenza.
+@5 > Resta l'integrale di {e^{−x}}, che è 1.
+
+--- La formula, con un ritmo qualunque
+[f] \int_a^bu(x)\,v'(x)\,dx=\bigl[u(x)\,v(x)\bigr]_a^b-\int_a^bu'(x)\,v(x)\,dx
+> Ecco la formula. Come {u} prendi il fattore che derivando si semplifica, di solito la potenza. L'altro, di solito l'esponenziale, deve avere una primitiva nota.
+[f] \int_0^\infty x\,e^{-\lambda x}\,dx=\left[-\frac{x\,e^{-\lambda x}}\lambda\right]_0^\infty+\frac1\lambda\int_0^\infty e^{-\lambda x}\,dx=0+\frac1{\lambda^2}
+> Con un {λ} qualunque il risultato è {1/λ²::uno fratto lambda al quadrato}. Ricordalo: dà subito la media dell'esponenziale.
+
+=== 3.20
+--- clip: esponenziale
+@0 > A uno sportello i clienti arrivano a ritmo costante, in media 2 al minuto. Ognuno è un segno sulla linea del tempo.
+@1 > Misuro ogni attesa fra due clienti e la metto in colonna: tante attese brevi, poche lunghe.
+@2 > Con molte attese il profilo si assesta. È la densità esponenziale, {λe^{−λx}::lambda, e alla meno lambda ics}, con {λ} uguale a 2.
+@3 > La curva parte da {λ} e scende. L'attesa media è {1/λ}, mezzo minuto. La mediana, circa 0,35, è più piccola: le poche attese lunghe alzano la media.
+@4 > Aspettare meno di mezzo minuto ha probabilità circa 0,632. La varianza è {1/λ²::uno fratto lambda al quadrato}, quindi la deviazione standard è uguale alla media.
+@5 > Attenzione: {λ} è un ritmo, non un tempo. Se arriva in media un cliente ogni 2 minuti, {λ} è un mezzo. Se il testo dà l'attesa media, invertila.
+@6 > Ora supponi di avere già aspettato un tempo {s}, senza che accadesse nulla. La curva a sinistra non conta più.
+@7 > Condizionare vuol dire tenere la parte destra e riscalarla, per riavere area 1. Poi sposto l'origine in {s}.
+@8 > La curva è identica all'originale: l'attesa riparte come nuova. È l'assenza di memoria, e solo l'esponenziale ce l'ha.
+
+--- Le formule, e da dove vengono
+[def:Esponenziale] $X\sim\mathrm{Exp}(\lambda)$: per $x\ge0$, $\;f(x)=\lambda e^{-\lambda x}$, $\;F(x)=1-e^{-\lambda x}$, $\;P(X>x)=e^{-\lambda x}$
+> La storia da riconoscere: misuri il tempo che passa prima che succeda qualcosa, a ritmo costante e senza memoria. È la versione continua della geometrica. La formula più comoda è quella della coda, {e^{−λx}}.
+[f] \begin{gathered}E[X]=\lambda\cdot\frac1{\lambda^2}=\frac1\lambda\qquad E[X^2]=\lambda\cdot\frac2{\lambda^3}=\frac2{\lambda^2}\\[8pt] \mathrm{Var}(X)=\frac2{\lambda^2}-\frac1{\lambda^2}=\frac1{\lambda^2}\end{gathered}
+> Media e varianza vengono dall'integrazione per parti: una volta per la media, due volte per la media dei quadrati.
+[f] \begin{gathered}P(T>t)=P(\text{nessun evento in }[0,t])=e^{-\lambda t}\,\frac{(\lambda t)^0}{0!}=e^{-\lambda t}\\[8pt] \text{geometrica con scatti di durata } h\to0:\ (1-\lambda h)^{t/h}\to e^{-\lambda t}\end{gathered}
+> Se gli eventi arrivano come un processo di Poisson, aspettare più di {t} vuol dire che fino a {t} non è successo niente. La Poisson conta gli eventi, l'esponenziale misura le attese. Anche le attese fra un evento e il successivo sono esponenziali e indipendenti.
+
+--- L'assenza di memoria
+[teo] $P(X>s+t\mid X>s)=\dfrac{e^{-\lambda(s+t)}}{e^{-\lambda s}}=e^{-\lambda t}=P(X>t)$ per ogni $s,t\ge0$. Sui reali positivi è l'unica legge con questa proprietà.
+> Superare {s + t} implica superare {s}, quindi al numeratore resta la coda in {s + t}. Un componente già usato ha lo stesso futuro di uno nuovo: l'esponenziale descrive guasti casuali, non l'usura.
+[dim:Perché è l'unica] La coda $G$ soddisfa $G(s+t)=G(s)\,G(t)$. Con $a=G(1)$, $0<a<1$, si ha $G(m/n)=a^{m/n}$; per la continuità a destra $G(t)=a^t=e^{-\lambda t}$, con $\lambda=-\ln a$.
+> Perché è l'unica? La coda trasforma somme in prodotti. Questo la obbliga a essere una potenza sui numeri razionali, e per la continuità a destra anche sui reali.
+
+--- Due conti da saper fare
+[es:Quantile] $1-e^{-x/m}=0{,}95\Rightarrow x=m\ln20\approx3m$. $\;$ Mediana: $m\ln2\approx0{,}69\,m$.
+> Una telefonata è esponenziale con media {m}. Il novantacinquesimo percentile è circa 3 volte la media, la mediana circa 0,69 volte. Si trovano isolando l'esponenziale e prendendo il logaritmo.
+[es:Coda] $P(X>m)=e^{-1}\approx0{,}368\qquad P(X>2m)=e^{-2}\approx0{,}135$
+> La probabilità di superare la propria media è circa 0,368, qualunque sia la media.
+[grafico] 0 4 | Math.exp(-x) | area 1 4 | segna 0.69:0,69m 1:m 2:2m 3:3m
+> Quella di superarne il doppio è 0,135.
+
+=== 3.21
+--- La formula di convoluzione
+[teo:Convoluzione] Se $X$ e $Y$ sono <b>indipendenti</b>, con densità $f_X$ e $f_Y$, allora $X+Y$ ha densità $f_{X+Y}(z)=\int_{-\infty}^\infty f_X(x)\,f_Y(z-x)\,dx$. Se non sono mai negative, l'integrale va da $0$ a $z$.
+> Nel discreto, per la somma di due variabili indipendenti, sommavi i prodotti su tutte le coppie con quel totale. Nel continuo c'è un integrale. Per i tempi, che non sono negativi, va solo da 0 a {z}.
+[dim] $F_{X+Y}(z)=\int f_X(x)\left(\int_{-\infty}^{z-x}f_Y(y)\,dy\right)dx$; si pone $y=w-x$, si scambia l'ordine e si legge la densità.
+> La dimostrazione: la ripartizione della somma è un volume sulla zona in cui {x + y} non supera {z}. Cambi variabile nell'integrale interno, scambi l'ordine, e leggi la densità.
+
+--- clip: convoluzione
+@0 > Prendo due numeri a caso indipendenti, uniformi fra 0 e 1. Che legge ha la somma?
+@1 > La densità della somma in {z} è l'area sotto il prodotto delle due densità. Una finestra scorre insieme a {z}.
+@2 > In 0,5 la sovrapposizione è lunga 0,5. In 1 è piena. Quella lunghezza è la densità.
+@3 > Oltre 1 la finestra comincia a uscire, e la densità scende fino a zero in 2.
+@4 > Il risultato è una densità triangolare fra 0 e 2, con il picco in 1. È la cugina continua della somma di due dadi.
+@5 > La somma è al più 1 con probabilità un mezzo. Supera 1,5 con probabilità un ottavo, l'area del triangolino.
+@6 > I valori centrali sono i più probabili, perché si ottengono in più modi.
+
+--- Due attese in sequenza
+[f] f_{X+Y}(z)=\int_0^z\lambda e^{-\lambda x}\cdot\lambda e^{-\lambda(z-x)}\,dx=\lambda^2e^{-\lambda z}\int_0^z dx=\lambda^2z\,e^{-\lambda z}
+> Ora due attese esponenziali con lo stesso ritmo. Gli esponenti si sommano, {x} sparisce, e resta l'integrale di 1.
+[grafico] 0 6 | x*Math.exp(-x) | Math.exp(-x) | segna 0 1:1/λ 2:2/λ
+> La somma non è esponenziale: la densità, in blu, parte da zero, sale, e poi scende.
+[es:Ritmi 1 e 2] $f_T(z)=\int_0^ze^{-x}\cdot2e^{-2(z-x)}\,dx=2\left(e^{-z}-e^{-2z}\right)$, $\;P(T\le1)=\left(1-e^{-1}\right)^2\approx0{,}3996$
+> Con ritmi diversi, per esempio due visite di ritmo 1 e 2, il procedimento è lo stesso. La somma è al più 1 con probabilità circa 0,4.
+
+=== 3.22
+--- clip: minmaxc
+@0 > Per i tempi spesso conta il primo o l'ultimo evento. Due lavori indipendenti partono insieme: {X} e {Y} sono le loro durate.
+@1 > Il massimo non supera {m} solo se nessuno dei due lo supera. Nel quadrato dei casi, la zona è un rettangolo.
+@2 > Per l'indipendenza la sua area è un prodotto: quello delle due ripartizioni.
+@3 > Il minimo supera {m} solo se lo superano tutti e due. È il rettangolo opposto: il prodotto delle due code.
+@4 > Con due esponenziali di ritmo 2 e 3, il prodotto delle code è {e^{−5m}}. Il minimo è ancora esponenziale, e i ritmi si sommano.
+@5 > Chi finisce per primo? Ciascuno con probabilità proporzionale al suo ritmo: il primo lavoro con probabilità due quinti.
+@6 > Il massimo non è esponenziale. Ma massimo più minimo fa {X + Y}, e così la sua media si trova senza integrare: {19/30::19 trentesimi}.
+
+--- Le formule per due variabili indipendenti
+[f] \begin{gathered}P(\max\le t)=F_X(t)\,F_Y(t)\qquad P(\min>t)=\bigl(1-F_X(t)\bigr)\bigl(1-F_Y(t)\bigr)\\[8pt] \text{due }U(0,1):\ \ P(\max\le t)=t^2\ \Rightarrow\ f(t)=2t\\[8pt] P(\min>t)=(1-t)^2\ \Rightarrow\ f(t)=2(1-t)\end{gathered}
+> Per il massimo si usano le ripartizioni, per il minimo le code. Poi si deriva: con due uniformi ritrovi le marginali del triangolo.
+[f] \begin{gathered}\min\sim\mathrm{Exp}(\lambda_1+\lambda_2)\\[8pt] P(X<Y)=\int_0^\infty\lambda_1e^{-\lambda_1x}\,e^{-\lambda_2x}\,dx=\frac{\lambda_1}{\lambda_1+\lambda_2}\end{gathered}
+> Per le esponenziali, la probabilità che {X} arrivi per prima si trova integrando la densità di {X} per la coda di {Y}.
+[es:Due lampadine] Medie 4 e 6 mesi: $\lambda_1=\frac14$, $\lambda_2=\frac16$, somma $\frac5{12}$. $\;P(X<Y)=\frac{1/4}{5/12}=0{,}6$
+> Due lampadine durano in media 4 e 6 mesi. I ritmi sono un quarto e un sesto, e la loro somma è {5/12::cinque dodicesimi}. La prima si spegne prima dell'altra con probabilità 0,6.
+[f] E[\min]=\frac{12}5=2{,}4\text{ mesi}\qquad E[\max]=4+6-2{,}4=7{,}6\text{ mesi}
+> Il primo guasto arriva in media dopo 2,4 mesi, l'inverso del ritmo totale. L'ultimo dopo 4 più 6 meno 2,4, cioè 7,6 mesi.
+
+=== 3.23
+--- Aggiornare una media
+[def:Media condizionata a un evento] Se $P(A)>0$: $\;E[X\mid A]=\dfrac{E[X\cdot1_A]}{P(A)}$. Se $A=\{X\in B\}$, la densità condizionale è $\dfrac{f(x)}{P(A)}$ su $B$, e $0$ fuori.
+> Per aggiornare una media la ricetta è la solita: restringi l'universo ad {A} e dividi per la sua probabilità. Se l'evento riguarda {X} stessa, tagli la densità su quella zona e la rinormalizzi.
+
+--- clip: condevento
+@0 > Un dado: senza informazioni la media è 3,5. Ora sai che è uscito un pari.
+@1 > Restano 2, 4 e 6. Tolgo gli altri e rinormalizzo: ciascuno passa da un sesto a un terzo.
+@2 > La media sale a 4. Con la formula: 2 diviso un mezzo.
+@3 > Nel continuo: {X} è uniforme fra 0 e 10, e sai che supera 4.
+@4 > Tengo solo la parte da 4 a 10, che ha probabilità sei decimi, e rinormalizzo: la densità diventa un sesto.
+@5 > È ancora un'uniforme, su un intervallo più corto. La media è il punto medio, 7.
+@6 > Un autobus arriva dopo un tempo esponenziale, con media 20 minuti. Dopo 30 minuti non è ancora arrivato. Quanto aspetterai in tutto?
+@7 > Restringo ai valori oltre 30 e rinormalizzo: la coda, alzata e traslata, coincide con la curva di partenza.
+@8 > È l'assenza di memoria: restano in media altri 20 minuti, quindi in tutto 50.
+
+--- Quando l'informazione è «è finita presto»
+[es] $X\sim\mathrm{Exp}(1)$, servito entro 1 minuto: $\;E[X\mid X\le1]=\dfrac{\int_0^1x\,e^{-x}dx}{1-e^{-1}}={\dfrac{1-2e^{-1}}{1-e^{-1}}\approx0{,}418}$
+> Un'attesa esponenziale di media 1 minuto, sapendo che è finita entro un minuto. L'integrale si fa per parti, e si divide per la probabilità dell'evento: circa 0,418 minuti.
+[grafico] 0 4 | Math.exp(-x) | area 0 1 | segna 0 0.418:0,418 1 2 3
+> Sta sotto 0,5, perché i valori si ammassano verso zero.
+
+=== 3.24
+--- La media di X sapendo Y
+[def] $g(y)=E[X\mid Y=y]$: con $Y$ discreta si condiziona all'evento $\{Y=y\}$; con densità congiunta $\;E[X\mid Y=y]=\int x\,f(x\mid y)\,dx$. Allora $E[X\mid Y]=g(Y)$.
+> Ora l'informazione è il valore di un'altra variabile. Per ogni valore di {Y} calcoli la media di {X}, nel continuo con la densità condizionale. Il risultato dipende da {Y}, quindi è una nuova variabile aleatoria.
+
+--- clip: torre
+@0 > Un'azienda ha due reparti: vendite, con 20 persone e stipendio medio 1 800 euro, e tecnico, con 30 persone e 2 200 euro.
+@1 > La media semplice, 2 000 euro, è sbagliata: non tiene conto di quante persone ci sono.
+@2 > La media giusta pesa i gruppi: 2 040 euro.
+@3 > Lancio due monete. {X} dice se la prima è testa, {Y} conta le teste. Raggruppo i quattro esiti secondo {X}.
+@4 > Dentro ogni gruppo la media di {Y} è 0,5, se la prima è croce, oppure 1,5, se è testa.
+@5 > La media di {Y} dato {X} è quindi una variabile, che vale 0,5 o 1,5. La sua media è 1, proprio quella di {Y}.
+@6 > Un nastro di un metro: lo taglio in un punto a caso, poi taglio a caso il pezzo di sinistra. Quanto è lungo, in media, il pezzetto rimasto?
+@7 > Se il primo taglio è in {y}, il secondo è uniforme fra 0 e {y}: in media cade a metà.
+@8 > La media è quindi la metà di un mezzo: 25 centimetri. Nessun integrale doppio.
+
+--- Il teorema
+[teo:Media delle medie] Se $E|X|<\infty$ (con $Y$ discreta, oppure con densità congiunta): $\;E\bigl[E[X\mid Y]\bigr]=E[X]$
+> La media complessiva è la media delle medie di gruppo, ciascuna con il peso del suo gruppo. Serve che {X} abbia valore atteso.
+[dim] $\int\left(\int x\,f(x\mid y)\,dx\right)f_Y(y)\,dy=\iint x\,f(x,y)\,dx\,dy=\int x\,f_X(x)\,dx=E[X]$
+> Condizionale per marginale dà la congiunta, scambi l'ordine degli integrali, e compare la marginale di {X}. Nel discreto si usano le somme. Se {X} è l'indicatrice di un evento, ritrovi le probabilità totali.
+[es] Moneta con probabilità di testa $Y\sim U(0,1)$, lanciata 10 volte: $E[X\mid Y]=10Y$, quindi $E[X]=10\cdot\frac12=5$.
+> Una moneta ha probabilità di testa {Y} scelta a caso fra 0 e 1, e la lanci 10 volte. Dato {Y}, il numero medio di teste è {10Y}. Quindi in tutto la media è 5.
+[att] Se $X$ e $Y$ sono indipendenti, $E[X\mid Y]=E[X]$. Il viceversa è falso: $Y$ uniforme su $\{-1,0,1\}$, $X=\pm Y$ con segno a caso.
+> Se {X} e {Y} sono indipendenti, sapere {Y} non cambia la media di {X}. Il viceversa è falso: se {X} è {Y} con un segno scelto a caso, la media condizionata è sempre zero, eppure i valori assoluti coincidono.
+
+=== 3.25
+--- clip: gamma_f
+@0 > La funzione Gamma è un'area: quella sotto {x^{α−1}::ics elevato ad alfa meno 1}, per {e^{−x}}, da 0 a infinito. Con {α} positivo è finita, perché l'esponenziale vince su ogni potenza.
+@1 > Con {α} uguale a 1 l'area è 1. Con 2 è ancora 1, con 3 è 2, con 4 è 6.
+@2 > Anche per un mezzo l'area esiste, benché la curva salga all'infinito in zero: vale circa 1,77.
+@3 > Integrando per parti si trova la proprietà fondamentale: ogni area si ottiene dalla precedente, moltiplicando per {α}.
+@4 > Quindi sugli interi la Gamma è un fattoriale: {Γ(n)} è il fattoriale di {n − 1}.
+@5 > È il fattoriale esteso ai numeri non interi.
+@6 > Per esempio, in tre mezzi vale circa 0,886. E con una scala {λ} l'integrale si divide per {λ^α::lambda alla alfa}.
+
+--- Le quattro proprietà
+[f] \begin{gathered}\Gamma(\alpha)=\int_0^\infty x^{\alpha-1}e^{-x}\,dx\\[8pt] \Gamma(1)=1\qquad\Gamma(\alpha+1)=\alpha\,\Gamma(\alpha)\qquad\Gamma(n)=(n-1)!\end{gathered}
+> Ecco la definizione e le prime tre proprietà.
+[f] \begin{gathered}\int_0^\infty x^{\alpha-1}e^{-\lambda x}\,dx=\frac{\Gamma(\alpha)}{\lambda^\alpha}\\[8pt] \text{per esempio}\quad\int_0^\infty x^3e^{-3x}\,dx=\frac{\Gamma(4)}{3^4}=\frac6{81}\end{gathered}
+> La quarta, il cambio di scala, evita tante integrazioni per parti. Nell'esempio l'esponente è 3, quindi {α} è 4, e il risultato è 6 diviso 81.
+
+=== 3.26
+--- clip: gammac
+@0 > Torniamo allo sportello con 2 clienti al minuto. Ogni attesa fra due clienti è esponenziale.
+@1 > Il tempo fino al terzo cliente è la somma di tre attese indipendenti, messe in fila.
+@2 > Ripeto l'esperimento, e i valori disegnano la densità Gamma di parametri 3 e 2.
+@3 > Con una sola attesa è l'esponenziale. Con più attese la gobba si sposta a destra e si allarga.
+@4 > Nella formula la funzione Gamma serve a far tornare l'area a 1. Per {α} intero è un fattoriale.
+@5 > La media è {α/λ} e la varianza è {α/λ²::alfa fratto lambda al quadrato}, come per una somma di {α} attese.
+@6 > Per le probabilità conviene la Poisson: il terzo cliente arriva entro 2 minuti se in 2 minuti ne arrivano almeno 3.
+@7 > In 2 minuti la media è 4 clienti. La probabilità è circa 0,762, senza integrare.
+
+--- La legge, la media e la varianza
+[def:Legge Gamma] $X\sim\Gamma(\alpha,\lambda)$, $\alpha,\lambda>0$: $\;f(x)=\dfrac{\lambda^\alpha x^{\alpha-1}e^{-\lambda x}}{\Gamma(\alpha)}$ per $x>0$, $\;E[X]=\dfrac\alpha\lambda$, $\;\mathrm{Var}(X)=\dfrac\alpha{\lambda^2}$
+> {α} è il parametro di forma, {λ} è il ritmo. Con {α} uguale a 1 si ritrova l'esponenziale. Non confondere la legge, che ha due parametri, con la funzione, che ne ha uno.
+[f] E[X^k]=\frac{\lambda^\alpha}{\Gamma(\alpha)}\cdot\frac{\Gamma(\alpha+k)}{\lambda^{\alpha+k}}\;\Rightarrow\;E[X]=\frac\alpha\lambda,\quad E[X^2]=\frac{\alpha(\alpha+1)}{\lambda^2}
+> Tutti i momenti vengono dal cambio di scala della funzione Gamma. Sottraendo il quadrato della media resta la varianza.
+[dim:Somma di esponenziali] $\int_0^z\frac{\lambda^nx^{n-1}e^{-\lambda x}}{(n-1)!}\cdot\lambda e^{-\lambda(z-x)}\,dx=\frac{\lambda^{n+1}e^{-\lambda z}}{(n-1)!}\cdot\frac{z^n}n=\frac{\lambda^{n+1}z^ne^{-\lambda z}}{n!}$
+> Perché la somma di {n} esponenziali indipendenti, con lo stesso ritmo, è una Gamma? Per induzione, con la convoluzione: aggiungi un'attesa, gli esponenti si sommano, e il primo parametro cresce di uno.
+[f] P(T_n>t)=e^{-\lambda t}\sum_{k=0}^{n-1}\frac{(\lambda t)^k}{k!}
+> E la formula più utile: l'evento numero {n} arriva dopo {t} quando fino a {t} ce ne sono stati meno di {n}. È una somma di Poisson, senza integrali.
+[es:Due scorte] Tre componenti in sequenza, media 100 ore: $T\sim\Gamma(3;\,0{,}01)$, $E[T]=300$, $\sigma\approx173$, $P(T>300)=e^{-3}\left(1+3+\tfrac92\right)\approx0{,}423$
+> Un componente con due scorte, che subentrano una dopo l'altra. La vita totale ha media 300 ore, e la supera con probabilità 0,423, meno di un mezzo, perché la coda a destra è lunga.
+
+=== 3.27
+--- clip: gauss_int
+@0 > Sta per arrivare la normale, e serve l'area sotto questa campana, {e^{−x²/2}::e alla meno ics al quadrato mezzi}. Non ha una primitiva elementare.
+@1 > Ma c'è un trucco. Il quadrato dell'area è un integrale doppio su tutto il piano.
+@2 > La superficie dipende solo dalla distanza {r} dall'origine: le curve di livello sono cerchi.
+@3 > Conviene usare le coordinate polari, cioè la distanza {r} e l'angolo {θ}.
+@4 > Un pezzetto di piano è quasi un rettangolo, di lati {dr::de erre} ed {r dθ::erre de teta}. Compare quindi un fattore {r}.
+@5 > I due integrali si separano. Quello nell'angolo è un giro completo: 2 pi greco.
+@6 > Quello in {r}, grazie al fattore in più, ha una primitiva semplice, e vale 1.
+@7 > Il quadrato dell'area è 2 pi greco, quindi l'area è la radice di 2 pi greco, circa 2,5066.
+
+--- Le conseguenze
+[f] \int_{-\infty}^\infty e^{-x^2/2}\,dx=\sqrt{2\pi}\qquad\int_{-\infty}^\infty e^{-u^2}\,du=\sqrt\pi\qquad\Gamma\left(\tfrac12\right)=\sqrt\pi
+> Con una sostituzione si ricavano altri due valori, tutti e due uguali a radice di pi greco: l'area senza il fattore un mezzo, e la funzione Gamma in un mezzo.
+[es] $\int_0^\infty x^2e^{-2x}\,dx=\frac{\Gamma(3)}{2^3}=\frac14\qquad\int_0^\infty\sqrt x\,e^{-x}\,dx=\Gamma\left(\tfrac32\right)=\frac12\Gamma\left(\tfrac12\right)=\frac{\sqrt\pi}2\approx0{,}886$
+> Due integrali che ora sai fare a colpo d'occhio, riconoscendo la funzione Gamma. Nel secondo l'esponente è un mezzo, quindi {α} è tre mezzi.
+
+=== 3.28
+--- Una somma di tanti piccoli contributi
+[def:Legge normale] $X\sim N(\mu,\sigma^2)$: $\;f(x)=\dfrac1{\sigma\sqrt{2\pi}}\,e^{-(x-\mu)^2/(2\sigma^2)}$, $\;E[X]=\mu$, $\;\mathrm{Var}(X)=\sigma^2$
+> La normale descrive quantità che sono la somma di tanti piccoli contributi indipendenti, nessuno dominante: le altezze, gli errori di misura, il rumore di un segnale. Per questo compare ovunque.
+
+--- clip: normale
+@0 > Smontiamo la formula. L'esponente è una parabola rivolta in basso, che vale zero in {μ}.
+@1 > Lì la densità è massima. Allontanandosi da {μ} l'esponente scende, e la curva si abbassa: ecco la campana.
+@2 > I flessi stanno a una deviazione standard da {μ}, da una parte e dall'altra. La costante davanti serve solo a far tornare l'area a 1.
+@3 > Cambiando {μ} la campana si sposta. Cambiando {σ} si allarga o si stringe, ma l'area resta 1.
+@4 > Attenzione alla scrittura: il secondo parametro è la varianza, non la deviazione standard.
+
+--- La standardizzazione
+[teo:Standardizzazione] Se $X\sim N(\mu,\sigma^2)$ con $\sigma>0$, allora $Z=\dfrac{X-\mu}\sigma\sim N(0,1)$. Inoltre ${aX+b\sim N(a\mu+b,\,a^2\sigma^2)}$ per ogni $a\neq0$.
+> Togli la media, dividi per la deviazione standard, e ottieni la normale standard, con media 0 e varianza 1. In generale, una trasformazione lineare di una normale è ancora normale.
+[dim] $f_Z(z)=\sigma\,f_X(\mu+\sigma z)=\sigma\cdot\frac1{\sigma\sqrt{2\pi}}\,e^{-(\sigma z)^2/(2\sigma^2)}=\frac1{\sqrt{2\pi}}\,e^{-z^2/2}$
+> Si applica la regola delle trasformazioni lineari: {σ} si semplifica dappertutto, e resta la densità standard.
+[f] \begin{gathered}E[Z]=0\\[8pt] E[Z^2]=\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty x\cdot x\,e^{-x^2/2}\,dx=\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty e^{-x^2/2}\,dx=1\end{gathered}
+> La media di {Z} è zero per simmetria. La media dei quadrati si calcola per parti, e resta l'area gaussiana: vale 1. Poiché {X = μ + σZ}, la media di {X} è {μ} e la varianza è {σ²}.
+
+=== 3.29
+--- La funzione Φ
+[grafico] -3.5 3.5 | Math.exp(-x*x/2)/2.5066 | area -3.5 1 | segna -3 -2 -1 0 1:z=1 2 3
+> La primitiva della normale non si scrive, quindi si usano le tavole. {Φ(z)} è l'area a sinistra di {z}, sotto la campana standard. In 1 vale 0,8413.
+[f] P(X\le x)=\Phi\left(\frac{x-\mu}\sigma\right)\qquad\qquad\Phi(-z)=1-\Phi(z)
+> Per una normale qualunque si standardizza: {z} dice quante deviazioni standard {x} sta sopra la media. Le tavole riportano solo i valori positivi. Per quelli negativi si usa la simmetria: in meno 1 si ha 0,1587.
+[tab] livello $q$ | 0,90 | 0,95 | 0,975 | 0,99 | 0,995 // $z$ con $\Phi(z)=q$ | 1,282 | 1,645 | 1,960 | 2,326 | 2,576
+> Questi sono i quantili usati di continuo: per esempio 1,645 per il 95%, e 2,326 per il 99%.
+
+=== 3.30
+--- clip: standard
+@0 > Le consegne di un corriere durano in media 48 ore, con deviazione standard 6, e sono normali. Riporto tutto alla campana standard.
+@1 > Prima tolgo la media: lo zero finisce sotto il centro.
+@2 > Poi divido per {σ}: ogni tacca vale una deviazione standard. 60 ore diventano {z} uguale a 2.
+@3 > La tavola dà l'area a sinistra di {z}. In 1 è 0,8413.
+@4 > La campana è simmetrica: l'area a sinistra di {−z} è quella a destra di {z}. In meno 1 si trova quindi 0,1587.
+@5 > Il negozio promette la consegna entro 60 ore, oppure il rimborso. Cerco la probabilità di superare 60, cioè 1 meno la ripartizione.
+@6 > La tavola in 2 dà 0,9772, quindi la probabilità è 0,0228: circa 2 rimborsi su 100.
+@7 > Al contrario: per rimborsare solo l'1% serve {z} uguale a 2,326. Torno alle ore: 48 più 2,326 per 6, circa 62.
+@8 > Con un corriere più regolare, deviazione standard 4, {z} diventa 3, e i rimborsi crollano a circa 1 su 740.
+
+--- La procedura, e la regola 68-95-99,7
+[ric:Due direzioni] Dal valore alla probabilità: $z=\frac{x-\mu}\sigma$, poi $\Phi(z)$. $\;$ Dalla probabilità al valore: quantile $z$, poi $x=\mu+z\sigma$.
+> Con la normale si va sempre in una di due direzioni. Dal valore alla probabilità: standardizzi e leggi la tavola. Dalla probabilità al valore: cerchi il quantile, moltiplichi per {σ} e aggiungi {μ}.
+[f] P(a<X<b)=\Phi(z_b)-\Phi(z_a)\qquad P(X>x)=1-\Phi(z)
+> Un intervallo è una differenza di due valori della tavola, una coda è 1 meno il valore.
+[es:Quoziente intellettivo] $N(100,15^2)$: $\;P(85<X<115)=\Phi(1)-\Phi(-1)=0{,}8413-0{,}1587=0{,}6826$
+> Il quoziente intellettivo ha media 100 e deviazione standard 15. Sta fra 85 e 115, cioè entro una deviazione standard, con probabilità circa 0,68.
+[grafico] -3.5 3.5 | Math.exp(-x*x/2)/2.5066 | area -1 1 | segna -3:μ−3σ -2:μ−2σ -1:μ−σ 0:μ 1:μ+σ 2:μ+2σ 3:μ+3σ
+> È la regola da sapere a memoria, valida per ogni normale.
+[f] \mu\pm\sigma:\ 68\%\qquad\mu\pm2\sigma:\ 95\%\qquad\mu\pm3\sigma:\ 99{,}7\%
+> Entro una deviazione standard dalla media il 68%, entro due il 95%, entro tre il 99,7%.
+
+=== 3.31
+--- clip: normaleintervallo
+@0 > Un treno impiega in media 100 minuti, con deviazione standard 20. Sapendo che il tempo sta fra 90 e 130, con che probabilità supera 110?
+@1 > L'universo è ora l'intervallo {B}. Dell'evento {A}, superare 110, resta solo la parte dentro {B}: da 110 a 130.
+@2 > Standardizzo i tre estremi. L'intersezione ha probabilità 0,2417, e {B} ha probabilità 0,6247.
+@3 > Il rapporto è circa 0,387: il 39% dell'universo ristretto.
+@4 > L'errore che fanno tutti è mettere al numeratore la probabilità di {A}. Verrebbe 0,494, perché entrerebbero anche i valori oltre 130.
+@5 > Secondo caso. Una riunione dura in media 50 minuti, con deviazione standard 8, ed è in corso da 60. Durerà più di 70?
+@6 > Qui superare 70 implica superare 60, quindi l'intersezione è {A}. Il rapporto fra le due code è circa 0,059.
+@7 > Il 6%, contro lo 0,6% di partenza. Con l'esponenziale i 60 minuti passati non conterebbero. Con la normale contano.
+
+--- Il punto delicato è l'intersezione
+[ric] $P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$: scrivi $A\cap B$ prima di toccare la tavola. È $A$ solo se $A\subseteq B$.
+> Scrivi sempre l'intersezione, prima di aprire la tavola.
+[es:Pacchi di pasta] $N(500,4^2)$ grammi: $P(X<494)=\Phi(-1{,}5)=0{,}0668$, $\;{P(X>508)=1-\Phi(2)=0{,}0228}$, $\;P(X>508\mid X\ge494)=\frac{0{,}0228}{0{,}9332}\approx0{,}0244$
+> Un pacco di pasta pesa in media 500 grammi, con deviazione standard 4. Sotto 494 è sottopeso, sopra 508 sovrappeso.
+[grafico] 486 514 | Math.exp(-(x-500)*(x-500)/32) | area 508 514 | segna 494 500 508
+> Se non è sottopeso, è sovrappeso con probabilità 0,0244, poco più di prima.
+
+=== 3.32
+--- clip: duerami
+@0 > Che legge ha il quadrato di una normale standard? La funzione scende e poi sale, quindi uso il metodo in tre passi.
+@1 > Il quadrato è al più {y} quando {Z} sta fra meno radice di {y} e radice di {y}. I rami sono due.
+@2 > La ripartizione è quindi una differenza. In 1 è la probabilità di stare entro una deviazione standard: 0,6827.
+@3 > Al variare di {y} cambia la zona colorata, e la sua area è la ripartizione.
+@4 > La ripartizione sale da 0 a 1, e vale zero per i valori negativi, perché un quadrato non è mai negativo.
+@5 > Derivo con la regola della catena: i contributi dei due rami si sommano.
+@6 > La campana è simmetrica, quindi i due contributi sono uguali. Resta {e^{−y/2}::e alla meno ipsilon mezzi}, fratto radice di {2πy}.
+@7 > È la legge chi quadro con 1 grado di libertà: altissima vicino a zero, poi sempre più bassa.
+
+--- Il chi-quadro con n gradi di libertà
+[def:Chi-quadro] $\chi^2_n=\Gamma\left(\frac n2,\frac12\right)$: è la legge di $Z_1^2+\dots+Z_n^2$, con $Z_i\sim N(0,1)$ indipendenti. Media $n$, varianza $2n$.
+> In generale il chi quadro con {n} gradi di libertà è una Gamma, di parametri {n/2::enne mezzi} e un mezzo. È la legge della somma dei quadrati di {n} normali standard indipendenti, come dimostreremo. La media è {n}, la varianza {2n}.
+[f] \Gamma\left(\tfrac12,\tfrac12\right):\quad\frac{(1/2)^{1/2}\,y^{-1/2}\,e^{-y/2}}{\sqrt\pi}=\frac{e^{-y/2}}{\sqrt{2\pi y}}
+> Con {n} uguale a 1 torna proprio la densità appena trovata, perché {Γ(1/2)::gamma di un mezzo} è radice di pi greco.
+
+=== 3.33
+--- La sopravvivenza e la formula delle code
+[def:Funzione di sopravvivenza] Per $X\ge0$: $\;S(x)=P(X>x)=1-F(x)$
+> La funzione di sopravvivenza è la coda: la probabilità di arrivare oltre {x}.
+[teo:Formula delle code] Se $X\ge0$ ha densità: $\;E[X]=\int_0^\infty P(X>t)\,dt$ (i due membri possono valere $+\infty$).
+> Se {X} non assume valori negativi, la sua media è l'area sotto la coda. È la versione continua della formula vista per la geometrica.
+
+--- clip: formulacode
+@0 > Perché è vera? Un valore uguale a 3 contribuisce con 1 a ogni soglia fra 0 e 3, e con zero oltre: in tutto 3, il suo valore.
+@1 > Con tanti valori, qui sei strisce, la coda in {t} è la frazione di strisce più lunghe di {t}.
+@2 > L'area sotto questa scala è la lunghezza media delle strisce: 2.
+@3 > Riprendo la visita al museo, con densità {2/x³::2 fratto ics al cubo} da 1 in poi. La coda vale 1 fino a 1, poi {1/t²::uno fratto ti al quadrato}.
+@4 > Il rettangolo vale 1, la coda vale ancora 1. In tutto 2 ore, come avevamo già trovato.
+@5 > Per dimostrarla scrivo {x} come integrale di 1 da 0 a {x}. La media diventa un integrale doppio, sulla regione dove {t} è minore di {x}.
+@6 > Se fisso {x}, la {t} va da 0 a {x}, e ritrovo la media.
+@7 > Se invece fisso {t}, la {x} va da {t} a infinito, e trovo la coda. Stesso volume, letto in due modi.
+
+--- clip: guasto
+@0 > Ora la vita che resta. Un componente si usura, con sopravvivenza {e^{−2x²}::e alla meno 2 ics al quadrato}. Da nuovo supera il primo anno con probabilità 0,135.
+@1 > Se ha già un anno, restringo e rinormalizzo: la vita residua ha sopravvivenza {S(1 + x)} diviso {S(1)}.
+@2 > Sopravvivere un altro anno ha ora probabilità 0,0025, circa 55 volte meno che da nuovo. Il tempo logora.
+@3 > Un'esponenziale con la stessa media riparte identica: 0,203 a ogni età.
+@4 > Il tasso di guasto è la densità diviso la sopravvivenza: la probabilità, per unità di tempo, di guastarsi subito dopo {x}, se è arrivato fino a {x}.
+@5 > Per il componente che si usura è {4x}, e cresce. Per l'esponenziale è costante. Per la terza legge del grafico decresce.
+@6 > La probabilità di sopravvivere un altro anno crolla con l'usura, resta uguale con l'esponenziale, sale nel terzo caso.
+@7 > Se il tasso decresce, chi supera i primi anni diventa più affidabile: è la mortalità infantile, tipica dei difetti di fabbrica.
+@8 > Un tasso costante vuol dire legge esponenziale, e nessun'altra.
+
+--- Le formule della vita residua
+[f] P(X-t>x\mid X>t)=\frac{S(t+x)}{S(t)}\qquad\qquad h(x)=\frac{f(x)}{S(x)},\quad f=-S'
+> Da ricordare: la vita residua è un rapporto di sopravvivenze, il tasso di guasto è densità fratto sopravvivenza.
+[dim:Tasso costante] $S'=-\lambda S\;\Rightarrow\;\left(S(x)\,e^{\lambda x}\right)'=0\;\Rightarrow\;S(x)=e^{-\lambda x}$
+> Se il tasso è costante, il prodotto fra la sopravvivenza ed {e^{λx}} ha derivata zero, quindi è costante, e in zero vale 1. La legge è esponenziale.
+[es] $S(x)=\frac1{(1+x)^2}$: $\;f(x)=\frac2{(1+x)^3}$, $\;h(x)=\frac2{1+x}$, $\;\frac{S(t+1)}{S(t)}=\left(\frac{1+t}{2+t}\right)^2$: $\;0{,}25$ con $t=0$, $\;0{,}444$ con $t=1$, $\;0{,}64$ con $t=3$.
+> Ecco i conti per la terza legge. Il tasso decresce, e la probabilità di sopravvivere un altro anno sale con l'età, da 0,25 a 0,64.
+
+=== 3.34
+--- Quattro leggi da riconoscere
+[tab] Legge | Formula | Quando compare // Cauchy | $f(x)=\frac1{\pi(1+x^2)}$ | senza media; rapporto di due $N(0,1)$ indipendenti // Beta$(a,b)$ | $f(x)=\frac{x^{a-1}(1-x)^{b-1}}{B(a,b)}$ su $(0,1)$ | una proporzione incognita; media $\frac a{a+b}$ // Weibull$(k,\theta)$ | $P(X>x)=e^{-(x/\theta)^k}$ | durate con usura ($k>1$) o rodaggio ($k<1$) // Log-normale | $X=e^Y$, con $Y\sim N(\mu,\sigma^2)$ | prodotti di tanti fattori: redditi, prezzi
+> Queste leggi basta riconoscerle. La Cauchy è il controesempio quando serve la media. La Beta descrive una proporzione incognita. La Weibull descrive durate con usura o rodaggio, e con {k} uguale a 1 è l'esponenziale. La log normale descrive prodotti di tanti fattori.
+[att:Ritmo o scala?] numpy e scipy usano la <b>scala</b> $\theta=1/\lambda$: si scrive <b>scale=1/lam</b>. random.expovariate di Python e R usano il <b>ritmo</b>.
+> Attenzione alle librerie. numpy e scipy non usano il ritmo ma il suo inverso, la scala. Se sbagli, il programma non segnala niente, e ottieni un'altra media. Per la normale la scala è la deviazione standard.
+
+=== 3.35
+--- I numeri complessi che servono
+[def] $i^2=-1$; $\;z=a+bi$ è il punto $(a,b)$ del piano; $\;\bar z=a-bi$; $\;|z|=\sqrt{a^2+b^2}$.
+> Per l'ultimo strumento servono i numeri complessi, cioè i punti del piano, con parte reale e parte immaginaria. Il coniugato è il punto specchiato rispetto all'asse orizzontale, il modulo è la distanza dall'origine.
+[f] e^{i\theta}=\cos\theta+i\sin\theta\qquad|e^{i\theta}|=1\qquad e^{i\theta}e^{i\psi}=e^{i(\theta+\psi)}
+> È la formula di Eulero: {e^{iθ}} è il punto della circonferenza di raggio 1, all'angolo {θ}. Se l'angolo aumenta il punto gira, e moltiplicare vuol dire sommare gli angoli.
+[f] \begin{gathered}E[U+iV]=E[U]+i\,E[V]\qquad|E[W]|\le E|W|\\[8pt] \int_0^\infty e^{-cx}\,dx=\frac1c\ \ (\mathrm{Re}\,c>0)\end{gathered}
+> La media si fa separatamente, parte reale e parte immaginaria, e per variabili indipendenti la media del prodotto resta il prodotto delle medie. L'integrale dell'esponenziale vale anche con {c} complesso, se la parte reale è positiva.
+
+=== 3.36
+--- A che cosa serve
+[def:Funzione caratteristica] $\varphi_X(t)=E[e^{itX}]$, cioè $\sum_xe^{itx}p(x)$ nel discreto e $\int e^{itx}f(x)\,dx$ con una densità.
+> La funzione caratteristica impacchetta tutta la legge in una sola funzione, fatta in modo che sommare variabili indipendenti diventi moltiplicare. Per ogni {t} è la media dei punti {e^{itX}::e alla i ti ics} sulla circonferenza.
+
+--- clip: caratteristica
+@0 > Il numero {e^{iθ}} sta sulla circonferenza di raggio 1. Se l'angolo cresce, gira in cerchio.
+@1 > Una moneta vale 0 oppure 1. Il valore 0 dà sempre il punto 1, il valore 1 dà {e^{it}::e alla i ti}. Con {t} uguale a zero coincidono.
+@2 > La funzione caratteristica è la media dei due punti: il baricentro, a metà della corda.
+@3 > Quando {t} è pi greco i punti sono opposti, e la media è zero. Il baricentro resta sempre dentro il cerchio.
+@4 > Per un'uniforme fra 0 e 1 i punti riempiono un arco, dall'angolo zero all'angolo {t}.
+@5 > La funzione caratteristica è il baricentro dell'arco. Con un giro completo è il centro, cioè zero.
+@6 > Al crescere di {t} il baricentro disegna anelli sempre più piccoli. Questa curva è l'impronta della legge.
+@7 > Esiste sempre, perché i punti stanno sul cerchio e la loro media non può uscirne. Vale anche per la Cauchy, che non ha valore atteso.
+
+--- clip: phiprop
+@0 > Le proprietà. Spostare {X} di una costante {b} ruota tutti i punti dell'angolo {tb::ti per bi}, e quindi anche la loro media.
+@1 > Moltiplicare {X} per {a} moltiplica gli angoli: basta calcolare la funzione in {at::à per ti}.
+@2 > Con {t} uguale a pi greco mezzi, una moneta ha i punti 1 e {i}. La media sta a distanza 0,71, con angolo di 45 gradi.
+@3 > Con due monete la somma vale 0, 1 o 2. I punti sono 1, {i} e {−1}, e il baricentro è {i/2::i mezzi}.
+@4 > Lo stesso punto si ottiene elevando al quadrato la media di una moneta: gli angoli si sommano, le distanze si moltiplicano.
+@5 > È la proprietà che giustifica tutto: per variabili indipendenti, la funzione caratteristica della somma è il prodotto delle due.
+@6 > Le derivate in zero danno i momenti. La derivata prima è {i} per la media: è la velocità con cui il baricentro parte da 1.
+@7 > In generale la derivata numero {k} è {i^k::i alla cappa} per la media di {X^k::ics alla cappa}. Per la seconda esce meno la media dei quadrati.
+
+--- Le proprietà, con le ipotesi
+[f] \varphi(0)=1\qquad|\varphi(t)|\le1\qquad\varphi(-t)=\overline{\varphi(t)}\qquad\varphi_{aX+b}(t)=e^{itb}\,\varphi_X(at)
+> Riassumo. In zero vale 1, il modulo non supera mai 1, e cambiare segno a {t} dà il coniugato. Poi la regola per le trasformazioni lineari.
+[f] \begin{gathered}X,Y\text{ indipendenti}\Rightarrow\varphi_{X+Y}=\varphi_X\,\varphi_Y\\[8pt] E|X|^k<\infty\Rightarrow\varphi^{(k)}(0)=i^k\,E[X^k]\end{gathered}
+> Il prodotto richiede l'indipendenza. La formula dei momenti richiede che il momento di ordine {k} esista.
+[teo:Unicità e inversione] Se $\varphi_X=\varphi_Y$, allora $X$ e $Y$ hanno la stessa legge. Se $\int|\varphi_X(t)|\,dt<\infty$, allora $X$ ha densità $f(x)=\frac1{2\pi}\int e^{-itx}\varphi_X(t)\,dt$.
+> E il teorema decisivo, che accettiamo senza dimostrazione: se due variabili hanno la stessa funzione caratteristica, hanno la stessa legge. È un'impronta digitale. Se la riconosci, hai trovato la legge.
+
+=== 3.37
+--- Discrete: Bernoulli, binomiale, Poisson
+[f] \begin{gathered}\text{Bernoulli}(p):\ \varphi(t)=1-p+p\,e^{it}\\[8pt] \text{Bin}(n,p):\ \varphi(t)=\left(1-p+p\,e^{it}\right)^n\end{gathered}
+> Una Bernoulli vale 0 con probabilità {1 − p} e 1 con probabilità {p}. La binomiale è una somma di {n} Bernoulli indipendenti: basta elevare alla {n}.
+[f] \text{Poisson}(\lambda):\ \varphi(t)=e^{-\lambda}\sum_{k\ge0}\frac{(\lambda e^{it})^k}{k!}=e^{-\lambda}\,e^{\lambda e^{it}}=e^{\lambda(e^{it}-1)}
+> Per la Poisson si riconosce la serie dell'esponenziale.
+
+--- Continue: uniforme, esponenziale, Gamma
+[f] \begin{gathered}U(a,b):\ \varphi(t)=\frac{e^{itb}-e^{ita}}{it(b-a)}\\[8pt] \text{Exp}(\lambda):\ \varphi(t)=\lambda\int_0^\infty e^{-(\lambda-it)x}\,dx=\frac\lambda{\lambda-it}\end{gathered}
+> Per l'uniforme integri un'esponenziale complessa. Per l'esponenziale usi l'integrale visto prima, con {c} uguale a {λ − it::lambda meno i per ti}.
+[f] \Gamma(\alpha,\lambda):\ \varphi(t)=\left(\frac\lambda{\lambda-it}\right)^\alpha\qquad\text{Exp}(\lambda):\ \varphi'(0)=\frac i\lambda,\quad\varphi''(0)=-\frac2{\lambda^2}
+> Per la Gamma, con {α} intero, è la potenza di quella dell'esponenziale, e la formula vale per ogni {α} positivo. Dalle derivate in zero dell'esponenziale ritrovi la media {1/λ}, e la media dei quadrati {2/λ²::2 fratto lambda al quadrato}.
+[dim] $c=\lambda-it$: per parti $\varphi'(t)=\frac{i\alpha}{\lambda-it}\,\varphi(t)$, quindi $(\lambda-it)^\alpha\varphi(t)$ è costante e vale $\lambda^\alpha$.
+> Per {α} non intero si deriva dentro la media e si integra per parti: si trova un'equazione che ha solo questa soluzione.
+
+--- La normale e la Cauchy
+[f] Z\sim N(0,1):\ \varphi_Z(t)=e^{-t^2/2}\qquad X\sim N(\mu,\sigma^2):\ \varphi_X(t)=e^{it\mu-\sigma^2t^2/2}
+> Per la normale standard la funzione caratteristica è ancora una campana. Per una normale qualunque si usa la regola lineare, con {X = μ + σZ}.
+[dim] Per parti $\varphi_Z'(t)=-t\,\varphi_Z(t)$, quindi $\left(\varphi_Z(t)\,e^{t^2/2}\right)'=0$ e il prodotto vale sempre $\varphi_Z(0)=1$.
+> La dimostrazione usa lo stesso metodo: integrando per parti, la derivata è meno {t} per la funzione. Quindi il prodotto con {e^{t²/2}::e alla ti al quadrato mezzi} è costante, e vale 1.
+[f] \begin{gathered}\tfrac12e^{-|x|}\text{ ha } \varphi(t)=\tfrac1{1+t^2}\ \Rightarrow\ \text{Cauchy}:\ \varphi(t)=e^{-|t|}\\[8pt] \text{media di } n \text{ Cauchy indipendenti}:\ \left(e^{-|t|/n}\right)^n=e^{-|t|}\end{gathered}
+> Per la Cauchy, dalla formula di inversione, si trova {e^{−|t|}::e alla meno valore assoluto di ti}: in zero ha uno spigolo, coerente con la media che non esiste. E la media di tante Cauchy indipendenti è ancora una Cauchy: qui fare la media non serve a niente.
+
+=== 3.38
+--- Le somme nelle famiglie note
+[f] e^{\lambda_1(e^{it}-1)}\cdot e^{\lambda_2(e^{it}-1)}=e^{(\lambda_1+\lambda_2)(e^{it}-1)}\ \Rightarrow\ X+Y\sim\text{Poisson}(\lambda_1+\lambda_2)
+> Il metodo è sempre uguale: moltiplichi le funzioni caratteristiche, riconosci il risultato, e concludi per l'unicità. La somma di due Poisson indipendenti è una Poisson, e i ritmi si sommano. Basta una riga.
+[f] \begin{gathered}aX+bY\sim N\bigl(a\mu_1+b\mu_2,\ a^2\sigma_1^2+b^2\sigma_2^2\bigr)\\[8pt] \text{con la convoluzione: } x^2+(z-x)^2=2\left(x-\tfrac z2\right)^2+\tfrac{z^2}2\end{gathered}
+> Le combinazioni di normali indipendenti sono normali. Lo stesso risultato si trova con la convoluzione, completando il quadrato, ma con più fatica.
+[att] $X-Y\sim N(\mu_1-\mu_2,\ \sigma_1^2+\sigma_2^2)$: le varianze si sommano anche nella differenza. Non si sommano le deviazioni standard.
+> Attenzione alla differenza: le medie si sottraggono, ma le varianze si sommano lo stesso. E si sommano le varianze, mai le deviazioni standard.
+[f] \Gamma(\alpha_1,\lambda)+\Gamma(\alpha_2,\lambda)=\Gamma(\alpha_1+\alpha_2,\lambda)\qquad\chi^2_n+\chi^2_m=\chi^2_{n+m}
+> Anche la somma di due Gamma indipendenti è una Gamma, purché il ritmo sia lo stesso. Quindi la somma dei quadrati di {n} normali standard indipendenti è un chi quadro con {n} gradi di libertà, come promesso.
+
+--- La media di n misure
+[f] \begin{gathered}X_1,\dots,X_n\text{ indipendenti},\ N(\mu,\sigma^2):\\[8pt] M_n=\frac{X_1+\dots+X_n}n\sim N\left(\mu,\frac{\sigma^2}n\right)\end{gathered}
+> La media di {n} normali indipendenti e con la stessa legge ha la stessa media, ma la deviazione standard si divide per la radice di {n}.
+[es:Quattro misure] $\sigma=0{,}2$ mm. Una misura: $P(|X|\le0{,}1)=2\Phi(0{,}5)-1=0{,}383$. Media di 4: deviazione standard $0{,}1$, $\;2\Phi(1)-1=0{,}683$.
+> Uno strumento ha un errore con deviazione standard 0,2 millimetri. Una misura sbaglia meno di 0,1 con probabilità 0,383. Con la media di 4 misure la deviazione standard si dimezza, e si sale a 0,683.
+
+--- Momenti e riconoscimento
+[es:Geometrica] $\varphi(t)=\sum_{k\ge1}e^{itk}q^{k-1}p=\dfrac{p\,e^{it}}{1-q\,e^{it}}$, $\;\varphi'(0)=\dfrac ip$, quindi $E[X]=\dfrac1p$ $\;(q=1-p)$. Allo stesso modo, per la Poisson $\varphi'(0)=i\lambda$ dà $E[X]=\lambda$.
+> Per la geometrica si somma una serie geometrica. La derivata in zero è {i} fratto {p}, quindi la media è {1/p}, come sapevamo.
+[tab] Funzione caratteristica | Legge // $e^{2(e^{it}-1)}$ | Poisson di parametro 2 // $\left(\frac3{3-it}\right)^2$ | $\Gamma(2,3)$ // $e^{2it-3t^2}$ | $N(2,6)$
+> Allenati a riconoscere. La prima è una Poisson di parametro 2. La seconda è una Gamma di parametri 2 e 3. La terza è una normale di media 2: il coefficiente 3 è metà della varianza, quindi la varianza è 6.
+
+=== 3.39
+--- Un numero naturale «a caso» non esiste
+[teo] Nessuna probabilità σ-additiva su $\{1,2,3,\dots\}$ dà la stessa probabilità $\varepsilon$ a ogni numero.
+> Primo approfondimento. Si può scegliere un numero naturale a caso, senza favorirne nessuno? No.
+[dim] Se $\varepsilon>0$, la somma $\varepsilon+\varepsilon+\dots$ supera 1; se $\varepsilon=0$, la somma è 0. Mai 1.
+> Con una probabilità comune positiva la somma supera 1, con zero resta zero. Fra 0 e 1 la probabilità poteva stare sugli intervalli, qui no, perché ogni insieme è una lista di numeri. De Finetti, che chiede solo l'additività finita, ammette invece che siano tutte nulle.
+[es:Pesi che decrescono] $p(k)=\frac1{k(k+1)}=\frac1k-\frac1{k+1}$: $\;P(N\le n)=1-\frac1{n+1}\to1$, $\;P(N\le9)=\frac9{10}$, $\;{E[N]=\sum_k\frac1{k+1}=\infty}$
+> Servono pesi che decrescono, come questi. Ogni termine è una differenza, e nella somma i termini intermedi si cancellano: il totale è 1. La media invece è la serie armonica senza il primo termine, che diverge.
+
+--- La Beta: media e varianza
+[def:Legge Beta] $f(x)=\dfrac{x^{r-1}(1-x)^{s-1}}{B(r,s)}$ su $(0,1)$, $\;r,s>0$, $\;B(r,s)=\dfrac{\Gamma(r)\,\Gamma(s)}{\Gamma(r+s)}$
+> Secondo approfondimento: la Beta. La costante, un rapporto di funzioni Gamma, serve solo a far tornare l'area a 1. Con parametri 2 e 2 è la densità ad arco {6x(1 − x)::6 ics per 1 meno ics}.
+[f] \begin{gathered}E[X^k]=\frac{B(r+k,s)}{B(r,s)}\;\Rightarrow\;E[X]=\frac r{r+s}\\[8pt] \mathrm{Var}(X)=\frac{rs}{(r+s)^2(r+s+1)}\end{gathered}
+> Moltiplicare per una potenza di {x} dà ancora una Beta, con il primo parametro più grande. Con la proprietà della Gamma quasi tutto si semplifica, e restano la media e la varianza.
+[es:Beta(2, 5)] $f(x)=30x(1-x)^4$, media $\frac27\approx0{,}286$, varianza $\frac{10}{392}\approx0{,}0255$, $\;{P\left(X>\frac12\right)=\frac7{64}\approx0{,}109}$
+> Per esempio, la frazione di clienti che pagano in contanti segue una Beta di parametri 2 e 5.
+[grafico] 0 1 | 30*x*Math.pow(1-x,4) | area 0.5 1 | segna 0 0.286:2/7 0.5:1/2 1
+> In media è due settimi, e supera un mezzo circa nell'11% dei casi.
+
+=== 3.41
+--- Rispondi prima di ascoltare
+[] <b>1.</b> Se $P(X=x)=0$ per ogni $x$, come fa $X$ ad assumere un valore?
+> Sei domande. Dopo ognuna ferma il video e rispondi a voce. Prima: se ogni valore ha probabilità zero, come fa la variabile ad assumerne uno?
+[li] Zero non vuol dire impossibile: la probabilità si misura sugli intervalli.
+> Un valore esce di sicuro, ma centrare quello fissato prima ha probabilità zero.
+[] <b>2.</b> Una densità può valere 4? E una ripartizione?
+> Seconda. Una densità può valere 4 in qualche punto? E una funzione di ripartizione?
+[li] La densità sì: l'uniforme su $\left[0,\frac14\right]$. La ripartizione no: è una probabilità.
+> La densità sì, purché l'area sia 1, come per l'uniforme fra 0 e un quarto. La ripartizione no, perché è una probabilità.
+[] <b>3.</b> Perché la Poisson ha media $\lambda$ e l'esponenziale $1/\lambda$?
+> Terza. Perché la media della Poisson è {λ}, e quella dell'esponenziale è {1/λ}?
+[li] $\lambda$ è un ritmo: 3 chiamate all'ora, attesa media 20 minuti.
+> Perché {λ} è un ritmo. La Poisson conta gli eventi, l'esponenziale misura le attese. Con 3 chiamate all'ora, l'attesa media è un terzo di ora.
+[] <b>4.</b> Che cosa significa standardizzare, e perché funziona?
+> Quarta. Che cosa significa standardizzare una normale, e perché funziona?
+[li] $Z=(X-\mu)/\sigma$: una trasformazione lineare di una normale è normale, qui con media 0 e varianza 1.
+> Significa contare di quante deviazioni standard ti scosti dalla media. Funziona perché una trasformazione lineare di una normale è ancora normale. Così basta una sola tavola.
+[] <b>5.</b> Durata esponenziale di media 5 anni, già usato per 4: quanto dura ancora?
+> Quinta. Un componente ha durata esponenziale con media 5 anni, e ha già funzionato 4 anni. Quanto durerà ancora, in media?
+[li] Ancora 5 anni: assenza di memoria.
+> Ancora 5 anni. Se ti sembra irrealistico hai ragione: i componenti veri si usurano, e per loro servono altre leggi.
+[] <b>6.</b> A che cosa serve $\varphi$, se abbiamo già la densità?
+> Sesta. Se abbiamo la densità, a che cosa serve la funzione caratteristica?
+[li] Alle somme di indipendenti: un prodotto al posto di una convoluzione.
+> Alle somme di variabili indipendenti: al posto di una convoluzione si fa un prodotto, e l'unicità dice qual è la legge.
+
+=== 3.42
+--- Esercizio 1. Una costante incognita
+[es:Il testo] $f(x)=c\,x^2$ su $[0,1]$. Trova $c$, $F$, $P\left(X>\frac12\right)$, media e varianza.
+> Primo esercizio: densità nota a meno di una costante. Per prima cosa si impone l'area totale uguale a 1.
+[f] \frac c3=1\Rightarrow c=3\qquad F(x)=x^3\qquad P\left(X>\tfrac12\right)=1-\frac18=\frac78
+> L'area è {c/3::ci terzi}, quindi {c} è 3. La ripartizione è {x³}, e superare un mezzo ha probabilità sette ottavi.
+[f] \begin{gathered}E[X]=\int_0^13x^3\,dx=\frac34\qquad E[X^2]=\int_0^13x^4\,dx=\frac35\\[8pt] \mathrm{Var}(X)=\frac35-\frac9{16}=\frac3{80}\end{gathered}
+> La media è tre quarti, la media dei quadrati tre quinti, e la varianza {3/80::3 ottantesimi}.
+
+--- Esercizio 2. L'autobus: due modelli diversi
+[es:Il testo] L'autobus passa <b>esattamente</b> ogni 15 minuti e arrivi a caso: attesa $W\sim U(0,15)$.
+> Secondo. Un autobus passa esattamente ogni 15 minuti, e tu arrivi a caso. L'attesa è uniforme fra 0 e 15.
+[f] P(W>10)=\frac5{15}=\frac13\qquad E[W]=7{,}5\qquad\sigma=\sqrt{\frac{225}{12}}\approx4{,}33
+> Aspetti più di 10 minuti con probabilità un terzo, e in media 7 minuti e mezzo.
+[att] Se passa <b>in media</b> ogni 15 minuti, ma a caso: esponenziale, $P(W>10)={e^{-10/15}\approx0{,}513}$.
+> Se invece passasse in media ogni 15 minuti, ma a caso, l'attesa sarebbe esponenziale, e la probabilità salirebbe a 0,513. Leggi bene il testo.
+
+--- Esercizio 3. Il centralino
+[es:Il testo] 3 chiamate all'ora, a ritmo costante. Con che probabilità la prossima arriva entro 10 minuti?
+> Terzo. A un centralino arrivano in media 3 chiamate all'ora. Attenzione alle unità: 10 minuti sono un sesto di ora.
+[f] P\left(T\le\tfrac16\right)=1-e^{-3\cdot1/6}=1-e^{-0{,}5}\approx0{,}3935
+> Con l'esponenziale trovi 0,3935. Con la Poisson è lo stesso conto: in 10 minuti la media è 0,5, e almeno una chiamata è il contrario di nessuna.
+
+--- Esercizio 4. Le altezze
+[es:Il testo] $X\sim N(175,7^2)$ cm. Quanti superano 185 cm? Quale altezza è superata solo dal 5%?
+> Quarto. Le altezze sono normali, con media 175 centimetri e deviazione standard 7.
+[f] z=\frac{185-175}7\approx1{,}43\;\Rightarrow\;P(X>185)=1-\Phi(1{,}43)=0{,}0764
+> Dal valore alla probabilità: {z} è 1,43, e supera 185 circa il 7,6%.
+[f] \Phi(z)=0{,}95\;\Rightarrow\;z=1{,}645\;\Rightarrow\;x=175+1{,}645\cdot7\approx186{,}5\text{ cm}
+> Dalla probabilità al valore: il quantile è 1,645, e l'altezza è 186,5 centimetri.
+
+--- Esercizio 5. Momenti dalla funzione caratteristica
+[f] X\sim U(-1,1):\quad\varphi(t)=\frac{e^{it}-e^{-it}}{2it}=\frac{\sin t}t=1-\frac{t^2}6+\dots
+> Quinto. Per l'uniforme fra meno 1 e 1, la formula di Eulero dà {sin t / t::seno di ti fratto ti}. La sviluppo in serie.
+[f] \begin{gathered}\varphi(t)=1+it\,E[X]-\frac{t^2}2E[X^2]+\dots\\[8pt] \Rightarrow\;E[X]=0,\quad E[X^2]=\frac13=\mathrm{Var}(X)\end{gathered}
+> Confronto con lo sviluppo che contiene i momenti: la media è zero, e la media dei quadrati è un terzo, che è anche la varianza.
+
+=== 3.43
+--- Compito 1. L'ambulatorio
+[es:Il testo] Visite indipendenti, esponenziali di media 15 minuti: $\lambda=\frac1{15}$. $\;P(X>20)=e^{-4/3}\approx0{,}2636$.
+> Primo compito. Le visite di un ambulatorio sono indipendenti ed esponenziali, con media 15 minuti. Il ritmo è {1/15::un quindicesimo}. Superare 20 minuti ha probabilità 0,2636.
+[f] P(X>30\mid X>10)=P(X>20)\approx0{,}2636
+> Se una visita dura già da 10 minuti, la probabilità che duri altri 20 minuti è la stessa: assenza di memoria.
+[f] \begin{gathered}T=X_1+X_2\sim\Gamma\left(2,\tfrac1{15}\right):\quad E[T]=30,\quad\sigma=\sqrt{450}\approx21{,}2\\[8pt] P(T\le30)=1-e^{-2}(1+2)\approx0{,}594\end{gathered}
+> Due visite di seguito: la somma è una Gamma, con media 30 e varianza 450. Per la probabilità si usa la somma di Poisson, con media 2, e si trova 0,594.
+[f] \begin{gathered}\text{Due medici, medie 15 e 10: }\ \tfrac1{15}+\tfrac1{10}=\tfrac16\\[8pt] E[\min]=6\qquad P(\text{finisce prima il primo})=\frac{1/15}{1/6}=0{,}4\end{gathered}
+> Due medici in parallelo, con medie 15 e 10 minuti. I ritmi si sommano, e danno un sesto: la prima visita finisce in media dopo 6 minuti. Il primo medico finisce prima con probabilità 0,4.
+[ric] Attese in fila: si sommano medie e varianze (Gamma). Attese in parallelo, conta la prima: si sommano i ritmi.
+> Quindi in fila si sommano medie e varianze. In parallelo, se conta la prima, si sommano i ritmi.
+
+--- Compito 2. I pacchi della spedizione
+[es:Il testo] Tre barattoli $N(200,5^2)$ e una scatola $N(50,3^2)$, indipendenti, in grammi. $\;W\sim N(650,\,3\cdot25+9)=N(650,84)$, $\;\sigma\approx9{,}17$.
+> Secondo compito. Un pacco contiene tre barattoli, di media 200 grammi e deviazione standard 5, e una scatola, di media 50 e deviazione standard 3. Il peso totale è normale, con media 650. Sommo le varianze, 75 più 9, e trovo 84.
+[f] \begin{gathered}P(W>660)=1-\Phi(1{,}09)=0{,}1379\\[8pt] P(W>660\mid W>650)=\frac{0{,}1379}{0{,}5}\approx0{,}276\end{gathered}
+> Supera 660 con probabilità 0,1379. Se sai che supera 650, che è la media, dividi per un mezzo: 0,276.
+[f] M\sim N\left(200,\tfrac{25}3\right):\quad P(|M-200|\le2)=2\Phi(0{,}69)-1\approx0{,}510
+> Il peso medio dei tre barattoli ha varianza {25/3::25 terzi}. Sta entro 2 grammi da 200 con probabilità circa 0,51.
+[f] \begin{gathered}C=0{,}02\,W+1:\quad E[C]=14\text{ euro}\\[8pt] \mathrm{Var}(C)=0{,}02^2\cdot84=0{,}0336,\quad\sigma_C\approx0{,}18\end{gathered}
+> Il costo è una funzione lineare del peso: media 14 euro, deviazione standard circa 18 centesimi. Il termine fisso sposta la media, ma non cambia la varianza.
+
+=== 3.44
+--- La densità e le sue regole
+[f] \begin{gathered}P(a<X\le b)=\int_a^bf=F(b)-F(a)\\[8pt] \int f=1\qquad E[X]=\int x\,f(x)\,dx\end{gathered}
+> Ripassiamo. La probabilità sta sugli intervalli, ed è l'area sotto la densità. L'area totale è 1. La media è l'integrale di {x} per la densità, se converge assolutamente.
+[f] \begin{gathered}F_Y(y)=P(g(X)\le y)\qquad f_{X+Y}(z)=\int f_X(x)f_Y(z-x)\,dx\\[8pt] E\bigl[E[X\mid Y]\bigr]=E[X]\end{gathered}
+> Per una funzione di {X} passa dalla ripartizione. Per la somma di indipendenti usa la convoluzione, o la funzione caratteristica. Per una media in due stadi, condiziona.
+
+--- Quale legge?
+[tab] La storia | Legge | Media | Varianza // un valore a caso fra $a$ e $b$ | $U(a,b)$ | $\frac{a+b}2$ | $\frac{(b-a)^2}{12}$ // un'attesa a ritmo costante | $\mathrm{Exp}(\lambda)$ | $\frac1\lambda$ | $\frac1{\lambda^2}$ // l'attesa di $\alpha$ eventi | $\Gamma(\alpha,\lambda)$ | $\frac\alpha\lambda$ | $\frac\alpha{\lambda^2}$ // tanti piccoli contributi | $N(\mu,\sigma^2)$ | $\mu$ | $\sigma^2$ // $n$ quadrati di $N(0,1)$ | $\chi^2_n$ | $n$ | $2n$
+> E riconosci la legge dalla storia: un valore a caso, un'attesa, più attese in fila, tanti piccoli contributi, una somma di quadrati di normali.
+
+--- Gli errori che costano di più
+[li] Trattare la densità come una probabilità. Sostituire nella densità senza il fattore $1/|a|$.
+> Gli errori da evitare. Trattare la densità come una probabilità: può superare 1. Cambiare variabile senza il fattore di stiramento.
+[li] Integrali doppi senza il disegno della regione. Confondere ritmo e media, varianza e deviazione standard.
+> Scrivere un integrale doppio senza disegnare la regione. Confondere il ritmo con la media, o la varianza con la deviazione standard.
+[li] $P(A)$ al posto di $P(A\cap B)$. Assenza di memoria fuori dall'esponenziale. Sommare le deviazioni standard.
+> Sbagliare il numeratore di una probabilità condizionata. Usare l'assenza di memoria per una legge che non è l'esponenziale. E sommare le deviazioni standard, invece delle varianze.

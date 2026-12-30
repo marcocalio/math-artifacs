@@ -1,0 +1,4066 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.397
+Capitolo 3. Modelli continui.
+
+00:00:03.419 --> 00:00:05.942
+Nei primi due capitoli tutto si contava:
+
+00:00:05.982 --> 00:00:07.630
+teste, clienti, successi.
+
+00:00:07.670 --> 00:00:11.590
+Ma il tempo passato ad aspettare l'autobus, il peso di un pacco,
+
+00:00:11.630 --> 00:00:17.412
+la temperatura di domani si misurano, e possono prendere qualunque valore su una scala continua.
+
+00:00:18.129 --> 00:00:21.600
+La tabella dei valori con le loro probabilità non funziona più.
+
+00:00:21.640 --> 00:00:25.110
+Serve una densità, cioè una probabilità per unità di lunghezza,
+
+00:00:25.150 --> 00:00:27.677
+e al posto delle somme ci sono gli integrali.
+
+00:00:28.370 --> 00:00:29.803
+Il percorso è questo.
+
+00:00:29.843 --> 00:00:33.104
+Prima la densità, con probabilità, medie e varianze.
+
+00:00:33.144 --> 00:00:34.872
+Poi due variabili insieme.
+
+00:00:35.570 --> 00:00:37.849
+Poi le leggi che compaiono ovunque:
+
+00:00:37.889 --> 00:00:40.465
+uniforme, esponenziale, Gamma e normale.
+
+00:00:40.505 --> 00:00:44.152
+Infine la funzione caratteristica, che serve per le somme.
+
+00:00:45.310 --> 00:00:47.427
+Sezione 3.1. Un numero a caso:
+
+00:00:47.467 --> 00:00:49.965
+la probabilità sta negli intervalli.
+
+00:00:51.019 --> 00:00:55.152
+Scelgo un numero a caso fra 0 e 1, senza favorire nessuna zona,
+
+00:00:55.192 --> 00:00:58.079
+come una freccetta lanciata su un segmento.
+
+00:00:58.119 --> 00:01:01.567
+Quanto vale la probabilità che esca esattamente 0,5?
+
+00:01:02.039 --> 00:01:07.466
+Se nessun valore è favorito, tutti hanno la stessa probabilità, che chiamo ε.
+
+00:01:07.506 --> 00:01:11.650
+Se valesse 0,001, mille valori peserebbero già 1 in tutto.
+
+00:01:12.120 --> 00:01:15.047
+Duemila valori peserebbero 2, che è impossibile.
+
+00:01:15.087 --> 00:01:17.272
+E fra 0 e 1 i valori sono infiniti.
+
+00:01:17.312 --> 00:01:19.384
+Quindi ε non può essere positivo:
+
+00:01:19.424 --> 00:01:21.894
+ogni singolo valore ha probabilità zero.
+
+00:01:22.359 --> 00:01:25.240
+La probabilità sta sugli intervalli.
+
+00:01:25.280 --> 00:01:30.789
+Quella di cadere fra 0,4 e 0,6 è 0,2, cioè la lunghezza dell'intervallo.
+
+00:01:31.239 --> 00:01:39.140
+Se stringo l'intervallo attorno a 0,5, la probabilità scende a 0,1, a 0,01, a 0,001.
+
+00:01:39.180 --> 00:01:41.666
+In un punto solo è zero.
+
+00:01:42.120 --> 00:01:42.923
+Attenzione:
+
+00:01:42.963 --> 00:01:45.565
+probabilità zero non vuol dire impossibile.
+
+00:01:45.605 --> 00:01:51.186
+La freccetta si pianta da qualche parte, ma centrare un punto fissato prima ha probabilità zero.
+
+00:01:51.640 --> 00:01:53.685
+Con le lunghezze succede lo stesso:
+
+00:01:53.725 --> 00:01:57.054
+ogni punto ha lunghezza zero, eppure il segmento è lungo 1.
+
+00:01:57.519 --> 00:01:59.831
+Per descrivere la legge serve una densità:
+
+00:01:59.871 --> 00:02:03.306
+la probabilità di un intervallino è circa densità per lunghezza,
+
+00:02:03.346 --> 00:02:06.322
+e per un intervallo grande si sommano gli intervallini.
+
+00:02:07.459 --> 00:02:12.781
+Se ogni punto ha probabilità zero, minore e minore o uguale diventano intercambiabili.
+
+00:02:12.821 --> 00:02:15.700
+Nel discreto, invece, bisognava distinguerli.
+
+00:02:16.409 --> 00:02:18.145
+Vale anche il caso gemello:
+
+00:02:18.185 --> 00:02:21.181
+un evento di probabilità 1 non è per forza certo.
+
+00:02:21.221 --> 00:02:26.050
+Se fissi un punto prima del lancio, la freccetta non lo centra con probabilità 1.
+
+00:02:26.090 --> 00:02:27.768
+Eppure potrebbe centrarlo.
+
+00:02:28.949 --> 00:02:30.579
+Sezione 3.2. Atomi:
+
+00:02:30.619 --> 00:02:33.556
+variabili discrete, continue e miste.
+
+00:02:34.580 --> 00:02:37.599
+I valori con probabilità positiva si chiamano atomi.
+
+00:02:37.639 --> 00:02:39.019
+Quanti possono essere?
+
+00:02:39.059 --> 00:02:41.532
+La probabilità totale è una barra lunga 1.
+
+00:02:42.000 --> 00:02:45.246
+I valori con probabilità almeno un quarto sono al più quattro:
+
+00:02:45.286 --> 00:02:47.038
+il quinto uscirebbe dalla barra.
+
+00:02:47.479 --> 00:02:50.399
+Quelli con almeno un decimo sono al più dieci.
+
+00:02:50.439 --> 00:02:53.537
+In generale, quelli con almeno 1/n sono al più n.
+
+00:02:54.000 --> 00:02:57.797
+Gli atomi sono l'unione di questi insiemi finiti, uno per ogni n:
+
+00:02:57.837 --> 00:03:00.299
+sono in numero finito, oppure numerabili.
+
+00:03:00.759 --> 00:03:02.899
+Le situazioni possibili sono tre.
+
+00:03:02.939 --> 00:03:06.314
+Nelle variabili discrete gli atomi, insieme, pesano 1:
+
+00:03:06.354 --> 00:03:08.611
+tutta la probabilità sta sui punti.
+
+00:03:09.080 --> 00:03:13.276
+Nelle variabili continue, cioè quelle con densità, non c'è nessun atomo:
+
+00:03:13.316 --> 00:03:15.283
+ogni valore ha probabilità zero.
+
+00:03:15.759 --> 00:03:17.882
+In mezzo ci sono le variabili miste:
+
+00:03:17.922 --> 00:03:22.208
+un po' di probabilità sui punti, e il resto distribuito lungo un intervallo.
+
+00:03:22.680 --> 00:03:26.829
+Per esempio, l'attesa al telefono X è uniforme fra 0 e 10 minuti,
+
+00:03:26.869 --> 00:03:28.954
+ma dopo 6 minuti cade la linea.
+
+00:03:28.994 --> 00:03:31.565
+Il tempo passato è il minimo fra X e 6.
+
+00:03:32.039 --> 00:03:38.337
+I casi in cui l'attesa supererebbe 6, che pesano quattro decimi, si raccolgono sul punto 6:
+
+00:03:38.377 --> 00:03:40.472
+un atomo di probabilità 0,4.
+
+00:03:40.919 --> 00:03:44.631
+Il resto, 0,6, è distribuito fra 0 e 6 senza atomi.
+
+00:03:44.671 --> 00:03:47.837
+La variabile non è né discreta né continua:
+
+00:03:47.877 --> 00:03:48.655
+è mista.
+
+00:03:49.780 --> 00:03:51.053
+L'enunciato generale:
+
+00:03:51.093 --> 00:03:55.679
+gli atomi di una variabile sono in numero finito, oppure si possono mettere in fila.
+
+00:03:56.370 --> 00:03:59.123
+Attenzione: avere infiniti valori non basta.
+
+00:03:59.163 --> 00:04:01.916
+La geometrica ne ha infiniti, ma è discreta.
+
+00:04:01.956 --> 00:04:05.467
+In pratica tratti come continua una quantità i cui valori
+
+00:04:05.507 --> 00:04:09.191
+riempiono un intervallo, come un tempo, un peso, un'altezza.
+
+00:04:09.889 --> 00:04:10.850
+Un esercizio.
+
+00:04:10.890 --> 00:04:14.674
+L'ascensore arriva dopo un tempo uniforme fra 0 e 10 secondi,
+
+00:04:14.714 --> 00:04:17.086
+ma le porte non si aprono prima di 2.
+
+00:04:17.126 --> 00:04:19.322
+L'attesa Y è il massimo fra X e 2.
+
+00:04:19.362 --> 00:04:20.381
+Di che tipo è?
+
+00:04:21.089 --> 00:04:24.261
+Y vale 2 ogni volta che X non supera 2:
+
+00:04:24.301 --> 00:04:27.324
+probabilità 0,2, quindi 2 è un atomo.
+
+00:04:27.364 --> 00:04:30.461
+Ogni altro valore ha probabilità zero:
+
+00:04:30.501 --> 00:04:34.121
+Y è mista. Non superare 3 ha probabilità 0,3:
+
+00:04:34.161 --> 00:04:38.080
+0,2 dell'atomo, più 0,1 dell'intervallo da 2 a 3.
+
+00:04:39.270 --> 00:04:42.134
+Sezione 3.3. Quali insiemi sono eventi:
+
+00:04:42.174 --> 00:04:43.552
+la sigma algebra.
+
+00:04:44.579 --> 00:04:47.336
+Alla prima lettura questa sezione si può saltare:
+
+00:04:47.376 --> 00:04:48.919
+gli esercizi non la usano.
+
+00:04:48.959 --> 00:04:51.452
+Finora ogni sottoinsieme di Ω era un evento.
+
+00:04:51.492 --> 00:04:56.623
+Con un intervallo di numeri reali bisogna scegliere a quali sottoinsiemi dare una probabilità.
+
+00:04:57.329 --> 00:05:01.854
+La famiglia scelta deve essere una sigma algebra, cioè avere tre proprietà.
+
+00:05:01.894 --> 00:05:02.720
+Contiene Ω.
+
+00:05:02.760 --> 00:05:06.014
+Se contiene un evento, contiene il suo complementare.
+
+00:05:06.054 --> 00:05:09.885
+Se contiene una successione di eventi, contiene la loro unione.
+
+00:05:10.610 --> 00:05:12.047
+Il resto segue da qui:
+
+00:05:12.087 --> 00:05:15.001
+l'insieme vuoto, le intersezioni anche infinite,
+
+00:05:15.041 --> 00:05:17.955
+che si ottengono con De Morgan, e le differenze.
+
+00:05:17.995 --> 00:05:22.842
+Ogni frase costruita con non, e, oppure su una lista di eventi è ancora un evento.
+
+00:05:23.569 --> 00:05:24.578
+Alcuni esempi.
+
+00:05:24.618 --> 00:05:28.770
+Tutte le parti di Ω, la scelta normale nel caso finito o numerabile.
+
+00:05:28.810 --> 00:05:31.041
+Vuoto, A, il suo complementare e Ω:
+
+00:05:31.081 --> 00:05:33.603
+puoi osservare soltanto se A è successo.
+
+00:05:33.643 --> 00:05:38.669
+Sui reali si usa quella di Borel, la più piccola che contiene tutti gli intervalli.
+
+00:05:38.709 --> 00:05:40.707
+Contiene anche i singoli punti.
+
+00:05:41.819 --> 00:05:43.500
+Ora il modello è completo:
+
+00:05:43.540 --> 00:05:47.917
+gli esiti, la sigma algebra degli eventi, e una probabilità non negativa,
+
+00:05:47.957 --> 00:05:50.211
+che vale 1 su Ω ed è sigma additiva.
+
+00:05:50.930 --> 00:05:55.196
+Una variabile aleatoria è una funzione per cui, fissato un numero qualunque,
+
+00:05:55.236 --> 00:05:57.834
+l'insieme in cui X non lo supera è un evento.
+
+00:05:57.874 --> 00:06:00.956
+Altrimenti non avrebbe senso chiederne la probabilità.
+
+00:06:01.649 --> 00:06:04.013
+Perché non prendere sempre tutte le parti?
+
+00:06:04.053 --> 00:06:06.782
+Perché con la probabilità uniforme è impossibile:
+
+00:06:06.822 --> 00:06:08.193
+è il teorema di Vitali.
+
+00:06:08.233 --> 00:06:12.844
+Nessuna probabilità su tutte le parti resta invariata quando si traslano gli insiemi.
+
+00:06:12.884 --> 00:06:15.143
+Per quelle discrete il problema non c'è.
+
+00:06:15.850 --> 00:06:16.400
+L'idea:
+
+00:06:16.440 --> 00:06:21.558
+raggruppa i numeri che differiscono per un razionale, e scegli un rappresentante per gruppo.
+
+00:06:21.598 --> 00:06:25.534
+Le traslazioni razionali di questo insieme sono numerabili, disgiunte,
+
+00:06:25.574 --> 00:06:28.113
+coprono tutto e hanno la stessa probabilità.
+
+00:06:28.153 --> 00:06:32.088
+Ma una somma infinita di numeri uguali fa zero oppure infinito, mai 1.
+
+00:06:33.270 --> 00:06:35.347
+Sezione 3.4. L'integrale:
+
+00:06:35.387 --> 00:06:37.319
+l'area sotto una curva.
+
+00:06:38.340 --> 00:06:40.964
+Come si descrive una variabile senza atomi?
+
+00:06:41.004 --> 00:06:42.268
+Pensa a una sbarra:
+
+00:06:42.308 --> 00:06:46.349
+in un punto non c'è massa, c'è una densità, in chilogrammi al metro.
+
+00:06:47.050 --> 00:06:47.892
+Qui è uguale:
+
+00:06:47.932 --> 00:06:51.422
+la probabilità di un intervallino è circa densità per lunghezza,
+
+00:06:51.462 --> 00:06:54.381
+e la somma di tanti intervallini si chiama integrale.
+
+00:06:55.500 --> 00:07:00.123
+L'integrale di una funzione fra a e b è l'area fra il suo grafico e l'asse.
+
+00:07:00.163 --> 00:07:01.540
+Prendo x² fra 0 e 1.
+
+00:07:02.000 --> 00:07:06.943
+Approssimo l'area con rettangolini di base dx e altezza f(x).
+
+00:07:06.983 --> 00:07:09.856
+Con 4 rettangoli la somma è 0,469.
+
+00:07:10.319 --> 00:07:16.930
+Con 8 rettangoli è 0,398, con 16 è 0,365, con 64 è 0,341.
+
+00:07:16.970 --> 00:07:23.036
+Più sono stretti, più la somma si avvicina all'area.
+
+00:07:23.480 --> 00:07:26.111
+Al limite si trova l'area esatta, un terzo.
+
+00:07:26.151 --> 00:07:29.464
+Il simbolo di integrale è una esse allungata, da somma.
+
+00:07:29.920 --> 00:07:33.457
+Dove la funzione è negativa, l'area conta con il segno meno:
+
+00:07:33.497 --> 00:07:35.190
+si parla di area con segno.
+
+00:07:35.639 --> 00:07:39.686
+Per la funzione x fra meno 1 e 1, il triangolo a destra vale un mezzo,
+
+00:07:39.726 --> 00:07:42.889
+quello a sinistra meno un mezzo, e l'integrale è zero.
+
+00:07:43.360 --> 00:07:44.918
+Un integrale si può spezzare:
+
+00:07:44.958 --> 00:07:48.357
+quello da a a c è la somma di quello da a a b e di quello da b a c.
+
+00:07:48.800 --> 00:07:54.343
+Per x², tagliando a metà, un ventiquattresimo più sette ventiquattresimi fa un terzo.
+
+00:07:54.383 --> 00:07:56.476
+Serve per le funzioni a pezzi.
+
+00:07:57.579 --> 00:08:03.531
+Per calcolare le aree senza rettangolini serve la derivata, cioè la pendenza in ogni punto.
+
+00:08:03.571 --> 00:08:06.748
+Per x² la pendenza è 2x, e cresce verso destra.
+
+00:08:07.199 --> 00:08:12.750
+Se derivando una funzione ne ottieni un'altra, la prima si chiama primitiva della seconda.
+
+00:08:12.790 --> 00:08:14.713
+Qui x² è una primitiva di 2x.
+
+00:08:15.160 --> 00:08:17.131
+Teorema fondamentale del calcolo:
+
+00:08:17.171 --> 00:08:20.500
+se la funzione è continua, l'area fra a e b è la primitiva
+
+00:08:20.540 --> 00:08:23.381
+calcolata in b, meno la primitiva calcolata in a.
+
+00:08:23.839 --> 00:08:25.315
+Controllo fra 0 e 1.
+
+00:08:25.355 --> 00:08:29.546
+Sotto 2x c'è un triangolo di base 1 e altezza 2, che ha area 1.
+
+00:08:29.586 --> 00:08:32.324
+Con la primitiva trovo 1 meno 0, cioè 1.
+
+00:08:32.799 --> 00:08:34.388
+Così si riempie la tabella.
+
+00:08:34.428 --> 00:08:36.278
+Una costante c dà un rettangolo:
+
+00:08:36.318 --> 00:08:38.326
+c per la lunghezza dell'intervallo.
+
+00:08:38.799 --> 00:08:40.673
+Una primitiva di x è x²/2.
+
+00:08:40.713 --> 00:08:45.329
+In generale alzi l'esponente di uno, e dividi per il nuovo esponente.
+
+00:08:45.799 --> 00:08:51.667
+Per l'esponenziale, una primitiva di λe^(−λx) è −e^(−λx).
+
+00:08:52.779 --> 00:08:56.419
+Questa tabella basta per quasi tutti gli esercizi.
+
+00:08:56.459 --> 00:09:02.279
+Con x positivo, la regola della potenza vale per ogni esponente diverso da meno 1.
+
+00:09:02.319 --> 00:09:05.413
+Per esempio, una primitiva di 1/x² è −1/x.
+
+00:09:06.129 --> 00:09:07.082
+Tre proprietà.
+
+00:09:07.122 --> 00:09:11.385
+L'integrale di una somma è la somma degli integrali, e le costanti escono.
+
+00:09:11.425 --> 00:09:15.522
+L'intervallo si può spezzare, per esempio dove la funzione fa un salto.
+
+00:09:15.562 --> 00:09:19.108
+E se una funzione sta sotto un'altra, anche il suo integrale.
+
+00:09:19.809 --> 00:09:20.992
+Un esempio:
+
+00:09:21.032 --> 00:09:25.965
+3x² + 2 fra 0 e 1 dà 3 per un terzo, più 2 per 1, cioè 3.
+
+00:09:27.149 --> 00:09:30.512
+Sezione 3.5. Integrali fino a infinito.
+
+00:09:31.539 --> 00:09:35.591
+Se un estremo dell'integrale è infinito, si calcola l'area fino a b,
+
+00:09:35.631 --> 00:09:38.375
+e si guarda che cosa succede quando b cresce.
+
+00:09:38.415 --> 00:09:39.398
+Prendo e^(−x).
+
+00:09:39.840 --> 00:09:53.802
+Fino a 1 l'area vale 0,632, fino a 2 vale 0,865, fino a 5 vale 0,9933, fino a 10 vale 0,99995.
+
+00:09:54.279 --> 00:09:55.760
+Il limite è 1.
+
+00:09:55.800 --> 00:10:01.252
+Con λ qualunque, purché positivo, l'area sotto e^(−λx) è 1/λ,
+
+00:10:01.292 --> 00:10:04.547
+e quindi quella sotto λe^(−λx) è 1.
+
+00:10:05.000 --> 00:10:10.168
+Su tutta la retta l'integrale si spezza in due, e ciascun pezzo deve avere un limite finito.
+
+00:10:10.639 --> 00:10:13.206
+Tagliare in modo simmetrico non basta.
+
+00:10:13.246 --> 00:10:19.039
+Per la funzione x, fra −M e M l'integrale è sempre zero, ma ogni metà cresce senza limite.
+
+00:10:19.480 --> 00:10:22.298
+Quindi l'integrale di x su tutta la retta non esiste.
+
+00:10:22.960 --> 00:10:28.188
+Se la funzione non è negativa il limite esiste sempre, finito o infinito.
+
+00:10:28.228 --> 00:10:32.293
+Confrontiamo 1/x² e 1/x, che tendono a zero tutte e due.
+
+00:10:32.759 --> 00:10:35.806
+L'area della prima, da 1 a b, è 1 − 1/b.
+
+00:10:35.846 --> 00:10:38.542
+Si ferma a 1: l'integrale converge.
+
+00:10:39.000 --> 00:10:41.634
+L'area della seconda è il logaritmo di b:
+
+00:10:41.674 --> 00:10:45.140
+sale piano, ma non si ferma mai, e l'integrale diverge.
+
+00:10:45.180 --> 00:10:47.398
+Tendere a zero, quindi, non basta.
+
+00:10:48.500 --> 00:10:51.349
+Se la funzione cambia segno, chiediamo che converga
+
+00:10:51.389 --> 00:10:54.448
+l'integrale del suo valore assoluto, come per le serie.
+
+00:10:55.169 --> 00:10:56.617
+Vale anche il confronto:
+
+00:10:56.657 --> 00:11:01.717
+se una funzione non negativa sta sotto un'altra con integrale finito, anche il suo è finito.
+
+00:11:02.409 --> 00:11:07.597
+Si usa un limite anche quando è la funzione a diventare infinita in un estremo.
+
+00:11:07.637 --> 00:11:12.385
+1/√x esplode vicino a zero, ma la sua area fra 0 e 1 è finita, e vale 2.
+
+00:11:13.550 --> 00:11:15.913
+Sezione 3.6. La densità.
+
+00:11:16.939 --> 00:11:18.583
+Da dove viene la densità?
+
+00:11:18.623 --> 00:11:23.806
+Misuro l'altezza di 10 000 persone, e divido le altezze in fasce larghe 10 centimetri.
+
+00:11:24.279 --> 00:11:31.518
+Su ogni fascia disegno un rettangolo la cui area è la frazione di persone che ci cadono.
+
+00:11:31.558 --> 00:11:35.079
+Fra 170 e 180 cade il 35%: l'area è 0,35.
+
+00:11:35.519 --> 00:11:40.118
+La base è 10 centimetri, quindi l'altezza è 0,035 per centimetro.
+
+00:11:40.158 --> 00:11:42.403
+Tutte le aree insieme fanno 1.
+
+00:11:42.443 --> 00:11:44.218
+Questo è un istogramma.
+
+00:11:44.679 --> 00:11:47.365
+Rifaccio il disegno con fasce di 5 centimetri.
+
+00:11:47.405 --> 00:11:50.745
+L'area di ogni rettangolo è ancora la frazione di persone.
+
+00:11:51.200 --> 00:11:54.703
+Poi fasce di 2 e di 1 centimetro, con sempre più persone:
+
+00:11:54.743 --> 00:11:58.188
+i rettangoli si stringono, e i tetti diventano regolari.
+
+00:11:58.639 --> 00:12:01.278
+I tetti disegnano una curva sempre più liscia.
+
+00:12:01.318 --> 00:12:03.474
+Al limite, quella curva è la densità.
+
+00:12:03.919 --> 00:12:09.006
+Per questo l'altezza della curva si misura in probabilità per centimetro, e non in probabilità.
+
+00:12:09.679 --> 00:12:14.786
+Un rettangolino largo 1 centimetro e alto 0,04 ha area 0,04.
+
+00:12:14.826 --> 00:12:18.888
+In quella fascia sta circa il 4% delle persone.
+
+00:12:20.019 --> 00:12:23.849
+Una variabile ha densità f se f è non negativa, continua a tratti,
+
+00:12:23.889 --> 00:12:26.999
+e la probabilità di ogni intervallo è l'area sotto f.
+
+00:12:27.690 --> 00:12:30.296
+Le variabili con densità si chiamano continue.
+
+00:12:31.419 --> 00:12:36.160
+La ripartizione è, come sempre, la probabilità che X non superi un dato valore.
+
+00:12:36.200 --> 00:12:39.039
+Con una densità, quella probabilità è un'area.
+
+00:12:39.480 --> 00:12:42.238
+Per l'uniforme fra 0 e 1 la densità vale 1.
+
+00:12:42.278 --> 00:12:46.705
+Un cursore scorre, accumula l'area, e sotto si disegna la ripartizione.
+
+00:12:47.159 --> 00:12:53.022
+L'area accumulata è un rettangolo di base x e altezza 1, quindi la ripartizione è F(x) = x.
+
+00:12:53.480 --> 00:12:58.814
+Con la densità triangolare f(x) = 2x, l'area accumulata è un triangolo che cresce.
+
+00:12:59.279 --> 00:13:04.049
+In 0,5 ha base 0,5 e altezza 1, quindi area 0,25.
+
+00:13:04.089 --> 00:13:09.765
+In generale ha base x e altezza 2x, e la ripartizione è x².
+
+00:13:10.240 --> 00:13:13.421
+La pendenza della ripartizione è l'altezza della densità:
+
+00:13:13.461 --> 00:13:17.065
+dove la densità è continua, si ottiene derivando la ripartizione.
+
+00:13:17.519 --> 00:13:21.093
+Dove la densità fa un salto, come in 0 e in 1 per l'uniforme,
+
+00:13:21.133 --> 00:13:24.316
+la ripartizione ha uno spigolo, e lì non è derivabile.
+
+00:13:24.759 --> 00:13:29.217
+La probabilità fra 0,2 e 0,5 è una differenza di ripartizioni:
+
+00:13:29.257 --> 00:13:29.762
+0,3.
+
+00:13:29.802 --> 00:13:34.872
+E un punto ha area zero, quindi includere gli estremi non cambia nulla.
+
+00:13:35.979 --> 00:13:36.648
+Riassumo:
+
+00:13:36.688 --> 00:13:40.624
+l'area totale è 1, la ripartizione è l'area accumulata ed è continua,
+
+00:13:40.664 --> 00:13:44.710
+e la sua derivata è la densità, nei punti in cui la densità è continua.
+
+00:13:45.409 --> 00:13:48.720
+La probabilità di un intervallo è una differenza di ripartizioni,
+
+00:13:48.760 --> 00:13:50.566
+con gli estremi inclusi oppure no.
+
+00:13:51.289 --> 00:13:56.950
+Viceversa, ogni funzione non negativa con area totale 1 è la densità di qualche variabile.
+
+00:13:56.990 --> 00:14:00.892
+Se l'area è un altro numero positivo k, basta dividere per k.
+
+00:14:01.610 --> 00:14:04.174
+Due sottigliezze. La densità non è unica:
+
+00:14:04.214 --> 00:14:07.185
+cambiandola in un punto, le aree restano uguali.
+
+00:14:07.225 --> 00:14:10.021
+E la continuità della ripartizione non basta:
+
+00:14:10.061 --> 00:14:15.462
+la funzione di Cantor sale da 0 a 1 senza salti, ma non è l'integrale di nessuna funzione.
+
+00:14:15.502 --> 00:14:16.910
+È un caso patologico.
+
+00:14:18.070 --> 00:14:19.163
+Sezione 3.7.
+
+00:14:19.203 --> 00:14:21.855
+Esempi di densità e come si usano.
+
+00:14:22.899 --> 00:14:26.136
+La ripartizione è una probabilità, la densità no.
+
+00:14:26.176 --> 00:14:28.238
+Parto dall'uniforme fra 0 e 1:
+
+00:14:28.278 --> 00:14:30.093
+base 1, altezza 1, area 1.
+
+00:14:30.559 --> 00:14:32.778
+Restringo il campo fra 0 e un mezzo.
+
+00:14:32.818 --> 00:14:35.771
+L'area deve restare 1, quindi l'altezza sale a 2.
+
+00:14:36.240 --> 00:14:41.778
+Una densità può quindi superare 1, perché è una probabilità per unità di lunghezza.
+
+00:14:41.818 --> 00:14:44.535
+Un tratto lungo 0,1 ha probabilità 0,2.
+
+00:14:45.000 --> 00:14:47.629
+Se trovi una densità che vale 3, va bene.
+
+00:14:47.669 --> 00:14:50.952
+Se trovi un'area totale diversa da 1, c'è un errore.
+
+00:14:51.399 --> 00:14:54.523
+Spesso la densità è nota a meno di una costante.
+
+00:14:54.563 --> 00:14:57.747
+Qui è c per x(1 − x), e l'area dell'arco non è 1.
+
+00:14:58.200 --> 00:15:01.278
+L'area è un mezzo meno un terzo, cioè un sesto.
+
+00:15:01.318 --> 00:15:05.375
+Moltiplicare per c moltiplica l'area per c, quindi serve c = 6.
+
+00:15:05.840 --> 00:15:11.052
+Nel punto un mezzo la densità vale 1,5, più di 1, e va bene.
+
+00:15:11.092 --> 00:15:14.909
+La ripartizione è 3x² − 2x³, e in 1 vale 1.
+
+00:15:15.360 --> 00:15:20.977
+In generale, se una funzione non negativa ha area k, la dividi per k e ottieni una densità.
+
+00:15:21.440 --> 00:15:23.918
+Per esempio x, fra 0 e 2, ha area 2:
+
+00:15:23.958 --> 00:15:25.240
+basta dimezzarla.
+
+00:15:25.280 --> 00:15:27.948
+La costante è sempre uno fratto l'area.
+
+00:15:29.059 --> 00:15:32.222
+Torniamo alla densità triangolare, 2x fra 0 e 1.
+
+00:15:32.262 --> 00:15:36.411
+Cresce, quindi è più probabile cadere vicino a 1 che vicino a 0.
+
+00:15:37.129 --> 00:15:39.067
+La ripartizione è x².
+
+00:15:39.107 --> 00:15:45.396
+La metà sinistra ha probabilità 0,25, e quella destra, colorata, tre quarti.
+
+00:15:46.090 --> 00:15:48.858
+E la densità ad arco di prima?
+
+00:15:48.898 --> 00:15:51.914
+Supera 0,8 con probabilità 0,104.
+
+00:15:53.019 --> 00:15:54.653
+Ora il percorso inverso:
+
+00:15:54.693 --> 00:15:58.717
+dalla ripartizione di un'attesa, fra 0 e 2 minuti, alla densità.
+
+00:15:59.409 --> 00:16:02.736
+Derivo con la regola della catena, e trovo 1 − x/2.
+
+00:16:02.776 --> 00:16:03.593
+Controllo:
+
+00:16:03.633 --> 00:16:07.204
+è un triangolo di base 2 e altezza 1, quindi ha area 1.
+
+00:16:07.929 --> 00:16:11.969
+Dalla ripartizione, aspettare più di un minuto ha probabilità un quarto.
+
+00:16:12.009 --> 00:16:15.619
+Fra mezzo minuto e un minuto e mezzo, la probabilità è un mezzo.
+
+00:16:16.330 --> 00:16:20.348
+In 0 la densità salta da 0 a 1, e la ripartizione ha uno spigolo.
+
+00:16:20.388 --> 00:16:24.936
+In 2 la densità arriva a zero senza salti, e la ripartizione è derivabile.
+
+00:16:26.110 --> 00:16:28.936
+Sezione 3.8. Mediana e quantili.
+
+00:16:29.979 --> 00:16:33.284
+La mediana m è il valore che divide la probabilità a metà:
+
+00:16:33.324 --> 00:16:35.927
+metà dell'area sta a sinistra, metà a destra.
+
+00:16:36.399 --> 00:16:39.161
+Sulla ripartizione parti dall'altezza un mezzo,
+
+00:16:39.201 --> 00:16:42.073
+vai a destra fino alla curva, e scendi sull'asse.
+
+00:16:42.519 --> 00:16:46.503
+Per la triangolare la ripartizione è x².
+
+00:16:46.543 --> 00:16:50.984
+Risolvo x² = 1/2, e la mediana è circa 0,707.
+
+00:16:51.440 --> 00:16:55.814
+Il quantile di livello q è il valore in cui la ripartizione vale q.
+
+00:16:55.854 --> 00:16:58.300
+Con 0,9 è il novantesimo percentile:
+
+00:16:58.340 --> 00:17:00.228
+sotto sta il 90% dell'area.
+
+00:17:00.679 --> 00:17:07.521
+Più il livello è alto, più il quantile si sposta a destra:
+
+00:17:07.561 --> 00:17:12.960
+0,25 dà 0,5, un mezzo dà 0,707, 0,9 dà 0,949.
+
+00:17:13.440 --> 00:17:15.754
+Per la triangolare la formula è semplice:
+
+00:17:15.794 --> 00:17:17.481
+il quantile è la radice di q.
+
+00:17:17.960 --> 00:17:20.458
+Se la ripartizione ha tratti piatti o salti,
+
+00:17:20.498 --> 00:17:23.896
+si prende il più piccolo x in cui la ripartizione è almeno q.
+
+00:17:24.359 --> 00:17:28.480
+Qui, tutti i punti fra un quarto e tre quarti hanno ripartizione un mezzo.
+
+00:17:28.520 --> 00:17:30.774
+La mediana è il più piccolo, un quarto.
+
+00:17:31.899 --> 00:17:33.632
+Torniamo allo sportello.
+
+00:17:33.672 --> 00:17:36.797
+Entro quanto tempo è servita metà dei clienti?
+
+00:17:36.837 --> 00:17:37.620
+E il 90%?
+
+00:17:38.329 --> 00:17:41.988
+Per la mediana il quadrato deve valere un mezzo.
+
+00:17:42.028 --> 00:17:45.118
+Si trova 0,586 minuti, circa 35 secondi:
+
+00:17:45.158 --> 00:17:47.536
+metà dei clienti aspetta meno.
+
+00:17:48.250 --> 00:17:52.880
+Per il novantesimo percentile il quadrato deve valere 0,1.
+
+00:17:52.920 --> 00:17:56.195
+Si trova 1,368 minuti, circa 82 secondi:
+
+00:17:56.235 --> 00:17:59.435
+solo il 10% dei clienti aspetta di più.
+
+00:18:00.130 --> 00:18:02.073
+Con un dado ci sono i salti.
+
+00:18:02.113 --> 00:18:05.234
+La ripartizione vale un mezzo da 3 a 4 escluso:
+
+00:18:05.274 --> 00:18:07.404
+la mediana è il più piccolo, 3.
+
+00:18:07.444 --> 00:18:12.053
+Il livello 0,9 viene saltato, perché in 6 si passa da cinque sesti a 1:
+
+00:18:12.093 --> 00:18:13.293
+il quantile è 6.
+
+00:18:14.469 --> 00:18:15.422
+Sezione 3.9.
+
+00:18:15.462 --> 00:18:18.398
+Il valore atteso e la varianza nel continuo.
+
+00:18:19.419 --> 00:18:23.167
+Nelle formule del discreto metti l'integrale al posto della somma,
+
+00:18:23.207 --> 00:18:25.926
+e la densità per dx al posto della probabilità.
+
+00:18:25.966 --> 00:18:27.171
+C'è una condizione:
+
+00:18:27.211 --> 00:18:30.147
+deve convergere l'integrale con il valore assoluto.
+
+00:18:30.187 --> 00:18:32.473
+Altrimenti il valore atteso non esiste.
+
+00:18:33.170 --> 00:18:37.280
+La media di una funzione di X si calcola integrando la funzione per la densità.
+
+00:18:37.320 --> 00:18:40.731
+La varianza è la media dei quadrati meno il quadrato della media,
+
+00:18:40.771 --> 00:18:43.131
+ed esiste se la media dei quadrati è finita.
+
+00:18:43.849 --> 00:18:48.017
+Le regole del capitolo 2 restano vere, perché anche l'integrale è lineare.
+
+00:18:49.139 --> 00:18:50.644
+Taglio l'area in strisce:
+
+00:18:50.684 --> 00:18:53.891
+ognuna ha una posizione x e una probabilità, la sua area.
+
+00:18:53.931 --> 00:18:56.713
+La media è la somma di posizione per probabilità.
+
+00:18:57.160 --> 00:19:06.960
+Con 5 strisce la somma dà 0,660, con 10 dà 0,665, con 20 dà 0,666.
+
+00:19:07.440 --> 00:19:10.667
+Al limite la somma diventa l'integrale di x per la densità.
+
+00:19:11.599 --> 00:19:13.992
+Il valore atteso è ancora il baricentro:
+
+00:19:14.032 --> 00:19:18.248
+l'area, appoggiata su un fulcro, sta in equilibrio solo nel punto giusto.
+
+00:19:18.720 --> 00:19:23.410
+Sposto il fulcro verso destra, e la sbarra si raddrizza quando arriva in due terzi.
+
+00:19:23.880 --> 00:19:27.639
+L'integrale dà lo stesso numero, due terzi.
+
+00:19:27.679 --> 00:19:30.792
+La mediana, 0,707, è un'altra cosa.
+
+00:19:31.240 --> 00:19:33.992
+La media dei quadrati è un mezzo.
+
+00:19:34.032 --> 00:19:40.106
+La varianza è un mezzo meno quattro noni, cioè un diciottesimo, circa 0,0556.
+
+00:19:40.559 --> 00:19:44.028
+La deviazione standard è la radice, circa 0,236:
+
+00:19:44.068 --> 00:19:48.751
+misura la fascia attorno a due terzi in cui si concentra la legge.
+
+00:19:49.200 --> 00:19:51.824
+Per l'uniforme fra 0 e 1 la media è un mezzo,
+
+00:19:51.864 --> 00:19:55.521
+la media dei quadrati è un terzo, e la varianza è un dodicesimo.
+
+00:19:56.659 --> 00:19:58.895
+Non tutte le leggi hanno una media.
+
+00:19:58.935 --> 00:20:02.747
+Questa è la densità di Cauchy, uno fratto pi greco per 1 + x²:
+
+00:20:02.787 --> 00:20:05.140
+una campana con le code molto lunghe.
+
+00:20:05.599 --> 00:20:09.043
+Allargo una finestra attorno a zero.
+
+00:20:09.083 --> 00:20:13.485
+L'area è 0,50, poi 0,89, poi 0,99, e tende a 1:
+
+00:20:13.525 --> 00:20:15.750
+è davvero una densità.
+
+00:20:16.200 --> 00:20:21.658
+Una primitiva di 1/(1 + x²) è l'arcotangente, che cresce in tutto di pi greco.
+
+00:20:21.698 --> 00:20:24.073
+Divisa per pi greco, l'area è 1.
+
+00:20:24.519 --> 00:20:27.725
+Per la media integro x per la densità, da 0 a M.
+
+00:20:27.765 --> 00:20:30.471
+Trovo un logaritmo, e faccio crescere M.
+
+00:20:30.920 --> 00:20:33.784
+Cresce pianissimo, ma senza limite:
+
+00:20:33.824 --> 00:20:38.178
+per M uguale a mille vale 2,2, per un milione vale 4,4.
+
+00:20:38.640 --> 00:20:43.256
+Quindi l'integrale con il valore assoluto è infinito, e la variabile non ha valore atteso.
+
+00:20:43.880 --> 00:20:47.807
+La parte positiva vale più infinito, quella negativa meno infinito,
+
+00:20:47.847 --> 00:20:50.098
+e la loro somma non significa niente.
+
+00:20:50.559 --> 00:20:53.090
+Non barare tagliando in modo simmetrico:
+
+00:20:53.130 --> 00:20:57.355
+fra −M e M le due parti si cancellano, ma quello zero non è la media.
+
+00:20:57.799 --> 00:21:01.401
+Se tagli da −M a 2M, infatti, trovi 0,22.
+
+00:21:01.441 --> 00:21:04.558
+Il risultato dipende da come tagli.
+
+00:21:05.659 --> 00:21:07.204
+Un caso intermedio:
+
+00:21:07.244 --> 00:21:12.439
+la durata di una visita al museo, in ore, con densità 2/x³, da 1 in poi.
+
+00:21:13.130 --> 00:21:15.586
+L'area è 1, quindi è una densità.
+
+00:21:15.626 --> 00:21:19.095
+Per la media resta 2/x², e l'integrale converge:
+
+00:21:19.135 --> 00:21:19.770
+2 ore.
+
+00:21:19.810 --> 00:21:24.021
+Per la media dei quadrati resta 2/x, e l'integrale diverge.
+
+00:21:24.061 --> 00:21:26.990
+La media esiste, la varianza è infinita.
+
+00:21:27.690 --> 00:21:28.949
+Ecco il confronto:
+
+00:21:28.989 --> 00:21:31.961
+le idee sono le stesse, cambiano gli strumenti.
+
+00:21:32.690 --> 00:21:33.755
+Una curiosità.
+
+00:21:33.795 --> 00:21:37.317
+Nella teoria generale, fondata da Kolmogorov nel 1933,
+
+00:21:37.357 --> 00:21:40.633
+la media è un unico integrale, quello di Lebesgue.
+
+00:21:40.673 --> 00:21:45.792
+Nel caso discreto diventa la somma, con una densità diventa il nostro integrale.
+
+00:21:46.949 --> 00:21:49.696
+Sezione 3.10. Un esempio completo:
+
+00:21:49.736 --> 00:21:51.383
+la densità a pezzi.
+
+00:21:52.419 --> 00:21:53.710
+Un problema completo.
+
+00:21:53.750 --> 00:21:57.807
+Il tempo per servire un caffè ha una densità che sale da 0 a un mezzo nel
+
+00:21:57.847 --> 00:22:01.373
+primo secondo, poi resta piatta fino a un limite a sconosciuto.
+
+00:22:01.839 --> 00:22:03.512
+L'area totale deve essere 1.
+
+00:22:03.552 --> 00:22:05.974
+La rampa è un triangolo di area un quarto.
+
+00:22:06.014 --> 00:22:08.810
+Il pezzo piatto ha base a − 1 e altezza un mezzo.
+
+00:22:09.279 --> 00:22:12.299
+Un quarto, più la metà di a − 1, deve fare 1.
+
+00:22:12.339 --> 00:22:15.920
+Quindi a è cinque mezzi, maggiore di 1 come richiesto.
+
+00:22:16.400 --> 00:22:18.170
+Per la media uso i baricentri.
+
+00:22:18.210 --> 00:22:20.885
+Il triangolo pesa un quarto e sta in due terzi,
+
+00:22:20.925 --> 00:22:23.867
+il rettangolo pesa tre quarti e sta in sette quarti.
+
+00:22:24.319 --> 00:22:28.481
+La media pesata è 71/48, circa 1,479 secondi:
+
+00:22:28.521 --> 00:22:31.997
+il fulcro che equilibra le due masse.
+
+00:22:32.440 --> 00:22:35.482
+Ora la ripartizione, un pezzo alla volta.
+
+00:22:35.522 --> 00:22:40.276
+Nel primo pezzo è x²/4, e in 1 vale un quarto, l'area della rampa.
+
+00:22:40.720 --> 00:22:43.181
+Nel secondo pezzo si parte da quel quarto.
+
+00:22:43.221 --> 00:22:44.540
+È la trappola tipica:
+
+00:22:44.580 --> 00:22:48.183
+se lo dimentichi, alla fine arrivi a tre quarti invece che a 1.
+
+00:22:48.640 --> 00:22:49.593
+La mediana:
+
+00:22:49.633 --> 00:22:55.888
+in 1 la ripartizione è solo un quarto, quindi la mediana sta nel secondo pezzo, e vale 1,5.
+
+00:22:56.359 --> 00:23:00.269
+È appena sopra la media, perché la rampa, dove la densità è bassa,
+
+00:23:00.309 --> 00:23:02.188
+tira la media un po' in basso.
+
+00:23:03.299 --> 00:23:04.820
+Questa è la ripartizione.
+
+00:23:04.860 --> 00:23:06.595
+Controlla sempre il raccordo:
+
+00:23:06.635 --> 00:23:10.791
+in 1 i due pezzi valgono tutti e due un quarto, e alla fine si arriva a 1.
+
+00:23:11.490 --> 00:23:16.012
+Per usarla, guarda prima in quale pezzo cade ogni numero:
+
+00:23:16.052 --> 00:23:19.228
+0,5 sta nel primo, 1,5 e 2 nel secondo.
+
+00:23:19.930 --> 00:23:21.141
+Un altro esempio:
+
+00:23:21.181 --> 00:23:24.538
+densità un quinto fra 0 e 2, poi un decimo fino ad a.
+
+00:23:24.578 --> 00:23:27.160
+Le due aree devono fare 1, quindi a è 8.
+
+00:23:27.890 --> 00:23:30.064
+Con i baricentri la media è 3,4.
+
+00:23:30.104 --> 00:23:35.908
+La mediana è 3, stavolta sotto la media, perché la coda lunga a destra tira la media in su.
+
+00:23:37.069 --> 00:23:40.053
+Sezione 3.11. La legge uniforme.
+
+00:23:41.099 --> 00:23:43.940
+Un amico scrive: arrivo tra le 9 e le 9 e 10.
+
+00:23:43.980 --> 00:23:46.174
+Può arrivare in qualunque istante.
+
+00:23:46.214 --> 00:23:48.760
+Segno i suoi arrivi, giorno dopo giorno.
+
+00:23:49.240 --> 00:23:50.939
+Le colonne diventano uguali:
+
+00:23:50.979 --> 00:23:55.070
+la densità è un rettangolo, con la stessa altezza su tutto l'intervallo.
+
+00:23:55.519 --> 00:23:59.836
+La base è lunga b − a e l'area è 1, quindi l'altezza è 1/(b − a).
+
+00:23:59.876 --> 00:24:02.992
+Qui è un decimo. Con base 5 sarebbe un quinto.
+
+00:24:03.440 --> 00:24:07.796
+La probabilità di un sottointervallo è la sua lunghezza divisa per quella totale.
+
+00:24:07.836 --> 00:24:09.969
+Tre minuti su dieci pesano tre decimi.
+
+00:24:10.440 --> 00:24:13.582
+La ripartizione cresce in linea retta:
+
+00:24:13.622 --> 00:24:16.991
+è la frazione di intervallo già percorsa.
+
+00:24:17.031 --> 00:24:19.112
+Fra le 9 e 2 e le 9 e 5:
+
+00:24:19.152 --> 00:24:21.158
+0,5 meno 0,2, cioè 0,3.
+
+00:24:21.599 --> 00:24:23.336
+La media è il punto di mezzo:
+
+00:24:23.376 --> 00:24:25.865
+alle 9 e 5 il rettangolo sta in equilibrio.
+
+00:24:26.319 --> 00:24:29.236
+L'uniforme fra 0 e 1 ha varianza un dodicesimo.
+
+00:24:29.276 --> 00:24:33.989
+Se l'intervallo è lungo b − a, la deviazione standard si moltiplica per b − a.
+
+00:24:34.440 --> 00:24:37.458
+E la varianza per il suo quadrato:
+
+00:24:37.498 --> 00:24:38.746
+(b − a)²/12.
+
+00:24:39.859 --> 00:24:43.270
+Ecco le formule della legge uniforme fra a e b, da sapere.
+
+00:24:43.970 --> 00:24:45.210
+Ora al contrario.
+
+00:24:45.250 --> 00:24:48.746
+Una temperatura è uniforme, con media 20 e varianza 3.
+
+00:24:48.786 --> 00:24:52.342
+La lunghezza al quadrato è 36, quindi la lunghezza è 6.
+
+00:24:52.382 --> 00:24:54.354
+La media è il punto di mezzo:
+
+00:24:54.394 --> 00:24:56.122
+gli estremi sono 17 e 23.
+
+00:24:56.849 --> 00:24:59.662
+Superare 22 gradi ha probabilità un sesto.
+
+00:24:59.702 --> 00:25:05.058
+Se sai che ha superato 20, restano possibili tre gradi, e quelli sopra 22 sono uno:
+
+00:25:05.098 --> 00:25:05.865
+un terzo.
+
+00:25:07.029 --> 00:25:10.486
+Sezione 3.12. La legge di una funzione di ics.
+
+00:25:11.539 --> 00:25:14.553
+Per la media di una funzione di X basta integrare.
+
+00:25:14.593 --> 00:25:18.342
+Per la sua legge, invece, sostituire nella densità è sbagliato:
+
+00:25:18.382 --> 00:25:22.018
+la trasformazione cambia le lunghezze, e la densità si stira.
+
+00:25:22.730 --> 00:25:27.566
+La strada sicura è la ripartizione, che è una probabilità vera e non si stira.
+
+00:25:27.606 --> 00:25:28.161
+Primo:
+
+00:25:28.201 --> 00:25:31.015
+scrivi la ripartizione di Y per definizione.
+
+00:25:31.055 --> 00:25:31.729
+Secondo:
+
+00:25:31.769 --> 00:25:34.702
+risolvi la disuguaglianza rispetto a X. Terzo:
+
+00:25:34.742 --> 00:25:36.546
+deriva, e trovi la densità.
+
+00:25:37.659 --> 00:25:42.057
+La temperatura di domani è uniforme fra 20 e 30 gradi Celsius.
+
+00:25:42.097 --> 00:25:44.611
+In Fahrenheit è 1,8 per X, più 32.
+
+00:25:44.651 --> 00:25:45.754
+Che legge ha?
+
+00:25:46.200 --> 00:25:49.061
+Passo 1. Prendo 77 gradi Fahrenheit:
+
+00:25:49.101 --> 00:25:53.995
+la ripartizione di Y in 77 è la probabilità che Y non lo superi.
+
+00:25:54.440 --> 00:25:55.231
+Passo 2.
+
+00:25:55.271 --> 00:25:58.209
+Y non supera 77 quando X non supera 25.
+
+00:25:58.249 --> 00:26:02.780
+È lo stesso evento, quindi ha la stessa probabilità, un mezzo.
+
+00:26:03.240 --> 00:26:08.794
+Con un y qualunque, la ripartizione viene (y − 68)/18.
+
+00:26:09.240 --> 00:26:10.576
+Passo 3. Derivo:
+
+00:26:10.616 --> 00:26:13.672
+la densità è la costante un diciottesimo.
+
+00:26:13.712 --> 00:26:16.149
+Quindi Y è uniforme fra 68 e 86.
+
+00:26:16.599 --> 00:26:19.295
+La probabilità non si stira, la densità sì.
+
+00:26:19.335 --> 00:26:24.532
+L'intervallo si allarga da 10 a 18, e l'altezza scende da un decimo a un diciottesimo.
+
+00:26:25.000 --> 00:26:27.417
+Tenendo un decimo l'area sarebbe 1,8:
+
+00:26:27.457 --> 00:26:28.256
+sbagliato.
+
+00:26:28.296 --> 00:26:32.632
+La regola generale divide per il valore assoluto di a, lo stiramento.
+
+00:26:33.079 --> 00:26:36.299
+Se a è negativo l'asse si capovolge.
+
+00:26:36.339 --> 00:26:40.944
+Con Y = −2X, Y è al più meno 50 quando X è almeno 25.
+
+00:26:41.400 --> 00:26:45.975
+Nel passo 2 la disuguaglianza si gira, e compare 1 meno la ripartizione di X.
+
+00:26:46.440 --> 00:26:50.183
+Derivando, il segno meno sparisce, e la densità è un ventesimo.
+
+00:26:50.223 --> 00:26:52.159
+Una densità non è mai negativa:
+
+00:26:52.199 --> 00:26:54.361
+ecco perché c'è il valore assoluto.
+
+00:26:55.500 --> 00:26:56.724
+Secondo esempio:
+
+00:26:56.764 --> 00:27:00.646
+scelgo un numero a caso fra 0 e 1, e lo elevo al quadrato.
+
+00:27:00.686 --> 00:27:03.682
+Anche Y sta fra 0 e 1, ma è ancora uniforme?
+
+00:27:04.160 --> 00:27:09.638
+Elevare al quadrato rimpicciolisce un numero fra 0 e 1:
+
+00:27:09.678 --> 00:27:13.474
+0,5 diventa 0,25, e 0,1 diventa 0,01.
+
+00:27:13.920 --> 00:27:15.919
+Faccio cadere cento numeri a caso:
+
+00:27:15.959 --> 00:27:18.173
+i quadrati si ammassano verso lo zero.
+
+00:27:19.839 --> 00:27:24.971
+Il quadrato non supera 0,25 esattamente quando X non supera 0,5.
+
+00:27:25.011 --> 00:27:28.165
+Sono gli stessi punti, e sono la metà.
+
+00:27:28.640 --> 00:27:29.619
+Passi 1 e 2:
+
+00:27:29.659 --> 00:27:35.096
+X non è mai negativo, quindi il quadrato è al più y quando X è al più radice di y.
+
+00:27:35.559 --> 00:27:42.066
+Per l'uniforme la probabilità è la lunghezza, quindi la ripartizione è radice di y.
+
+00:27:42.106 --> 00:27:43.646
+In 0,25 vale 0,5.
+
+00:27:44.119 --> 00:27:47.483
+Passo 3: derivo, e la densità è 1/(2√y).
+
+00:27:47.523 --> 00:27:51.350
+Altissima vicino a zero, poi sempre più bassa.
+
+00:27:51.799 --> 00:27:56.461
+Sovrapposta ai cento punti, la curva coincide con il mucchio che si era formato.
+
+00:27:56.920 --> 00:28:01.359
+L'area totale è 1, e metà dell'area sta già entro 0,25.
+
+00:28:02.460 --> 00:28:05.115
+Questa è la regola per le trasformazioni lineari:
+
+00:28:05.155 --> 00:28:08.777
+torni indietro al valore di X, e dividi per il valore assoluto di a.
+
+00:28:09.490 --> 00:28:16.461
+Per esempio, se X ha densità 2x, la variabile 1 − 2X va da meno 1 a 1, con densità (1 − y)/2.
+
+00:28:16.501 --> 00:28:19.641
+Supera zero quando X sta sotto un mezzo:
+
+00:28:19.681 --> 00:28:21.520
+probabilità un quarto.
+
+00:28:22.250 --> 00:28:25.687
+Il metodo funziona anche se la funzione scende e poi sale.
+
+00:28:25.727 --> 00:28:28.996
+Il quadrato della distanza da un mezzo è al più y su un
+
+00:28:29.036 --> 00:28:32.192
+intervallo centrato in un mezzo, lungo 2 radice di y.
+
+00:28:32.232 --> 00:28:34.660
+Questa è la ripartizione, poi si deriva.
+
+00:28:35.829 --> 00:28:38.422
+Sezione 3.13. Funzioni monotone:
+
+00:28:38.462 --> 00:28:40.396
+il cambio di variabile.
+
+00:28:41.419 --> 00:28:45.768
+Se la funzione è strettamente monotona e derivabile, con inversa derivabile,
+
+00:28:45.808 --> 00:28:48.237
+i tre passi si fanno una volta per tutte.
+
+00:28:48.277 --> 00:28:52.406
+La densità di Y in un punto è la densità di X nel punto da cui proviene,
+
+00:28:52.446 --> 00:28:55.423
+per il valore assoluto della derivata dell'inversa.
+
+00:28:56.130 --> 00:28:57.857
+È il metodo in tre passi.
+
+00:28:57.897 --> 00:29:02.429
+Se g cresce, la ripartizione di Y è quella di X calcolata nell'inversa.
+
+00:29:02.469 --> 00:29:06.270
+Se g decresce, la disuguaglianza si gira, e compare 1 meno.
+
+00:29:06.310 --> 00:29:09.378
+Derivando esce in ogni caso il valore assoluto.
+
+00:29:10.500 --> 00:29:11.985
+Un esempio importante:
+
+00:29:12.025 --> 00:29:16.560
+U uniforme fra 0 e 1, e Y uguale a meno il logaritmo di U, che è positivo.
+
+00:29:16.600 --> 00:29:20.432
+Divido l'intervallo in dieci fettine di probabilità un decimo.
+
+00:29:20.880 --> 00:29:24.106
+Ogni fettina segue la curva e scende sull'asse di Y,
+
+00:29:24.146 --> 00:29:27.548
+dove diventa una colonna con la stessa area, un decimo.
+
+00:29:28.000 --> 00:29:33.013
+Dove la curva è ripida la colonna è stretta e alta, dove è piatta è larga e bassa:
+
+00:29:33.053 --> 00:29:35.363
+l'altezza è 0,1 diviso la larghezza.
+
+00:29:35.839 --> 00:29:40.303
+La curva liscia sopra le colonne è la densità di Y, quella data dal teorema.
+
+00:29:42.000 --> 00:29:46.306
+Il fattore del teorema è uno fratto la derivata di g, in valore assoluto:
+
+00:29:46.346 --> 00:29:48.958
+dove g stira di più, la densità si abbassa.
+
+00:29:49.400 --> 00:29:57.329
+In questo esempio il fattore, nel punto 0,9, vale 0,9, e nel punto 0,2 vale 0,2.
+
+00:29:57.799 --> 00:30:01.502
+La funzione decresce, quindi la disuguaglianza si gira:
+
+00:30:01.542 --> 00:30:06.387
+Y non supera un certo valore quando U è abbastanza grande, almeno e^(−y).
+
+00:30:06.839 --> 00:30:11.697
+La ripartizione è allora 1 − e^(−y), e in 1 vale 0,632.
+
+00:30:11.737 --> 00:30:14.603
+Derivando, la densità è e^(−y):
+
+00:30:14.643 --> 00:30:16.844
+si chiama esponenziale.
+
+00:30:17.319 --> 00:30:20.091
+Un numero a caso, passato per meno logaritmo,
+
+00:30:20.131 --> 00:30:24.395
+diventa così un'attesa esponenziale, una legge che studieremo fra poco.
+
+00:30:25.500 --> 00:30:30.454
+Il cambio di variabile serve anche negli integrali, e si chiama sostituzione.
+
+00:30:30.494 --> 00:30:33.414
+È la regola della catena letta al contrario.
+
+00:30:33.454 --> 00:30:37.237
+Chiami u la funzione g(x), scrivi du al posto di g′(x) dx,
+
+00:30:37.277 --> 00:30:40.381
+e cambi gli estremi, che diventano g(a) e g(b).
+
+00:30:40.839 --> 00:30:46.810
+Per esempio, con u = λx l'area sotto λe^(−λx) diventa l'area sotto e^(−u), che è 1.
+
+00:30:46.850 --> 00:30:49.297
+È come cambiare unità di misura:
+
+00:30:49.337 --> 00:30:53.857
+il grafico si allunga e si abbassa, ma l'area resta la stessa.
+
+00:30:56.379 --> 00:31:00.249
+Se g non è monotona, allo stesso y possono corrispondere più
+
+00:31:00.289 --> 00:31:04.037
+punti di partenza, i rami, e i loro contributi si sommano.
+
+00:31:04.730 --> 00:31:08.474
+Con il quadrato della distanza da un mezzo erano due, uguali fra loro.
+
+00:31:09.579 --> 00:31:14.369
+Devi fare 120 chilometri, a una velocità uniforme fra 60 e 120 all'ora.
+
+00:31:14.409 --> 00:31:16.044
+Che legge ha il tempo?
+
+00:31:16.084 --> 00:31:19.779
+La funzione è decrescente, e il tempo va da 1 a 2 ore.
+
+00:31:20.490 --> 00:31:26.406
+L'inversa è 120/t, e la sua derivata in valore assoluto è 120/t².
+
+00:31:26.446 --> 00:31:30.377
+Moltiplicata per un sessantesimo, dà 2/t².
+
+00:31:31.089 --> 00:31:34.950
+Impiegare più di un'ora e mezza vuol dire andare a meno di 80 all'ora:
+
+00:31:34.990 --> 00:31:36.267
+probabilità un terzo.
+
+00:31:36.970 --> 00:31:39.684
+Il tempo medio è circa un'ora e 23 minuti.
+
+00:31:39.724 --> 00:31:44.354
+Andando sempre alla velocità media, 90 all'ora, impiegheresti un'ora e 20.
+
+00:31:44.394 --> 00:31:48.724
+La media di una funzione, in generale, non è la funzione della media.
+
+00:31:49.909 --> 00:31:53.467
+Sezione 3.14. Il metodo dell'inversione.
+
+00:31:54.500 --> 00:31:56.630
+Un computer genera numeri uniformi.
+
+00:31:56.670 --> 00:31:58.689
+Come ottieni una legge qualunque?
+
+00:31:58.729 --> 00:32:02.084
+Se applichi a X la sua ripartizione, ottieni un'uniforme.
+
+00:32:02.124 --> 00:32:06.703
+Se applichi a un'uniforme la ripartizione inversa, ottieni la legge che volevi.
+
+00:32:07.410 --> 00:32:09.621
+La dimostrazione è una riga per parte:
+
+00:32:09.661 --> 00:32:13.535
+applichi una funzione crescente ai due membri, e il verso non cambia.
+
+00:32:14.659 --> 00:32:20.807
+Per esempio, l'attesa fra due clienti, di media 4 minuti, ha ripartizione 1 − e^(−x/4).
+
+00:32:20.847 --> 00:32:23.731
+Il computer mi dà solo numeri uniformi.
+
+00:32:24.200 --> 00:32:30.309
+Prendo un numero u, lo porto fino alla curva e scendo sull'asse dei minuti.
+
+00:32:30.349 --> 00:32:34.590
+Da 0,5 ottengo 2,77 minuti, da 0,9 ne ottengo 9,21.
+
+00:32:35.039 --> 00:32:37.479
+Faccio cadere sessanta numeri uniformi:
+
+00:32:37.519 --> 00:32:42.783
+i tempi si addensano dove la curva è ripida, vicino a zero, e si diradano dove è piatta.
+
+00:32:43.240 --> 00:32:44.453
+Percorso inverso:
+
+00:32:44.493 --> 00:32:47.975
+prendo i tempi, li porto sulla curva, e poi a sinistra.
+
+00:32:48.015 --> 00:32:50.302
+Si distribuiscono in modo uniforme.
+
+00:32:50.759 --> 00:32:52.241
+È la parte a del teorema:
+
+00:32:52.281 --> 00:32:55.022
+la probabilità che F(X) non superi u è proprio u.
+
+00:32:56.079 --> 00:33:00.317
+Per costruire la regola risolvo rispetto a x l'equazione u = F(x).
+
+00:33:00.357 --> 00:33:02.944
+Trovo meno 4 per il logaritmo di 1 − u.
+
+00:33:03.400 --> 00:33:05.240
+Ecco la riga di codice.
+
+00:33:05.280 --> 00:33:08.095
+Con 0,5 esce la mediana, 2,77 minuti.
+
+00:33:08.135 --> 00:33:12.412
+I numeri vicini a 1 danno le attese lunghe, che sono rare.
+
+00:33:12.880 --> 00:33:16.793
+In generale si calcola meno il logaritmo di 1 − U, diviso λ.
+
+00:33:16.833 --> 00:33:22.477
+Meglio 1 − U che U, perché il computer può restituire 0, e il logaritmo di 0 non esiste.
+
+00:33:23.579 --> 00:33:27.661
+Per la densità 2x la ripartizione è x², e l'inversa è la radice.
+
+00:33:27.701 --> 00:33:31.116
+Quindi la radice di un numero uniforme ha densità 2x.
+
+00:33:31.156 --> 00:33:33.540
+Serve però saper scrivere l'inversa.
+
+00:33:34.709 --> 00:33:37.731
+Sezione 3.15. Integrali doppi.
+
+00:33:38.779 --> 00:33:43.221
+Per studiare due variabili insieme servono gli integrali doppi, cioè dei volumi:
+
+00:33:43.261 --> 00:33:46.476
+quello sotto una superficie, sopra una regione del piano.
+
+00:33:46.920 --> 00:33:52.960
+Per esempio, la regione è il triangolo dei punti con x compreso fra 0 e y, e y minore di 1.
+
+00:33:53.000 --> 00:33:55.009
+La funzione è la costante 2.
+
+00:33:55.480 --> 00:33:59.159
+Il solido è un prisma, con base di area un mezzo e altezza 2:
+
+00:33:59.199 --> 00:33:59.902
+volume 1.
+
+00:33:59.942 --> 00:34:03.164
+Ora lo calcolo con due integrali, uno dentro l'altro.
+
+00:34:03.640 --> 00:34:07.429
+Primo modo: tengo fermo y, e x va da 0 a y.
+
+00:34:07.469 --> 00:34:10.037
+L'integrale interno vale 2y.
+
+00:34:10.480 --> 00:34:13.525
+Poi integro 2y fra 0 e 1, e trovo 1.
+
+00:34:15.800 --> 00:34:19.428
+Secondo modo: tengo fermo x, e y va da x a 1.
+
+00:34:19.468 --> 00:34:22.273
+L'integrale interno vale 2(1 − x).
+
+00:34:22.719 --> 00:34:25.971
+Integro anche questo fra 0 e 1, e trovo di nuovo 1.
+
+00:34:26.011 --> 00:34:28.125
+Stesso volume, come deve essere.
+
+00:34:28.599 --> 00:34:30.562
+Se la funzione non è mai negativa,
+
+00:34:30.602 --> 00:34:34.618
+o se l'integrale del valore assoluto è finito, l'ordine si può scambiare:
+
+00:34:34.658 --> 00:34:36.568
+è il teorema di Fubini e Tonelli.
+
+00:34:37.700 --> 00:34:42.033
+Prima di scrivere gli estremi, disegna sempre la regione.
+
+00:34:42.073 --> 00:34:48.486
+Un cumulo di sabbia copre questo triangolo, e nel punto (x, y) è alto 2 − x − y metri.
+
+00:34:48.526 --> 00:34:51.067
+Fissata x, la y va da 0 a 2 − x.
+
+00:34:51.769 --> 00:34:54.244
+Il volume è quattro terzi di metro cubo.
+
+00:34:54.284 --> 00:34:54.815
+Torna:
+
+00:34:54.855 --> 00:34:57.729
+è una piramide, con base di area 2 e altezza 2.
+
+00:34:58.449 --> 00:35:00.947
+A volte scambiare l'ordine è l'unica via.
+
+00:35:00.987 --> 00:35:04.330
+Qui l'integrale interno non ha una primitiva scrivibile.
+
+00:35:04.370 --> 00:35:08.615
+Scambiando l'ordine compare un fattore y, e la primitiva diventa facile.
+
+00:35:09.789 --> 00:35:10.995
+Sezione 3.16.
+
+00:35:11.035 --> 00:35:14.510
+Densità congiunta, marginali e indipendenza.
+
+00:35:15.539 --> 00:35:19.182
+Due quantità continue osservate insieme, come altezza e peso,
+
+00:35:19.222 --> 00:35:21.676
+si descrivono con una densità sul piano:
+
+00:35:21.716 --> 00:35:23.489
+una superficie mai negativa.
+
+00:35:23.960 --> 00:35:25.234
+Scelgo una regione.
+
+00:35:25.274 --> 00:35:27.234
+La probabilità che il punto (X,
+
+00:35:27.274 --> 00:35:31.349
+Y) cada lì dentro è il volume sotto la superficie, sopra la regione.
+
+00:35:31.800 --> 00:35:33.691
+In formula è un integrale doppio.
+
+00:35:33.731 --> 00:35:35.570
+Su tutto il piano il volume è 1.
+
+00:35:37.800 --> 00:35:39.038
+Il dominio conta.
+
+00:35:39.078 --> 00:35:42.202
+Se X e Y sono uniformi fra 0 e 1 e indipendenti,
+
+00:35:42.242 --> 00:35:46.341
+la densità è 1 su tutto il quadrato, e le probabilità sono aree.
+
+00:35:46.800 --> 00:35:52.212
+Una densità costante su un triangolo sembra un prodotto, ma il dominio non è un rettangolo:
+
+00:35:52.252 --> 00:35:54.910
+sapere x restringe i valori possibili di y.
+
+00:35:55.360 --> 00:35:59.632
+Le marginali si ottengono integrando rispetto all'altra variabile.
+
+00:35:59.672 --> 00:36:02.773
+Sul triangolo, fissata x, la fetta va da x a 1.
+
+00:36:03.239 --> 00:36:06.532
+La marginale di X è 2(1 − x), che scende.
+
+00:36:06.572 --> 00:36:10.605
+Per Y la fetta va da 0 a y, e la marginale 2y sale.
+
+00:36:10.645 --> 00:36:12.160
+Ognuna ha area 1.
+
+00:36:12.639 --> 00:36:16.775
+È la coppia formata dal più piccolo e dal più grande di due numeri a caso:
+
+00:36:16.815 --> 00:36:19.505
+il primo sta vicino a 0, il secondo vicino a 1.
+
+00:36:20.620 --> 00:36:24.801
+La probabilità di una regione è l'integrale doppio della densità su quella regione.
+
+00:36:25.530 --> 00:36:28.704
+Le marginali sono l'analogo dei totali di riga e di colonna.
+
+00:36:28.744 --> 00:36:33.625
+La media di una funzione delle due variabili si calcola integrando la funzione per la densità.
+
+00:36:34.329 --> 00:36:39.517
+L'indipendenza, con le densità, equivale a dire che la congiunta è il prodotto delle marginali.
+
+00:36:40.210 --> 00:36:43.118
+In pratica controlla che la formula sia un prodotto,
+
+00:36:43.158 --> 00:36:46.435
+e che la zona dove la densità è positiva sia un rettangolo.
+
+00:36:46.475 --> 00:36:49.383
+Dimenticare la seconda condizione è l'errore tipico.
+
+00:36:50.090 --> 00:36:51.947
+Il resto è come nel capitolo 2.
+
+00:36:51.987 --> 00:36:53.627
+Le medie si sommano sempre.
+
+00:36:53.667 --> 00:36:57.476
+Con l'indipendenza la media del prodotto è il prodotto delle medie,
+
+00:36:57.516 --> 00:37:00.295
+la covarianza è nulla, e si sommano le varianze.
+
+00:37:01.420 --> 00:37:02.311
+Un classico.
+
+00:37:02.351 --> 00:37:05.977
+Anna e Bruno si danno appuntamento tra mezzogiorno e l'una.
+
+00:37:06.017 --> 00:37:11.157
+Ciascuno arriva a caso, indipendentemente dall'altro, e aspetta al massimo 15 minuti.
+
+00:37:11.599 --> 00:37:15.737
+Se arrivano alle 12 e 20 e alle 12 e 30, si incontrano.
+
+00:37:15.777 --> 00:37:19.136
+Se arrivano alle 12 e 10 e alle 12 e 50, no.
+
+00:37:19.599 --> 00:37:22.213
+Ogni coppia di arrivi è un punto nel quadrato.
+
+00:37:22.253 --> 00:37:25.980
+La densità vale 1, quindi la probabilità di una zona è la sua area.
+
+00:37:26.440 --> 00:37:29.596
+Si incontrano se i due arrivi distano al più un quarto d'ora:
+
+00:37:29.636 --> 00:37:31.514
+sono i punti vicini alla diagonale.
+
+00:37:32.199 --> 00:37:34.340
+È una fascia attorno alla diagonale.
+
+00:37:34.380 --> 00:37:38.865
+Nei due triangoli bianchi, invece, uno arriva quando l'altro se n'è già andato.
+
+00:37:39.320 --> 00:37:44.151
+Ogni triangolo ha i cateti lunghi tre quarti, quindi area 9/32.
+
+00:37:44.191 --> 00:37:45.823
+Insieme fanno 9/16.
+
+00:37:46.280 --> 00:37:51.196
+La fascia è il quadrato meno i due triangoli:
+
+00:37:51.236 --> 00:37:53.421
+7/16, cioè 0,4375.
+
+00:37:53.880 --> 00:37:55.375
+Meno di una volta su due.
+
+00:37:55.415 --> 00:37:58.553
+Con due uniformi indipendenti il metodo è sempre questo:
+
+00:37:58.593 --> 00:38:00.512
+disegna la zona e calcola l'area.
+
+00:38:01.620 --> 00:38:06.364
+Con 10 minuti di attesa la distanza massima è un sesto d'ora.
+
+00:38:06.404 --> 00:38:12.031
+I triangoli hanno cateti lunghi cinque sesti, e insieme hanno area 25/36.
+
+00:38:12.071 --> 00:38:15.491
+La probabilità scende a 11/36, circa 0,306.
+
+00:38:16.670 --> 00:38:20.247
+Sezione 3.17. La densità condizionale.
+
+00:38:21.300 --> 00:38:25.043
+Come si aggiorna la legge di X, quando conosci il valore di Y?
+
+00:38:25.083 --> 00:38:27.910
+Con la formula solita si dividerebbe per zero.
+
+00:38:27.950 --> 00:38:32.382
+Si condiziona allora a un intervallino di valori di Y, si passa al limite,
+
+00:38:32.422 --> 00:38:35.019
+e il risultato si prende come definizione:
+
+00:38:35.059 --> 00:38:36.796
+congiunta fratto marginale.
+
+00:38:37.900 --> 00:38:41.601
+Taglio la superficie con un piano verticale, a y fissato.
+
+00:38:41.641 --> 00:38:44.484
+Ottengo una fetta, che è una funzione di x.
+
+00:38:44.960 --> 00:38:52.345
+Sul triangolo con densità 2, a y uguale a 0,4 la fetta è un rettangolo alto 2 e largo 0,4.
+
+00:38:52.385 --> 00:38:56.295
+L'area è 0,8: la marginale di Y in quel punto.
+
+00:38:56.760 --> 00:39:00.890
+Dividendo per quest'area ottengo una fetta di area 1, cioè una densità.
+
+00:39:00.930 --> 00:39:02.614
+È sempre la stessa ricetta:
+
+00:39:02.654 --> 00:39:04.227
+restringi e rinormalizza.
+
+00:39:04.679 --> 00:39:09.483
+Per ogni y la fetta è uniforme fra 0 e y, con altezza 1/y.
+
+00:39:09.523 --> 00:39:13.155
+Se y cresce, diventa più larga e più bassa.
+
+00:39:13.599 --> 00:39:18.753
+La media di X, sapendo il valore di Y, è il punto medio della fetta:
+
+00:39:18.793 --> 00:39:19.331
+y/2.
+
+00:39:19.800 --> 00:39:23.470
+Se X e Y sono indipendenti, sapere Y non cambia niente:
+
+00:39:23.510 --> 00:39:27.558
+tutte le fette hanno la stessa forma, quella della marginale.
+
+00:39:28.000 --> 00:39:30.832
+Sul triangolo le fette hanno forme diverse:
+
+00:39:30.872 --> 00:39:32.421
+X e Y sono dipendenti.
+
+00:39:35.220 --> 00:39:40.089
+Letta al contrario, la formula costruisce la congiunta in due stadi:
+
+00:39:40.129 --> 00:39:42.067
+prima Y, poi X sapendo Y.
+
+00:39:43.230 --> 00:39:44.346
+Sezione 3.18.
+
+00:39:44.386 --> 00:39:47.202
+Un esempio con la regione a triangolo.
+
+00:39:48.260 --> 00:39:50.597
+Rimettiamo tutto insieme sul triangolo.
+
+00:39:50.637 --> 00:39:52.697
+A caso vuol dire densità costante.
+
+00:39:52.737 --> 00:39:56.622
+L'area è un mezzo e il volume deve essere 1, quindi la densità è 2.
+
+00:39:57.329 --> 00:40:00.963
+Le marginali: per X integri in y, da x a 1.
+
+00:40:01.003 --> 00:40:03.542
+Per Y integri in x, da 0 a y.
+
+00:40:03.582 --> 00:40:06.747
+La condizionale è uniforme fra 0 e y.
+
+00:40:07.449 --> 00:40:09.639
+Le medie sono un terzo e due terzi.
+
+00:40:09.679 --> 00:40:12.784
+Per la media del prodotto serve l'integrale doppio,
+
+00:40:12.824 --> 00:40:15.585
+che si riduce a quello di y³, cioè un quarto.
+
+00:40:16.289 --> 00:40:17.696
+La covarianza è 1/36.
+
+00:40:17.736 --> 00:40:20.705
+Non è zero, quindi le variabili sono dipendenti.
+
+00:40:20.745 --> 00:40:21.573
+È positiva:
+
+00:40:21.613 --> 00:40:26.203
+se il più piccolo dei due numeri è grande, il più grande lo è ancora di più.
+
+00:40:26.929 --> 00:40:30.722
+Con la densità costante le probabilità sono aree moltiplicate per 2.
+
+00:40:30.762 --> 00:40:34.714
+La parte del triangolo in cui la somma è minore di 1 ha area un quarto:
+
+00:40:34.754 --> 00:40:36.044
+probabilità un mezzo.
+
+00:40:37.180 --> 00:40:40.265
+Un altro caso: densità x + y sul quadrato.
+
+00:40:40.305 --> 00:40:45.767
+La marginale di X è x + 1/2, e la sua area è 1, quindi è davvero una densità.
+
+00:40:46.489 --> 00:40:50.919
+Il dominio è un rettangolo, ma la somma non è il prodotto delle marginali.
+
+00:40:50.959 --> 00:40:54.930
+In (0, 0), per esempio, la densità vale 0 e il prodotto un quarto.
+
+00:40:54.970 --> 00:40:56.821
+Le variabili sono dipendenti.
+
+00:40:57.530 --> 00:41:02.619
+Per la probabilità che la somma sia al più 1, fissata x la y va da 0 a 1 − x.
+
+00:41:02.659 --> 00:41:04.393
+Il risultato è un terzo.
+
+00:41:05.549 --> 00:41:09.000
+Sezione 3.19. Integrazione per parti.
+
+00:41:10.060 --> 00:41:14.915
+Per l'esponenziale serve l'integrazione per parti, che nasce dalla derivata di un prodotto.
+
+00:41:14.955 --> 00:41:17.956
+Nel disegno una curva divide un rettangolo in due aree.
+
+00:41:18.400 --> 00:41:21.323
+Sotto la curva c'è l'integrale di u per la derivata di v.
+
+00:41:21.363 --> 00:41:24.092
+A sinistra c'è l'integrale di v per la derivata di u.
+
+00:41:24.559 --> 00:41:27.436
+Insieme riempiono il rettangolo, che ha area u per v.
+
+00:41:27.476 --> 00:41:30.558
+Quindi un integrale è il prodotto meno l'altro integrale.
+
+00:41:31.000 --> 00:41:33.825
+Esempio: x per e^(−x), da 0 a infinito.
+
+00:41:33.865 --> 00:41:37.090
+Come u scelgo x, che derivando si semplifica.
+
+00:41:37.130 --> 00:41:39.223
+Il resto è la derivata di v.
+
+00:41:39.679 --> 00:41:41.902
+Il termine fra parentesi vale zero:
+
+00:41:41.942 --> 00:41:46.601
+in 0 c'è il fattore x, e all'infinito l'esponenziale batte qualunque potenza.
+
+00:41:47.440 --> 00:41:50.033
+Resta l'integrale di e^(−x), che è 1.
+
+00:41:51.140 --> 00:41:52.296
+Ecco la formula.
+
+00:41:52.336 --> 00:41:57.021
+Come u prendi il fattore che derivando si semplifica, di solito la potenza.
+
+00:41:57.061 --> 00:42:01.147
+L'altro, di solito l'esponenziale, deve avere una primitiva nota.
+
+00:42:01.849 --> 00:42:04.840
+Con un λ qualunque il risultato è 1/λ².
+
+00:42:04.880 --> 00:42:05.827
+Ricordalo:
+
+00:42:05.867 --> 00:42:08.717
+dà subito la media dell'esponenziale.
+
+00:42:09.869 --> 00:42:12.999
+Sezione 3.20. La legge esponenziale.
+
+00:42:14.019 --> 00:42:18.188
+A uno sportello i clienti arrivano a ritmo costante, in media 2 al minuto.
+
+00:42:18.228 --> 00:42:20.563
+Ognuno è un segno sulla linea del tempo.
+
+00:42:21.039 --> 00:42:24.322
+Misuro ogni attesa fra due clienti e la metto in colonna:
+
+00:42:24.362 --> 00:42:26.337
+tante attese brevi, poche lunghe.
+
+00:42:26.800 --> 00:42:29.931
+Con molte attese il profilo si assesta.
+
+00:42:29.971 --> 00:42:34.208
+È la densità esponenziale, λe^(−λx), con λ uguale a 2.
+
+00:42:34.679 --> 00:42:37.077
+La curva parte da λ e scende.
+
+00:42:37.117 --> 00:42:39.958
+L'attesa media è 1/λ, mezzo minuto.
+
+00:42:39.998 --> 00:42:43.061
+La mediana, circa 0,35, è più piccola:
+
+00:42:43.101 --> 00:42:46.238
+le poche attese lunghe alzano la media.
+
+00:42:46.679 --> 00:42:51.182
+Aspettare meno di mezzo minuto ha probabilità circa 0,632.
+
+00:42:51.222 --> 00:42:56.604
+La varianza è 1/λ², quindi la deviazione standard è uguale alla media.
+
+00:42:57.079 --> 00:42:59.752
+Attenzione: λ è un ritmo, non un tempo.
+
+00:42:59.792 --> 00:43:03.663
+Se arriva in media un cliente ogni 2 minuti, λ è un mezzo.
+
+00:43:03.703 --> 00:43:06.502
+Se il testo dà l'attesa media, invertila.
+
+00:43:06.960 --> 00:43:11.234
+Ora supponi di avere già aspettato un tempo s, senza che accadesse nulla.
+
+00:43:11.274 --> 00:43:13.363
+La curva a sinistra non conta più.
+
+00:43:13.840 --> 00:43:18.506
+Condizionare vuol dire tenere la parte destra e riscalarla, per riavere area 1.
+
+00:43:18.546 --> 00:43:20.207
+Poi sposto l'origine in s.
+
+00:43:20.679 --> 00:43:22.645
+La curva è identica all'originale:
+
+00:43:22.685 --> 00:43:24.333
+l'attesa riparte come nuova.
+
+00:43:24.373 --> 00:43:27.394
+È l'assenza di memoria, e solo l'esponenziale ce l'ha.
+
+00:43:28.500 --> 00:43:30.167
+La storia da riconoscere:
+
+00:43:30.207 --> 00:43:35.526
+misuri il tempo che passa prima che succeda qualcosa, a ritmo costante e senza memoria.
+
+00:43:35.566 --> 00:43:38.116
+È la versione continua della geometrica.
+
+00:43:38.156 --> 00:43:41.355
+La formula più comoda è quella della coda, e^(−λx).
+
+00:43:42.050 --> 00:43:45.067
+Media e varianza vengono dall'integrazione per parti:
+
+00:43:45.107 --> 00:43:48.500
+una volta per la media, due volte per la media dei quadrati.
+
+00:43:49.210 --> 00:43:52.095
+Se gli eventi arrivano come un processo di Poisson,
+
+00:43:52.135 --> 00:43:55.712
+aspettare più di t vuol dire che fino a t non è successo niente.
+
+00:43:55.752 --> 00:43:59.169
+La Poisson conta gli eventi, l'esponenziale misura le attese.
+
+00:43:59.209 --> 00:44:03.583
+Anche le attese fra un evento e il successivo sono esponenziali e indipendenti.
+
+00:44:04.700 --> 00:44:09.454
+Superare s + t implica superare s, quindi al numeratore resta la coda in s + t.
+
+00:44:09.494 --> 00:44:12.978
+Un componente già usato ha lo stesso futuro di uno nuovo:
+
+00:44:13.018 --> 00:44:16.212
+l'esponenziale descrive guasti casuali, non l'usura.
+
+00:44:16.929 --> 00:44:17.982
+Perché è l'unica?
+
+00:44:18.022 --> 00:44:20.064
+La coda trasforma somme in prodotti.
+
+00:44:20.104 --> 00:44:23.395
+Questo la obbliga a essere una potenza sui numeri razionali,
+
+00:44:23.435 --> 00:44:25.945
+e per la continuità a destra anche sui reali.
+
+00:44:27.060 --> 00:44:29.909
+Una telefonata è esponenziale con media m.
+
+00:44:29.949 --> 00:44:35.563
+Il novantacinquesimo percentile è circa 3 volte la media, la mediana circa 0,69 volte.
+
+00:44:35.603 --> 00:44:39.583
+Si trovano isolando l'esponenziale e prendendo il logaritmo.
+
+00:44:40.289 --> 00:44:46.578
+La probabilità di superare la propria media è circa 0,368, qualunque sia la media.
+
+00:44:47.289 --> 00:44:50.797
+Quella di superarne il doppio è 0,135.
+
+00:44:51.949 --> 00:44:53.048
+Sezione 3.21.
+
+00:44:53.088 --> 00:44:55.658
+La somma di variabili indipendenti:
+
+00:44:55.698 --> 00:44:56.997
+la convoluzione.
+
+00:44:58.019 --> 00:45:01.495
+Nel discreto, per la somma di due variabili indipendenti,
+
+00:45:01.535 --> 00:45:04.838
+sommavi i prodotti su tutte le coppie con quel totale.
+
+00:45:04.878 --> 00:45:06.798
+Nel continuo c'è un integrale.
+
+00:45:06.838 --> 00:45:10.083
+Per i tempi, che non sono negativi, va solo da 0 a z.
+
+00:45:10.809 --> 00:45:12.031
+La dimostrazione:
+
+00:45:12.071 --> 00:45:16.898
+la ripartizione della somma è un volume sulla zona in cui x + y non supera z.
+
+00:45:16.938 --> 00:45:21.704
+Cambi variabile nell'integrale interno, scambi l'ordine, e leggi la densità.
+
+00:45:22.820 --> 00:45:26.280
+Prendo due numeri a caso indipendenti, uniformi fra 0 e 1.
+
+00:45:26.320 --> 00:45:27.748
+Che legge ha la somma?
+
+00:45:29.840 --> 00:45:33.872
+La densità della somma in z è l'area sotto il prodotto delle due densità.
+
+00:45:33.912 --> 00:45:35.776
+Una finestra scorre insieme a z.
+
+00:45:36.239 --> 00:45:39.281
+In 0,5 la sovrapposizione è lunga 0,5.
+
+00:45:39.321 --> 00:45:42.804
+In 1 è piena. Quella lunghezza è la densità.
+
+00:45:43.280 --> 00:45:47.615
+Oltre 1 la finestra comincia a uscire, e la densità scende fino a zero in 2.
+
+00:45:49.039 --> 00:45:52.998
+Il risultato è una densità triangolare fra 0 e 2, con il picco in 1.
+
+00:45:53.038 --> 00:45:55.718
+È la cugina continua della somma di due dadi.
+
+00:45:56.719 --> 00:45:59.703
+La somma è al più 1 con probabilità un mezzo.
+
+00:45:59.743 --> 00:46:03.713
+Supera 1,5 con probabilità un ottavo, l'area del triangolino.
+
+00:46:04.159 --> 00:46:08.099
+I valori centrali sono i più probabili, perché si ottengono in più modi.
+
+00:46:09.860 --> 00:46:12.866
+Ora due attese esponenziali con lo stesso ritmo.
+
+00:46:12.906 --> 00:46:16.792
+Gli esponenti si sommano, x sparisce, e resta l'integrale di 1.
+
+00:46:17.489 --> 00:46:19.595
+La somma non è esponenziale:
+
+00:46:19.635 --> 00:46:23.483
+la densità, in blu, parte da zero, sale, e poi scende.
+
+00:46:24.210 --> 00:46:30.005
+Con ritmi diversi, per esempio due visite di ritmo 1 e 2, il procedimento è lo stesso.
+
+00:46:30.045 --> 00:46:33.246
+La somma è al più 1 con probabilità circa 0,4.
+
+00:46:34.429 --> 00:46:37.557
+Sezione 3.22. Il minimo e il massimo.
+
+00:46:38.580 --> 00:46:41.725
+Per i tempi spesso conta il primo o l'ultimo evento.
+
+00:46:41.765 --> 00:46:44.229
+Due lavori indipendenti partono insieme:
+
+00:46:44.269 --> 00:46:45.935
+X e Y sono le loro durate.
+
+00:46:46.400 --> 00:46:49.832
+Il massimo non supera m solo se nessuno dei due lo supera.
+
+00:46:49.872 --> 00:46:52.688
+Nel quadrato dei casi, la zona è un rettangolo.
+
+00:46:53.320 --> 00:46:55.719
+Per l'indipendenza la sua area è un prodotto:
+
+00:46:55.759 --> 00:46:57.411
+quello delle due ripartizioni.
+
+00:46:57.880 --> 00:47:00.810
+Il minimo supera m solo se lo superano tutti e due.
+
+00:47:00.850 --> 00:47:02.322
+È il rettangolo opposto:
+
+00:47:02.362 --> 00:47:03.997
+il prodotto delle due code.
+
+00:47:04.440 --> 00:47:08.974
+Con due esponenziali di ritmo 2 e 3, il prodotto delle code è e^(−5m).
+
+00:47:09.014 --> 00:47:12.560
+Il minimo è ancora esponenziale, e i ritmi si sommano.
+
+00:47:13.039 --> 00:47:14.393
+Chi finisce per primo?
+
+00:47:14.433 --> 00:47:17.394
+Ciascuno con probabilità proporzionale al suo ritmo:
+
+00:47:17.434 --> 00:47:19.912
+il primo lavoro con probabilità due quinti.
+
+00:47:20.360 --> 00:47:22.693
+Il massimo non è esponenziale.
+
+00:47:22.733 --> 00:47:28.346
+Ma massimo più minimo fa X + Y, e così la sua media si trova senza integrare:
+
+00:47:28.386 --> 00:47:29.044
+19/30.
+
+00:47:30.180 --> 00:47:33.773
+Per il massimo si usano le ripartizioni, per il minimo le code.
+
+00:47:33.813 --> 00:47:34.749
+Poi si deriva:
+
+00:47:34.789 --> 00:47:37.786
+con due uniformi ritrovi le marginali del triangolo.
+
+00:47:38.489 --> 00:47:42.108
+Per le esponenziali, la probabilità che X arrivi per prima si
+
+00:47:42.148 --> 00:47:45.147
+trova integrando la densità di X per la coda di Y.
+
+00:47:45.849 --> 00:47:48.730
+Due lampadine durano in media 4 e 6 mesi.
+
+00:47:48.770 --> 00:47:52.753
+I ritmi sono un quarto e un sesto, e la loro somma è 5/12.
+
+00:47:52.793 --> 00:47:56.647
+La prima si spegne prima dell'altra con probabilità 0,6.
+
+00:47:57.369 --> 00:48:03.472
+Il primo guasto arriva in media dopo 2,4 mesi, l'inverso del ritmo totale.
+
+00:48:03.512 --> 00:48:07.409
+L'ultimo dopo 4 più 6 meno 2,4, cioè 7,6 mesi.
+
+00:48:08.589 --> 00:48:09.668
+Sezione 3.23.
+
+00:48:09.708 --> 00:48:12.695
+Il valore atteso condizionato a un evento.
+
+00:48:13.740 --> 00:48:16.439
+Per aggiornare una media la ricetta è la solita:
+
+00:48:16.479 --> 00:48:19.706
+restringi l'universo ad A e dividi per la sua probabilità.
+
+00:48:19.746 --> 00:48:24.185
+Se l'evento riguarda X stessa, tagli la densità su quella zona e la rinormalizzi.
+
+00:48:25.300 --> 00:48:28.410
+Un dado: senza informazioni la media è 3,5.
+
+00:48:28.450 --> 00:48:30.622
+Ora sai che è uscito un pari.
+
+00:48:31.079 --> 00:48:32.308
+Restano 2, 4 e 6.
+
+00:48:32.348 --> 00:48:34.423
+Tolgo gli altri e rinormalizzo:
+
+00:48:34.463 --> 00:48:36.960
+ciascuno passa da un sesto a un terzo.
+
+00:48:37.440 --> 00:48:39.877
+La media sale a 4. Con la formula:
+
+00:48:39.917 --> 00:48:41.311
+2 diviso un mezzo.
+
+00:48:43.360 --> 00:48:44.527
+Nel continuo:
+
+00:48:44.567 --> 00:48:47.936
+X è uniforme fra 0 e 10, e sai che supera 4.
+
+00:48:48.400 --> 00:48:53.321
+Tengo solo la parte da 4 a 10, che ha probabilità sei decimi, e rinormalizzo:
+
+00:48:53.361 --> 00:48:55.280
+la densità diventa un sesto.
+
+00:48:55.760 --> 00:48:58.994
+È ancora un'uniforme, su un intervallo più corto.
+
+00:48:59.034 --> 00:49:01.034
+La media è il punto medio, 7.
+
+00:49:01.559 --> 00:49:05.614
+Un autobus arriva dopo un tempo esponenziale, con media 20 minuti.
+
+00:49:05.654 --> 00:49:08.012
+Dopo 30 minuti non è ancora arrivato.
+
+00:49:08.052 --> 00:49:09.825
+Quanto aspetterai in tutto?
+
+00:49:10.280 --> 00:49:13.084
+Restringo ai valori oltre 30 e rinormalizzo:
+
+00:49:13.124 --> 00:49:16.995
+la coda, alzata e traslata, coincide con la curva di partenza.
+
+00:49:17.440 --> 00:49:19.059
+È l'assenza di memoria:
+
+00:49:19.099 --> 00:49:22.563
+restano in media altri 20 minuti, quindi in tutto 50.
+
+00:49:23.700 --> 00:49:28.945
+Un'attesa esponenziale di media 1 minuto, sapendo che è finita entro un minuto.
+
+00:49:28.985 --> 00:49:33.784
+L'integrale si fa per parti, e si divide per la probabilità dell'evento:
+
+00:49:33.824 --> 00:49:35.249
+circa 0,418 minuti.
+
+00:49:35.969 --> 00:49:40.091
+Sta sotto 0,5, perché i valori si ammassano verso zero.
+
+00:49:41.269 --> 00:49:44.519
+Sezione 3.24. La media delle medie.
+
+00:49:45.539 --> 00:49:48.798
+Ora l'informazione è il valore di un'altra variabile.
+
+00:49:48.838 --> 00:49:53.948
+Per ogni valore di Y calcoli la media di X, nel continuo con la densità condizionale.
+
+00:49:53.988 --> 00:49:57.998
+Il risultato dipende da Y, quindi è una nuova variabile aleatoria.
+
+00:49:59.100 --> 00:50:01.182
+Un'azienda ha due reparti:
+
+00:50:01.222 --> 00:50:08.046
+vendite, con 20 persone e stipendio medio 1 800 euro, e tecnico, con 30 persone e 2 200 euro.
+
+00:50:08.519 --> 00:50:11.361
+La media semplice, 2 000 euro, è sbagliata:
+
+00:50:11.401 --> 00:50:14.182
+non tiene conto di quante persone ci sono.
+
+00:50:14.639 --> 00:50:17.754
+La media giusta pesa i gruppi: 2 040 euro.
+
+00:50:20.000 --> 00:50:21.280
+Lancio due monete.
+
+00:50:21.320 --> 00:50:24.223
+X dice se la prima è testa, Y conta le teste.
+
+00:50:24.263 --> 00:50:26.624
+Raggruppo i quattro esiti secondo X.
+
+00:50:27.079 --> 00:50:34.433
+Dentro ogni gruppo la media di Y è 0,5, se la prima è croce, oppure 1,5, se è testa.
+
+00:50:34.880 --> 00:50:40.161
+La media di Y dato X è quindi una variabile, che vale 0,5 o 1,5.
+
+00:50:40.201 --> 00:50:43.448
+La sua media è 1, proprio quella di Y.
+
+00:50:43.920 --> 00:50:45.341
+Un nastro di un metro:
+
+00:50:45.381 --> 00:50:49.444
+lo taglio in un punto a caso, poi taglio a caso il pezzo di sinistra.
+
+00:50:49.484 --> 00:50:52.255
+Quanto è lungo, in media, il pezzetto rimasto?
+
+00:50:52.719 --> 00:50:56.715
+Se il primo taglio è in y, il secondo è uniforme fra 0 e y:
+
+00:50:56.755 --> 00:50:58.317
+in media cade a metà.
+
+00:50:58.760 --> 00:51:01.347
+La media è quindi la metà di un mezzo:
+
+00:51:01.387 --> 00:51:04.037
+25 centimetri. Nessun integrale doppio.
+
+00:51:05.140 --> 00:51:10.142
+La media complessiva è la media delle medie di gruppo, ciascuna con il peso del suo gruppo.
+
+00:51:10.182 --> 00:51:12.052
+Serve che X abbia valore atteso.
+
+00:51:12.769 --> 00:51:15.409
+Condizionale per marginale dà la congiunta,
+
+00:51:15.449 --> 00:51:19.115
+scambi l'ordine degli integrali, e compare la marginale di X.
+
+00:51:19.155 --> 00:51:21.110
+Nel discreto si usano le somme.
+
+00:51:21.150 --> 00:51:25.044
+Se X è l'indicatrice di un evento, ritrovi le probabilità totali.
+
+00:51:25.769 --> 00:51:31.663
+Una moneta ha probabilità di testa Y scelta a caso fra 0 e 1, e la lanci 10 volte.
+
+00:51:31.703 --> 00:51:34.630
+Dato Y, il numero medio di teste è 10Y.
+
+00:51:34.670 --> 00:51:36.907
+Quindi in tutto la media è 5.
+
+00:51:37.610 --> 00:51:41.835
+Se X e Y sono indipendenti, sapere Y non cambia la media di X.
+
+00:51:41.875 --> 00:51:43.450
+Il viceversa è falso:
+
+00:51:43.490 --> 00:51:48.427
+se X è Y con un segno scelto a caso, la media condizionata è sempre zero,
+
+00:51:48.467 --> 00:51:51.012
+eppure i valori assoluti coincidono.
+
+00:51:52.190 --> 00:51:55.435
+Sezione 3.25. La funzione Gamma.
+
+00:51:56.460 --> 00:51:58.624
+La funzione Gamma è un'area:
+
+00:51:58.664 --> 00:52:02.345
+quella sotto x^(α−1), per e^(−x), da 0 a infinito.
+
+00:52:02.385 --> 00:52:07.375
+Con α positivo è finita, perché l'esponenziale vince su ogni potenza.
+
+00:52:07.840 --> 00:52:10.010
+Con α uguale a 1 l'area è 1.
+
+00:52:10.050 --> 00:52:12.981
+Con 2 è ancora 1, con 3 è 2, con 4 è 6.
+
+00:52:13.679 --> 00:52:19.005
+Anche per un mezzo l'area esiste, benché la curva salga all'infinito in zero:
+
+00:52:19.045 --> 00:52:20.330
+vale circa 1,77.
+
+00:52:20.800 --> 00:52:24.181
+Integrando per parti si trova la proprietà fondamentale:
+
+00:52:24.221 --> 00:52:27.773
+ogni area si ottiene dalla precedente, moltiplicando per α.
+
+00:52:28.239 --> 00:52:31.050
+Quindi sugli interi la Gamma è un fattoriale:
+
+00:52:31.090 --> 00:52:33.028
+Γ(n) è il fattoriale di n − 1.
+
+00:52:35.280 --> 00:52:37.480
+È il fattoriale esteso ai numeri non interi.
+
+00:52:39.760 --> 00:52:43.508
+Per esempio, in tre mezzi vale circa 0,886.
+
+00:52:43.548 --> 00:52:47.699
+E con una scala λ l'integrale si divide per λ^α.
+
+00:52:48.860 --> 00:52:51.262
+Ecco la definizione e le prime tre proprietà.
+
+00:52:51.969 --> 00:52:56.709
+La quarta, il cambio di scala, evita tante integrazioni per parti.
+
+00:52:56.749 --> 00:53:01.966
+Nell'esempio l'esponente è 3, quindi α è 4, e il risultato è 6 diviso 81.
+
+00:53:03.150 --> 00:53:05.985
+Sezione 3.26. La legge Gamma.
+
+00:53:07.019 --> 00:53:09.796
+Torniamo allo sportello con 2 clienti al minuto.
+
+00:53:09.836 --> 00:53:12.341
+Ogni attesa fra due clienti è esponenziale.
+
+00:53:12.800 --> 00:53:17.634
+Il tempo fino al terzo cliente è la somma di tre attese indipendenti, messe in fila.
+
+00:53:18.079 --> 00:53:22.753
+Ripeto l'esperimento, e i valori disegnano la densità Gamma di parametri 3 e 2.
+
+00:53:23.199 --> 00:53:25.217
+Con una sola attesa è l'esponenziale.
+
+00:53:25.257 --> 00:53:28.227
+Con più attese la gobba si sposta a destra e si allarga.
+
+00:53:28.679 --> 00:53:32.264
+Nella formula la funzione Gamma serve a far tornare l'area a 1.
+
+00:53:32.304 --> 00:53:34.050
+Per α intero è un fattoriale.
+
+00:53:34.519 --> 00:53:40.763
+La media è α/λ e la varianza è α/λ², come per una somma di α attese.
+
+00:53:41.239 --> 00:53:43.496
+Per le probabilità conviene la Poisson:
+
+00:53:43.536 --> 00:53:47.714
+il terzo cliente arriva entro 2 minuti se in 2 minuti ne arrivano almeno 3.
+
+00:53:48.159 --> 00:53:51.171
+In 2 minuti la media è 4 clienti.
+
+00:53:51.211 --> 00:53:55.295
+La probabilità è circa 0,762, senza integrare.
+
+00:53:56.420 --> 00:53:58.971
+α è il parametro di forma, λ è il ritmo.
+
+00:53:59.011 --> 00:54:01.739
+Con α uguale a 1 si ritrova l'esponenziale.
+
+00:54:01.779 --> 00:54:06.568
+Non confondere la legge, che ha due parametri, con la funzione, che ne ha uno.
+
+00:54:07.289 --> 00:54:10.790
+Tutti i momenti vengono dal cambio di scala della funzione Gamma.
+
+00:54:10.830 --> 00:54:13.715
+Sottraendo il quadrato della media resta la varianza.
+
+00:54:14.409 --> 00:54:19.316
+Perché la somma di n esponenziali indipendenti, con lo stesso ritmo, è una Gamma?
+
+00:54:19.356 --> 00:54:21.585
+Per induzione, con la convoluzione:
+
+00:54:21.625 --> 00:54:26.532
+aggiungi un'attesa, gli esponenti si sommano, e il primo parametro cresce di uno.
+
+00:54:27.250 --> 00:54:28.753
+E la formula più utile:
+
+00:54:28.793 --> 00:54:33.270
+l'evento numero n arriva dopo t quando fino a t ce ne sono stati meno di n.
+
+00:54:33.310 --> 00:54:35.785
+È una somma di Poisson, senza integrali.
+
+00:54:36.489 --> 00:54:40.793
+Un componente con due scorte, che subentrano una dopo l'altra.
+
+00:54:40.833 --> 00:54:45.465
+La vita totale ha media 300 ore, e la supera con probabilità 0,423,
+
+00:54:45.505 --> 00:54:49.019
+meno di un mezzo, perché la coda a destra è lunga.
+
+00:54:50.190 --> 00:54:53.650
+Sezione 3.27. L'integrale gaussiano.
+
+00:54:54.700 --> 00:54:59.907
+Sta per arrivare la normale, e serve l'area sotto questa campana, e^(−x²/2).
+
+00:54:59.947 --> 00:55:02.268
+Non ha una primitiva elementare.
+
+00:55:02.719 --> 00:55:03.712
+Ma c'è un trucco.
+
+00:55:03.752 --> 00:55:06.957
+Il quadrato dell'area è un integrale doppio su tutto il piano.
+
+00:55:08.559 --> 00:55:11.754
+La superficie dipende solo dalla distanza r dall'origine:
+
+00:55:11.794 --> 00:55:13.662
+le curve di livello sono cerchi.
+
+00:55:14.119 --> 00:55:18.319
+Conviene usare le coordinate polari, cioè la distanza r e l'angolo θ.
+
+00:55:19.360 --> 00:55:23.404
+Un pezzetto di piano è quasi un rettangolo, di lati dr ed r dθ.
+
+00:55:23.444 --> 00:55:25.355
+Compare quindi un fattore r.
+
+00:55:26.519 --> 00:55:28.211
+I due integrali si separano.
+
+00:55:28.251 --> 00:55:30.485
+Quello nell'angolo è un giro completo:
+
+00:55:30.525 --> 00:55:31.297
+2 pi greco.
+
+00:55:31.760 --> 00:55:36.675
+Quello in r, grazie al fattore in più, ha una primitiva semplice, e vale 1.
+
+00:55:37.119 --> 00:55:44.520
+Il quadrato dell'area è 2 pi greco, quindi l'area è la radice di 2 pi greco, circa 2,5066.
+
+00:55:45.660 --> 00:55:50.669
+Con una sostituzione si ricavano altri due valori, tutti e due uguali a radice di pi greco:
+
+00:55:50.709 --> 00:55:54.391
+l'area senza il fattore un mezzo, e la funzione Gamma in un mezzo.
+
+00:55:55.090 --> 00:55:59.746
+Due integrali che ora sai fare a colpo d'occhio, riconoscendo la funzione Gamma.
+
+00:55:59.786 --> 00:56:03.156
+Nel secondo l'esponente è un mezzo, quindi α è tre mezzi.
+
+00:56:04.309 --> 00:56:07.317
+Sezione 3.28. La legge normale.
+
+00:56:08.340 --> 00:56:11.588
+La normale descrive quantità che sono la somma di tanti
+
+00:56:11.628 --> 00:56:14.654
+piccoli contributi indipendenti, nessuno dominante:
+
+00:56:14.694 --> 00:56:18.110
+le altezze, gli errori di misura, il rumore di un segnale.
+
+00:56:18.150 --> 00:56:19.838
+Per questo compare ovunque.
+
+00:56:20.940 --> 00:56:22.304
+Smontiamo la formula.
+
+00:56:22.344 --> 00:56:26.124
+L'esponente è una parabola rivolta in basso, che vale zero in μ.
+
+00:56:26.599 --> 00:56:28.163
+Lì la densità è massima.
+
+00:56:28.203 --> 00:56:31.943
+Allontanandosi da μ l'esponente scende, e la curva si abbassa:
+
+00:56:31.983 --> 00:56:33.089
+ecco la campana.
+
+00:56:33.559 --> 00:56:37.818
+I flessi stanno a una deviazione standard da μ, da una parte e dall'altra.
+
+00:56:37.858 --> 00:56:41.125
+La costante davanti serve solo a far tornare l'area a 1.
+
+00:56:41.599 --> 00:56:43.768
+Cambiando μ la campana si sposta.
+
+00:56:43.808 --> 00:56:47.289
+Cambiando σ si allarga o si stringe, ma l'area resta 1.
+
+00:56:47.760 --> 00:56:49.366
+Attenzione alla scrittura:
+
+00:56:49.406 --> 00:56:53.042
+il secondo parametro è la varianza, non la deviazione standard.
+
+00:56:54.980 --> 00:56:58.094
+Togli la media, dividi per la deviazione standard,
+
+00:56:58.134 --> 00:57:01.599
+e ottieni la normale standard, con media 0 e varianza 1.
+
+00:57:01.639 --> 00:57:06.038
+In generale, una trasformazione lineare di una normale è ancora normale.
+
+00:57:06.730 --> 00:57:09.900
+Si applica la regola delle trasformazioni lineari:
+
+00:57:09.940 --> 00:57:13.527
+σ si semplifica dappertutto, e resta la densità standard.
+
+00:57:14.250 --> 00:57:16.901
+La media di Z è zero per simmetria.
+
+00:57:16.941 --> 00:57:21.939
+La media dei quadrati si calcola per parti, e resta l'area gaussiana:
+
+00:57:21.979 --> 00:57:22.698
+vale 1.
+
+00:57:22.738 --> 00:57:26.839
+Poiché X = μ + σZ, la media di X è μ e la varianza è σ².
+
+00:57:27.989 --> 00:57:31.231
+Sezione 3.29. Le tavole della normale.
+
+00:57:32.260 --> 00:57:37.322
+La primitiva della normale non si scrive, quindi si usano le tavole.
+
+00:57:37.362 --> 00:57:41.646
+Φ(z) è l'area a sinistra di z, sotto la campana standard.
+
+00:57:41.686 --> 00:57:43.134
+In 1 vale 0,8413.
+
+00:57:43.849 --> 00:57:46.798
+Per una normale qualunque si standardizza:
+
+00:57:46.838 --> 00:57:50.631
+z dice quante deviazioni standard x sta sopra la media.
+
+00:57:50.671 --> 00:57:53.684
+Le tavole riportano solo i valori positivi.
+
+00:57:53.724 --> 00:57:56.542
+Per quelli negativi si usa la simmetria:
+
+00:57:56.582 --> 00:57:58.296
+in meno 1 si ha 0,1587.
+
+00:57:59.010 --> 00:58:03.698
+Questi sono i quantili usati di continuo:
+
+00:58:03.738 --> 00:58:09.267
+per esempio 1,645 per il 95%, e 2,326 per il 99%.
+
+00:58:10.429 --> 00:58:13.615
+Sezione 3.30. La normale in pratica.
+
+00:58:14.660 --> 00:58:20.523
+Le consegne di un corriere durano in media 48 ore, con deviazione standard 6, e sono normali.
+
+00:58:20.563 --> 00:58:22.957
+Riporto tutto alla campana standard.
+
+00:58:23.400 --> 00:58:24.689
+Prima tolgo la media:
+
+00:58:24.729 --> 00:58:26.603
+lo zero finisce sotto il centro.
+
+00:58:27.079 --> 00:58:28.317
+Poi divido per σ:
+
+00:58:28.357 --> 00:58:30.993
+ogni tacca vale una deviazione standard.
+
+00:58:31.033 --> 00:58:33.060
+60 ore diventano z uguale a 2.
+
+00:58:33.519 --> 00:58:37.078
+La tavola dà l'area a sinistra di z.
+
+00:58:37.118 --> 00:58:38.698
+In 1 è 0,8413.
+
+00:58:39.159 --> 00:58:41.306
+La campana è simmetrica:
+
+00:58:41.346 --> 00:58:45.288
+l'area a sinistra di −z è quella a destra di z.
+
+00:58:45.328 --> 00:58:48.178
+In meno 1 si trova quindi 0,1587.
+
+00:58:48.639 --> 00:58:53.053
+Il negozio promette la consegna entro 60 ore, oppure il rimborso.
+
+00:58:53.093 --> 00:58:57.507
+Cerco la probabilità di superare 60, cioè 1 meno la ripartizione.
+
+00:58:57.960 --> 00:59:04.121
+La tavola in 2 dà 0,9772, quindi la probabilità è 0,0228:
+
+00:59:04.161 --> 00:59:06.968
+circa 2 rimborsi su 100.
+
+00:59:07.440 --> 00:59:09.019
+Al contrario:
+
+00:59:09.059 --> 00:59:13.975
+per rimborsare solo l'1% serve z uguale a 2,326.
+
+00:59:14.015 --> 00:59:18.644
+Torno alle ore: 48 più 2,326 per 6, circa 62.
+
+00:59:19.119 --> 00:59:24.079
+Con un corriere più regolare, deviazione standard 4, z diventa 3,
+
+00:59:24.119 --> 00:59:27.194
+e i rimborsi crollano a circa 1 su 740.
+
+00:59:28.300 --> 00:59:31.218
+Con la normale si va sempre in una di due direzioni.
+
+00:59:31.258 --> 00:59:32.908
+Dal valore alla probabilità:
+
+00:59:32.948 --> 00:59:34.757
+standardizzi e leggi la tavola.
+
+00:59:34.797 --> 00:59:36.447
+Dalla probabilità al valore:
+
+00:59:36.487 --> 00:59:39.352
+cerchi il quantile, moltiplichi per σ e aggiungi μ.
+
+00:59:40.050 --> 00:59:44.671
+Un intervallo è una differenza di due valori della tavola, una coda è 1 meno il valore.
+
+00:59:45.369 --> 00:59:50.578
+Il quoziente intellettivo ha media 100 e deviazione standard 15.
+
+00:59:50.618 --> 00:59:57.138
+Sta fra 85 e 115, cioè entro una deviazione standard, con probabilità circa 0,68.
+
+00:59:57.849 --> 01:00:01.118
+È la regola da sapere a memoria, valida per ogni normale.
+
+01:00:01.809 --> 01:00:10.643
+Entro una deviazione standard dalla media il 68%, entro due il 95%, entro tre il 99,7%.
+
+01:00:11.829 --> 01:00:12.862
+Sezione 3.31.
+
+01:00:12.902 --> 01:00:16.458
+La normale condizionata a un intervallo o a una coda.
+
+01:00:17.500 --> 01:00:22.187
+Un treno impiega in media 100 minuti, con deviazione standard 20.
+
+01:00:22.227 --> 01:00:27.257
+Sapendo che il tempo sta fra 90 e 130, con che probabilità supera 110?
+
+01:00:27.719 --> 01:00:30.231
+L'universo è ora l'intervallo B.
+
+01:00:30.271 --> 01:00:34.627
+Dell'evento A, superare 110, resta solo la parte dentro B:
+
+01:00:34.667 --> 01:00:35.832
+da 110 a 130.
+
+01:00:36.280 --> 01:00:39.244
+Standardizzo i tre estremi.
+
+01:00:39.284 --> 01:00:45.836
+L'intersezione ha probabilità 0,2417, e B ha probabilità 0,6247.
+
+01:00:46.280 --> 01:00:49.111
+Il rapporto è circa 0,387:
+
+01:00:49.151 --> 01:00:52.461
+il 39% dell'universo ristretto.
+
+01:00:52.920 --> 01:00:57.810
+L'errore che fanno tutti è mettere al numeratore la probabilità di A.
+
+01:00:57.850 --> 01:01:02.200
+Verrebbe 0,494, perché entrerebbero anche i valori oltre 130.
+
+01:01:02.679 --> 01:01:03.817
+Secondo caso.
+
+01:01:03.857 --> 01:01:09.982
+Una riunione dura in media 50 minuti, con deviazione standard 8, ed è in corso da 60.
+
+01:01:10.022 --> 01:01:11.437
+Durerà più di 70?
+
+01:01:11.880 --> 01:01:16.777
+Qui superare 70 implica superare 60, quindi l'intersezione è A.
+
+01:01:16.817 --> 01:01:20.167
+Il rapporto fra le due code è circa 0,059.
+
+01:01:20.639 --> 01:01:23.449
+Il 6%, contro lo 0,6% di partenza.
+
+01:01:23.489 --> 01:01:27.947
+Con l'esponenziale i 60 minuti passati non conterebbero.
+
+01:01:27.987 --> 01:01:29.971
+Con la normale contano.
+
+01:01:31.100 --> 01:01:34.457
+Scrivi sempre l'intersezione, prima di aprire la tavola.
+
+01:01:35.170 --> 01:01:41.268
+Un pacco di pasta pesa in media 500 grammi, con deviazione standard 4.
+
+01:01:41.308 --> 01:01:45.250
+Sotto 494 è sottopeso, sopra 508 sovrappeso.
+
+01:01:45.969 --> 01:01:52.691
+Se non è sottopeso, è sovrappeso con probabilità 0,0244, poco più di prima.
+
+01:01:53.869 --> 01:01:56.548
+Sezione 3.32. Il chi-quadro.
+
+01:01:57.580 --> 01:02:00.332
+Che legge ha il quadrato di una normale standard?
+
+01:02:00.372 --> 01:02:03.967
+La funzione scende e poi sale, quindi uso il metodo in tre passi.
+
+01:02:04.440 --> 01:02:09.216
+Il quadrato è al più y quando Z sta fra meno radice di y e radice di y.
+
+01:02:09.256 --> 01:02:10.500
+I rami sono due.
+
+01:02:10.960 --> 01:02:14.023
+La ripartizione è quindi una differenza.
+
+01:02:14.063 --> 01:02:18.607
+In 1 è la probabilità di stare entro una deviazione standard:
+
+01:02:18.647 --> 01:02:19.383
+0,6827.
+
+01:02:19.840 --> 01:02:24.301
+Al variare di y cambia la zona colorata, e la sua area è la ripartizione.
+
+01:02:24.760 --> 01:02:28.597
+La ripartizione sale da 0 a 1, e vale zero per i valori negativi,
+
+01:02:28.637 --> 01:02:30.957
+perché un quadrato non è mai negativo.
+
+01:02:32.000 --> 01:02:33.908
+Derivo con la regola della catena:
+
+01:02:33.948 --> 01:02:36.010
+i contributi dei due rami si sommano.
+
+01:02:37.760 --> 01:02:42.622
+La campana è simmetrica, quindi i due contributi sono uguali.
+
+01:02:42.662 --> 01:02:45.715
+Resta e^(−y/2), fratto radice di 2πy.
+
+01:02:46.159 --> 01:02:48.831
+È la legge chi quadro con 1 grado di libertà:
+
+01:02:48.871 --> 01:02:51.599
+altissima vicino a zero, poi sempre più bassa.
+
+01:02:52.700 --> 01:02:58.276
+In generale il chi quadro con n gradi di libertà è una Gamma, di parametri n/2 e un mezzo.
+
+01:02:58.316 --> 01:03:03.893
+È la legge della somma dei quadrati di n normali standard indipendenti, come dimostreremo.
+
+01:03:03.933 --> 01:03:05.865
+La media è n, la varianza 2n.
+
+01:03:06.570 --> 01:03:12.351
+Con n uguale a 1 torna proprio la densità appena trovata, perché Γ(1/2) è radice di pi greco.
+
+01:03:13.509 --> 01:03:17.194
+Sezione 3.33. Vita residua e tasso di guasto.
+
+01:03:18.220 --> 01:03:20.447
+La funzione di sopravvivenza è la coda:
+
+01:03:20.487 --> 01:03:22.504
+la probabilità di arrivare oltre x.
+
+01:03:23.210 --> 01:03:27.209
+Se X non assume valori negativi, la sua media è l'area sotto la coda.
+
+01:03:27.249 --> 01:03:30.805
+È la versione continua della formula vista per la geometrica.
+
+01:03:31.940 --> 01:03:32.939
+Perché è vera?
+
+01:03:32.979 --> 01:03:37.906
+Un valore uguale a 3 contribuisce con 1 a ogni soglia fra 0 e 3, e con zero oltre:
+
+01:03:37.946 --> 01:03:39.639
+in tutto 3, il suo valore.
+
+01:03:40.079 --> 01:03:45.100
+Con tanti valori, qui sei strisce, la coda in t è la frazione di strisce più lunghe di t.
+
+01:03:45.840 --> 01:03:49.146
+L'area sotto questa scala è la lunghezza media delle strisce:
+
+01:03:49.186 --> 01:03:49.454
+2.
+
+01:03:50.800 --> 01:03:55.697
+Riprendo la visita al museo, con densità 2/x³ da 1 in poi.
+
+01:03:55.737 --> 01:03:58.723
+La coda vale 1 fino a 1, poi 1/t².
+
+01:03:59.199 --> 01:04:02.096
+Il rettangolo vale 1, la coda vale ancora 1.
+
+01:04:02.136 --> 01:04:04.848
+In tutto 2 ore, come avevamo già trovato.
+
+01:04:05.320 --> 01:04:08.604
+Per dimostrarla scrivo x come integrale di 1 da 0 a x.
+
+01:04:08.644 --> 01:04:13.018
+La media diventa un integrale doppio, sulla regione dove t è minore di x.
+
+01:04:13.480 --> 01:04:17.090
+Se fisso x, la t va da 0 a x, e ritrovo la media.
+
+01:04:18.880 --> 01:04:22.796
+Se invece fisso t, la x va da t a infinito, e trovo la coda.
+
+01:04:22.836 --> 01:04:25.084
+Stesso volume, letto in due modi.
+
+01:04:26.220 --> 01:04:28.094
+Ora la vita che resta.
+
+01:04:28.134 --> 01:04:32.145
+Un componente si usura, con sopravvivenza e^(−2x²).
+
+01:04:32.185 --> 01:04:36.269
+Da nuovo supera il primo anno con probabilità 0,135.
+
+01:04:36.719 --> 01:04:39.550
+Se ha già un anno, restringo e rinormalizzo:
+
+01:04:39.590 --> 01:04:43.018
+la vita residua ha sopravvivenza S(1 + x) diviso S(1).
+
+01:04:43.480 --> 01:04:50.661
+Sopravvivere un altro anno ha ora probabilità 0,0025, circa 55 volte meno che da nuovo.
+
+01:04:50.701 --> 01:04:52.249
+Il tempo logora.
+
+01:04:52.719 --> 01:04:56.623
+Un'esponenziale con la stessa media riparte identica:
+
+01:04:56.663 --> 01:04:58.077
+0,203 a ogni età.
+
+01:04:58.519 --> 01:05:02.063
+Il tasso di guasto è la densità diviso la sopravvivenza:
+
+01:05:02.103 --> 01:05:07.499
+la probabilità, per unità di tempo, di guastarsi subito dopo x, se è arrivato fino a x.
+
+01:05:07.960 --> 01:05:10.881
+Per il componente che si usura è 4x, e cresce.
+
+01:05:10.921 --> 01:05:12.896
+Per l'esponenziale è costante.
+
+01:05:12.936 --> 01:05:15.502
+Per la terza legge del grafico decresce.
+
+01:05:15.960 --> 01:05:19.698
+La probabilità di sopravvivere un altro anno crolla con l'usura,
+
+01:05:19.738 --> 01:05:22.865
+resta uguale con l'esponenziale, sale nel terzo caso.
+
+01:05:23.320 --> 01:05:27.391
+Se il tasso decresce, chi supera i primi anni diventa più affidabile:
+
+01:05:27.431 --> 01:05:30.827
+è la mortalità infantile, tipica dei difetti di fabbrica.
+
+01:05:31.280 --> 01:05:35.186
+Un tasso costante vuol dire legge esponenziale, e nessun'altra.
+
+01:05:36.300 --> 01:05:37.183
+Da ricordare:
+
+01:05:37.223 --> 01:05:39.953
+la vita residua è un rapporto di sopravvivenze,
+
+01:05:39.993 --> 01:05:42.886
+il tasso di guasto è densità fratto sopravvivenza.
+
+01:05:43.610 --> 01:05:47.745
+Se il tasso è costante, il prodotto fra la sopravvivenza ed e^(λx)
+
+01:05:47.785 --> 01:05:51.204
+ha derivata zero, quindi è costante, e in zero vale 1.
+
+01:05:51.244 --> 01:05:52.874
+La legge è esponenziale.
+
+01:05:53.570 --> 01:05:56.137
+Ecco i conti per la terza legge.
+
+01:05:56.177 --> 01:06:00.337
+Il tasso decresce, e la probabilità di sopravvivere un
+
+01:06:00.377 --> 01:06:03.669
+altro anno sale con l'età, da 0,25 a 0,64.
+
+01:06:04.829 --> 01:06:08.509
+Sezione 3.34. Le altre leggi continue.
+
+01:06:09.539 --> 01:06:11.511
+Queste leggi basta riconoscerle.
+
+01:06:11.551 --> 01:06:14.583
+La Cauchy è il controesempio quando serve la media.
+
+01:06:14.623 --> 01:06:17.209
+La Beta descrive una proporzione incognita.
+
+01:06:17.249 --> 01:06:22.180
+La Weibull descrive durate con usura o rodaggio, e con k uguale a 1 è l'esponenziale.
+
+01:06:22.220 --> 01:06:25.197
+La log normale descrive prodotti di tanti fattori.
+
+01:06:25.889 --> 01:06:27.423
+Attenzione alle librerie.
+
+01:06:27.463 --> 01:06:30.949
+numpy e scipy non usano il ritmo ma il suo inverso, la scala.
+
+01:06:30.989 --> 01:06:34.909
+Se sbagli, il programma non segnala niente, e ottieni un'altra media.
+
+01:06:34.949 --> 01:06:37.785
+Per la normale la scala è la deviazione standard.
+
+01:06:38.949 --> 01:06:42.933
+Sezione 3.35. Il minimo sui numeri complessi.
+
+01:06:43.980 --> 01:06:48.114
+Per l'ultimo strumento servono i numeri complessi, cioè i punti del piano,
+
+01:06:48.154 --> 01:06:50.255
+con parte reale e parte immaginaria.
+
+01:06:50.295 --> 01:06:53.949
+Il coniugato è il punto specchiato rispetto all'asse orizzontale,
+
+01:06:53.989 --> 01:06:56.143
+il modulo è la distanza dall'origine.
+
+01:06:56.849 --> 01:06:58.324
+È la formula di Eulero:
+
+01:06:58.364 --> 01:07:02.140
+e^(iθ) è il punto della circonferenza di raggio 1, all'angolo θ.
+
+01:07:02.180 --> 01:07:06.797
+Se l'angolo aumenta il punto gira, e moltiplicare vuol dire sommare gli angoli.
+
+01:07:07.489 --> 01:07:11.108
+La media si fa separatamente, parte reale e parte immaginaria,
+
+01:07:11.148 --> 01:07:15.819
+e per variabili indipendenti la media del prodotto resta il prodotto delle medie.
+
+01:07:15.859 --> 01:07:20.863
+L'integrale dell'esponenziale vale anche con c complesso, se la parte reale è positiva.
+
+01:07:22.029 --> 01:07:25.633
+Sezione 3.36. La funzione caratteristica.
+
+01:07:26.660 --> 01:07:30.837
+La funzione caratteristica impacchetta tutta la legge in una sola funzione,
+
+01:07:30.877 --> 01:07:34.787
+fatta in modo che sommare variabili indipendenti diventi moltiplicare.
+
+01:07:34.827 --> 01:07:38.204
+Per ogni t è la media dei punti e^(itX) sulla circonferenza.
+
+01:07:39.340 --> 01:07:42.532
+Il numero e^(iθ) sta sulla circonferenza di raggio 1.
+
+01:07:42.572 --> 01:07:44.800
+Se l'angolo cresce, gira in cerchio.
+
+01:07:47.079 --> 01:07:48.877
+Una moneta vale 0 oppure 1.
+
+01:07:48.917 --> 01:07:52.433
+Il valore 0 dà sempre il punto 1, il valore 1 dà e^(it).
+
+01:07:52.473 --> 01:07:54.507
+Con t uguale a zero coincidono.
+
+01:07:54.960 --> 01:07:57.990
+La funzione caratteristica è la media dei due punti:
+
+01:07:58.030 --> 01:08:00.073
+il baricentro, a metà della corda.
+
+01:08:00.519 --> 01:08:03.968
+Quando t è pi greco i punti sono opposti, e la media è zero.
+
+01:08:04.008 --> 01:08:06.639
+Il baricentro resta sempre dentro il cerchio.
+
+01:08:07.079 --> 01:08:11.769
+Per un'uniforme fra 0 e 1 i punti riempiono un arco, dall'angolo zero all'angolo t.
+
+01:08:12.239 --> 01:08:15.315
+La funzione caratteristica è il baricentro dell'arco.
+
+01:08:15.355 --> 01:08:17.939
+Con un giro completo è il centro, cioè zero.
+
+01:08:18.399 --> 01:08:21.864
+Al crescere di t il baricentro disegna anelli sempre più piccoli.
+
+01:08:21.904 --> 01:08:23.997
+Questa curva è l'impronta della legge.
+
+01:08:24.439 --> 01:08:29.008
+Esiste sempre, perché i punti stanno sul cerchio e la loro media non può uscirne.
+
+01:08:29.048 --> 01:08:31.990
+Vale anche per la Cauchy, che non ha valore atteso.
+
+01:08:33.100 --> 01:08:34.025
+Le proprietà.
+
+01:08:34.065 --> 01:08:39.588
+Spostare X di una costante b ruota tutti i punti dell'angolo tb, e quindi anche la loro media.
+
+01:08:40.039 --> 01:08:42.692
+Moltiplicare X per a moltiplica gli angoli:
+
+01:08:42.732 --> 01:08:44.869
+basta calcolare la funzione in at.
+
+01:08:45.319 --> 01:08:49.572
+Con t uguale a pi greco mezzi, una moneta ha i punti 1 e i.
+
+01:08:49.612 --> 01:08:53.456
+La media sta a distanza 0,71, con angolo di 45 gradi.
+
+01:08:53.920 --> 01:08:56.738
+Con due monete la somma vale 0, 1 o 2.
+
+01:08:56.778 --> 01:09:00.141
+I punti sono 1, i e −1, e il baricentro è i/2.
+
+01:09:00.600 --> 01:09:04.637
+Lo stesso punto si ottiene elevando al quadrato la media di una moneta:
+
+01:09:04.677 --> 01:09:07.628
+gli angoli si sommano, le distanze si moltiplicano.
+
+01:09:08.079 --> 01:09:10.120
+È la proprietà che giustifica tutto:
+
+01:09:10.160 --> 01:09:15.062
+per variabili indipendenti, la funzione caratteristica della somma è il prodotto delle due.
+
+01:09:15.520 --> 01:09:17.548
+Le derivate in zero danno i momenti.
+
+01:09:17.588 --> 01:09:19.565
+La derivata prima è i per la media:
+
+01:09:19.605 --> 01:09:22.202
+è la velocità con cui il baricentro parte da 1.
+
+01:09:22.680 --> 01:09:26.455
+In generale la derivata numero k è i^k per la media di X^k.
+
+01:09:26.495 --> 01:09:29.544
+Per la seconda esce meno la media dei quadrati.
+
+01:09:30.659 --> 01:09:31.381
+Riassumo.
+
+01:09:31.421 --> 01:09:36.358
+In zero vale 1, il modulo non supera mai 1, e cambiare segno a t dà il coniugato.
+
+01:09:36.398 --> 01:09:39.169
+Poi la regola per le trasformazioni lineari.
+
+01:09:39.890 --> 01:09:42.006
+Il prodotto richiede l'indipendenza.
+
+01:09:42.046 --> 01:09:45.780
+La formula dei momenti richiede che il momento di ordine k esista.
+
+01:09:46.489 --> 01:09:49.933
+E il teorema decisivo, che accettiamo senza dimostrazione:
+
+01:09:49.973 --> 01:09:54.652
+se due variabili hanno la stessa funzione caratteristica, hanno la stessa legge.
+
+01:09:54.692 --> 01:09:56.168
+È un'impronta digitale.
+
+01:09:56.208 --> 01:09:58.528
+Se la riconosci, hai trovato la legge.
+
+01:09:59.710 --> 01:10:00.843
+Sezione 3.37.
+
+01:10:00.883 --> 01:10:04.641
+Le funzioni caratteristiche delle leggi principali.
+
+01:10:05.699 --> 01:10:09.681
+Una Bernoulli vale 0 con probabilità 1 − p e 1 con probabilità p.
+
+01:10:09.721 --> 01:10:13.004
+La binomiale è una somma di n Bernoulli indipendenti:
+
+01:10:13.044 --> 01:10:14.461
+basta elevare alla n.
+
+01:10:15.170 --> 01:10:18.008
+Per la Poisson si riconosce la serie dell'esponenziale.
+
+01:10:19.140 --> 01:10:22.216
+Per l'uniforme integri un'esponenziale complessa.
+
+01:10:22.256 --> 01:10:26.567
+Per l'esponenziale usi l'integrale visto prima, con c uguale a λ − it.
+
+01:10:27.289 --> 01:10:32.124
+Per la Gamma, con α intero, è la potenza di quella dell'esponenziale,
+
+01:10:32.164 --> 01:10:34.929
+e la formula vale per ogni α positivo.
+
+01:10:34.969 --> 01:10:41.340
+Dalle derivate in zero dell'esponenziale ritrovi la media 1/λ, e la media dei quadrati 2/λ².
+
+01:10:42.050 --> 01:10:45.707
+Per α non intero si deriva dentro la media e si integra per parti:
+
+01:10:45.747 --> 01:10:48.612
+si trova un'equazione che ha solo questa soluzione.
+
+01:10:49.739 --> 01:10:54.221
+Per la normale standard la funzione caratteristica è ancora una campana.
+
+01:10:54.261 --> 01:10:58.444
+Per una normale qualunque si usa la regola lineare, con X = μ + σZ.
+
+01:10:59.170 --> 01:11:01.722
+La dimostrazione usa lo stesso metodo:
+
+01:11:01.762 --> 01:11:05.610
+integrando per parti, la derivata è meno t per la funzione.
+
+01:11:05.650 --> 01:11:09.127
+Quindi il prodotto con e^(t²/2) è costante, e vale 1.
+
+01:11:09.850 --> 01:11:13.712
+Per la Cauchy, dalla formula di inversione, si trova e^(−|t|):
+
+01:11:13.752 --> 01:11:17.556
+in zero ha uno spigolo, coerente con la media che non esiste.
+
+01:11:17.596 --> 01:11:21.341
+E la media di tante Cauchy indipendenti è ancora una Cauchy:
+
+01:11:21.381 --> 01:11:23.765
+qui fare la media non serve a niente.
+
+01:11:24.950 --> 01:11:26.006
+Sezione 3.38.
+
+01:11:26.046 --> 01:11:30.330
+Somme di indipendenti e momenti con la funzione caratteristica.
+
+01:11:31.380 --> 01:11:33.071
+Il metodo è sempre uguale:
+
+01:11:33.111 --> 01:11:38.498
+moltiplichi le funzioni caratteristiche, riconosci il risultato, e concludi per l'unicità.
+
+01:11:38.538 --> 01:11:42.944
+La somma di due Poisson indipendenti è una Poisson, e i ritmi si sommano.
+
+01:11:42.984 --> 01:11:44.041
+Basta una riga.
+
+01:11:44.770 --> 01:11:47.957
+Le combinazioni di normali indipendenti sono normali.
+
+01:11:47.997 --> 01:11:53.449
+Lo stesso risultato si trova con la convoluzione, completando il quadrato, ma con più fatica.
+
+01:11:54.170 --> 01:11:55.924
+Attenzione alla differenza:
+
+01:11:55.964 --> 01:11:59.685
+le medie si sottraggono, ma le varianze si sommano lo stesso.
+
+01:11:59.725 --> 01:12:02.984
+E si sommano le varianze, mai le deviazioni standard.
+
+01:12:03.689 --> 01:12:08.361
+Anche la somma di due Gamma indipendenti è una Gamma, purché il ritmo sia lo stesso.
+
+01:12:08.401 --> 01:12:12.055
+Quindi la somma dei quadrati di n normali standard indipendenti è
+
+01:12:12.095 --> 01:12:15.053
+un chi quadro con n gradi di libertà, come promesso.
+
+01:12:16.180 --> 01:12:20.306
+La media di n normali indipendenti e con la stessa legge ha la stessa media,
+
+01:12:20.346 --> 01:12:23.379
+ma la deviazione standard si divide per la radice di n.
+
+01:12:24.090 --> 01:12:29.334
+Uno strumento ha un errore con deviazione standard 0,2 millimetri.
+
+01:12:29.374 --> 01:12:33.637
+Una misura sbaglia meno di 0,1 con probabilità 0,383.
+
+01:12:33.677 --> 01:12:39.827
+Con la media di 4 misure la deviazione standard si dimezza, e si sale a 0,683.
+
+01:12:40.940 --> 01:12:44.039
+Per la geometrica si somma una serie geometrica.
+
+01:12:44.079 --> 01:12:48.568
+La derivata in zero è i fratto p, quindi la media è 1/p, come sapevamo.
+
+01:12:49.289 --> 01:12:50.740
+Allenati a riconoscere.
+
+01:12:50.780 --> 01:12:53.060
+La prima è una Poisson di parametro 2.
+
+01:12:53.100 --> 01:12:55.600
+La seconda è una Gamma di parametri 2 e 3.
+
+01:12:55.640 --> 01:12:57.698
+La terza è una normale di media 2:
+
+01:12:57.738 --> 01:13:01.453
+il coefficiente 3 è metà della varianza, quindi la varianza è 6.
+
+01:13:02.630 --> 01:13:03.786
+Sezione 3.39.
+
+01:13:03.826 --> 01:13:06.883
+Approfondimenti facoltativi dalle slide.
+
+01:13:07.940 --> 01:13:09.335
+Primo approfondimento.
+
+01:13:09.375 --> 01:13:13.309
+Si può scegliere un numero naturale a caso, senza favorirne nessuno?
+
+01:13:13.349 --> 01:13:13.695
+No.
+
+01:13:14.409 --> 01:13:18.860
+Con una probabilità comune positiva la somma supera 1, con zero resta zero.
+
+01:13:18.900 --> 01:13:22.668
+Fra 0 e 1 la probabilità poteva stare sugli intervalli, qui no,
+
+01:13:22.708 --> 01:13:25.283
+perché ogni insieme è una lista di numeri.
+
+01:13:25.323 --> 01:13:30.398
+De Finetti, che chiede solo l'additività finita, ammette invece che siano tutte nulle.
+
+01:13:31.090 --> 01:13:33.636
+Servono pesi che decrescono, come questi.
+
+01:13:33.676 --> 01:13:38.406
+Ogni termine è una differenza, e nella somma i termini intermedi si cancellano:
+
+01:13:38.446 --> 01:13:39.440
+il totale è 1.
+
+01:13:39.480 --> 01:13:43.808
+La media invece è la serie armonica senza il primo termine, che diverge.
+
+01:13:44.940 --> 01:13:47.261
+Secondo approfondimento: la Beta.
+
+01:13:47.301 --> 01:13:52.623
+La costante, un rapporto di funzioni Gamma, serve solo a far tornare l'area a 1.
+
+01:13:52.663 --> 01:13:56.134
+Con parametri 2 e 2 è la densità ad arco 6x(1 − x).
+
+01:13:56.850 --> 01:14:01.930
+Moltiplicare per una potenza di x dà ancora una Beta, con il primo parametro più grande.
+
+01:14:01.970 --> 01:14:07.106
+Con la proprietà della Gamma quasi tutto si semplifica, e restano la media e la varianza.
+
+01:14:07.810 --> 01:14:13.399
+Per esempio, la frazione di clienti che pagano in contanti segue una Beta di parametri 2 e 5.
+
+01:14:14.090 --> 01:14:18.773
+In media è due settimi, e supera un mezzo circa nell'11% dei casi.
+
+01:14:19.950 --> 01:14:23.151
+Sezione 3.41. Domande di verifica.
+
+01:14:24.180 --> 01:14:25.005
+Sei domande.
+
+01:14:25.045 --> 01:14:27.657
+Dopo ognuna ferma il video e rispondi a voce.
+
+01:14:27.697 --> 01:14:28.198
+Prima:
+
+01:14:28.238 --> 01:14:32.420
+se ogni valore ha probabilità zero, come fa la variabile ad assumerne uno?
+
+01:14:33.130 --> 01:14:37.587
+Un valore esce di sicuro, ma centrare quello fissato prima ha probabilità zero.
+
+01:14:38.289 --> 01:14:38.959
+Seconda.
+
+01:14:38.999 --> 01:14:41.679
+Una densità può valere 4 in qualche punto?
+
+01:14:41.719 --> 01:14:43.749
+E una funzione di ripartizione?
+
+01:14:44.449 --> 01:14:48.966
+La densità sì, purché l'area sia 1, come per l'uniforme fra 0 e un quarto.
+
+01:14:49.006 --> 01:14:51.828
+La ripartizione no, perché è una probabilità.
+
+01:14:52.529 --> 01:14:53.164
+Terza.
+
+01:14:53.204 --> 01:14:58.021
+Perché la media della Poisson è λ, e quella dell'esponenziale è 1/λ?
+
+01:14:58.729 --> 01:15:00.058
+Perché λ è un ritmo.
+
+01:15:00.098 --> 01:15:03.764
+La Poisson conta gli eventi, l'esponenziale misura le attese.
+
+01:15:03.804 --> 01:15:07.242
+Con 3 chiamate all'ora, l'attesa media è un terzo di ora.
+
+01:15:07.970 --> 01:15:08.562
+Quarta.
+
+01:15:08.602 --> 01:15:12.528
+Che cosa significa standardizzare una normale, e perché funziona?
+
+01:15:13.250 --> 01:15:17.218
+Significa contare di quante deviazioni standard ti scosti dalla media.
+
+01:15:17.258 --> 01:15:21.497
+Funziona perché una trasformazione lineare di una normale è ancora normale.
+
+01:15:21.537 --> 01:15:23.176
+Così basta una sola tavola.
+
+01:15:23.890 --> 01:15:24.520
+Quinta.
+
+01:15:24.560 --> 01:15:29.759
+Un componente ha durata esponenziale con media 5 anni, e ha già funzionato 4 anni.
+
+01:15:29.799 --> 01:15:31.892
+Quanto durerà ancora, in media?
+
+01:15:32.609 --> 01:15:33.586
+Ancora 5 anni.
+
+01:15:33.626 --> 01:15:35.957
+Se ti sembra irrealistico hai ragione:
+
+01:15:35.997 --> 01:15:39.627
+i componenti veri si usurano, e per loro servono altre leggi.
+
+01:15:40.329 --> 01:15:40.853
+Sesta.
+
+01:15:40.893 --> 01:15:44.852
+Se abbiamo la densità, a che cosa serve la funzione caratteristica?
+
+01:15:45.569 --> 01:15:47.736
+Alle somme di variabili indipendenti:
+
+01:15:47.776 --> 01:15:52.310
+al posto di una convoluzione si fa un prodotto, e l'unicità dice qual è la legge.
+
+01:15:53.470 --> 01:15:56.209
+Sezione 3.42. Esercizi.
+
+01:15:57.260 --> 01:15:58.322
+Primo esercizio:
+
+01:15:58.362 --> 01:16:00.527
+densità nota a meno di una costante.
+
+01:16:00.567 --> 01:16:03.504
+Per prima cosa si impone l'area totale uguale a 1.
+
+01:16:04.210 --> 01:16:06.184
+L'area è c/3, quindi c è 3.
+
+01:16:06.224 --> 01:16:10.992
+La ripartizione è x³, e superare un mezzo ha probabilità sette ottavi.
+
+01:16:11.689 --> 01:16:16.954
+La media è tre quarti, la media dei quadrati tre quinti, e la varianza 3/80.
+
+01:16:18.060 --> 01:16:18.819
+Secondo.
+
+01:16:18.859 --> 01:16:23.352
+Un autobus passa esattamente ogni 15 minuti, e tu arrivi a caso.
+
+01:16:23.392 --> 01:16:25.685
+L'attesa è uniforme fra 0 e 15.
+
+01:16:26.409 --> 01:16:31.379
+Aspetti più di 10 minuti con probabilità un terzo, e in media 7 minuti e mezzo.
+
+01:16:32.090 --> 01:16:36.101
+Se invece passasse in media ogni 15 minuti, ma a caso,
+
+01:16:36.141 --> 01:16:40.991
+l'attesa sarebbe esponenziale, e la probabilità salirebbe a 0,513.
+
+01:16:41.031 --> 01:16:42.667
+Leggi bene il testo.
+
+01:16:43.779 --> 01:16:44.281
+Terzo.
+
+01:16:44.321 --> 01:16:47.368
+A un centralino arrivano in media 3 chiamate all'ora.
+
+01:16:47.408 --> 01:16:48.777
+Attenzione alle unità:
+
+01:16:48.817 --> 01:16:50.672
+10 minuti sono un sesto di ora.
+
+01:16:51.369 --> 01:16:53.917
+Con l'esponenziale trovi 0,3935.
+
+01:16:53.957 --> 01:16:56.577
+Con la Poisson è lo stesso conto:
+
+01:16:56.617 --> 01:17:02.399
+in 10 minuti la media è 0,5, e almeno una chiamata è il contrario di nessuna.
+
+01:17:03.500 --> 01:17:04.260
+Quarto.
+
+01:17:04.300 --> 01:17:09.940
+Le altezze sono normali, con media 175 centimetri e deviazione standard 7.
+
+01:17:10.649 --> 01:17:13.831
+Dal valore alla probabilità:
+
+01:17:13.871 --> 01:17:17.958
+z è 1,43, e supera 185 circa il 7,6%.
+
+01:17:18.649 --> 01:17:21.507
+Dalla probabilità al valore:
+
+01:17:21.547 --> 01:17:26.578
+il quantile è 1,645, e l'altezza è 186,5 centimetri.
+
+01:17:27.699 --> 01:17:28.344
+Quinto.
+
+01:17:28.384 --> 01:17:32.639
+Per l'uniforme fra meno 1 e 1, la formula di Eulero dà sin t / t.
+
+01:17:32.679 --> 01:17:34.195
+La sviluppo in serie.
+
+01:17:34.890 --> 01:17:37.727
+Confronto con lo sviluppo che contiene i momenti:
+
+01:17:37.767 --> 01:17:42.124
+la media è zero, e la media dei quadrati è un terzo, che è anche la varianza.
+
+01:17:43.310 --> 01:17:46.691
+Sezione 3.43. Compiti sul capitolo 3.
+
+01:17:47.739 --> 01:17:49.000
+Primo compito.
+
+01:17:49.040 --> 01:17:55.286
+Le visite di un ambulatorio sono indipendenti ed esponenziali, con media 15 minuti.
+
+01:17:55.326 --> 01:17:56.731
+Il ritmo è 1/15.
+
+01:17:56.771 --> 01:17:59.982
+Superare 20 minuti ha probabilità 0,2636.
+
+01:18:00.689 --> 01:18:05.915
+Se una visita dura già da 10 minuti, la probabilità che duri altri 20 minuti è la stessa:
+
+01:18:05.955 --> 01:18:07.217
+assenza di memoria.
+
+01:18:07.930 --> 01:18:09.936
+Due visite di seguito:
+
+01:18:09.976 --> 01:18:14.185
+la somma è una Gamma, con media 30 e varianza 450.
+
+01:18:14.225 --> 01:18:20.560
+Per la probabilità si usa la somma di Poisson, con media 2, e si trova 0,594.
+
+01:18:21.289 --> 01:18:24.750
+Due medici in parallelo, con medie 15 e 10 minuti.
+
+01:18:24.790 --> 01:18:27.407
+I ritmi si sommano, e danno un sesto:
+
+01:18:27.447 --> 01:18:30.713
+la prima visita finisce in media dopo 6 minuti.
+
+01:18:30.753 --> 01:18:34.213
+Il primo medico finisce prima con probabilità 0,4.
+
+01:18:34.930 --> 01:18:37.595
+Quindi in fila si sommano medie e varianze.
+
+01:18:37.635 --> 01:18:40.819
+In parallelo, se conta la prima, si sommano i ritmi.
+
+01:18:41.940 --> 01:18:43.417
+Secondo compito.
+
+01:18:43.457 --> 01:18:49.565
+Un pacco contiene tre barattoli, di media 200 grammi e deviazione standard 5,
+
+01:18:49.605 --> 01:18:53.739
+e una scatola, di media 50 e deviazione standard 3.
+
+01:18:53.779 --> 01:18:57.079
+Il peso totale è normale, con media 650.
+
+01:18:57.119 --> 01:19:00.418
+Sommo le varianze, 75 più 9, e trovo 84.
+
+01:19:01.130 --> 01:19:05.157
+Supera 660 con probabilità 0,1379.
+
+01:19:05.197 --> 01:19:11.900
+Se sai che supera 650, che è la media, dividi per un mezzo:
+
+01:19:11.940 --> 01:19:12.970
+0,276.
+
+01:19:13.689 --> 01:19:17.576
+Il peso medio dei tre barattoli ha varianza 25/3.
+
+01:19:17.616 --> 01:19:21.799
+Sta entro 2 grammi da 200 con probabilità circa 0,51.
+
+01:19:22.489 --> 01:19:25.326
+Il costo è una funzione lineare del peso:
+
+01:19:25.366 --> 01:19:29.033
+media 14 euro, deviazione standard circa 18 centesimi.
+
+01:19:29.073 --> 01:19:33.124
+Il termine fisso sposta la media, ma non cambia la varianza.
+
+01:19:34.310 --> 01:19:37.735
+Sezione 3.44. Il capitolo in breve.
+
+01:19:38.779 --> 01:19:39.608
+Ripassiamo.
+
+01:19:39.648 --> 01:19:43.664
+La probabilità sta sugli intervalli, ed è l'area sotto la densità.
+
+01:19:43.704 --> 01:19:44.938
+L'area totale è 1.
+
+01:19:44.978 --> 01:19:49.225
+La media è l'integrale di x per la densità, se converge assolutamente.
+
+01:19:49.930 --> 01:19:52.753
+Per una funzione di X passa dalla ripartizione.
+
+01:19:52.793 --> 01:19:57.412
+Per la somma di indipendenti usa la convoluzione, o la funzione caratteristica.
+
+01:19:57.452 --> 01:19:59.826
+Per una media in due stadi, condiziona.
+
+01:20:00.940 --> 01:20:03.078
+E riconosci la legge dalla storia:
+
+01:20:03.118 --> 01:20:06.060
+un valore a caso, un'attesa, più attese in fila,
+
+01:20:06.100 --> 01:20:09.672
+tanti piccoli contributi, una somma di quadrati di normali.
+
+01:20:10.779 --> 01:20:12.129
+Gli errori da evitare.
+
+01:20:12.169 --> 01:20:14.533
+Trattare la densità come una probabilità:
+
+01:20:14.573 --> 01:20:15.549
+può superare 1.
+
+01:20:15.589 --> 01:20:18.434
+Cambiare variabile senza il fattore di stiramento.
+
+01:20:19.130 --> 01:20:22.274
+Scrivere un integrale doppio senza disegnare la regione.
+
+01:20:22.314 --> 01:20:26.467
+Confondere il ritmo con la media, o la varianza con la deviazione standard.
+
+01:20:27.170 --> 01:20:30.373
+Sbagliare il numeratore di una probabilità condizionata.
+
+01:20:30.413 --> 01:20:34.158
+Usare l'assenza di memoria per una legge che non è l'esponenziale.
+
+01:20:34.198 --> 01:20:37.401
+E sommare le deviazioni standard, invece delle varianze.

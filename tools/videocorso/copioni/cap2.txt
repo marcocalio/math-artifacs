@@ -1,0 +1,834 @@
+=== inizio Modelli discreti
+
+--- Dagli eventi ai numeri
+[] Nel capitolo 1 gli eventi erano <b>frasi</b>: «esce pari», «la mail è spam».
+> Nel primo capitolo gli eventi erano frasi: esce pari, la mail è spam. Funziona, ma con le frasi non si fanno conti: non puoi fare la media fra pari e dispari.
+[idea] Associamo un <b>numero</b> a ogni esito. Lo strumento si chiama <b>variabile aleatoria</b>.
+> Da qui in poi associamo un numero a ogni esito, e lo strumento che lo fa si chiama variabile aleatoria. Con i numeri possiamo calcolare medie, misurare quanto ballano i risultati, sommare esperimenti diversi.
+[tab] 1. Variabili | 2. Numeri che riassumono | 3. Leggi // densità, ripartizione, congiunta | media, varianza, covarianza | binomiale, geometrica, Poisson…
+> Il capitolo ha tre blocchi. Prima le variabili aleatorie e la loro legge. Poi i numeri che le riassumono: media, varianza e covarianza. Infine le leggi che si ripresentano di continuo, come la binomiale e la Poisson, e il modo di riconoscerle.
+
+=== 2.1
+--- Una funzione che trasforma esiti in numeri
+[def:Variabile aleatoria] È una funzione $X : \Omega \to \mathbb{R}$: a ogni esito $\omega$ associa un numero reale $X(\omega)$.
+> Una funzione è una regola che a ogni ingresso associa esattamente un'uscita: il quadrato, per esempio, a 3 associa 9. Una variabile aleatoria è una funzione che riceve un esito dell'esperimento e restituisce un numero reale. Si indica con una lettera maiuscola, per esempio {X}.
+[att:Il nome inganna] Non è una variabile e non è aleatoria: è una regola fissa. Casuale è soltanto l'esito $\omega$ che le arriva.
+> Il nome inganna, perché non è una variabile e non è aleatoria. La regola è sempre la stessa: casuale è soltanto l'esito che le arriva in ingresso.
+[def:Variabile discreta] I suoi valori sono in numero finito, oppure infiniti ma elencabili: $0, 1, 2, 3, \dots$
+> Una variabile è discreta quando i suoi valori sono in numero finito, oppure infiniti ma elencabili, come 0, 1, 2, 3 e così via. Gli articoli in un carrello o i refusi in una pagina si contano, quindi sono discreti. Il tempo di un corridore sui cento metri invece si misura, e discreto non è.
+
+--- clip: variabile
+@0 > Ecco l'esempio guida di tutto il capitolo. Lancio due monete equilibrate e chiamo {X} il numero di teste. A ogni esito {X} associa un numero.
+@1 > Croce croce dà 0, croce testa e testa croce danno 1, testa testa dà 2. Il caso decide quale esito esce, mentre la funzione {X} resta sempre la stessa.
+@2 > Adesso raccolgo per valore. {X} vale 0 per un esito su quattro, vale 1 per due esiti su quattro, vale 2 per un esito su quattro.
+@3 > Questa tabella è la densità discreta di {X}: a ogni valore associa la probabilità che {X} lo assuma. I numeri non sono mai negativi e la loro somma è 1. Si chiama anche legge di {X}.
+
+--- La densità discreta
+[def:Densità discreta] $p_X(x) = P(X = x)$, con $p_X(x) \ge 0$ e $\sum_x p_X(x) = 1$
+> Fissiamo la notazione. La lettera maiuscola è la variabile, cioè la funzione. La minuscola è uno dei valori che può assumere, cioè un numero. Altri testi chiamano la densità funzione di massa, oppure distribuzione di probabilità: è la stessa cosa.
+[barre] 0:0.25 1:0.5 2:0.25
+> Per le due monete: un quarto, un mezzo, un quarto. La somma è 1 perché {X} un valore lo assume di sicuro. Vale anche il contrario: qualunque tabella di numeri non negativi con somma 1 è la densità di qualche variabile aleatoria.
+[nota] Due variabili con la <b>stessa legge</b> sono intercambiabili nei calcoli in cui ne compare una sola.
+> Finché lavori con una sola variabile, da qui in poi {Ω} sparisce dai conti: ti basta la tabella dei valori con le loro probabilità. Due variabili con la stessa legge danno gli stessi risultati in ogni calcolo in cui compare una sola delle due.
+
+=== 2.2 La legge di una funzione di {X}
+--- clip: leggeg
+@0 > Spesso non ti interessa {X}, ma una quantità calcolata a partire da {X}. Un termostato sbaglia la misura di {−2}, {−1}, 0, 1 oppure 2 gradi, e ciascun errore ha probabilità un quinto.
+@1 > Per giudicare la precisione si usa l'errore al quadrato, che non tiene conto del segno. Chiamiamolo {Y}.
+@2 > Raccogliamo per valori. Gli errori {−1} e 1 finiscono tutti e due su 1, gli errori {−2} e 2 finiscono su 4. Le loro probabilità si sommano.
+@3 > Quindi {Y} vale 0 con probabilità un quinto, 1 con probabilità due quinti e 4 con probabilità due quinti. La somma è 1, come deve essere.
+
+--- La regola: raccogliere per valori
+[f] p_Y(y) = P(g(X) = y) = \sum_{x \,:\, g(x) = y} p_X(x)
+> La regola vale per qualunque funzione {g}. La probabilità di un valore di {Y} è la somma delle probabilità di tutti i valori di {X} che la funzione manda lì. Si possono sommare perché sono eventi disgiunti: {X} non assume due valori insieme.
+[nota] Se $g$ è iniettiva c'è un solo addendo: i valori cambiano, le probabilità restano quelle.
+> Se la funzione è iniettiva, cioè manda valori diversi in valori diversi, l'addendo è uno solo, e ogni probabilità viaggia insieme al suo valore.
+[es:Tre casse] Biglietto $X$ uniforme su $1, \dots, 10$; la cassa $C$ è il resto della divisione di $X$ per 3.
+> Un esempio. Un supermercato manda ogni cliente alla cassa 0, 1 o 2, secondo il resto della divisione per 3 del suo biglietto. I biglietti vanno da 1 a 10 e sono equiprobabili. Le tre casse lavorano allo stesso modo?
+[tab] Cassa | Biglietti | Probabilità // 0 | 3, 6, 9 | 3/10 // 1 | 1, 4, 7, 10 | 4/10 // 2 | 2, 5, 8 | 3/10
+> Raccogliamo. Alla cassa 0 arrivano tre biglietti, alla cassa 1 quattro, alla cassa 2 di nuovo tre. Le probabilità sono 3, 4 e 3 decimi: la cassa 1 riceve più clienti, perché 10 non è un multiplo di 3.
+
+=== 2.3
+--- clip: ripartizione
+@0 > La densità risponde alla domanda: con che probabilità {X} vale esattamente un certo numero? La funzione di ripartizione risponde a una domanda cumulativa: con che probabilità {X} non supera quel numero?
+@1 > Si ottiene accumulando la densità da sinistra verso destra. Sulle due monete, prima di 0 non c'è niente, e la ripartizione vale 0.
+@2 > Arrivati a 0 si accumula un quarto. A 1 si aggiungono due quarti e si sale a tre quarti. A 2 si aggiunge l'ultimo quarto e si arriva a 1. Il grafico viene a scalini.
+@3 > Nel punto del salto la funzione vale il livello alto: {F(1)} è tre quarti, non un quarto. Il pallino pieno è il valore vero, quello vuoto è il livello saltato. Si dice che {F} è continua a destra.
+@4 > Ogni salto è alto quanto la densità in quel punto. Da un quarto a tre quarti il salto è due quarti, cioè proprio la probabilità che {X} valga 1.
+@5 > Per un intervallo si fa una differenza: la probabilità che {X} stia fra {a}, escluso, e {b}, compreso, è {F(b) − F(a)}. Sulle monete, {P(0 < X ≤ 2)} fa 1 meno un quarto, cioè tre quarti.
+@6 > Attenzione ai segni: a sinistra il minore è stretto, a destra c'è minore o uguale. Con valori interi, {P(X < 2)} è {F(1)}, cioè tre quarti, mentre {P(X ≤ 2)} è {F(2)}, cioè 1.
+@7 > Dalla ripartizione, leggendo i salti, si ricava la densità. E dalla densità, accumulando, si ricava la ripartizione.
+
+--- Le proprietà della ripartizione
+[def:Funzione di ripartizione] $F_X(x) = P(X \le x)$ per <b>ogni</b> numero reale $x$. In inglese: CDF.
+> La funzione di ripartizione è definita per ogni numero reale, anche per i valori che {X} non assume mai. Per esempio {F(0,7)} è un quarto, perché sotto 0,7 c'è soltanto lo 0.
+[li] <b>Non decresce</b>: se $x \le y$ allora $\{X \le x\} \subseteq \{X \le y\}$.
+> Per qualunque variabile valgono quattro proprietà. Primo, non decresce: andando verso destra puoi solo accumulare.
+[li] <b>Limiti</b>: $F(x) \to 0$ per $x \to -\infty$ e $F(x) \to 1$ per $x \to +\infty$.
+> Secondo, tende a 0 a sinistra e a 1 a destra. Sono limiti, non valori raggiunti per forza. Se {X} è il numero di lanci di un dado fino al primo 6, la probabilità che ne servano più di 100 è minuscola, ma non è zero.
+[li] <b>Continua a destra</b>; da sinistra il limite è $F(x^-) = P(X < x)$.
+> Terzo, è continua a destra, perché nella definizione c'è minore o uguale, quindi il punto è compreso. Da sinistra invece il limite è la probabilità che {X} sia strettamente minore: si indica con {F(x−)::effe di ics meno}.
+[li] <b>Salti</b>: $P(X = x) = F(x) - F(x^-)$. Dove $F$ è continua, $P(X = x) = 0$.
+> Quarto, il salto in un punto è la probabilità di quel punto. Dove non c'è salto, la probabilità è zero.
+
+--- Il teorema che c'è dietro: la continuità di P
+[teo:Continuità della probabilità] Se $A_1 \subseteq A_2 \subseteq \dots$ e $A = \bigcup_n A_n$, allora $P(A_n) \to P(A)$. Se $A_1 \supseteq A_2 \supseteq \dots$ e $A = \bigcap_n A_n$, allora $P(A_n) \to P(A)$.
+> Le ultime tre proprietà si dimostrano con un teorema: la continuità della probabilità. Se una lista di eventi cresce, ognuno dentro il successivo, le loro probabilità tendono alla probabilità dell'unione. Se la lista decresce, tendono alla probabilità dell'intersezione.
+[dim:Caso crescente] $B_1 = A_1$, $B_n = A_n \setminus A_{n-1}$ sono disgiunti: $P(A) = \sum_{k \ge 1} P(B_k) = \lim_n \big[P(B_1) + \dots + P(B_n)\big] = \lim_n P(A_n)$
+> Nel caso crescente si guarda che cosa aggiunge ogni evento al precedente. Questi pezzi sono disgiunti, quindi la probabilità dell'unione è la somma di una serie, cioè il limite delle somme parziali. E la somma dei primi {n} pezzi è proprio la probabilità di {Aₙ}. Il caso decrescente si riduce a questo passando ai complementari.
+[dim:Limiti] $\{X \le -n\}$ decresce verso $\varnothing$, quindi $F(-n) \to 0$; $\{X \le n\}$ cresce verso $\Omega$, quindi $F(n) \to 1$.
+> Applichiamolo. Gli eventi {X ≤ −n} si stringono fino all'insieme vuoto, perché nessun numero è minore di tutti gli interi negativi: il limite è 0. Gli eventi {X ≤ n} crescono fino a riempire {Ω}: il limite è 1.
+[dim:Continuità e salti] $\{X \le x + \tfrac1n\} \downarrow \{X \le x\}$, mentre $\{X \le x - \tfrac1n\} \uparrow \{X < x\}$. Infine $\{X \le x\} = \{X < x\} \cup \{X = x\}$.
+> Se ti avvicini da destra, gli eventi si stringono su quello in cui {X} non supera il punto, e questa è la continuità a destra. Se ti avvicini da sinistra, crescono fino a comprendere solo i valori strettamente minori. La differenza fra i due è la probabilità del punto, cioè il salto.
+
+--- Calcolare probabilità con F
+[tab] Probabilità | Con $F$ // $P(a < X \le b)$ | $F(b) - F(a)$ // $P(X > a)$ | $1 - F(a)$ // $P(X < b)$ | $F(b^-)$ // $P(a \le X \le b)$ | $F(b) - F(a^-)$
+> Ecco le formule da usare negli esercizi. La prima è quella base. Quando un segno cambia, si usa il limite da sinistra: con {b} escluso si prende {F} appena prima di {b}, e con {a} compreso si sottrae {F} appena prima di {a}. Se i valori sono interi, appena prima di 3 vuol dire {F(2)}.
+[es:La patente] Tentativi $X$ per superare la prova pratica: $F = 0$ prima di 1; $0{,}5$ su $[1, 2)$; $0{,}8$ su $[2, 3)$; $1$ da 3 in poi.
+> Un esempio. Il numero di tentativi per superare la prova pratica della patente ha questa ripartizione. Troviamo la densità leggendo i salti.
+[li] $p(1) = 0{,}5$, $\;p(2) = 0{,}8 - 0{,}5 = 0{,}3$, $\;p(3) = 1 - 0{,}8 = 0{,}2$
+> In 1 il salto è 0,5, in 2 è 0,3, in 3 è 0,2. La somma è 1.
+[li] $P(X \le 2) = 0{,}8$ ma $P(X < 2) = F(1) = 0{,}5$; $\;P(1 < X \le 3) = 1 - 0{,}5 = 0{,}5$
+> La probabilità che bastino due tentativi è 0,8, ma la probabilità che ne bastino meno di due è 0,5: le due risposte differiscono proprio per la probabilità di 2. E fra 1 escluso e 3 compreso c'è 1 meno 0,5, cioè 0,5.
+
+=== 2.4
+--- clip: congiunta
+@0 > Spesso sullo stesso esperimento osservi due numeri. La loro densità congiunta è la probabilità che assumano insieme due valori dati. La virgola dentro la probabilità vuol dire: e.
+@1 > Con due monete, {X₁} vale 1 se la prima dà testa, {X₂} vale 1 se la dà la seconda. I quattro esiti riempiono le quattro caselle, con un quarto ciascuna.
+@2 > Le densità delle singole variabili si chiamano marginali, e si ottengono sommando su tutti i valori dell'altra. Sono i totali di riga e di colonna, scritti nei margini della tabella.
+@3 > Con la congiunta puoi trovare la legge di qualunque quantità che dipende dalla coppia. Per la somma, si sommano le caselle di una diagonale.
+@4 > La somma vale 0 in una sola casella, con probabilità un quarto. Vale 1 in due caselle, e un quarto più un quarto fa un mezzo. Vale 2 in una casella: un quarto.
+@5 > Abbiamo ritrovato la densità del numero di teste. Dalla congiunta si recupera tutto: le marginali e la legge di ogni funzione della coppia.
+
+--- Le formule e l'esempio dell'urna
+[f] p(x, y) = P(X = x,\, Y = y) \qquad p_X(x) = \sum_y p(x, y)
+> Ecco le formule: la congiunta, e la marginale, che somma su tutti i valori dell'altra variabile.
+[f] p_{X+Y}(s) = \sum_x p(x,\, s - x)
+> La legge della somma percorre invece le caselle in cui i due valori hanno totale {s}.
+[es:L'urna] 2 rosse e 3 blu, due estrazioni <b>senza</b> reimmissione. $X = 1$ se la prima è rossa, $Y = 1$ se la seconda è rossa.
+> Un secondo esempio, che useremo a lungo. Un'urna contiene 2 palline rosse e 3 blu, e ne estrai due senza rimettere la prima. {X} vale 1 se la prima è rossa, {Y} vale 1 se la seconda è rossa.
+[tab] $X \backslash Y$ | 0 | 1 | marginale di X // 0 | 3/10 | 3/10 | 6/10 // 1 | 3/10 | 1/10 | 4/10 // marginale di Y | 6/10 | 4/10 | 1
+> Le caselle si riempiono con la regola del prodotto. Due rosse: due quinti per un quarto, cioè un decimo. Le altre tre valgono 3 decimi. Guarda i margini: anche la seconda pallina è rossa con probabilità 4 decimi. Se non sai niente della prima, nessuna posizione è privilegiata.
+
+--- clip: sommaurna
+@0 > La somma di {X} e {Y} è il numero di rosse fra le due estratte, e la sua legge si legge sulle diagonali.
+@1 > Vale 1 in due caselle, 3 decimi più 3 decimi, cioè 6 decimi. Vale 0 con probabilità 3 decimi e vale 2 con probabilità un decimo.
+
+--- clip: coppiadiversa
+@0 > Torniamo alle due monete, con {X} numero di teste e {W} numero di croci.
+@1 > Hanno la stessa legge: un quarto, un mezzo, un quarto. Da sole, nei calcoli, sono intercambiabili.
+@2 > Ma in coppia no. Se accoppi {X} con se stessa, {X + X} è il doppio di {X}, e vale 0, 2 o 4.
+@3 > Se accoppi {X} con {W}, sommi teste e croci, e su due monete il totale è sempre 2.
+@4 > Stesse marginali, somme diverse. Dalla congiunta si ricavano le marginali, ma dalle marginali non si ricava la congiunta.
+
+=== 2.5
+--- clip: condiz
+@0 > Se sai che {Y} ha assunto un certo valore, la legge di {X} può cambiare. Riprendiamo l'urna con 2 rosse e 3 blu, senza reimmissione.
+@1 > So che la seconda è rossa. Tengo solo la colonna di {Y = 1} e la riscalo perché abbia somma 1: un decimo diviso 4 decimi fa un quarto. Quindi la prima era rossa con probabilità un quarto.
+@2 > Se invece so che la seconda è blu, la prima era rossa con probabilità 3 decimi diviso 6 decimi, cioè un mezzo.
+@3 > Abbiamo tre valori diversi: 4 decimi senza informazioni, un quarto oppure un mezzo con l'informazione. Sapere com'è andata la seconda estrazione cambia ciò che sai della prima.
+
+--- La densità condizionale
+[def:Legge condizionale] $p(x \mid y) = P(X = x \mid Y = y) = \dfrac{p(x, y)}{p_Y(y)}$, per i valori $y$ con $p_Y(y) > 0$
+> È la probabilità condizionale del capitolo 1, applicata agli eventi {X} vale un certo numero e {Y} ne vale un altro. Si divide la casella per il totale della sua colonna, che deve essere positivo.
+[li] Per $y$ fissato è una <b>densità</b>: numeri non negativi con somma 1.
+> Se tieni fisso il valore di {Y}, questi numeri sono non negativi e hanno somma 1. Sono quindi una vera densità: la legge di {X} quando conosci {Y}.
+[li] Regola del prodotto: $p(x, y) = p(x \mid y)\, p_Y(y)$
+> Letta al contrario è la regola del prodotto: la congiunta è la condizionale per la marginale.
+
+=== 2.6
+--- clip: indipv
+@0 > Due variabili sono indipendenti se ogni casella della tabella è il prodotto del suo totale di riga per il suo totale di colonna.
+@1 > Con le due monete ogni casella vale un quarto, e un mezzo per un mezzo fa un quarto. Le verifiche tornano tutte: sono indipendenti.
+@2 > Ora l'urna con 2 rosse e 3 blu, senza reimmissione.
+@3 > Le caselle le conosciamo già: un decimo per due rosse, 3 decimi per ciascuna delle altre.
+@4 > Le marginali dicono che la seconda pallina è rossa con probabilità 4 decimi, come la prima.
+@5 > Ma nella casella con due rosse il conto non torna. Il prodotto dei totali è 16 centesimi, la casella vale 10 centesimi. Basta una sola casella sbagliata per concludere che {X} e {Y} sono dipendenti.
+@6 > Con la reimmissione la casella varrebbe 16 centesimi, con le stesse marginali. Le marginali non distinguono i due esperimenti, la congiunta sì.
+
+--- Indipendenza: definizione e controllo
+[def:Variabili indipendenti] $p(x, y) = p_X(x)\, p_Y(y)$ per <b>ogni</b> $x$ e <b>ogni</b> $y$
+> In formula, la congiunta è il prodotto delle marginali, in ogni casella. È come dire che conoscere {Y} non cambia la legge di {X}. E sommando le caselle si ottiene la stessa regola per insiemi di valori: la probabilità che {X} stia in un insieme e {Y} in un altro è il prodotto delle due probabilità.
+[es:La pasticceria] $X = 0$ se il dolce è da portare via, $1$ se il cliente si siede; $Y$ = numero di dolci. Quanto vale $c$? $X$ e $Y$ sono indipendenti?
+> Un esercizio tipico. In una pasticceria {X} dice se il cliente porta via il dolce o si siede, {Y} è il numero di dolci. Nella tabella manca un numero.
+[tab] $X \backslash Y$ | 0 | 1 | 2 | totale // 0 | 0,10 | 0,20 | c = <b>0,20</b> | 0,50 // 1 | 0,15 | 0,30 | 0,05 | 0,50 // totale | 0,25 | 0,50 | 0,25 | 1
+> Le caselle note hanno somma 0,80, quindi quella che manca vale 0,20. Poi si calcolano i totali. Nella prima casella c'è 0,10, ma il prodotto dei totali è 0,50 per 0,25, cioè 0,125: le variabili sono dipendenti.
+[li] $P(X + Y = 2) = p(0, 2) + p(1, 1) = 0{,}20 + 0{,}30 = 0{,}50$
+> Infine la probabilità che la somma sia 2: le caselle giuste sono due, 0,20 e 0,30, e insieme fanno 0,50.
+
+=== 2.7
+--- clip: media
+@0 > Il valore atteso, detto anche media, è la media dei valori che {X} può assumere, pesata con le loro probabilità. I valori più probabili contano di più.
+@1 > Per ogni valore moltiplico il valore per la sua probabilità, poi sommo tutto. Con le due monete: 0 per un quarto, più 1 per un mezzo, più 2 per un quarto. Fa 1.
+@2 > In media, su due lanci, esce una testa.
+@3 > Su un dado equo ogni valore pesa un sesto.
+@4 > La somma da 1 a 6 è 21, e 21 diviso 6 fa 3,5: è il valore atteso del dado.
+@5 > Quando i pesi sono tutti uguali si ritrova la solita media aritmetica. Con pesi diversi contano di più i valori più probabili.
+
+--- clip: tremodi
+@0 > Ci sono tre modi di vederlo, tutti utili. Il primo è fisico: metti le probabilità come pesi su una sbarra, ciascuna nel punto del suo valore. Con due monete la sbarra sta in equilibrio nel punto 1.
+@1 > Con un dado hai sei pesi uguali, e la sbarra si equilibra a metà strada, in 3,5. Il valore atteso è il baricentro.
+@2 > Il secondo modo è operativo: è il numero attorno a cui si stabilizza la media dei risultati, se ripeti l'esperimento tantissime volte.
+@3 > Lancia un dado 6 000 volte: ogni faccia esce circa 1 000 volte, la somma è circa 21 000, e la media è circa 3,5.
+@4 > Il terzo modo è economico: è il prezzo equo. Un'assicurazione che paga 10 000 euro con probabilità 0,01, e altrimenti niente, vale in media 100 euro.
+@5 > Se il premio è 130 euro, i 30 euro di differenza sono il margine della compagnia.
+
+--- clip: attenzione
+@0 > Una conseguenza che confonde: 3,5 non è un valore che il dado può dare. Il valore atteso non è il valore che ti aspetti di vedere al prossimo lancio.
+@1 > È la media a lungo andare. Ogni lancio dà una faccia intera, ma la media dei risultati si avvicina a 3,5.
+@2 > E in generale non è nemmeno il valore più probabile. Prendi una variabile che vale 1 con probabilità 0,1 e 0 con probabilità 0,9.
+@3 > La sua media è 0,1, ma il valore più probabile è 0.
+
+--- Quando il valore atteso esiste
+[def:Valore atteso] $E[X] = \sum_x x\, p_X(x)$, se la serie converge <b>assolutamente</b>: $\sum_x |x|\, p_X(x) < \infty$
+> Ecco la definizione completa. Se i valori sono in numero finito, la somma esiste sempre. Se sono infiniti la somma è una serie, e si chiede che converga assolutamente, cioè anche con i valori presi senza segno. Allora si dice che {X} ha media finita. La media si indica anche con la lettera {μ}.
+[nota] Una serie che converge, ma non assolutamente, cambia somma se riordini i termini: la media non può dipendere dall'ordine.
+> Non è un cavillo. Una serie che converge, ma non assolutamente, cambia somma se riordini i termini, e una media non può dipendere dall'ordine in cui elenchi i valori.
+
+--- clip: pietroburgo
+@0 > Ecco un caso in cui la media è infinita, il paradosso di San Pietroburgo. Lanci una moneta equilibrata finché esce testa. Se arriva al primo lancio vinci 2 euro, al secondo 4, al terzo 8: ogni volta il doppio.
+@1 > Al lancio numero {k} la vincita è {2ᵏ::due alla cappa} e la probabilità è il suo inverso. Il prodotto fa sempre 1, quindi la media è 1 più 1 più 1, senza fine: infinito.
+@2 > Eppure la vincita tipica è modesta: metà delle volte vinci 2 euro, e tre volte su quattro al più 4 euro.
+@3 > E se il segno, vincita o perdita, lo decide un'altra moneta, la media non esiste proprio: infinito meno infinito non ha significato.
+
+=== 2.8
+--- clip: funzionemedia
+@0 > Per la media di {X} al quadrato non serve ricavare la legge del quadrato. Basta applicare la funzione a ogni valore e pesare con le probabilità di prima.
+@1 > Con due monete: 0 per un quarto, più 1 per un mezzo, più 4 per un quarto. Fa 1,5, e la sbarra si riequilibra lì.
+@2 > Attenzione però: il quadrato della media è 1, mentre la media del quadrato è 1,5. Non sono la stessa cosa.
+@3 > Con una trasformazione lineare, invece, la media segue la trasformazione. Un gioco che paga in euro il numero uscito su un dado vale in media 3,5 euro.
+@4 > Il doppio, più 1 euro, vale in media 2 per 3,5 più 1, cioè 8 euro. Raddoppio i valori, li sposto di 1, e il baricentro fa lo stesso.
+@5 > Poi c'è la regola più importante: la media della somma è la somma delle medie. Ecco quattro viaggi ugualmente probabili, con benzina e pedaggi.
+@6 > La benzina costa in media 30 euro, i pedaggi 20: il viaggio costa in media 50 euro. Vale anche se le due spese sono legate, come qui, dove i viaggi lunghi costano di più in entrambe.
+
+--- La media di una funzione di X
+[teo] Se $\sum_x |g(x)|\, p_X(x) < \infty$, allora $E[g(X)] = \sum_x g(x)\, p_X(x)$, anche se $g$ non è iniettiva.
+> Ecco l'enunciato preciso. Se la serie converge assolutamente, la media di {g(X)} si ottiene calcolando la funzione in ogni valore di {X} e pesando con la probabilità di quel valore, anche se la funzione non è iniettiva.
+[f] E[g(X)] = \sum_y y \sum_{x : g(x) = y} p(x) = \sum_y \sum_{x : g(x) = y} g(x)\, p(x) = \sum_x g(x)\, p(x)
+> Per dimostrarlo si parte dalla legge di {g(X)}, che raccoglie per valori. Dentro ogni gruppo {y} è uguale a {g(x)}, quindi si può scrivere {g(x)} al suo posto. A quel punto ogni valore di {X} compare esattamente una volta.
+[es] Termostato: $E[X^2] = \frac{4 + 1 + 0 + 1 + 4}{5} = 2$; dalla legge di $Y = X^2$: $\;0 \cdot \frac15 + 1 \cdot \frac25 + 4 \cdot \frac25 = 2$
+> Sul termostato i due modi coincidono: dai valori di {X} e dalla legge del quadrato si ottiene sempre 2.
+
+--- Le quattro proprietà del valore atteso
+[f] E[aX + b] = a\,E[X] + b
+> Ecco le proprietà che userai sempre, per variabili con media finita. La prima: i coefficienti escono e le costanti si aggiungono. Si dimostra spezzando la somma in due, e ricordando che le probabilità hanno somma 1.
+[f] E[X + Y] = E[X] + E[Y] \quad \text{sempre}
+> La seconda è la linearità che hai appena visto, e vale sempre, anche se le variabili sono dipendenti.
+[f] X \le Y \;\Rightarrow\; E[X] \le E[Y] \qquad\quad a \le X \le b \;\Rightarrow\; a \le E[X] \le b
+> La terza è la monotonia: se {X} non supera mai {Y}, la sua media non supera quella di {Y}, perché la differenza ha solo valori non negativi. In particolare la media sta sempre fra il valore minimo e il massimo.
+[f] E[XY] = E[X]\,E[Y] \quad \text{se } X \text{ e } Y \text{ sono indipendenti}
+> La quarta riguarda il prodotto, e qui l'indipendenza serve: solo allora la congiunta si spezza e la somma doppia diventa il prodotto di due somme.
+
+--- Perché la linearità vale sempre
+[f] E[X + Y] = \sum_{x, y} (x + y)\, p(x, y) = \sum_x x \sum_y p(x, y) + \sum_y y \sum_x p(x, y)
+> Vediamo perché la linearità non chiede l'indipendenza. Si calcola la media di {X + Y} con la congiunta, e si spezza la somma in due.
+[f] = \sum_x x\, p_X(x) + \sum_y y\, p_Y(y) = E[X] + E[Y]
+> Le somme interne sono proprio le marginali, e restano le due medie. In nessun punto abbiamo usato l'indipendenza.
+[att:Il viceversa della quarta è falso] $X = -1, 0, 1$ con probabilità $\frac13$ e $Y = X^2$: $E[XY] = E[X^3] = 0 = E[X]E[Y]$, ma $Y$ è determinata da $X$.
+> Un avvertimento sulla quarta. Se la media del prodotto è il prodotto delle medie, non puoi concludere che le variabili sono indipendenti. Prendi {X} che vale {−1}, 0, 1, con un terzo ciascuno, e {Y} il suo quadrato: i due numeri sono tutti e due 0, eppure {Y} è determinata da {X}.
+
+=== 2.9
+--- clip: indicatrici
+@0 > La variabile più semplice è l'indicatrice di un evento: vale 1 se l'evento si verifica e 0 altrimenti. Qui, con un dado, l'evento è: esce pari.
+@1 > Con le indicatrici si calcola come con i numeri. Quella del complementare è 1 meno l'indicatrice, e il prodotto di due indicatrici è l'indicatrice dell'intersezione, perché vale 1 solo se valgono 1 entrambe.
+@2 > La sua densità è semplice: vale 1 con probabilità {P(A)} e 0 con probabilità {1 − P(A)}. Quindi la sua media è proprio {P(A)}, e questo permette di contare.
+
+--- clip: guardaroba
+@0 > A una festa 10 persone lasciano il cappotto. Il guardarobiere, distratto, li restituisce a caso. Quante persone, in media, tornano a casa con il proprio?
+@1 > Il numero {N} di persone fortunate cambia a ogni serata, e trovarne la legge è difficile.
+@2 > Allora chiamo {Iₖ} l'indicatrice dell'evento: la persona numero {k} riceve il suo cappotto. Il numero {N} è la somma di queste dieci indicatrici.
+@3 > Ogni persona riceve uno dei 10 cappotti, tutti ugualmente probabili, quindi la media di ogni indicatrice è un decimo.
+@4 > Per la linearità la media di {N} è un decimo sommato dieci volte, cioè 1. In media torna a casa con il suo cappotto una persona sola.
+@5 > Con 100 persone, o con 1 000, il ragionamento è identico: la probabilità è {1/n::uno su enne}, le persone sono {n}, e la media resta 1.
+@6 > Queste indicatrici non sono indipendenti: se nove persone hanno il loro cappotto, ce l'ha anche la decima. Ma alla linearità della media non importa.
+
+--- Il metodo delle indicatrici
+[ric:Per la media di un conteggio] $N = I_1 + \dots + I_n$, con un'indicatrice per ogni occasione. Allora ${E[N] = P(A_1) + \dots + P(A_n)}$.
+> Il metodo è sempre questo. Se una variabile conta quante volte succede qualcosa, scrivila come somma di indicatrici, una per occasione. La sua media è la somma delle probabilità, e la legge non serve.
+[es:I ristoranti] 20 turisti scelgono a caso, indipendentemente, uno fra 50 ristoranti. Quanti ristoranti restano vuoti, in media?
+> Un esempio. Venti turisti scelgono ciascuno un ristorante a caso fra 50. Quanti restano vuoti, in media?
+[f] E[\text{vuoti}] = 50 \times \left(\tfrac{49}{50}\right)^{20} \approx 50 \times 0{,}6676 \approx 33{,}4
+> Un'indicatrice per ogni ristorante. È vuoto se tutti e 20 i turisti lo evitano, ciascuno con probabilità 49 su 50: circa 0,67. Per 50 ristoranti fa circa 33,4.
+[f] E[\text{coppie nello stesso ristorante}] = \binom{20}{2} \times \tfrac{1}{50} = 190 \times \tfrac{1}{50} = 3{,}8
+> E quante coppie di turisti capitano nello stesso ristorante? Le coppie sono 190, e ciascuna coincide con probabilità un cinquantesimo: in media 3,8. Quando si contano coppie, si mette un'indicatrice per ogni coppia.
+
+=== 2.10
+--- clip: giochiequi
+@0 > Per giocare paghi un prezzo e ricevi una vincita aleatoria {V}. Il guadagno {G} è la vincita meno il prezzo. Il gioco è equo se il guadagno medio è zero, cioè se il prezzo è la vincita media.
+@1 > La roulette francese ha 37 caselle: 18 rosse, 18 nere e lo zero verde. Punti 1 euro sul rosso: se esce rosso ricevi 2 euro, altrimenti niente.
+@2 > La vincita media è 2 per 18 trentasettesimi, cioè circa 0,973 euro. Il guadagno medio è quindi meno un trentasettesimo.
+@3 > In media perdi 2,7 centesimi per ogni euro puntato: su 1 000 euro ne perdi circa 27.
+@4 > Chi organizza scommesse comunica invece una quota {Q}: punti 1 euro e, se l'evento si verifica, ricevi {Q} euro, puntata compresa.
+@5 > Se l'evento ha probabilità {p}, il guadagno medio è {pQ − 1::pi per cu, meno 1}. Il gioco è equo solo se la quota è il reciproco della probabilità.
+@6 > Sulla roulette la quota equa del rosso è circa 2,056, ma il banco paga 2. Per un singolo numero la quota equa è 37 e il banco paga 36. In tutti e due i casi il guadagno medio è meno un trentasettesimo.
+@7 > Equo però non vuol dire senza rischio. La media dice dov'è il centro, non quanto si disperdono i risultati.
+@8 > Lanci una moneta: con testa ricevi 2 000 euro, con croce niente, e per giocare ne paghi 1 000. È equo, ma guadagni o perdi 1 000 euro con la stessa probabilità.
+
+--- clip: ruota12
+@0 > Una ruota ha 12 settori uguali: 6 blu, 4 verdi e 2 rossi. Gli esiti equiprobabili sono i settori, non i colori.
+@1 > Le probabilità sono un mezzo, un terzo e un sesto, quindi le quote eque sono 2, 3 e 6.
+@2 > Si vede anche così: il banco vende 12 biglietti da 1 euro, uno per settore, e incassa 12 euro.
+@3 > Se esce il blu, i 6 biglietti blu prendono 2 euro a testa. Con il verde sono 3 euro a testa, con il rosso 6.
+@4 > Il banco restituisce tutto quello che incassa: il gioco è equo.
+
+--- Rendimento atteso
+[def:Rendimento] $R = \frac{V}{s}$, cioè quanto ricevi per ogni euro pagato; $\;E[R] = \frac{E[V]}{s}$. Il gioco è equo se e solo se ${E[R] = 1}$.
+> Per confrontare giochi con prezzi diversi si usa il rendimento: la vincita divisa per il prezzo, cioè quanto ricevi per ogni euro pagato. Il gioco è equo quando il rendimento atteso è 1. Se è minore di 1, la differenza è quello che perdi in media per ogni euro.
+[es] Dado: con il 6 ricevi 5 €, con il 5 ricevi 2 €. $\;E[V] = \frac{5 + 2}{6} = \frac76 \approx 1{,}17$ €. Prezzo 1,50 €: ${E[G] = \frac76 - \frac32 = -\frac13}$, $\;E[R] = \frac79 \approx 0{,}778$
+> Un esempio. Lanci un dado: con il 6 ricevi 5 euro, con il 5 ne ricevi 2. La vincita media è 7 sesti, circa 1 euro e 17: è il prezzo equo. Se giocare costa 1 euro e 50, perdi in media un terzo di euro a partita, e il rendimento atteso è circa 0,78.
+[es] Probabilità 0,45 e quota 2,1: $\;0{,}45 \times 2{,}1 - 1 = -0{,}055$. Conviene da $Q \ge \frac{1}{0{,}45} \approx 2{,}22$.
+> E con le scommesse: secondo te la tua squadra vince con probabilità 0,45, e la quota è 2,1. Il guadagno medio è negativo, 5 centesimi e mezzo persi per ogni euro. La scommessa smette di essere svantaggiosa da una quota di circa 2,22 in su.
+
+=== 2.11
+--- clip: varianza
+@0 > Il valore atteso dice dov'è il centro, ma non quanto i valori si sparpagliano. Due linee di autobus hanno la stessa attesa media, 10 minuti.
+@1 > La prima arriva sempre fra i 9 e gli 11 minuti, la seconda a volte in 1 minuto e a volte in 19. La media è identica, l'esperienza no.
+@2 > Semplifichiamo: 9 oppure 11 minuti per la prima, 1 oppure 19 per la seconda, metà e metà. Lo scarto è la differenza fra il valore e la media.
+@3 > Gli scarti però si cancellano, e la loro media è sempre zero. Allora li eleviamo al quadrato: diventano aree, 1 contro 81.
+@4 > La varianza è la media di queste aree, cioè la media dei quadrati degli scarti.
+@5 > Sul dado la media è 3,5, e gli scarti al quadrato sono 6,25, 2,25 e 0,25, due volte ciascuno.
+@6 > La somma è 17,5. Divisa per 6 dà circa 2,92: la varianza del dado è 35 dodicesimi.
+@7 > Per i conti c'è una scorciatoia: la media del quadrato, meno il quadrato della media. Sul dado, 15,1667 meno 12,25, e il risultato è lo stesso.
+@8 > La radice quadrata riporta alle unità di partenza: è la deviazione standard, che sul dado vale circa 1,71. Entro quella distanza dalla media stanno 2, 3, 4 e 5.
+
+--- Varianza e deviazione standard
+[def:Varianza] $\mathrm{Var}(X) = E[(X - \mu)^2]$, con $\mu = E[X]$ e $E[X^2] < \infty$. Deviazione standard: ${\sigma = \sqrt{\mathrm{Var}(X)}}$.
+> La varianza si definisce quando la media del quadrato è finita. Non è mai negativa, ed è zero solo se {X} è costante. È espressa in unità al quadrato, euro al quadrato per esempio: per questo si fa la radice, che è la deviazione standard e si indica con {σ}.
+[f] E[(X - \mu)^2] = E[X^2] - 2\mu\,E[X] + \mu^2 = E[X^2] - \mu^2
+> La formula per i conti si ottiene sviluppando il quadrato. La media {μ} è un numero fisso, quindi esce dal valore atteso: resta meno 2 volte {μ²::mu al quadrato}, più una volta, cioè meno {μ²::mu al quadrato}.
+[ric] $\mathrm{Var}(X) = E[X^2] - (E[X])^2$: media del quadrato meno quadrato della media.
+> Ti servono solo due numeri, entrambi dalla stessa tabella. Con le due monete: 1,5 meno 1, cioè 0,5.
+[f] \mathrm{Var}(aX + b) = a^2\, \mathrm{Var}(X)
+> Se trasformi la variabile, il termine aggiunto sparisce, perché sposta i valori e la media insieme. Il fattore invece esce al quadrato, perché moltiplica ogni scarto. Quindi il doppio di {X} ha varianza quadrupla, e {−X} ha la stessa varianza di {X}.
+[nota] Con $|X - \mu|$ al posto del quadrato non ci sarebbe una formula abbreviata.
+> Si potrebbe usare il valore assoluto dello scarto, ma non avrebbe una formula così comoda, né per i conti né per le somme.
+
+--- Esercizio guidato: la lotteria della parrocchia
+[es] 500 biglietti a 2 €. Premi: uno da 300 €, due da 100 €, dieci da 10 €. Compri un biglietto: guadagno medio e rischio?
+> Una lotteria vende 500 biglietti a 2 euro. In palio ci sono un premio da 300 euro, due da 100 e dieci da 10. Compri un biglietto: quanto guadagni in media, e quanto è rischioso?
+[tab] $v$ | 300 | 100 | 10 | 0 // $p(v)$ | 1/500 | 2/500 | 10/500 | 487/500
+> Primo passo, la variabile: {V} è la vincita, in euro. Secondo passo, la tabella. I biglietti che non vincono sono 487, e la somma delle probabilità è 1.
+[f] E[V] = \frac{300 + 200 + 100}{500} = 1{,}20 \qquad E[G] = E[V - 2] = -0{,}80
+> La vincita media è 600 diviso 500, cioè 1 euro e 20. Il guadagno è la vincita meno 2 euro: per la linearità la media è meno 80 centesimi. Dalla parte di chi organizza torna tutto: incassa 1 000 euro, ne paga 600, e gli restano 80 centesimi per biglietto.
+[f] E[V^2] = \frac{300^2 \cdot 1 + 100^2 \cdot 2 + 10^2 \cdot 10}{500} = \frac{111\,000}{500} = 222
+> Per il rischio serve la media dei quadrati: ogni premio al quadrato, per il numero di biglietti che lo vincono. Fa 222.
+[f] \mathrm{Var}(V) = 222 - 1{,}20^2 = 220{,}56 \qquad \sigma(V) = \sigma(G) \approx 14{,}85
+> Tolto il quadrato della media, la varianza è 220,56, e la deviazione standard circa 14 euro e 85: più di dieci volte la media, come in tutte le lotterie. Per il guadagno è la stessa, perché sottrarre il prezzo sposta solo la media.
+
+=== 2.12
+--- I momenti
+[def:Momenti] Momento di ordine $k$: $E[X^k]$. Momento <b>centrato</b> di ordine $k$: $E[(X - \mu)^k]$.
+> Il momento di ordine {k} è la media della potenza {k} di {X}. Se prima togli la media, si dice centrato. Quindi il valore atteso è il momento di ordine 1, e la varianza è il momento centrato di ordine 2. Quelli di ordine più alto descrivono l'asimmetria e il peso delle code.
+[teo:Gerarchia] Se $E[|X|^k] < \infty$, allora $E[|X|^j] < \infty$ per ogni $j \le k$.
+> I momenti possono non esistere, ma c'è una gerarchia: se è finito quello di un certo ordine, sono finiti tutti quelli di ordine più basso.
+[dim] $|x|^j \le 1 + |x|^k$ per ogni $x$, quindi $E[|X|^j] \le 1 + E[|X|^k]$.
+> Il motivo: una potenza più bassa non supera mai 1 più la potenza più alta. Se il numero è al massimo 1, basta l'1; se è più grande, vince la potenza più alta. Poi si prende la media.
+[es:Il viceversa è falso] $p(k) = \frac{c}{k^3}$ per $k = 1, 2, 3, \dots$, con $c \approx 0{,}832$: $\;E[X] = c \sum \frac{1}{k^2} \approx 1{,}368$, ma ${E[X^2] = c \sum \frac1k = +\infty}$
+> Il viceversa è falso. Prendi probabilità che scendono come uno su {k³::cappa al cubo}. Nella media resta uno su {k²::cappa al quadrato}, che ha somma finita. Nella media del quadrato resta uno su {k}, la serie armonica, che diverge. Questa variabile ha media finita e varianza infinita.
+
+=== 2.13
+--- clip: covarianza
+@0 > La covarianza misura se due variabili tendono a muoversi insieme. Ogni punto del grafico dà un rettangolo: il prodotto dei suoi scarti dalle due medie.
+@1 > È azzurro se i due scarti hanno lo stesso segno, arancione se hanno segno opposto. La covarianza è la media di queste aree, prese con il segno.
+@2 > Altezza e peso crescono insieme, e la covarianza è positiva. Prezzo e quantità venduta vanno in senso opposto, ed è negativa.
+@3 > Per i conti si usa la forma breve: la media del prodotto, meno il prodotto delle medie.
+@4 > La covarianza entra nella varianza di una somma. Riprendiamo l'urna con 5 palline, 2 rosse, e due estrazioni senza reimmissione.
+@5 > {X} è l'indicatrice della prima rossa, {Y} quella della seconda. Le coppie sono 20, perché la stessa pallina non esce due volte.
+@6 > Le coppie rossa rossa sono 2 su 20, quindi la media del prodotto è un decimo. Il prodotto delle medie è 4 venticinquesimi, cioè 0,16. La covarianza è {−0,06}.
+@7 > La varianza della somma è 0,24 più 0,24, più due volte la covarianza: fa 0,36. Con la reimmissione sarebbe 0,48.
+@8 > Se la prima è rossa, di rosse ne restano meno, e gli scarti si compensano.
+
+--- Covarianza: formule e proprietà
+[def:Covarianza] $\mathrm{Cov}(X, Y) = E[(X - \mu_X)(Y - \mu_Y)] = E[XY] - E[X]\,E[Y]$, se $E[X^2]$ ed $E[Y^2]$ sono finiti.
+> Si definisce quando le due medie dei quadrati sono finite. La seconda forma si ottiene sviluppando il prodotto, come per la varianza. Infatti la covarianza di {X} con se stessa è la varianza.
+[f] \mathrm{Cov}(aX + bY + c,\, Z) = a\,\mathrm{Cov}(X, Z) + b\,\mathrm{Cov}(Y, Z)
+> È simmetrica ed è bilineare: in ciascuno dei due argomenti i coefficienti escono, e le costanti aggiunte non contano.
+
+--- La varianza di una somma
+[f] \mathrm{Var}(X + Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) + 2\,\mathrm{Cov}(X, Y)
+> Ecco la formula che si usa di più. La varianza della somma è la somma delle varianze, più due volte la covarianza. Si dimostra scrivendo la varianza come covarianza della somma con se stessa.
+[f] \mathrm{Var}(X_1 + \dots + X_n) = \sum_i \mathrm{Var}(X_i) + 2 \sum_{i < j} \mathrm{Cov}(X_i, X_j)
+> Con {n} variabili compaiono tutte le varianze e una covarianza doppia per ogni coppia.
+[ric] Le varianze si sommano se e solo se $\mathrm{Cov}(X, Y) = 0$. Succede sempre se $X$ e $Y$ sono <b>indipendenti</b>.
+> Quindi le varianze si sommano esattamente quando la covarianza è zero. Succede sempre con variabili indipendenti, perché lì la media del prodotto è il prodotto delle medie. Se la covarianza è positiva la somma è più dispersa, se è negativa gli scarti si compensano.
+
+=== 2.14
+--- La correlazione
+[def:Coefficiente di correlazione] $\rho(X, Y) = \dfrac{\mathrm{Cov}(X, Y)}{\sigma_X\, \sigma_Y}$, se $\sigma_X > 0$ e $\sigma_Y > 0$
+> La covarianza dipende dalle unità di misura. Se la dividi per le due deviazioni standard ottieni un numero puro, il coefficiente di correlazione, che si indica con {ρ}. Nell'urna vale {−0,06} diviso 0,24, cioè {−1/4::meno un quarto}.
+[teo:Disuguaglianza di Cauchy–Schwarz] $(E[XY])^2 \le E[X^2]\, E[Y^2]$. Quindi $-1 \le \rho \le 1$, e $\rho = \pm 1$ se e solo se $Y = aX + b$ con probabilità 1.
+> La correlazione sta sempre fra {−1} e 1. Lo garantisce la disuguaglianza di Cauchy e Schwarz, che vale quando i momenti secondi sono finiti. E gli estremi si raggiungono solo se una variabile è funzione lineare dell'altra: crescente per 1, decrescente per {−1}.
+[dim:Il discriminante] Per ogni $t$: $\;0 \le E[(X - tY)^2] = E[X^2] - 2t\,E[XY] + t^2 E[Y^2]$
+> La dimostrazione è elegante. Per ogni numero {t}, il quadrato di {X − tY::ics meno ti ipsilon} ha media non negativa. Sviluppando, questa media è un polinomio di secondo grado in {t} che non scende mai sotto zero.
+[f] (2E[XY])^2 - 4\,E[X^2]\,E[Y^2] \le 0
+> Un polinomio così non può avere due radici distinte, quindi il suo discriminante è minore o uguale a zero: è la tesi. Se la media di {Y²::ipsilon al quadrato} è zero, {Y} è nulla e la tesi è immediata. Applicata alle variabili meno le loro medie, la disuguaglianza dice che {ρ²::ro al quadrato} non supera 1.
+[nota:Quando vale l'uguaglianza] Discriminante nullo: c'è un $t_0$ con $E\big[\big((X - \mu_X) - t_0 (Y - \mu_Y)\big)^2\big] = 0$, cioè ${X - \mu_X = t_0 (Y - \mu_Y)}$.
+> Se {ρ} è 1 o {−1} il discriminante è nullo, e per un certo {t} quella media vale zero. Una variabile non negativa con media zero è nulla con probabilità 1: le due variabili sono legate da una retta.
+
+--- Covarianza nulla non vuol dire indipendenza
+[att] Indipendenti $\Rightarrow \mathrm{Cov} = 0$. Il viceversa è <b>falso</b>.
+> Questo è uno degli errori più costosi. Se due variabili sono indipendenti la covarianza è zero, ma se la covarianza è zero non puoi concludere che sono indipendenti.
+[es] $X = -1, 0, 1$ con probabilità $\frac13$; $Y = X^2$. $\;E[X] = 0$, $E[XY] = E[X^3] = 0$, quindi $\mathrm{Cov} = 0$. Ma $P(X = 0, Y = 0) = \frac13 \ne \frac13 \cdot \frac13$.
+> Il controesempio lo conosci già: {X} vale {−1}, 0 o 1, e {Y} è il suo quadrato. La covarianza è zero, ma {Y} dipende completamente da {X}, e la casella dello zero e zero vale un terzo, non un nono. La covarianza vede solo il legame in linea retta: qui il legame è una parabola, e le sfugge.
+[es:Teste e croci] $X + W = 2$ sempre: $\;0 = 0{,}5 + 0{,}5 + 2\,\mathrm{Cov}(X, W)$, quindi ${\mathrm{Cov} = -0{,}5}$ e ${\rho = \frac{-0{,}5}{0{,}5} = -1}$
+> All'estremo opposto ci sono teste e croci su due monete. La somma è sempre 2, quindi la sua varianza è zero. Dalla formula si ricava la covarianza, {−0,5}, e la correlazione è {−1}. Torna: {W} è 2 meno {X}, una retta decrescente.
+
+=== 2.15
+--- Togliere l'unità di misura
+[def:Variabile standardizzata] $Z = \dfrac{X - \mu}{\sigma}$, con $\sigma > 0$
+> Per confrontare variabili diverse conviene togliere l'unità di misura. Si sottrae la media e si divide per la deviazione standard: è la variabile standardizzata. Dice di quante deviazioni standard sei sopra o sotto la media.
+[es] Luglio: media 20 °C, $\sigma = 7$ °C. Una giornata a 34 °C: $\;Z = \frac{34 - 20}{7} = 2$
+> Se a luglio la temperatura media è 20 gradi, con deviazione standard 7, una giornata a 34 gradi sta 2 deviazioni standard sopra la media.
+[teo] $Z$ ha media 0 e varianza 1, qualunque sia la legge di $X$.
+> La standardizzata ha sempre media 0 e varianza 1, qualunque sia la legge di partenza.
+[dim] $Z = aX + b$ con $a = \frac1\sigma$, $b = -\frac\mu\sigma$: $\;E[Z] = \frac\mu\sigma - \frac\mu\sigma = 0$, $\;\mathrm{Var}(Z) = \frac{\sigma^2}{\sigma^2} = 1$
+> Si dimostra in una riga, perché {Z} è una funzione lineare di {X}, e bastano le regole che conosci. Togliere la media porta il centro in zero, dividere per {σ} porta la dispersione a 1.
+[li] $\rho(X, Y) = \mathrm{Cov}(Z_X, Z_Y)$: la correlazione non dipende dalle unità di misura.
+> Inoltre la correlazione è la covarianza delle due standardizzate, e quindi non dipende dalle unità di misura.
+[li] $\rho(aX + b,\, cY + d) = \rho(X, Y)$ se $ac > 0$, e $-\rho(X, Y)$ se $ac < 0$
+> Se trasformi le variabili in modo lineare la correlazione resta uguale, oppure cambia segno se uno solo dei due coefficienti è negativo.
+
+=== 2.16
+--- clip: previsione
+@0 > Devi prevedere {X} con un solo numero {c}, e l'errore pesa al quadrato. Quale numero scegli? Proviamo con il dado e {c} uguale a 3.
+@1 > Gli scarti dalle sei facce, al quadrato, sono 4, 1, 0, 1, 4 e 9. L'errore medio è 19 sesti, circa 3,17.
+@2 > Se scegli la media, 3,5, l'errore scende a circa 2,92, che è la varianza.
+@3 > Con {c} uguale a 1 sale a circa 9,17, cioè la varianza più 6,25.
+@4 > Al variare di {c} l'errore disegna una parabola, con il minimo proprio nella media.
+@5 > Il teorema dice questo: l'errore quadratico medio è la varianza, più il quadrato della distanza fra la media e {c}. Il secondo termine non è mai negativo.
+@6 > Quindi l'errore è minimo quando {c} è la media, e il minimo è la varianza: è l'errore della miglior previsione costante.
+@7 > E se {c} è zero, si ritrova che la media del quadrato non sta mai sotto il quadrato della media.
+
+--- La dimostrazione
+[f] X - c = (X - \mu) + (\mu - c)
+> La dimostrazione usa un trucco che torna spesso: sommare e sottrarre la media. Così l'errore si divide in uno scarto casuale e in un numero fisso.
+[f] E[(X - c)^2] = \mathrm{Var}(X) + 2(\mu - c)\, \underbrace{E[X - \mu]}_{0} + (\mu - c)^2
+> Si sviluppa il quadrato e si prende la media di ogni pezzo. Il doppio prodotto sparisce, perché lo scarto dalla media ha media zero. Restano la varianza e il quadrato della distanza.
+[es] $X = 1, 2, 6$ con probabilità $\frac15, \frac25, \frac25$: $\;\mu = \frac{17}{5} = 3{,}4$ e $\mathrm{Var} = 16{,}2 - 11{,}56 = 4{,}64$. Con $c = 3$: $\;4{,}64 + 0{,}4^2 = 4{,}8$.
+> Un esempio. {X} vale 1, 2 o 6 con probabilità uno, due e due quinti. La media è 3,4 e la varianza 4,64: è l'errore minimo possibile. Se prevedi 3 aggiungi 0,4 al quadrato, e l'errore sale a 4,8.
+
+=== 2.17
+--- La varianza di una combinazione lineare
+[f] \mathrm{Var}(aX + cY) = a^2\,\mathrm{Var}(X) + c^2\,\mathrm{Var}(Y) + 2ac\,\mathrm{Cov}(X, Y)
+> Con dei coefficienti davanti, la regola della somma diventa questa: ogni varianza prende il quadrato del suo coefficiente, e la covarianza prende il doppio prodotto.
+[att:Varianza di una differenza] $\mathrm{Var}(X - Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) - 2\,\mathrm{Cov}(X, Y)$. Se $X$ e $Y$ sono indipendenti, le varianze si <b>sommano</b>.
+> Attenzione alle differenze. Se le variabili sono indipendenti, le varianze si sommano anche quando le variabili si sottraggono, perché {−1} al quadrato fa 1.
+[es] Due pesate indipendenti, $\sigma = 3$ g e $\sigma = 4$ g: la differenza ha varianza $9 + 16 = 25$, cioè $\sigma = 5$ g.
+> Pesi lo stesso pacco con due bilance, con deviazioni standard di 3 e di 4 grammi. La differenza fra le due pesate ha varianza 9 più 16, cioè 25: deviazione standard 5 grammi, più di ciascuna delle due.
+
+--- La matrice di covarianza
+[def:Matrice di covarianza] La tabella $C$ con elementi $c_{ij} = \mathrm{Cov}(X_i, X_j)$: varianze sulla diagonale, ed è simmetrica.
+> Con {n} variabili si mettono tutte le covarianze in una tabella quadrata. Sulla diagonale ci sono le varianze, e la tabella è simmetrica.
+[f] \mathrm{Cov}\Big(\sum_i a_i X_i,\, \sum_j b_j X_j\Big) = \sum_i \sum_j a_i\, b_j\, c_{ij}
+> Per la bilinearità, la covarianza fra due combinazioni è la somma di tutte le celle, ciascuna moltiplicata per i suoi due coefficienti.
+[f] \mathrm{Var}\Big(\sum_i a_i X_i\Big) = \sum_i \sum_j a_i\, a_j\, c_{ij} \ge 0
+> Se le due combinazioni coincidono è una varianza, quindi non è mai negativa: una matrice simmetrica con questa proprietà si dice semidefinita positiva.
+--- Un esempio: tre estrazioni senza reimmissione
+[es] Urna con 2 bianche e 3 nere, 3 estrazioni senza reimmissione. $I_k$ è l'indicatrice di «la $k$-esima è bianca».
+> Un esempio completo: un'urna con 2 bianche e 3 nere, e tre estrazioni senza reimmissione. Uso un'indicatrice per posizione.
+[tab] $C$ | $I_1$ | $I_2$ | $I_3$ // $I_1$ | 12/50 | −3/50 | −3/50 // $I_2$ | −3/50 | 12/50 | −3/50 // $I_3$ | −3/50 | −3/50 | 12/50
+> Ogni varianza è due quinti per tre quinti, cioè 12 cinquantesimi. Ogni covarianza è un decimo meno 4 venticinquesimi, cioè {−3} cinquantesimi.
+[li] $X = I_1 + I_2$, $\;Y = I_1 + I_3$: $\;\mathrm{Var}(X) = \mathrm{Var}(Y) = \frac{12 + 12 - 6}{50} = \frac{9}{25}$
+> Siano {X} le bianche nelle prime due estrazioni e {Y} quelle nella prima e nella terza. Le varianze si leggono sommando le celle giuste: due varianze e due covarianze, in tutto 9 venticinquesimi.
+[li] $\mathrm{Cov}(X, Y) = c_{11} + c_{13} + c_{21} + c_{23} = \frac{12 - 9}{50} = \frac{3}{50}$, quindi $\rho = \frac{3/50}{9/25} = \frac16$
+> Per la covarianza le celle sono quattro: una sulla diagonale e tre fuori. Fa 3 cinquantesimi, e la correlazione è un sesto. È positiva perché le due somme hanno in comune la prima estrazione.
+
+=== 2.18
+--- La prima legge: l'uniforme
+[idea] Certe situazioni si ripetono sempre: il lavoro è <b>riconoscerle</b> e usare la legge giusta.
+> Comincia qui la parte più operativa del capitolo. Certe situazioni si ripresentano di continuo, e per ognuna c'è una legge già studiata, con densità, media e varianza. Il lavoro è riconoscere la situazione. Se non è fra queste, la legge si ricava dalle definizioni.
+[def:Uniforme] $n$ esiti equiprobabili, numerati: $P(X = k) = \frac1n$ per $k = 1, \dots, n$.
+> La più semplice è l'uniforme: {n} esiti equiprobabili, numerati da 1 a {n}. È il caso di un dado, o di una pallina numerata estratta a caso da un sacchetto.
+[f] E[X] = \frac1n \cdot \frac{n(n + 1)}{2} = \frac{n + 1}{2} \qquad E[X^2] = \frac1n \cdot \frac{n(n + 1)(2n + 1)}{6}
+> La media viene dalla somma dei primi {n} numeri, e sta a metà strada fra 1 e {n}. La media del quadrato viene dalla somma dei primi {n} quadrati.
+[f] \mathrm{Var}(X) = \frac{(n + 1)(2n + 1)}{6} - \frac{(n + 1)^2}{4} = \frac{n^2 - 1}{12}
+> La differenza dà la varianza. Con {n} uguale a 6 ritrovi il dado: 3,5 e 35 dodicesimi.
+
+=== 2.19
+--- La prova singola e le prove ripetute
+[def:Bernoulli] $P(X = 1) = p$, $\;P(X = 0) = 1 - p$. $\quad E[X] = p$, $\;\mathrm{Var}(X) = p(1 - p)$
+> Un solo tentativo, con due esiti: successo, che vale 1, con probabilità {p}, e insuccesso, che vale 0. È la legge di un'indicatrice. La media è {p}. Anche la media del quadrato è {p}, quindi la varianza è {p − p²::pi meno pi al quadrato}. È massima quando {p} è un mezzo: la moneta equa è il caso più imprevedibile.
+[def:Indipendenza di n variabili] $p(x_1, \dots, x_n) = p_1(x_1) \cdots p_n(x_n)$ per <b>ogni</b> scelta dei valori.
+> Per ripetere la prova serve l'indipendenza di {n} variabili: la congiunta è il prodotto di tutte le marginali, per ogni scelta dei valori. È questo che intende un testo quando dice prove indipendenti.
+[nota] Sottogruppi di variabili indipendenti sono indipendenti; funzioni di gruppi disgiunti pure. L'indipendenza <b>a coppie</b> invece non basta.
+> Ne seguono due fatti utili: ogni sottogruppo è indipendente, e funzioni di gruppi separati sono indipendenti, come {X₁ + X₂} da {X₃}. Controllare solo le coppie invece non basta, come per gli eventi.
+
+--- clip: binomiale
+@0 > Ripetiamo 10 volte, in modo indipendente, la stessa prova: una moneta truccata, che fa testa con probabilità 0,3.
+@1 > {X} è il numero di successi, cioè di teste. Cambia a ogni serie, e può andare da 0 a 10.
+@2 > Per capire la formula bastano 3 prove e 2 successi. Le sequenze sono tre: il fallimento può stare all'ultimo posto, al secondo o al primo.
+@3 > Ogni sequenza ha la stessa probabilità, {p²(1 − p)::pi al quadrato per 1 meno pi}. Le prove sono indipendenti, quindi si moltiplica, e l'ordine dei fattori non conta.
+@4 > Le sequenze sono tante quanti i modi di scegliere i 2 posti dei successi fra 3, cioè 3. Sono disgiunte, quindi si sommano.
+@5 > In generale si moltiplicano due numeri: quante sono le sequenze, che è il coefficiente binomiale {n} su {k}, e quanto vale ciascuna.
+@6 > Con 10 prove e 3 successi: 120 sequenze, per 0,3 al cubo, per 0,7 alla settima. Fa circa 0,267.
+@7 > Ripetendo il conto per ogni valore si ottiene l'istogramma. La somma delle probabilità è 1, per il teorema del binomio.
+@8 > {X} è la somma di {n} indicatrici indipendenti: la media è {np::enne per pi}, qui 3, e la varianza è {np(1 − p)::enne per pi per 1 meno pi}, qui 2,1.
+@9 > La deviazione standard è circa 1,45, quindi i valori tipici stanno fra 1,5 e 4,5.
+
+--- La legge binomiale
+[def:Binomiale] $X \sim \mathrm{Bin}(n, p)$ conta i successi in $n$ prove indipendenti, tutte con la stessa probabilità $p$.
+> Fissiamo la definizione. Servono tre condizioni: il numero di prove è deciso in partenza, le prove sono indipendenti, e {p} è sempre lo stesso.
+[f] P(X = k) = \binom{n}{k}\, p^k (1 - p)^{n - k} \qquad k = 0, 1, \dots, n
+> {n} su {k} conta le sequenze, {pᵏ} è la probabilità dei successi, l'ultimo fattore quella degli insuccessi.
+[teo:Binomio di Newton] $(a + b)^n = \displaystyle\sum_{k=0}^{n} \binom{n}{k}\, a^k\, b^{n - k}$
+> Il nome viene dal teorema del binomio. Per sviluppare la potenza scegli da ogni fattore {a} oppure {b}, e i modi di scegliere {a} esattamente {k} volte sono {n} su {k}. Se {a} è {p} e {b} è {1 − p}, il risultato è 1: per questo le probabilità hanno somma 1.
+[f] E[X] = np \qquad \mathrm{Var}(X) = np(1 - p)
+> Media e varianza non richiedono sommatorie. {X} è una somma di {n} variabili di Bernoulli indipendenti: le medie si sommano per la linearità, le varianze perché le covarianze sono nulle.
+
+=== 2.20
+--- Che forma ha una binomiale
+[fig] 2.20#1
+> La forma di una legge serve per controllare i risultati. Ecco due binomiali con 10 prove. Se {p} è un mezzo il grafico è simmetrico attorno a 5, perché scegliere i successi o gli insuccessi è lo stesso. Se {p} è un terzo i valori piccoli pesano di più, e la coda a destra è più lunga. Il valore più probabile si chiama moda: qui è 5, e lì è 3.
+[f] \frac{P(X = k)}{P(X = k - 1)} = \frac{n - k + 1}{k} \cdot \frac{p}{1 - p}
+> Per trovare la moda si confronta ogni probabilità con la precedente. Nel rapporto quasi tutto si semplifica e resta questo. Se è maggiore di 1 la probabilità sta salendo, se è minore di 1 sta scendendo.
+[ric:Moda] Il rapporto è $\ge 1$ se e solo se $k \le (n + 1)p$. La moda è la <b>parte intera di</b> $(n + 1)p$; se $(n+1)p$ è intero, le mode sono due.
+> Svolgendo la disuguaglianza si trova che la probabilità sale finché {k} non supera {(n + 1)p::enne più 1, per pi}. La moda è la sua parte intera. Se quel numero è già intero, lui e il precedente sono alla pari.
+[es] $n = 10$: con $p = \frac12$ è 5,5 e la moda è 5; con $p = \frac13$ è $\frac{11}{3} \approx 3{,}67$ e la moda è 3.
+> Controlliamo le due figure: 5,5 dà moda 5, e 3,67 dà moda 3.
+
+--- Una tabella con una moltiplicazione per riga
+[tab] Con $n = 10$, $p = 0{,}3$ | Conto | Valore // P(0) | $0{,}7^{10}$ | 0,0282 // P(1) | $P(0) \times \frac{10}{1} \times \frac37$ | 0,1211 // P(2) | $P(1) \times \frac92 \times \frac37$ | 0,2335 // P(3) | $P(2) \times \frac83 \times \frac37$ | 0,2668
+> Il rapporto permette anche di costruire tutta la tabella con una moltiplicazione per riga. Per la moneta truccata parti da 0,7 alla decima e moltiplichi ogni volta. Al terzo passo ritrovi 0,2668, senza coefficienti binomiali. Da 4 in poi si scende.
+[es:20 telefonate] $p = 0{,}3$: $\;(n + 1)p = 21 \times 0{,}3 = 6{,}3$, moda 6. $\;P(6) \approx 0{,}192$, $\;P(7) = P(6) \times \frac67 \approx 0{,}164$, $\;P(5) = P(6) \times \frac{14}{15} \approx 0{,}179$
+> Un altro esempio. Un operatore fa 20 telefonate e ognuna porta a una vendita con probabilità 0,3. Il numero più probabile di vendite è 6, con probabilità 0,192. Con i rapporti si trovano i vicini: 0,164 per 7 vendite e 0,179 per 5.
+
+=== 2.21
+--- clip: geometrica
+@0 > Ora il numero di prove non è fissato: ripeti la stessa prova finché non arriva il primo successo. Per esempio, lanci un dado fino al primo 6.
+@1 > {X} è il numero di lanci, compreso quello riuscito. I valori sono 1, 2, 3 e così via, senza limite.
+@2 > Se il primo 6 arriva al lancio {k}, i primi {k − 1} sono falliti e l'ultimo è riuscito. Si moltiplica, perché i lanci sono indipendenti.
+@3 > Per il terzo lancio: cinque sesti, per cinque sesti, per un sesto, circa 0,116. Ogni barra vale cinque sesti della precedente.
+@4 > Servono più di {n} lanci esattamente quando i primi {n} falliscono tutti. Quindi la coda è {1 − p} elevato a {n}.
+@5 > In media servono {1/p::uno fratto pi} lanci, qui 6, anche se il valore più probabile è 1.
+@6 > E c'è una proprietà notevole, l'assenza di memoria. Dopo 3 lanci falliti, la legge di quelli che mancano ha la stessa forma di prima.
+@7 > Se hai già fallito {n} volte, la probabilità di aspettarne più di altre {m} è quella che avevi all'inizio. Il dado non si ricorda del passato, e il 6 non deve uscire.
+
+--- La legge geometrica
+[f] P(X = k) = (1 - p)^{k-1} p \quad (k = 1, 2, \dots) \qquad P(X > n) = (1 - p)^n
+> Ecco le formule da ricordare. La più comoda è quella della coda.
+[f] E[X] = \frac1p \qquad \mathrm{Var}(X) = \frac{1 - p}{p^2}
+> Con il dado la media è 6 e la varianza è 30. Adesso vediamo perché.
+[li] $\sum_{k \ge 1} (1 - p)^{k-1} p = p \cdot \frac{1}{1 - (1 - p)} = 1$: «mai un successo» ha probabilità 0.
+> Le probabilità hanno somma 1, per la serie geometrica. Quindi l'evento: il successo non arriva mai, è possibile ma ha probabilità zero.
+[teo:Media con le code] Se $X$ ha valori interi non negativi: $\;E[X] = \sum_{k \ge 1} P(X \ge k) = \sum_{n \ge 0} P(X > n)$
+> Per la media serve una formula utile anche altrove. Se {X} ha valori interi non negativi, la media è la somma delle probabilità di arrivare almeno a {k}. Il motivo: in quella somma la probabilità di ogni valore {j} compare {j} volte, una per ogni {k} da 1 a {j}.
+[f] E[X] = \sum_{n \ge 0} (1 - p)^n = \frac{1}{1 - (1 - p)} = \frac1p
+> Con la geometrica le code sono potenze, e la loro somma è una serie geometrica: uno fratto {p}. Se il successo ha probabilità un centesimo, in media servono 100 prove.
+[dim:Varianza] $S = \sum k^2 q^{k-1}$ con $q = 1 - p$: da $S - qS = \sum (2k - 1)\, q^{k-1}$ si ricava $E[X^2] = \frac{2 - p}{p^2}$. Poi $\frac{2 - p}{p^2} - \frac{1}{p^2} = \frac{1 - p}{p^2}$.
+> Per la varianza serve la media del quadrato. Si prende la serie, la si moltiplica per {q}, si sottrae termine a termine: restano serie già note. Poi si toglie il quadrato della media.
+
+--- L'assenza di memoria, dimostrata
+[f] P(X > n + m \mid X > n) = \frac{(1 - p)^{n + m}}{(1 - p)^n} = (1 - p)^m = P(X > m)
+> L'assenza di memoria si dimostra con la probabilità condizionale. Se {X} supera {n + m}, supera anche {n}, quindi l'intersezione è l'evento più piccolo. Nel rapporto si semplificano {n} fattori.
+[teo] La geometrica è l'<b>unica</b> legge su $\{1, 2, 3, \dots\}$ senza memoria: con $m = 1$ si trova ${P(X > n) = P(X > 1)^n}$.
+> E vale anche il contrario: fra le leggi sugli interi positivi, soltanto la geometrica è senza memoria. Infatti questa proprietà obbliga la coda a essere una potenza.
+
+=== 2.22
+--- clip: negativa
+@0 > Adesso, invece del primo successo, aspetti il successo numero {r}. Un call center vende con probabilità 0,3 a ogni telefonata, e vuole arrivare alla terza vendita.
+@1 > Le attese fra un successo e il successivo sono geometriche indipendenti. Qui sono 2, 3 e 3 telefonate, in tutto 8.
+@2 > Perché la terza vendita arrivi proprio alla telefonata 8, nelle prime 7 ce ne devono essere esattamente 2, e i modi sono 21.
+@3 > La probabilità è 21, per 0,3 al cubo, per 0,7 alla quinta: circa 0,095.
+@4 > La media è la somma di {r} attese geometriche: 3 diviso 0,3, cioè 10 telefonate.
+
+--- La binomiale negativa
+[f] P(X = k) = \binom{k - 1}{r - 1}\, p^r (1 - p)^{k - r} \qquad k = r,\, r + 1,\, \dots
+> {X} conta le prove necessarie per avere {r} successi, compresa l'ultima. L'ultima prova è un successo, e gli altri {r − 1} si sistemano fra le {k − 1} precedenti.
+[f] E[X] = \frac rp \qquad \mathrm{Var}(X) = \frac{r(1 - p)}{p^2}
+> Media e varianza sono {r} volte quelle della geometrica, perché si sommano {r} attese indipendenti.
+[es] Dado fino a due 6: $\;P(X = 5) = \binom41 \left(\frac16\right)^2 \left(\frac56\right)^3 = \frac{500}{7776} \approx 0{,}0643$, $\;E[X] = 12$, $\;\mathrm{Var}(X) = 60$
+> Un esempio: lanci un dado finché non escono due 6. La probabilità di fermarti al quinto lancio è circa 0,064. La media è 12 e la varianza 60, il doppio dei valori per un solo 6.
+[att:Due convenzioni] Altri testi e molti software contano i <b>fallimenti</b>: $Y = X - 1$ (geometrica) oppure $Y = X - r$. La media diventa $\frac1p - 1$, oppure $\frac rp - r$.
+> Attenzione, perché ci sono due convenzioni. Noi contiamo le prove. Altri libri e molti software contano i fallimenti prima del successo, e allora i valori partono da 0 e la media cambia. Leggi sempre che cosa chiede il testo: quante prove servono, o quanti fallimenti ci sono prima.
+[es] Una cestista sbaglia in media 4 tiri prima del primo canestro: $\frac1p - 1 = 4$, quindi ${p = 0{,}2}$ e in media servono 5 tiri.
+> Una cestista sbaglia in media 4 tiri prima del primo canestro. Allora uno fratto {p}, meno 1, fa 4, quindi {p} è 0,2, e i tiri necessari in media sono 5, contando quello che entra.
+
+=== 2.23
+--- clip: ipergeometrica
+@0 > È la binomiale senza reimmissione. In un'urna ci sono 10 palline, 4 rosse, e ne estraiamo 3 in blocco.
+@1 > {X} è il numero di rosse nel gruppo estratto. Qui ne escono due.
+@2 > Si contano i casi favorevoli e quelli possibili. I gruppi possibili sono 120, tutti equiprobabili.
+@3 > Per avere due rosse ne scegli 2 fra le 4 rosse, in 6 modi, e 1 fra le altre 6, in 6 modi. In tutto 36 gruppi.
+@4 > La probabilità è 36 su 120, cioè 0,3. In generale: i modi di scegliere i buoni, per i modi di scegliere gli altri, diviso tutti i gruppi.
+@5 > La media è come nella binomiale, qui 1,2. La varianza ha un fattore in più, che non supera 1: senza reimmissione c'è meno incertezza.
+@6 > Con 5 carte pescate da un mazzo di 40 con 4 assi, la varianza del numero di assi è circa 0,40 senza rimettere, e 0,45 con la reimmissione.
+@7 > Attenzione ai valori possibili. In un noleggio di 16 biciclette, 10 funzionano e 6 no. Se ne prendi 12, almeno 6 funzionano per forza, e al massimo 10.
+@8 > Gli altri valori hanno probabilità zero. I casi favorevoli, sommati, danno 1 820, cioè tutti i gruppi possibili.
+
+--- La legge ipergeometrica
+[f] P(X = k) = \frac{\binom Kk \binom{N - K}{n - k}}{\binom Nn} \qquad \max(0,\, n - N + K) \le k \le \min(n, K)
+> I parametri sono tre: {N::enne grande} oggetti in tutto, {K::cappa grande} buoni, {n::enne piccolo} estratti. I valori non possono superare né gli estratti né i buoni. E se gli oggetti non buoni sono meno degli estratti, qualche buono esce di sicuro.
+[f] E[X] = n\,\frac KN \qquad \mathrm{Var}(X) = n\,\frac KN \Big(1 - \frac KN\Big) \frac{N - n}{N - 1}
+> La media è quella di una binomiale con {p} uguale alla frazione di buoni. La varianza ha il fattore correttivo.
+[dim:Media] $X = I_1 + \dots + I_n$, con $P(I_i = 1) = \frac{K (N-1)(N-2) \cdots}{N (N-1)(N-2) \cdots} = \frac KN$ per ogni posizione $i$.
+> Per la media si usa un'indicatrice per ogni estrazione. Qualunque posizione guardi, l'oggetto è buono con la stessa probabilità: ci sono {K::cappa grande} scelte per quel posto, poi gli altri posti si riempiono liberamente. La linearità fa il resto.
+[dim:Varianza] Con $p = \frac KN$: $\mathrm{Cov}(I_i, I_j) = \frac{K(K-1)}{N(N-1)} - \frac{K^2}{N^2} = -\frac{p(1-p)}{N - 1}$, e la somma di tutte le celle è ${np(1 - p) - n(n - 1)\frac{p(1 - p)}{N - 1}}$.
+> Per la varianza servono le covarianze, che sono negative: se un oggetto buono è già uscito, ne restano meno. Sommando le {n} varianze e le covarianze di tutte le coppie compare il fattore correttivo. Se peschi tutto vale zero, come deve essere.
+
+--- Due esempi
+[es:Il gioco a estrazione] 90 palline, 20 estratte, segni 5 numeri, paghi 2 €. $X$ = numeri indovinati: $N = 90$, $K = 5$, $n = 20$.
+> Un gioco: da 90 palline numerate ne vengono estratte 20. Tu paghi 2 euro e segni 5 numeri. I tuoi numeri sono gli oggetti buoni.
+[tab] Indovinati | Probabilità | Premio | Contributo // 5 | 0,000353 | 400 € | 0,141 // 4 | 0,007717 | 30 € | 0,232 // 3 | 0,062643 | 8 € | 0,501 // 2 | 0,236650 | 2 € | 0,473
+> Moltiplicando ogni premio per la sua probabilità e sommando, la vincita media è circa 1 euro e 35. Il gioco costa 2 euro, quindi perdi in media 65 centesimi, e il rendimento atteso è circa 0,67.
+[es:Le lampadine] 12 lampadine, 8 difettose, ne controlli 6. $\;{P(X \le 3 \mid X \le 4) = \frac{28 + 224}{28 + 224 + 420} = \frac{252}{672} = \frac38}$
+> Secondo esempio, con una condizione. Su 12 lampadine 8 sono difettose, e ne controlli 6. Sai che le difettose trovate sono al più 4: con che probabilità sono al più 3? Le funzionanti sono solo 4, quindi i valori partono da 2. Il denominatore si semplifica, e resta il rapporto dei casi favorevoli: 3 ottavi.
+
+=== 2.24
+--- clip: bin_poisson
+@0 > Quante chiamate arrivano a un centralino in un'ora? Dividiamo l'ora in {n} parti: in ciascuna arriva una chiamata con probabilità {λ/n}, piccolissima. In un'ora il totale è binomiale.
+@1 > Affinando la suddivisione sparisce la possibilità di due chiamate nello stesso istante. Resta solo il numero medio, {λ}.
+@2 > Con {λ} uguale a 2, guarda la probabilità di 2 chiamate: circa 0,302 con 10 parti, 0,273 con 100.
+@3 > Poi 0,2709 con 1 000 parti e 0,2707 con 10 000. Si avvicina a un valore preciso, quello della legge di Poisson.
+@4 > Vediamo perché. La probabilità binomiale si scrive come prodotto di pezzi, con {k} e {λ} fissi e {n} che cresce.
+@5 > I {k} rapporti tendono a 1, l'ultimo fattore tende a 1, e {(1 − λ/n)ⁿ::1 meno lambda fratto enne, elevato a enne} tende a {e^{−λ}}, per un limite notevole.
+@6 > L'errore massimo è circa un quarto di {p}: con 100 prove e {p} uguale a 0,02 vale 0,0046.
+@7 > Conta {p}, non {n}. La regola pratica è: {n} grande, {p} piccolo, {λ} moderato.
+
+--- Il limite di Poisson
+[teo:Limite di Poisson] Sia $\lambda > 0$ e $X_n \sim \mathrm{Bin}\big(n, \frac\lambda n\big)$. Per ogni $k = 0, 1, 2, \dots$: $\;P(X_n = k) \to e^{-\lambda}\, \dfrac{\lambda^k}{k!}$ per $n \to \infty$
+> Ecco l'enunciato. Il numero di prove cresce, la probabilità di successo scende, ma la media resta {λ}. Allora la probabilità binomiale tende a questa espressione, per ogni {k}.
+[f] P(X_n = k) = \frac{\lambda^k}{k!} \cdot \underbrace{\frac nn \cdot \frac{n-1}{n} \cdots \frac{n-k+1}{n}}_{\to\, 1} \cdot \underbrace{\Big(1 - \frac\lambda n\Big)^{n}}_{\to\, e^{-\lambda}} \cdot \underbrace{\Big(1 - \frac\lambda n\Big)^{-k}}_{\to\, 1}
+> Sono i pezzi che hai appena visto. I fattori che tendono a 1 sono in numero fisso, quindi il limite del prodotto è il prodotto dei limiti.
+
+--- clip: poisson
+@0 > La legge di Poisson conta quante volte succede qualcosa in un intervallo di tempo o di spazio: chiamate a un centralino, refusi in una pagina, auto a un casello.
+@1 > Gli eventi devono essere indipendenti, a ritmo costante, e rari: in un istante ne capita al più uno. {λ} è il numero medio nell'intervallo, qui 3.
+@2 > Attenzione: {λ} dipende dall'intervallo. Con 4 clienti all'ora, in mezz'ora {λ} è 2, in due ore è 8.
+@3 > Dimenticarlo è l'errore più frequente. Il parametro è il ritmo, moltiplicato per la durata dell'intervallo di cui parla la domanda.
+@4 > La densità è {e^{−λ}}, per {λᵏ}, diviso {k} fattoriale. Con {λ} uguale a 3, la probabilità di 5 chiamate è circa 0,10.
+@5 > Quella di 3 chiamate è circa 0,22: i valori più probabili sono vicini alla media.
+@6 > Il rapporto fra una barra e la precedente è {λ/k}, quindi le barre salgono finché {k} non supera {λ}.
+@7 > Con {λ} intero due barre sono alla pari: qui 2 e 3. La somma è 1, perché la serie di {λᵏ} su {k} fattoriale fa {e^λ::e alla lambda}.
+@8 > La media e la varianza sono tutte e due uguali a {λ}.
+
+--- Media e varianza della Poisson
+[f] E[X] = \sum_{k \ge 1} k\, e^{-\lambda} \frac{\lambda^k}{k!} = \lambda\, e^{-\lambda} \sum_{k \ge 1} \frac{\lambda^{k-1}}{(k - 1)!} = \lambda\, e^{-\lambda}\, e^{\lambda} = \lambda
+> La media si calcola semplificando {k} con il fattoriale. Porti fuori un {λ}, e quello che resta è di nuovo la serie dell'esponenziale.
+[f] E[X(X - 1)] = \sum_{k \ge 2} k(k-1)\, e^{-\lambda} \frac{\lambda^k}{k!} = \lambda^2, \quad\text{quindi}\quad E[X^2] = \lambda^2 + \lambda
+> Per la varianza conviene partire dalla media di {X} per {X − 1}, che con la stessa semplificazione fa {λ²::lambda al quadrato}.
+[f] \mathrm{Var}(X) = \lambda^2 + \lambda - \lambda^2 = \lambda
+> Tolto il quadrato della media, resta {λ}.
+[ric] Media e varianza coincidono: se nei dati sono molto diverse, <b>non</b> è una Poisson.
+> È anche un controllo rapido: se in un conteggio la varianza è molto diversa dalla media, il modello di Poisson non va bene.
+
+=== 2.25
+--- Quanto è buona l'approssimazione
+[def:Distanza in variazione totale] $d(P, Q) = \max_A |P(A) - Q(A)| = \frac12 \sum_k |p(k) - q(k)|$
+> Il teorema dice che l'errore tende a zero, non quanto vale. Per misurarlo si usa la distanza in variazione totale: il massimo scarto fra le due probabilità, su tutti gli eventi. È la metà della somma degli scarti fra le densità.
+[teo:Le Cam; Barbour e Hall] $d\big(\mathrm{Bin}(n, p),\, \mathrm{Poisson}(np)\big) \le p\,(1 - e^{-np}) \le \min(p,\, np^2)$
+> Un teorema, che citiamo senza dimostrazione, garantisce che l'errore non supera {p}, moltiplicato per un fattore minore di 1. Quindi comanda {p}, non {n}.
+[tab] $n$ | $p$ | errore massimo // 10 | 0,5 | 0,172 // 50 | 0,1 | 0,026 // 100 | 0,05 | 0,0126 // 1 000 | 0,005 | 0,0012
+> Ecco i numeri, con media sempre 5. Se {p} è un mezzo l'errore è 0,17, inaccettabile. Quando {p} è al più 0,1 l'errore è circa un quarto di {p}.
+[es] $n = 100$ pezzi, $p = 0{,}02$, $\lambda = 2$: $\;P(X = 0) = 0{,}98^{100} \approx 0{,}1326$, contro $e^{-2} \approx 0{,}1353$
+> Per esempio, 100 pezzi, ciascuno difettoso con probabilità 0,02. La probabilità di nessun difetto è 0,1326 con la binomiale, 0,1353 con la Poisson.
+[att] Non usarla se $p$ non è piccolo, o se le prove non sono indipendenti. Spia: $np$ e $np(1 - p)$ devono essere vicini.
+> Non usarla quando {p} non è piccolo, o quando le prove non sono almeno quasi indipendenti. Un segnale è la varianza: quella della binomiale e quella della Poisson devono essere vicine. E il limite è sull'errore assoluto: su eventi molto rari l'errore in percentuale può essere grande.
+
+=== 2.26
+--- Quando rimettere o no fa poca differenza
+[teo] Siano $n$ e $p$ fissati, $0 < p < 1$, e $\frac KN \to p$ per $N \to \infty$. Allora ${P(X_N = k) \to \binom nk p^k (1 - p)^{n-k}}$ per $k = 0, \dots, n$.
+> Se la popolazione è enorme rispetto al campione, togliere pochi oggetti non cambia le proporzioni. Il teorema lo dice con precisione: a campione fisso, se la frazione di buoni tende a {p}, l'ipergeometrica tende alla binomiale.
+[f] P(X_N = k) = \binom nk \cdot \frac{\overbrace{K(K-1) \cdots}^{k \text{ fattori}} \;\cdot\; \overbrace{(N-K)(N-K-1) \cdots}^{n - k \text{ fattori}}}{\underbrace{N(N-1)(N-2) \cdots}_{n \text{ fattori}}}
+> Per dimostrarlo si scrivono i binomiali come prodotti. Sopra e sotto ci sono sempre {n} fattori. Dividendo ognuno per {N::enne grande}, quelli sopra tendono a {p}, i primi {k}, oppure a {1 − p}, e quelli sotto tendono a 1.
+[tab] $N$ (10% difettosi, $n = 5$) | $P(X = 0)$ | binomiale | errore massimo // 20 | 0,5526 | 0,5905 | 0,0667 // 100 | 0,5838 | 0,5905 | 0,0113 // 1 000 | 0,5898 | 0,5905 | 0,0011
+> Ecco i numeri per 5 pezzi estratti da lotti sempre più grandi, con il 10% di difettosi. Se il lotto è dieci volte più grande, l'errore è circa dieci volte più piccolo. Con 20 pezzi il campione è un quarto del lotto, e la binomiale non va usata. In un sondaggio invece la popolazione è enorme, e la binomiale va benissimo.
+
+=== 2.27
+--- Le sette leggi
+[tab] Legge | Parole chiave | Media | Varianza // Bernoulli(p) | una prova, sì o no | $p$ | $p(1-p)$ // Binomiale(n, p) | su n prove, quanti successi | $np$ | $np(1-p)$ // Uniforme su 1, …, n | a caso fra n | $\frac{n+1}{2}$ | $\frac{n^2-1}{12}$ // Geometrica(p) | finché non, fino al primo | $\frac1p$ | $\frac{1-p}{p^2}$ // Binomiale negativa(r, p) | fino all'r-esimo successo | $\frac rp$ | $\frac{r(1-p)}{p^2}$ // Ipergeometrica(N, K, n) | senza reimmissione, in blocco | $n\frac KN$ | $n\frac KN(1-\frac KN)\frac{N-n}{N-1}$ // Poisson(λ) | in media … per unità di tempo | $\lambda$ | $\lambda$
+> Questa è la tabella da tenere davanti mentre fai gli esercizi. Se il testo dice su tante prove, pensa alla binomiale. Se dice finché non, è una geometrica. Fino al terzo o al quarto successo è una binomiale negativa. Senza reimmissione è un'ipergeometrica. In media, per unità di tempo, è una Poisson.
+
+--- clip: riconoscere
+@0 > Facciamo pratica con un call center. Ogni telefonata, indipendente dalle altre, porta a una vendita con probabilità 0,3.
+@1 > Ci sono quattro domande. Per ognuna prima riconosci la legge e i parametri, poi calcoli.
+@2 > Venti telefonate, con che probabilità 6 vendite? Il numero di prove è fisso e conti i successi: è una binomiale, e fa circa 0,192.
+@3 > Quante telefonate fino alla prima vendita? È una geometrica: in media 3,33. La prima vendita arriva entro la terza telefonata con probabilità 1 meno 0,7 al cubo, cioè 0,657.
+@4 > Arrivano in media 12 chiamate all'ora: con che probabilità nessuna in 10 minuti? È una Poisson, con {λ} uguale a 12 per un sesto, cioè 2. Fa circa 0,135.
+@5 > In una scatola di 50 cuffie 5 sono difettose, e ne prendi 4 senza rimettere: è un'ipergeometrica. La probabilità che siano tutte buone è circa 0,647.
+@6 > Il call center è sempre lo stesso, le leggi sono quattro. Decide la struttura del problema: prove fisse, attesa, arrivi nel tempo, estrazioni senza rimettere.
+@7 > Restano l'uniforme, quando si sceglie a caso fra {n} esiti, e la binomiale negativa, quando si aspetta il successo numero {r}.
+
+=== 2.28
+--- La convoluzione
+[teo:Convoluzione] Se $X$ e $Y$ sono <b>indipendenti</b> e hanno valori interi: $\;p_{X+Y}(s) = \sum_x p_X(x)\, p_Y(s - x)$
+> Per la media e la varianza di una somma bastano le regole che conosci. Se però ti serve tutta la legge, e le variabili sono indipendenti, si usa la convoluzione: si sommano le caselle con totale {s}, e ogni casella è il prodotto delle marginali.
+
+--- clip: somme
+@0 > Si costruisce la tabella dei prodotti, e la legge della somma si legge sulle diagonali.
+@1 > La cassa {A} serve in un minuto 0, 1 o 2 clienti, con probabilità 0,5, 0,3 e 0,2. La cassa {B} ne serve 0 o 1, con probabilità 0,6 e 0,4.
+@2 > Il totale 1 ha due caselle, 0,20 più 0,18, cioè 0,38. Anche il totale 2 ne ha due, e fa 0,24. I totali 0 e 3 ne hanno una sola.
+@3 > La somma delle probabilità è 1. E la media del totale è 1,10, cioè 0,7 più 0,4, come vuole la linearità.
+@4 > Alcune famiglie si conservano. Due binomiali indipendenti con lo stesso {p}, una su 3 prove e una su 2, contano i successi in 5 prove.
+@5 > Quindi la somma è binomiale su 5 prove. Se i {p} sono diversi, invece, la somma non è più binomiale.
+@6 > Anche le Poisson si conservano, e i parametri si sommano. Un ristorante riceve in mezz'ora in media 1,5 prenotazioni per telefono e 1 di persona: il totale è una Poisson con {λ} uguale a 2,5.
+@7 > La probabilità di al più una prenotazione è {e^{−2,5}::e alla meno 2,5} per 3,5, circa 0,287.
+@8 > Per induzione vale per un numero qualsiasi di addendi.
+@9 > Ricorda la differenza: le medie si sommano sempre, le varianze se le variabili sono indipendenti.
+
+--- Perché binomiali e Poisson si conservano
+[f] \sum_j \binom nj \binom m{k - j}\, p^k q^{n+m-k} = \binom{n + m}{k}\, p^k q^{n + m - k}
+> Per le binomiali, nella convoluzione le potenze di {p} e di {q}, cioè {1 − p}, escono dalla somma: è qui che serve lo stesso {p}. Resta l'identità di Vandermonde: scegliere {k} persone da due gruppi equivale a sceglierne {j} dal primo e le altre dal secondo.
+[f] \sum_{j=0}^{k} e^{-\lambda_1} \frac{\lambda_1^j}{j!}\, e^{-\lambda_2} \frac{\lambda_2^{k-j}}{(k-j)!} = \frac{e^{-(\lambda_1 + \lambda_2)}}{k!} \sum_{j=0}^{k} \binom kj \lambda_1^j \lambda_2^{k-j}
+> Per le Poisson si moltiplica e si divide per {k} fattoriale, e dentro la somma compaiono i coefficienti binomiali.
+[f] = e^{-(\lambda_1 + \lambda_2)}\, \frac{(\lambda_1 + \lambda_2)^k}{k!}
+> Il teorema del binomio chiude il conto: è la Poisson con parametro {λ₁ + λ₂}.
+[es:Due dadi] $p_S(s) = \frac{6 - |s - 7|}{36}$ per $s = 2, \dots, 12$. $\;E[S] = 3{,}5 + 3{,}5 = 7$, $\;\mathrm{Var}(S) = \frac{35}{12} + \frac{35}{12} = \frac{35}{6}$
+> Con due dadi la convoluzione ridà la legge della somma: cresce fino a 7 e poi scende. Ma per media e varianza la tabella non serve: si sommano quelle dei due dadi, 7 e 35 sesti.
+
+=== 2.29
+--- clip: minmax
+@0 > Il massimo di più variabili non supera {k} se e solo se nessuna lo supera. Con l'indipendenza, le probabilità si moltiplicano.
+@1 > Con due dadi, la probabilità che il massimo non superi {k} è {k²/36::cappa al quadrato su 36}: un quadrato di caselle.
+@2 > Il massimo è esattamente {k} sul bordo, che ha {2k − 1::due cappa meno 1} caselle.
+@3 > Le probabilità sono 1, 3, 5, 7, 9 e 11 trentaseiesimi, e la media del massimo è circa 4,47.
+@4 > Per il minimo, due arcieri indipendenti tirano insieme a ogni turno. Centrano il bersaglio con probabilità 0,3 e 0,2. Il primo centro arriva al turno minimo fra i due.
+@5 > Il minimo supera {n} se e solo se lo superano tutti e due: 0,7 alla {n} per 0,8 alla {n}, cioè 0,56 alla {n}.
+@6 > È la coda di una geometrica con {p} uguale a 0,44: in media servono circa 2,27 turni.
+@7 > Da soli, i due arcieri impiegherebbero in media 3,33 e 5 tiri.
+
+--- Le due formule
+[f] P(\max \le k) = \prod_i P(X_i \le k) \qquad\qquad P(\min > k) = \prod_i P(X_i > k)
+> Il metodo: per il massimo usa la ripartizione, per il minimo usa le code. Poi moltiplichi, se le variabili sono indipendenti. La probabilità di un valore preciso si ottiene per differenza.
+[ric] Il minimo di due geometriche indipendenti è <b>geometrico</b>, di parametro ${1 - (1 - p_1)(1 - p_2)}$.
+> E il minimo di due geometriche indipendenti è ancora geometrico: a ogni turno il successo arriva se almeno una delle due prove riesce.
+
+=== 2.30
+--- 1. Somme di indicatrici: quali valori sono possibili?
+[es] $X = 2 \cdot 1_{E_1} - 1_{E_2} + 1_{E_3}$, con $E_1 \cap E_2 = \varnothing$ e $E_3 \subseteq E_1$
+> Cinque approfondimenti facoltativi, presi dalle slide del corso. Il primo: una variabile scritta come combinazione di indicatrici. Le combinazioni di vero e falso sarebbero otto, ma se fra gli eventi ci sono relazioni alcune non possono accadere. Qui i primi due sono incompatibili, e il terzo è contenuto nel primo.
+[tab] Caso possibile | Valore di $X$ | Probabilità // $E_1$ e $E_3$ | $2 + 1 = 3$ | 1/4 // $E_1$ senza $E_3$ | 2 | 1/4 // $E_2$ | $-1$ | 1/3 // nessuno | 0 | 1/6
+> I casi possibili si chiamano costituenti, e qui sono quattro. Se i tre eventi hanno probabilità un mezzo, un terzo e un quarto, i pesi sono quelli in tabella. La media è {11/12::11 dodicesimi}, e la linearità dà lo stesso numero senza costituenti. I costituenti servono quando vuoi tutta la legge.
+
+--- 2. La partita interrotta
+[es] Posta 64 monete, lanci di una moneta equa, vince chi arriva a 6 punti. Ci si ferma sul 5 a 3 per Alice. Come si divide?
+> Il secondo è il problema da cui, secondo la storia, è nata la probabilità, con Pascal e Fermat. Alice e Bob giocano a testa o croce, e vince 64 monete chi arriva per primo a 6 punti. Si interrompono quando Alice è avanti 5 a 3. Dividere in proporzione ai punti fatti è sbagliato: conta quello che può ancora succedere.
+[li] Bob vince solo con 3 successi di fila: $\left(\frac12\right)^3 = \frac18$. Ad Alice $\frac78 \times 64 = 56$ monete, a Bob 8.
+> Bob vince solo se vince i prossimi tre lanci, con probabilità un ottavo. Quindi 56 monete ad Alice e 8 a Bob.
+[f] P(\text{vince Alice}) = \sum_{k = a}^{a + b - 1} \binom{a + b - 1}{k} \frac{1}{2^{a + b - 1}}
+> In generale, se ad Alice mancano {a} punti e a Bob {b}, immagina di giocare comunque {a + b − 1} lanci. Alice vince se in quei lanci fa almeno {a} teste: è una binomiale.
+
+--- 3. Se non conosci p, l'attesa perde la memoria
+[es] Tira A (segna con 0,8) o B (segna con 0,2), scelto con probabilità $\frac12$. $Y$ = tiri fino al primo canestro: $\;P(Y > n) = \frac12\, 0{,}2^n + \frac12\, 0{,}8^n$
+> Terzo. Un giocatore, scelto a caso fra due, tira finché non segna, e tu non sai chi è: uno dei due segna con probabilità 0,8, l'altro con 0,2. Con le probabilità totali la coda è la media delle due code.
+[f] P(Y > 1) = 0{,}5 \qquad P(Y > 2 \mid Y > 1) = \frac{0{,}34}{0{,}5} = 0{,}68
+> La probabilità di sbagliare il primo tiro è 0,5. Ma dopo un errore, la probabilità di sbagliare ancora sale a 0,68: la memoria c'è, quindi questa legge non è geometrica. Ogni errore è un indizio che stia tirando il giocatore meno preciso.
+
+--- 4. Urna di composizione incognita, eventi scambiabili
+[es] 4 calzini, $R$ bucati, con $R = 0, 1, 2, 3, 4$ equiprobabili. Due estrazioni con reimmissione: $P(E_1) = P(E_2) = \frac12$, $\;P(E_1 \cap E_2) = \frac38$, $\;P(E_2 \mid E_1) = \frac34$
+> Quarto. In un cassetto ci sono 4 calzini, e non sai quanti sono bucati: ogni numero da 0 a 4 è ugualmente probabile. Ne prendi uno, lo rimetti, ne prendi un altro. Ciascuno è bucato con probabilità un mezzo, ma se il primo lo è, per il secondo si sale a tre quarti. Anche con la reimmissione le estrazioni non sono indipendenti, perché la prima informa sulla composizione.
+[def:Eventi scambiabili] La probabilità di ogni configurazione dipende solo da <b>quanti</b> eventi si verificano, non da quali.
+> Una simmetria però rimane: bucato e poi sano ha la stessa probabilità di sano e poi bucato. Eventi così si dicono scambiabili. Gli eventi indipendenti ed equiprobabili lo sono sempre, ma il viceversa è falso, e il cassetto lo dimostra.
+
+--- 5. Il problema delle concordanze
+[f] P(\text{nessuna concordanza}) = \sum_{k=0}^{n} \frac{(-1)^k}{k!} \;\to\; e^{-1} \approx 0{,}3679
+> Quinto: tutta la legge del guardaroba distratto. Una concordanza è un cappotto tornato al suo proprietario. Fissati {k} posti, la probabilità che siano tutti giusti è {(n − k)!::enne meno cappa, fattoriale}, fratto {n!}. Con la formula di inclusione ed esclusione si ottiene questa somma, che tende a {e⁻¹::uno su e}. Con 5 cappotti o con 5 000, circa il 37% delle volte nessuno riceve il proprio.
+[f] P(h \text{ concordanze}) = \frac{1}{h!} \sum_{k=0}^{n - h} \frac{(-1)^k}{k!} \;\to\; \frac{e^{-1}}{h!}
+> Per averne esattamente {h}, scegli chi è fortunato e chiedi che gli altri sbaglino tutti. Per {n} grande ci si avvicina alla legge di Poisson con parametro 1. E {n − 1} concordanze sono impossibili: se tutti gli altri sono a posto, lo è anche l'ultimo.
+
+=== 2.32
+--- Prova a rispondere prima di ascoltare la risposta
+[] <b>1.</b> Il valore atteso del dado è 3,5. Al prossimo lancio ti aspetti 3,5?
+> Cinque domande. Dopo ognuna metti in pausa e rispondi. Prima: il valore atteso del dado è 3,5. Vuol dire che al prossimo lancio ti aspetti 3,5?
+[li] No: è la media a lungo andare, e 3,5 non può nemmeno uscire.
+> No, 3,5 non può nemmeno uscire. È il numero attorno a cui si stabilizza la media di tantissimi lanci.
+[] <b>2.</b> Perché le medie si sommano sempre e le varianze no?
+> Seconda: perché le medie si sommano sempre, e le varianze soltanto se la covarianza è zero?
+[li] Nel quadrato della somma compare il doppio prodotto: $2\,\mathrm{Cov}(X, Y)$.
+> Perché la varianza contiene un quadrato, e dal quadrato di una somma esce il doppio prodotto degli scarti. Nella media quel termine non c'è.
+[] <b>3.</b> Covarianza zero: le variabili sono indipendenti?
+> Terza: due variabili hanno covarianza zero. Sono indipendenti?
+[li] Non è detto: va controllata la congiunta, casella per casella.
+> Non è detto. La covarianza vede solo il legame lineare. Per concludere devi controllare che la congiunta sia il prodotto delle marginali in ogni casella.
+[] <b>4.</b> Binomiale o ipergeometrica: qual è la differenza?
+> Quarta: che differenza c'è fra binomiale e ipergeometrica?
+[li] Con o senza reimmissione. Si confondono se $N$ è enorme rispetto a $n$.
+> La prima estrae con reimmissione, la seconda senza. Quasi coincidono quando la popolazione è enorme rispetto al campione.
+[] <b>5.</b> Clienti in un'ora: media 5, varianza 12. È una Poisson?
+> Quinta: i clienti in un'ora hanno media 5 e varianza 12. Può essere una Poisson?
+[li] No: dovrebbero coincidere. Forse arrivano a gruppi, o il ritmo cambia.
+> No, perché media e varianza dovrebbero coincidere. Probabilmente i clienti arrivano a gruppi, oppure il ritmo cambia durante la giornata.
+
+=== 2.33
+--- Esercizio 1. Una tabella data
+[es:Il testo] $p(-1) = 0{,}2$, $\;p(0) = 0{,}5$, $\;p(2) = 0{,}3$. Calcola media, varianza e $F(1)$.
+> Primo esercizio: una densità data. Per prima cosa si controlla che la somma sia 1, e lo è.
+[f] E[X] = -0{,}2 + 0 + 0{,}6 = 0{,}4 \qquad E[X^2] = 0{,}2 + 0 + 1{,}2 = 1{,}4
+> La media è 0,4. Attenzione al segno: {−1} al quadrato fa 1, quindi la media dei quadrati è 1,4.
+[f] \mathrm{Var}(X) = 1{,}4 - 0{,}4^2 = 1{,}24 \qquad \sigma = \sqrt{1{,}24} \approx 1{,}114
+> La varianza è 1,24, e la deviazione standard circa 1,11.
+[li] $F(1) = p(-1) + p(0) = 0{,}7$
+> La ripartizione in 1 somma i valori che non superano 1: 0,2 più 0,5, cioè 0,7.
+
+--- Esercizio 2. Congiunta, covarianza, correlazione
+[es:Il testo] Due monete: $X$ = teste sulla prima (0 o 1), $Y$ = teste in tutto. $(X, Y)$ vale $(0,0)$, $(0,1)$, $(1,1)$, $(1,2)$, con probabilità $\frac14$ ciascuna.
+> Secondo. Due monete: {X} dice se la prima dà testa, {Y} è il totale delle teste. Il metodo è elencare gli esiti e scrivere la coppia per ciascuno.
+[li] Dipendenti: $p(0, 2) = 0$, ma $\frac12 \cdot \frac14 = \frac18$
+> Sono dipendenti: se la prima è croce, due teste sono impossibili. Quella casella vale 0, mentre il prodotto dei totali è un ottavo.
+[f] E[XY] = \tfrac14 + \tfrac24 = 0{,}75 \qquad \mathrm{Cov}(X, Y) = 0{,}75 - 0{,}5 \cdot 1 = 0{,}25
+> La media del prodotto è 0,75: contano solo le due coppie in cui la prima moneta dà testa. Le medie sono 0,5 e 1, quindi la covarianza è 0,25.
+[f] \rho(X, Y) = \frac{0{,}25}{\sqrt{0{,}25 \cdot 0{,}5}} \approx 0{,}707
+> Le varianze sono 0,25 e 0,5, e la correlazione è circa 0,71. Il legame è forte ma non perfetto, perché il totale dipende anche dalla seconda moneta.
+
+--- Esercizio 3. Il test a crocette
+[es:Il testo] 8 domande, 4 opzioni ciascuna, risposte a caso. $P(\text{almeno 4 giuste})$?
+> Terzo. Otto domande con quattro opzioni, e rispondi a caso. Con che probabilità ne indovini almeno 4? Le prove sono 8, fisse e indipendenti: è una binomiale con {p} uguale a 0,25.
+[f] X \sim \mathrm{Bin}(8;\, 0{,}25) \qquad P(X \ge 4) = 1 - 0{,}8862 = 0{,}1138
+> Per almeno 4 conviene il complementare, al più 3, che ha quattro termini. La loro somma è 0,8862, quindi la risposta è circa l'11%. In media ne indovini {np::enne per pi}, cioè 2.
+
+--- Esercizio 4. L'attesa del 6
+[es:Il testo] Dado fino al primo 6: (a) $P(X > 6)$; (b) $P(X > 12 \mid X > 6)$
+> Quarto. Lanci un dado fino al primo 6. Con che probabilità servono più di 6 lanci? E se i primi 6 sono andati a vuoto, con che probabilità ne servono più di 12?
+[f] P(X > 6) = \left(\tfrac56\right)^6 \approx 0{,}3349 \qquad P(X > 12 \mid X > 6) = \left(\tfrac56\right)^{6} \approx 0{,}3349
+> È una geometrica, quindi usi la coda: cinque sesti alla sesta, circa 0,33. La seconda risposta è identica, perché la geometrica non ha memoria.
+
+--- Esercizi 5 e 6. Due Poisson
+[es:Il testo] In un negozio entrano in media 4 clienti all'ora (legge di Poisson). Con che probabilità in mezz'ora ne entrano almeno 2?
+> Quinto. In un negozio entrano in media 4 clienti all'ora, con legge di Poisson. Con che probabilità in mezz'ora ne entrano almeno 2?
+[f] \lambda = 4 \times 0{,}5 = 2 \qquad P(X \ge 2) = 1 - e^{-2} - 2e^{-2} \approx 0{,}594
+> Prima di tutto riscala: in mezz'ora {λ} è 2. Poi usi il complementare, zero oppure un cliente, e trovi circa 0,59.
+[es:Il testo] 1 500 volantini, ciascuno difettoso con probabilità 0,002, indipendentemente. Con che probabilità i difettosi sono al più 2?
+> Sesto. Si stampano 1 500 volantini, ognuno difettoso con probabilità 0,002. Con che probabilità i difettosi sono al più 2?
+[f] \lambda = np = 3 \qquad P(X \le 2) \approx 0{,}0498 + 0{,}1494 + 0{,}2240 = 0{,}4232
+> Il modello esatto è binomiale, ma {n} è grande e {p} è piccolo: approssimi con una Poisson di parametro 3, e trovi circa 0,42. Il valore esatto differisce solo di 0,0002.
+
+=== 2.34
+--- Compito: il chiosco di gelati
+[es:Il testo] 5 clienti, un cono a testa: cioccolato (3 €) con probabilità 0,4, limone (1 €) con 0,6. $X$ = coni al cioccolato, $Y$ = coni al limone. $P(X \ge 3)$? Incasso medio e $\sigma$? $\rho(X, Y)$?
+> Un compito che mette insieme più sezioni. In un chiosco arrivano 5 clienti indipendenti. Ognuno prende un cono al cioccolato, da 3 euro, con probabilità 0,4, oppure uno al limone, da 1 euro.
+[f] X \sim \mathrm{Bin}(5;\, 0{,}4) \qquad E[X] = 2 \qquad \mathrm{Var}(X) = 5 \times 0{,}4 \times 0{,}6 = 1{,}2
+> Il primo passo è riconoscere la legge: ci sono 5 prove indipendenti e si contano i successi, quindi è una binomiale. La media è 2 e la varianza è 1,2.
+[f] P(X \ge 3) = 0{,}2304 + 0{,}0768 + 0{,}01024 = 0{,}31744
+> Per almeno 3 coni al cioccolato si sommano tre termini della densità, e si trova circa 0,317.
+[f] C = 3X + (5 - X) = 2X + 5
+> Il passo decisivo è scrivere l'incasso come funzione di {X}: i coni al limone sono 5 meno {X}, quindi l'incasso è 2 volte {X}, più 5.
+[f] E[C] = 2 \cdot 2 + 5 = 9 \qquad \mathrm{Var}(C) = 2^2 \times 1{,}2 = 4{,}8 \qquad \sigma_C \approx 2{,}19
+> La media è 9 euro. La varianza prende il fattore 2 al quadrato, e la deviazione standard è circa 2,19 euro.
+[li] $Y = 5 - X$ è una retta decrescente: $\rho(X, Y) = -1$.
+> Infine la correlazione: {Y} è 5 meno {X}, una funzione lineare decrescente, quindi vale {−1}.
+
+--- Secondo compito, in breve: la gru del luna park
+[es:Il testo] Anna prende il peluche con probabilità 0,25 a tentativo, Bea con 0,4. Provano insieme a ogni turno. Quanti turni $T$ servono perché una delle due ci riesca?
+> Il secondo compito, in breve. Anna e Bea provano insieme a prendere un peluche, con probabilità 0,25 e 0,4 a ogni tentativo. Il gioco finisce al primo successo di una delle due.
+[f] P(T > n) = 0{,}75^n \cdot 0{,}6^n = 0{,}45^n \qquad E[T] = \tfrac{1}{0{,}55} \approx 1{,}82
+> È un minimo, quindi si moltiplicano le code, e viene una geometrica di parametro 0,55. In media servono circa 1,82 turni.
+[li] $P(T > 5 \mid T > 2) = P(T > 3) = 0{,}45^3 \approx 0{,}091$. In 10 serate, i successi al primo turno sono $\mathrm{Bin}(10;\, 0{,}55)$.
+> Se i primi 2 turni sono andati a vuoto, la probabilità che ne servano più di 5 è quella di superarne 3, circa 0,09, per l'assenza di memoria. E se la sfida si ripete per 10 serate, quelle in cui basta il primo turno sono binomiali, con media 5,5.
+
+=== 2.35
+--- La mappa del capitolo
+[li] <b>Legge</b>: densità, ripartizione, congiunta. Indipendenza = prodotto in ogni casella.
+> Ripercorriamo il capitolo. Una variabile aleatoria si descrive con la densità, oppure con la ripartizione. Due variabili si descrivono con la congiunta, e sono indipendenti se ogni casella è il prodotto dei suoi totali.
+[li] <b>Media</b>: $E[g(X)] = \sum g(x)\,p(x)$; $E[X + Y] = E[X] + E[Y]$ sempre.
+> La media è lineare, sempre. Per contare, somma indicatrici.
+[li] <b>Varianza</b>: $E[X^2] - (E[X])^2$; $\mathrm{Var}(X + Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) + 2\,\mathrm{Cov}(X, Y)$.
+> La varianza misura la dispersione, e per le somme bisogna guardare la covarianza. La correlazione sta fra {−1} e 1.
+[li] <b>Leggi</b>: prima riconosci la struttura, poi scegli la formula.
+> Le leggi si riconoscono dalla struttura: prove fisse, attesa di un successo, estrazioni senza reimmissione, arrivi nel tempo.
+
+--- Gli errori che costano di più
+[att] $P(X < x)$ non è $P(X \le x)$ &nbsp;·&nbsp; $E[g(X)]$ non è $g(E[X])$
+> Ripassiamo gli errori più frequenti. Il primo è confondere minore con minore o uguale, quando la ripartizione fa salti. Il secondo è applicare la funzione alla media, invece di fare la media della funzione.
+[att] Le varianze di indipendenti si sommano anche nella <b>differenza</b> &nbsp;·&nbsp; Covarianza 0 <b>non</b> vuol dire indipendenza
+> Il terzo è sommare le varianze senza guardare la covarianza, oppure sottrarle in una differenza. Il quarto è concludere che due variabili sono indipendenti perché la covarianza è nulla.
+[att] Prove o fallimenti? &nbsp;·&nbsp; $\lambda$ = ritmo × durata &nbsp;·&nbsp; Poisson solo con $p$ piccolo
+> Poi c'è chi conta i fallimenti al posto delle prove, chi non riscala {λ} sull'intervallo della domanda, chi usa la Poisson quando {p} non è piccolo, o la binomiale quando si estrae senza reimmissione da pochi oggetti.

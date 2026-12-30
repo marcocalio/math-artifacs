@@ -1,0 +1,836 @@
+=== inizio Catene di Markov
+
+--- Che cosa impari in questo capitolo
+[] Un sistema cambia stato a caso, e il domani dipende dall'oggi.
+> Finora, quando ripetevi un esperimento, le prove non si influenzavano: una moneta non ricorda i lanci passati. Ma una fila allo sportello che si allunga e si accorcia, o una macchina che si guasta e viene riparata, funzionano al contrario: lo stato di adesso dipende, in modo casuale, da quello di un momento prima.
+[idea:Catena di Markov] Il futuro dipende dal passato <b>solo attraverso il presente</b>.
+> Una catena di Markov è il modello più semplice di questa dipendenza: il futuro dipende dal passato solo attraverso il presente.
+[li] <b>Costruire</b> la catena e calcolare dove si trova dopo $n$ passi.
+> Imparerai a costruire una catena partendo da una descrizione a parole, e a calcolare dove si trova dopo {n} passi.
+[li] <b>Leggere il grafo</b>: quali stati si lasciano per sempre, quali si rivisitano sempre.
+> Poi a leggere da un disegno che cosa può succedere: quali stati si lasciano per sempre, e quali si rivisitano all'infinito.
+[li] <b>Raggiungere una meta</b>: con quale probabilità, e in quanto tempo.
+> Poi a calcolare con quale probabilità, e in quanto tempo, si raggiunge una meta.
+[li] <b>A lungo andare</b>: che frazione del tempo si passa in ogni stato.
+> E infine a rispondere alla domanda: e a lungo andare? Il tempo è sempre discreto, cioè passo 0, 1, 2 e così via, e gli stati sono in numero finito, salvo dove lo dico.
+
+=== 5.1
+--- clip: catenameteo
+@0 > Partiamo da un esempio piccolo. In una città il tempo di domani dipende da quello di oggi. Dopo un giorno di sole c'è ancora sole con probabilità 0,8, e piove con probabilità 0,2.
+@1 > Dopo un giorno di pioggia torna il sole con probabilità 0,4, e continua a piovere con probabilità 0,6. I numeri sono inventati, comodi per fare i conti, e ci accompagneranno per tutto il capitolo.
+@2 > Chiamo {Xₙ} il tempo del giorno {n}. C'è una variabile aleatoria per ogni giorno, quindi una successione: si chiama processo stocastico a tempo discreto.
+@3 > Ogni giorno il segnalino salta in uno stato scelto con le probabilità di quello in cui si trova. Quella che vedi è una storia possibile: ripetendo l'esperimento ne uscirebbe un'altra.
+@4 > Sole e pioggia si chiamano stati, e la storia è una successione di stati.
+@5 > Confrontiamo due storie che oggi arrivano allo stesso punto, la pioggia. Una viene da quattro giorni di sole, l'altra da quattro giorni di pioggia.
+@6 > Che cosa prevedi per domani? In tutti e due i casi sole con probabilità 0,4 e pioggia con probabilità 0,6. Se sai com'è oggi, sapere com'era ieri non aggiunge niente.
+@7 > È la proprietà di Markov: noto il presente, il passato è irrilevante per il futuro. E poiché le regole sono le stesse ogni giorno, la catena si dice omogenea.
+
+--- La definizione
+[def:Catena di Markov omogenea] $S$ è l'insieme degli stati, finito o numerabile; $\mu$ è una distribuzione di probabilità su $S$; i numeri $p_{ij}\ge 0$ soddisfano $\sum_j p_{ij}=1$ per ogni $i$.
+> Per la definizione servono tre ingredienti. Lo spazio degli stati {S}, finito o numerabile. Una distribuzione iniziale {μ}, che dice da dove si parte. E una tabella di numeri non negativi, uno per ogni coppia di stati, in cui la somma di ogni riga è 1.
+[f] \begin{gathered}P(X_0=i)=\mu_i\\ P(X_{n+1}=j\mid X_n=i,\,X_{n-1}=i_{n-1},\dots,X_0=i_0)=p_{ij}\end{gathered}
+> La successione è una catena di Markov omogenea se {X₀} ha legge {μ} e se vale questa formula: la probabilità di passare in {j}, sapendo che adesso sei in {i} e conoscendo tutto il passato, è il numero della tabella che corrisponde alla coppia. Vale ogni volta che la storia su cui condizioni ha probabilità positiva.
+[li] Il valore non dipende da $i_{n-1},\dots,i_0$: è la <b>proprietà di Markov</b>.
+> La formula dice due cose insieme. La prima: quel numero non dipende dagli stati passati. È la proprietà di Markov.
+[li] Il valore non dipende da $n$: la catena è <b>omogenea</b>.
+> La seconda: non dipende da {n}. Le regole del gioco non cambiano nel tempo, ed è questo il significato della parola omogenea.
+[att] La proprietà di Markov è un'<b>ipotesi del modello</b>, non un teorema. E non vuol dire che le $X_n$ siano indipendenti.
+> Attenzione: la proprietà di Markov è un'ipotesi sul modello, non un teorema. La cerchi nella descrizione del problema. E non significa che le variabili siano indipendenti: domani dipende eccome da oggi.
+
+=== 5.2
+--- Da dove parti, dove arrivi
+[f] P=\begin{pmatrix}0{,}8&0{,}2\\0{,}4&0{,}6\end{pmatrix}\qquad\begin{array}{l}\text{riga: il tempo di oggi}\\ \text{colonna: il tempo di domani}\end{array}
+> Le probabilità di transizione si dispongono in una tabella quadrata, la matrice di transizione {P}. La riga è lo stato da cui parti, la colonna è lo stato in cui arrivi. Per il meteo, con l'ordine sole e poi pioggia, la prima riga è 0,8 e 0,2, la seconda è 0,4 e 0,6.
+[def:Matrice stocastica] Entrate $\ge 0$ e <b>righe</b> con somma 1. Le colonne no: qui $0{,}8+0{,}4=1{,}2$.
+> Le righe hanno somma 1, perché da qualunque stato parti, da qualche parte arrivi, anche restando dove sei. Le colonne invece non hanno somma 1, e non devono: qui la prima fa 1,2. Una matrice così si chiama stocastica.
+[] Viceversa, ogni matrice stocastica $P$, insieme a una distribuzione iniziale $\mu$, definisce una catena.
+> Vale anche il viceversa: ogni matrice stocastica, insieme a una distribuzione iniziale, definisce una catena. In pratica parti proprio da lì.
+[li] $\mu$ è un vettore <b>riga</b>: «oggi c'è il sole» è $\mu=(1;\,0)$, «oggi piove» è $\mu=(0;\,1)$.
+> La distribuzione iniziale si scrive come vettore riga. Se parti con certezza da uno stato, metti 1 al suo posto e 0 altrove.
+[att] Alcuni testi scambiano righe e colonne: allora sono le colonne ad avere somma 1. Qui sono sempre le righe.
+> Una sola cautela: alcuni testi scrivono la matrice trasposta, con righe e colonne scambiate. Prima di usare una formula presa altrove, controlla quale convenzione segue.
+
+=== 5.3
+--- clip: matricegrafo
+@0 > Riprendiamo la tabella: la riga è lo stato da cui parti, la colonna è lo stato in cui arrivi.
+@1 > Nel meteo, da sole a sole 0,8 e da sole a pioggia 0,2. Da pioggia a sole 0,4 e da pioggia a pioggia 0,6.
+@2 > Le righe hanno somma 1. Le colonne no, e non devono.
+@3 > La stessa informazione si può disegnare: un cerchio per ogni stato e, per ogni entrata positiva, una freccia con la sua probabilità. È il grafo di transizione.
+@4 > Ogni casella della matrice è una freccia: l'entrata nella riga {i} e nella colonna {j} è la freccia che va da {i} a {j}. Se la freccia manca, nella casella c'è zero.
+@5 > La regola delle righe diventa una regola sulle frecce: quelle che escono da un cerchio, compreso il cappio che torna allo stesso stato, hanno somma 1.
+@6 > La distribuzione iniziale è un vettore riga. Se oggi c'è il sole vale 1 e 0, se oggi piove vale 0 e 1.
+@7 > Il grafo è anche una ricetta per simulare la catena. Parti da uno stato scelto con {μ}, e poi, da ogni stato, segui una delle frecce che escono, con la probabilità scritta sull'etichetta.
+
+--- Matrice e grafo: due usi diversi
+[fig] 5.3#1
+> Sul grafo vedi subito dove si può andare da ogni stato. Sulla matrice fai i conti. Passare dall'una all'altro è automatico: l'etichetta della freccia da {i} a {j} va nella riga {i} e nella colonna {j}.
+[] <b>Simulare</b>: dallo stato $i$ scegli il prossimo con le probabilità della riga $i$.
+> Per far costruire al computer una storia della catena basta ripetere un'istruzione sola: dallo stato {i} scegli il prossimo stato con le probabilità della riga {i}, usando ogni volta un numero casuale nuovo, indipendente da tutto il resto.
+
+=== 5.4
+--- Tre domande, sempre le stesse
+[li] <b>Che cos'è lo stato?</b> Deve contenere tutto ciò che serve per prevedere il passo dopo.
+> Negli esercizi la matrice non è quasi mai già scritta: la costruisci tu, con tre domande. La prima: che cos'è lo stato? Deve contenere tutto ciò che serve per prevedere il passo dopo.
+[li] <b>Da ogni stato, dove posso andare e con quale probabilità?</b> Una riga per stato.
+> La seconda: da ogni stato, dove posso andare, e con quale probabilità? Scrivi una riga alla volta. Gli zeri sono informazione, perché dicono che quella freccia non esiste.
+[li] <b>La riga ha somma 1?</b> Se no, manca un caso: quasi sempre «resto dove sono».
+> La terza: la riga ha somma 1? Se non ce l'ha, hai dimenticato un caso, quasi sempre quello in cui resti dove sei.
+
+--- Il distributore di biglietti: la matrice dai dati
+[es] Controllo ogni ora: 1 = regolare, 2 = lento, 3 = guasto. Regolare: 80% regolare, 20% lento. Lento: 30% regolare, 50% lento, 20% guasto. Guasto: 40% riparato, 60% guasto.
+> Il distributore di biglietti di una stazione viene controllato ogni ora: è regolare, lento oppure guasto. Dal registro risulta che un distributore regolare, all'ora dopo, è ancora regolare nell'80% dei casi e lento nel 20%. Uno lento torna regolare nel 30%, resta lento nel 50% e si guasta nel 20%. Uno guasto viene riparato nel 40% dei casi.
+[f] P=\begin{pmatrix}0{,}8&0{,}2&0\\0{,}3&0{,}5&0{,}2\\0{,}4&0&0{,}6\end{pmatrix}
+> La matrice si legge riga per riga dal testo. Tienila a mente, perché la useremo spesso.
+[] $p_{13}=0$: un distributore regolare non si guasta di colpo. $\;p_{32}=0$: uno guasto, riparato, torna subito regolare.
+> Gli zeri raccontano il sistema. Un distributore regolare non si guasta di colpo: prima diventa lento. E uno guasto non passa per lento prima di tornare regolare.
+[nota:Stima dal registro] $p_{ij}\approx\dfrac{\text{quante volte da } i \text{ si è passati a } j}{\text{quante volte si è stati in } i}$
+> E se hai soltanto i dati grezzi? Una stima naturale è la frequenza relativa: quante volte dallo stato {i} si è passati a {j}, diviso quante volte si è stati in {i}.
+
+=== 5.5
+--- La sala d'attesa del barbiere
+[es] 3 sedie. Ogni 5 minuti: arriva un cliente (0,3), il barbiere ne chiama uno (0,5), non succede niente (0,2). Stato: clienti in attesa, 0, 1, 2, 3.
+> A volte nessuno ha contato niente, e le probabilità si ricavano dal meccanismo. Un barbiere ha una sala d'attesa con 3 sedie. In ogni intervallo di cinque minuti, con probabilità 0,3 arriva un cliente, con probabilità 0,5 il barbiere fa accomodare il primo della fila, con probabilità 0,2 non succede niente. Lo stato è il numero di clienti in attesa.
+[f] P=\begin{pmatrix}0{,}7&0{,}3&0&0\\0{,}5&0{,}2&0{,}3&0\\0&0{,}5&0{,}2&0{,}3\\0&0&0{,}5&0{,}5\end{pmatrix}
+> In mezzo si sale di uno con 0,3, si scende di uno con 0,5, si resta con 0,2. Agli estremi, i casi impossibili finiscono in resto dove sono. Da 0 non si può scendere, quindi si resta con {0,5 + 0,2::0,5 più 0,2}, cioè 0,7. Da 3 non si può salire, perché chi arriva e trova pieno se ne va: si resta con 0,5.
+
+--- Il turista fra quattro piazze
+[es] Strade 1–2, 2–3, 3–4, 4–1 e la diagonale 1–3. A ogni passo il turista imbocca a caso una delle strade che partono dalla piazza in cui si trova.
+> Secondo meccanismo. Un turista senza cartina gira fra quattro piazze. Le strade formano un quadrato, più una diagonale fra la 1 e la 3. A ogni passo imbocca a caso una delle strade che partono dalla piazza in cui si trova.
+[def:Passeggiata aleatoria su un grafo] $p_{ij}=\dfrac{1}{\text{numero di vicini di } i}$ se $i$ e $j$ sono collegati, $0$ altrimenti.
+> Dalla piazza 1, che ha tre vicine, va in ciascuna con probabilità un terzo. Dalla piazza 2, che ne ha due, con probabilità un mezzo. Un movimento così si chiama passeggiata aleatoria su un grafo.
+
+--- Il massimo dei lanci di un dado
+[es] Dado equilibrato a 4 facce, lanci indipendenti. $X_n$ = il massimo dei primi $n$ lanci.
+> Un esercizio da saper fare. Lanci più volte un dado a 4 facce, e {Xₙ} è il massimo dei primi {n} risultati. È una catena? Sì: il nuovo massimo è il più grande fra il vecchio massimo e il lancio nuovo, che non dipende dal passato.
+[f] P=\begin{pmatrix}1/4&1/4&1/4&1/4\\0&1/2&1/4&1/4\\0&0&3/4&1/4\\0&0&0&1\end{pmatrix}
+> Se il massimo è {i}, resta {i} quando il lancio nuovo non lo supera, cioè con probabilità {i/4::i fratto 4}. Passa a un valore più grande con probabilità un quarto per ciascuno. Sotto la diagonale ci sono solo zeri, perché il massimo non può scendere, e dal 4 non si esce più.
+
+=== 5.6
+--- Un'urna senza reimmissione
+[es] 2 palline nere e 2 bianche, estratte senza rimetterle. $X_n$ = colore della $n$-esima pallina.
+> Se lo stato non contiene abbastanza informazione, la successione non è una catena di Markov. Estrai una alla volta, senza rimetterle nell'urna, 2 palline nere e 2 bianche, e guarda il colore di ogni pallina.
+[li] Prima nera, seconda nera: restano 2 bianche, e la terza è nera con probabilità $0$.
+> Supponi che la prima e la seconda siano nere. Restano due bianche, quindi la terza non può essere nera.
+[li] Prima bianca, seconda nera: restano 1 nera e 1 bianca, e la terza è nera con probabilità $\frac12$.
+> Se invece la prima è bianca e la seconda è nera, restano una nera e una bianca, e la terza è nera con probabilità un mezzo.
+[ric:Come si nega la proprietà di Markov] Due passati diversi, <b>stesso presente</b>, previsioni diverse.
+> Il presente è lo stesso, la seconda è nera, ma la previsione cambia con il passato. Questo basta: per negare la proprietà di Markov cerchi due passati diversi, con lo stesso presente e previsioni diverse.
+[idea:Il rimedio] Lo stato diventa la <b>composizione dell'urna</b>: con $b$ nere e $w$ bianche rimaste, la prossima è nera con probabilità $\frac{b}{b+w}$.
+> Il rimedio è cambiare lo stato. Se prendi come stato quante nere e quante bianche restano, per prevedere la prossima estrazione non serve altro, e la catena è di Markov.
+
+--- Memoria di due giorni: lo stato è la coppia
+[es] Sole domani con probabilità: 0,9 dopo (sole, sole); 0,5 dopo (sole, pioggia); 0,7 dopo (pioggia, sole); 0,3 dopo (pioggia, pioggia).
+> Lo stesso rimedio funziona quando c'è memoria. Supponi che il tempo di domani dipenda da oggi e anche da ieri, con queste probabilità. Il tempo da solo non è una catena di Markov, ma la coppia ieri e oggi sì.
+[f] \begin{array}{c|cccc}&SS&SP&PS&PP\\\hline SS&0{,}9&0{,}1&0&0\\SP&0&0&0{,}5&0{,}5\\PS&0{,}7&0{,}3&0&0\\PP&0&0&0{,}3&0{,}7\end{array}
+> Gli stati sono le quattro coppie: la prima lettera è ieri, la seconda è oggi. Da una coppia puoi andare solo in una coppia che comincia con il tempo di oggi, perché domani l'oggi sarà diventato ieri. Per questo metà delle caselle è zero.
+[ric:La regola generale] Se il futuro dipende dagli ultimi $k$ valori, lo stato è la <b>sequenza ordinata</b> degli ultimi $k$ valori.
+> In generale, se il futuro dipende dagli ultimi {k} valori, prendi come stato la sequenza degli ultimi {k}. Essere una catena di Markov non è una proprietà del fenomeno, ma del modo in cui lo descrivi.
+
+=== 5.7
+--- clip: percorsomk
+@0 > Con la matrice in mano puoi calcolare la probabilità di un intero percorso, cioè di una sequenza di stati fissati uno per uno. Oggi c'è il sole: con che probabilità, oggi compreso, avremo sole, sole, pioggia, pioggia?
+@1 > Costruiamo l'albero dei giorni. Da ogni stato partono due rami, con le probabilità della sua riga: dal sole 0,8 e 0,2, dalla pioggia 0,4 e 0,6.
+@2 > È l'albero della sezione 1.12, con le transizioni sui rami. Ogni percorso è un cammino dalla radice a una foglia.
+@3 > Il nostro percorso porta a questa foglia. Il primo giorno è sole con certezza, quindi il primo fattore è 1.
+@4 > Poi ogni passo pesa quanto la sua probabilità: da sole a sole 0,8, da sole a pioggia 0,2, da pioggia a pioggia 0,6.
+@5 > Lungo il percorso si moltiplica, e viene 0,096: quasi il 10%.
+@6 > Ogni foglia ha la sua probabilità. Le foglie sono otto e la loro somma è 1, perché da qualche parte si arriva.
+@7 > In generale: la probabilità iniziale, moltiplicata per le probabilità di transizione di ogni passo.
+
+--- La formula delle traiettorie
+[teo:Formula delle traiettorie] Per una catena di Markov omogenea $(\mu, P)$, per ogni $n\ge0$ e ogni scelta di stati $i_0,\dots,i_n$:
+> Ecco l'enunciato. Vale per ogni catena di Markov omogenea, per ogni numero di passi e per qualunque scelta degli stati.
+[f] P(X_0=i_0,\,X_1=i_1,\dots,X_n=i_n)=\mu_{i_0}\;p_{i_0i_1}\;p_{i_1i_2}\cdots p_{i_{n-1}i_n}
+> La probabilità del percorso è quella dello stato iniziale, per il prodotto delle probabilità di transizione, una per ogni passo.
+[dim:Per induzione su n] $P(\text{percorso fino a } n+1)=P(\text{percorso fino a } n)\cdot P(X_{n+1}=i_{n+1}\mid \text{tutto il passato})$, e l'ultimo fattore è $p_{i_ni_{n+1}}$.
+> La dimostrazione è per induzione. Per {n} uguale a 0 è la definizione di {μ}. Per aggiungere un passo si usa la regola del prodotto: probabilità del percorso fino a quel punto, per la probabilità del passo nuovo sapendo tutto il passato. Quest'ultima, per la proprietà di Markov, è l'entrata della matrice.
+[es] Oggi piove. Pioggia, poi sole, poi sole nei tre giorni dopo: $1\times0{,}6\times0{,}4\times0{,}8=0{,}192$.
+> Prova tu: oggi piove, con che probabilità nei tre giorni successivi avremo pioggia, sole, sole? I passi sono da pioggia a pioggia, da pioggia a sole, da sole a sole: 0,6 per 0,4 per 0,8, cioè 0,192.
+
+=== 5.8 Dove sei dopo {n} passi. {Chapman::ciàpman} e Kolmogorov
+--- Non il percorso, ma l'arrivo
+[] Se oggi c'è il sole, che tempo farà fra tre giorni, <b>comunque ci si arrivi</b>?
+> Di solito il percorso non ti interessa. Ti interessa dove sei dopo {n} passi, comunque tu ci sia arrivato. La probabilità è la somma su tutti i percorsi che portano da {i} a {j}, e il risultato si scrive con le matrici.
+[teo:Chapman–Kolmogorov, 1] Per ogni $n\ge1$, $m\ge0$ e ogni $i,j$ con $P(X_m=i)>0$: $\;P(X_{m+n}=j\mid X_m=i)=(P^n)_{ij}=:p_{ij}^{(n)}$
+> Il teorema dice questo: la probabilità di andare da {i} a {j} in {n} passi è l'entrata nella riga {i} e nella colonna {j} della potenza {n}-esima della matrice. Non dipende dall'istante di partenza.
+[teo:Chapman–Kolmogorov, 2] $p_{ij}^{(m+n)}=\displaystyle\sum_{k\in S}p_{ik}^{(m)}\,p_{kj}^{(n)}$, cioè $P^{m+n}=P^mP^n$
+> La seconda parte spiega come si combinano i passi. Per andare da {i} a {j} in {m} più {n} passi, al passo {m} devi trovarti in un qualche stato intermedio {k}. Vai da {i} a {k}, poi da {k} a {j}, moltiplichi, e sommi su tutti i {k}. Sono le probabilità totali.
+[nota] $P^0=I$: in zero passi resti dove sei.
+> Per convenzione la potenza zero è la matrice identità, con 1 sulla diagonale e 0 altrove: in zero passi resti dove sei.
+
+--- La dimostrazione
+[dim:1. Spezzo in percorsi] L'evento $\{X_m=i,\,X_{m+n}=j\}$ è l'unione disgiunta di tutti i percorsi completi che al tempo $m$ sono in $i$ e al tempo $m+n$ sono in $j$.
+> Vediamo perché. L'evento essere in {i} al tempo {m} e in {j} al tempo {m + n} è l'unione di tanti percorsi completi, a due a due disgiunti: uno per ogni scelta degli stati visitati negli altri istanti.
+[f] \big[\mu_{i_0}\,p_{i_0i_1}\cdots p_{i_{m-1}i}\big]\cdot\big[p_{ik_1}\,p_{k_1k_2}\cdots p_{k_{n-1}j}\big]
+> Per la formula delle traiettorie ogni percorso vale un prodotto, che si spezza in due: il pezzo prima di {m} e il pezzo dopo.
+[f] P(X_m=i,\,X_{m+n}=j)=P(X_m=i)\cdot(P^n)_{ij}
+> Sommando su tutte le scelte, il pezzo di sinistra dà la probabilità di essere in {i} al tempo {m}. Quello di destra dà l'entrata di {P^{n}}, perché il prodotto di matrici è proprio questa somma di prodotti. Dividi per la probabilità di {X_m = i::ics emme uguale a i}, e {m} sparisce.
+[att] In due passi la probabilità <b>non</b> è $(p_{ij})^2$: è l'entrata di $P^2$, cioè $\sum_k p_{ik}\,p_{kj}$.
+> L'errore da evitare: in due passi la probabilità non è il quadrato dell'entrata. È l'entrata del quadrato della matrice, che somma su tutti gli stati intermedi.
+
+=== 5.9
+--- clip: potenzemk
+@0 > Vediamolo con i numeri. Oggi c'è il sole: che tempo farà fra due giorni?
+@1 > Domani sarà sole o pioggia: è lo stato intermedio. Per ciascuno dei due si moltiplicano le probabilità lungo il percorso.
+@2 > Poi si sommano i percorsi: {0,64 + 0,08::0,64 più 0,08} fa 0,72. È la probabilità di avere sole fra due giorni partendo dal sole.
+@3 > La stessa somma è un prodotto di matrici. L'entrata in alto a sinistra di {P²} è la prima riga di {P} per la prima colonna di {P}: moltiplichi entrata per entrata, e sommi.
+@4 > Allo stesso modo si riempie tutta {P²}. Ogni prodotto è un percorso in due passi, e la somma raccoglie i percorsi.
+@5 > Un controllo gratuito: anche le righe di {P²} hanno somma 1. Infatti {0,72 + 0,28::0,72 più 0,28} fa 1, e così anche 0,56 più 0,44.
+@6 > Per tre passi basta un'altra moltiplicazione: {P³} è {P²} per {P}. La prima entrata è 0,72 per 0,8, più 0,28 per 0,4: fa 0,688.
+@7 > Verifichiamo con i percorsi. Quelli che vanno da sole a sole in tre passi sono quattro, e valgono 0,512, poi 0,064 due volte, e 0,048.
+@8 > La somma è di nuovo 0,688. Il solo percorso sempre sole vale 0,512: gli altri tre, che passano dalla pioggia, non si possono trascurare.
+
+--- Le tre matrici, una accanto all'altra
+[f] P=\begin{pmatrix}0{,}8&0{,}2\\0{,}4&0{,}6\end{pmatrix}\quad P^2=\begin{pmatrix}0{,}72&0{,}28\\0{,}56&0{,}44\end{pmatrix}\quad P^3=\begin{pmatrix}0{,}688&0{,}312\\0{,}624&0{,}376\end{pmatrix}
+> Metti le tre matrici una accanto all'altra. La riga dice da dove parti, la colonna dove arrivi. Per esempio, se oggi piove, fra tre giorni c'è il sole con probabilità 0,624.
+[li] Da pioggia a sole in 2 passi: $0{,}4\times0{,}8+0{,}6\times0{,}4=0{,}56$
+> Rifai almeno un'entrata a mano. Da pioggia a sole in due passi: 0,4 per 0,8, cioè torna subito il sole e resta. Più 0,6 per 0,4, cioè piove ancora e poi torna il sole. Fa 0,56.
+[idea] Nota le colonne: 0,8 e 0,4, poi 0,72 e 0,56, poi 0,688 e 0,624. Le righe si <b>avvicinano</b>.
+> Osserva una cosa. Nella prima colonna i due valori erano 0,8 e 0,4, poi 0,72 e 0,56, poi 0,688 e 0,624. Le due righe si avvicinano: il punto di partenza conta sempre meno. Fra poco capiremo dove vanno.
+
+=== 5.10 Due stati. Una formula per ogni {n}
+--- clip: duestati
+@0 > Con due stati c'è una formula che dà subito il risultato per ogni {n}. Chiamo {a} la probabilità di passare dal primo stato al secondo, e {b} quella di fare il contrario. Nel meteo valgono 0,2 e 0,4.
+@1 > Domani c'è il sole in due casi: se oggi c'era e resta, con probabilità {1 − a}, oppure se oggi pioveva e il sole torna, con probabilità {b}.
+@2 > Chiamo {xₙ} la probabilità di avere sole dopo {n} giorni. Ogni giorno si ottiene dal precedente così: {b}, più {1 − a − b} per il valore di prima.
+@3 > Cerchiamo il punto fisso, cioè il valore che la regola non cambia: è {b/(a + b)::bi fratto à più bi}, che nel meteo vale due terzi.
+@4 > Se sottrai il punto fisso, lo scarto che resta si moltiplica ogni volta per {1 − a − b}, qui 0,4: un terzo, 0,133, 0,053, 0,021.
+@5 > È una progressione geometrica: dopo {n} passi lo scarto è un terzo per {0,4ⁿ}.
+@6 > Ecco la formula chiusa: il punto fisso, più lo scarto iniziale per la potenza di {1 − a − b}. Nel meteo, due terzi più un terzo per {0,4ⁿ}.
+@7 > Per {n = 3} viene 0,688, come prima. E la curva si assesta su due terzi.
+@8 > Se {a + b} è strettamente fra 0 e 2, il fattore ha valore assoluto minore di 1, la sua potenza tende a zero, e la probabilità si stabilizza.
+
+--- Le quattro formule
+[f] P=\begin{pmatrix}1-a&a\\b&1-b\end{pmatrix}\qquad a,b\in[0,1],\quad a+b>0
+> Scriviamola in generale. Le due probabilità stanno fra 0 e 1, e la loro somma deve essere positiva, altrimenti il denominatore si annulla.
+[f] p_{11}^{(n)}=\frac{b}{a+b}+\frac{a}{a+b}\,(1-a-b)^n\qquad\quad p_{12}^{(n)}=1-p_{11}^{(n)}
+> Questa è la probabilità di essere nello stato 1 partendo da 1. Quella di essere nello stato 2 si ottiene per differenza.
+[f] p_{22}^{(n)}=\frac{a}{a+b}+\frac{b}{a+b}\,(1-a-b)^n\qquad\quad p_{21}^{(n)}=1-p_{22}^{(n)}
+> Partendo da 2 non serve rifare il conto: scambi i ruoli dei due stati, cioè scambi {a} con {b}.
+[ric:Controllo] Per $n=0$ la formula deve dare $1$; per $n=1$ deve dare $1-a$.
+> Due controlli veloci, da fare sempre. Per {n = 0} deve venire 1, perché sei ancora fermo. Per {n = 1} deve venire {1 − a}, cioè l'entrata della matrice.
+
+=== 5.11 La legge di {Xₙ}
+--- Quando la partenza è incerta
+[f] P(X_n=j)=\sum_i \mu_i\,p_{ij}^{(n)}\qquad\Longleftrightarrow\qquad \mu^{(n)}=\mu P^n
+> Se non parti da uno stato certo, ma da una distribuzione {μ}, usi le probabilità totali sullo stato iniziale. In forma compatta: la legge di {Xₙ} è il vettore riga {μ} moltiplicato per la potenza {n}-esima della matrice.
+[ric:In pratica] Un passo alla volta: $\mu^{(n+1)}=\mu^{(n)}P$
+> Per pochi passi non calcolare la potenza della matrice. Vai un passo alla volta: prendi la legge di oggi, la moltiplichi per {P}, e hai la legge di domani. È una sola moltiplicazione di un vettore per una matrice.
+
+--- clip: legaleggen
+@0 > Nel meteo partiamo da un oggi incerto: sole o pioggia, con probabilità un mezzo ciascuno.
+@1 > Ogni barra si divide secondo la sua riga di {P}. Al sole arrivano 0,5 per 0,8 e 0,5 per 0,4, in tutto 0,6. Alla pioggia resta 0,4.
+@2 > Un altro passo, e la legge diventa 0,64 e 0,36.
+@3 > In breve, la legge al passo {n} è {μ} per {P^{n}}: puoi usare la potenza della matrice oppure andare un passo alla volta.
+@4 > Un altro esempio, la sala d'attesa del barbiere. Adesso ci sono 2 clienti. Dopo un intervallo la probabilità si divide secondo la riga dello stato 2.
+@5 > Al secondo passo ogni barra si divide secondo la sua riga. Nello stato 2 si arriva da 1, salendo, da 2, restando, e da 3, scendendo.
+@6 > Fra dieci minuti la legge è 0,25, 0,20, 0,34 e 0,21: la somma è 1. Con probabilità 0,34 ci sono ancora 2 clienti.
+@7 > Dalla legge si ricava subito il valore atteso di una funzione dello stato: ogni valore per la sua probabilità, e si somma. In media ci sono 1,51 clienti in attesa.
+
+--- Esercizio guidato: il distributore di biglietti
+[es:Esercizio 5.A] Alle 8 il distributore è regolare. (a) Alle 9 lento, alle 10 lento, alle 11 regolare? (b) Guasto alle 10? (c) La legge alle 10?
+> Riprendiamo il distributore: regolare, lento, guasto. Alle 8 è regolare. Primo: con che probabilità alle 9 è lento, alle 10 è ancora lento e alle 11 è regolare? Secondo: con che probabilità alle 10 è guasto? Terzo: qual è la legge completa alle 10?
+[li] (a) $p_{12}\,p_{22}\,p_{21}=0{,}2\times0{,}5\times0{,}3=0{,}03$
+> La prima domanda fissa tutti gli stati: è un percorso, e si moltiplica. Viene 0,03.
+[li] (b) $p_{11}p_{13}+p_{12}p_{23}+p_{13}p_{33}=0+0{,}2\times0{,}2+0=0{,}04$
+> Nella seconda conta solo l'arrivo, quindi si somma sullo stato intermedio. L'unico percorso possibile passa da lento, e vale 0,04.
+[li] (c) $(1;0;0)\to(0{,}8;\,0{,}2;\,0)\to(0{,}70;\,0{,}26;\,0{,}04)$
+> Per la legge completa si va un passo alla volta. Dopo un'ora è la prima riga della matrice. Dopo due ore è 0,70, 0,26 e 0,04. L'ultima componente è la risposta di prima.
+[li] Alle 8 regolare o lento, $\frac12$ ciascuno: $(0{,}5;0{,}5;0)\to(0{,}55;\,0{,}35;\,0{,}10)\to(0{,}585;\,0{,}285;\,0{,}130)$
+> E se alle 8 fosse regolare o lento con probabilità un mezzo ciascuno? Cambia solo il vettore di partenza. Alle 10 il distributore è guasto con probabilità 0,13.
+[f] P^{50}\approx\begin{pmatrix}0{,}625&0{,}25&0{,}125\\0{,}625&0{,}25&0{,}125\\0{,}625&0{,}25&0{,}125\end{pmatrix}
+> Al computer guarda che cosa succede dopo 50 ore: le tre righe sono uguali. Il distributore ha dimenticato com'è partito. Tieni a mente questi tre numeri.
+[ric] <b>Percorso</b>: moltiplichi lungo un cammino. <b>Arrivo</b>: sommi su tutti i cammini.
+> Percorso e stato d'arrivo sono domande diverse. Nella prima moltiplichi lungo un solo cammino, nella seconda sommi su tutti.
+
+=== 5.12
+--- Da dove si arriva a dove
+[fig] 5.12#1
+> Che cosa può succedere in una catena dipende da come sono collegati gli stati. Per capirlo non servono i valori delle probabilità: basta il grafo. Guarda questa catena a cinque stati. Da 1 si arriva in 3? Sì, passando da 2. E da 3 si torna in 1? No: da 3 si va solo in 4, e da 4 solo in 3.
+[] Da 1 si arriva in 3 passando da 2. Da 3 non si torna in 1.
+> I cerchi colorati, 3, 4 e 5, sono quelli da cui non si torna più né in 1 né in 2.
+
+--- Raggiungere, comunicare
+[def:Raggiungibile] $i\to j$ se $p_{ij}^{(n)}>0$ per almeno un $n\ge0$: nel grafo c'è un cammino di frecce da $i$ a $j$.
+> Uno stato {j} è raggiungibile da {i} se in qualche numero di passi ci si arriva con probabilità positiva, cioè se nel grafo c'è un cammino di frecce. Si conta anche {n = 0}, quindi ogni stato raggiunge sé stesso.
+[def:Comunicano] $i\leftrightarrow j$ se $i\to j$ <b>e</b> $j\to i$.
+> Due stati comunicano se ciascuno è raggiungibile dall'altro. Servono tutte e due le direzioni.
+[teo:Le classi] La comunicazione è una relazione di equivalenza: ogni stato sta in <b>una sola classe</b>, e gli stati di una classe comunicano tutti fra loro.
+> Gli stati si spezzano così in gruppi, le classi. Ogni stato sta in una sola classe, e dentro una classe comunicano tutti. Fra classi diverse si può al più andare, senza poter tornare.
+[dim] $i\to j$ in $n$ passi e $j\to k$ in $m$ passi: $\;p_{ik}^{(n+m)}\ge p_{ij}^{(n)}\,p_{jk}^{(m)}>0$
+> Il motivo è che i percorsi si possono mettere in fila. Se da {i} arrivi in {j}, e da {j} arrivi in {k}, allora da {i} arrivi in {k}. Lo dicono {Chapman::ciàpman} e Kolmogorov: la somma è almeno grande quanto uno dei suoi termini. Lo stesso vale nell'altro verso.
+[es] Massimo dei lanci di un dado a 4 facce: classi $\{1\},\{2\},\{3\},\{4\}$. Meteo: una classe sola.
+> Una classe può avere un solo stato. Il massimo dei lanci di un dado può salire ma non scendere, quindi due stati diversi non comunicano mai, e le classi sono quattro. Nel meteo, invece, sole e pioggia comunicano, e la classe è una sola.
+
+=== 5.13
+--- Tre definizioni
+[def:Classe chiusa] Da $C$ non si esce: $p_{ij}=0$ per ogni $i\in C$ e ogni $j\notin C$. Se esce almeno una freccia, la classe è <b>non chiusa</b>.
+> Ora guarda le frecce che vanno da una classe all'altra. Una classe è chiusa se non se ne esce. Se esce almeno una freccia, è non chiusa.
+[def:Stato assorbente] $p_{ii}=1$: da solo forma una classe chiusa.
+> Uno stato è assorbente se, quando ci arrivi, ci resti con probabilità 1. Da solo forma una classe chiusa.
+[def:Catena irriducibile] C'è una sola classe: ogni stato è raggiungibile da ogni altro.
+> E la catena è irriducibile se ha una sola classe, cioè se da ogni stato si può arrivare a ogni altro. È l'ipotesi che ritroveremo in quasi tutti i teoremi.
+
+--- clip: classimk
+@0 > Applichiamo tutto alla catena a cinque stati. Per le classi basta sapere dove ci sono le frecce.
+@1 > Da 1 si va in 2, e da 2 si torna in 1: i due stati comunicano.
+@2 > Da 2 si va anche in 3 e in 5, ma da lì non si torna né in 1 né in 2: quindi 3 e 5 non comunicano con loro.
+@3 > 3 e 4 comunicano fra loro, 5 solo con sé stesso. Le classi sono tre: 1 e 2 insieme, 3 e 4 insieme, e 5 da solo.
+@4 > Ora le frecce che escono. Dalla classe di 1 e 2 ne escono tre: da 1 a 5, da 2 a 3 e da 2 a 5. È una classe non chiusa.
+@5 > Da 3 e 4 non esce nessuna freccia: ci si alterna fra i due per sempre. È una classe chiusa.
+@6 > Anche 5 è una classe chiusa. Il suo cappio ha probabilità 1, quindi è uno stato assorbente.
+@7 > Le classi sono tre, perciò la catena non è irriducibile.
+@8 > Il meteo invece lo è: una classe sola.
+@9 > E il massimo dei lanci di un dado a 4 facce ha quattro classi: le prime tre non sono chiuse, e solo 4 è chiusa e assorbente.
+
+--- Come si dimostra che è irriducibile
+[ric] Basta trovare <b>un giro</b> che tocca tutti gli stati. Distributore: $1\to2\to3\to1$.
+> Per dimostrare che una catena è irriducibile basta trovare un giro di frecce che tocca tutti gli stati. Nel distributore: regolare, lento, guasto, di nuovo regolare. Anche la sala d'attesa e il turista fra le piazze sono irriducibili.
+[nota:Al computer, con N stati] $P$ è irriducibile $\iff$ $(I+P)^{N-1}$ ha tutte le entrate positive.
+> Al computer, con {N} stati, si calcola la potenza {N − 1} della matrice {I + P}, e si guarda se tutte le entrate sono positive. Funziona perché, se un cammino fra due stati esiste, ne esiste uno di al più {N − 1} frecce.
+
+=== 5.14
+--- Il ritmo dei ritorni
+[def:Periodo] $d(i)=\mathrm{MCD}\{n\ge1:\ p_{ii}^{(n)}>0\}$, per uno stato $i$ in cui si può tornare. Se $d(i)=1$ lo stato è <b>aperiodico</b>.
+> In certe catene si può tornare in uno stato solo a certi tempi: la catena ha un ritmo obbligato. Il periodo misura questo ritmo. Elenca tutti i tempi in cui è possibile tornare in {i}, e prendi il massimo comun divisore. Se è 1, lo stato è {aperiodico::aperiòdico}.
+
+--- clip: periodomk
+@0 > Il turista gira fra le quattro piazze, ma la diagonale è chiusa: restano le strade del quadrato.
+@1 > Coloriamo le piazze 1 e 3 di blu, la 2 e la 4 di arancione. A ogni passo il turista cambia colore.
+@2 > Quindi nella piazza 1 può tornare solo dopo 2, 4, 6 passi, mai dopo un numero dispari.
+@3 > Il massimo comun divisore di questi tempi è 2: il periodo è 2.
+@4 > Riapriamo la strada fra 1 e 3. Nasce il giro 1, 2, 3, e di nuovo 1, che riporta a casa dopo 3 passi.
+@5 > Adesso si può tornare anche dopo un numero dispari di passi: 3, poi 5, poi 7.
+@6 > Il massimo comun divisore di 2 e 3 è 1: la catena è diventata {aperiodica::aperiòdica}.
+@7 > Come si calcola in pratica? Se c'è un cappio, si può tornare in un passo, e il periodo è 1.
+@8 > Se gli stati stanno in {d} gruppi messi in cerchio, con frecce solo da un gruppo al successivo, il periodo è {d}.
+@9 > Altrimenti si elencano le lunghezze di alcuni cicli che passano da uno stato. Cicli lunghi 3 e 4 danno massimo comun divisore 1.
+
+--- Basta uno stato per classe
+[teo] Stati che comunicano hanno lo <b>stesso periodo</b>.
+> Il periodo è una proprietà della classe: tutti gli stati che comunicano hanno lo stesso periodo. Quindi si calcola su uno stato solo, quello più comodo.
+[dim] Se $i\to j$ in $r$ passi, $j\to i$ in $s$ passi e $i$ torna in $n$ passi, allora $j$ torna in $s+r$ e in $s+n+r$ passi: $d(j)$ divide la differenza $n$.
+> Ecco perché. Partendo da {j} puoi passare da {i} e tornare in {s + r} passi. Oppure, arrivato in {i}, fai prima un giro lungo {n} e poi torni. Il periodo di {j} divide tutti e due i numeri, quindi divide {n}. Vale per ogni ritorno di {i}, perciò il periodo di {j} divide quello di {i}. Scambiando i ruoli, sono uguali.
+[es] Caselle: $1\to2\to3$, poi da 3 a 1 oppure a 4 con probabilità $\frac12$, e $4\to1$. Cicli lunghi 3 e 4: periodo 1. Senza la casella 4: periodo 3.
+> Un esempio. Una pedina va da 1 a 2, da 2 a 3, e da 3 torna in 1 oppure passa da 4 e poi torna in 1. I cicli sono lunghi 3 e 4, e il periodo è 1. Se da 3 si tornasse sempre in 1, resterebbe un solo ciclo, e il periodo sarebbe 3.
+[att] Il periodo <b>non</b> è il ciclo più corto, e periodo $d$ non vuol dire «si torna ogni $d$ passi»: ogni ritorno avviene in un <b>multiplo</b> di $d$.
+> Due errori tipici. Il periodo non è la lunghezza del ciclo più corto, ma il massimo comun divisore. E periodo 2 non vuol dire che si torna ogni 2 passi: vuol dire che ogni ritorno avviene dopo un numero pari di passi.
+
+=== 5.15
+--- Tornerà di sicuro?
+[] $P_i(A)=P(A\mid X_0=i)$ e $E_i[\cdot]$: «partendo da $i$». $\;T_i=\min\{n\ge1: X_n=i\}$ è il primo istante di ritorno ($\infty$ se non torna).
+> Una volta lasciato uno stato, la catena ci torna di sicuro oppure no? Un po' di notazione: il pedice {i} accanto a probabilità e valore atteso vuol dire partendo da {i}. E {Tᵢ} è il primo istante di ritorno, che vale infinito se la catena non torna mai.
+[def:Ricorrente e transitorio] $f_i=P_i(T_i<\infty)$ è la probabilità di ritorno. Lo stato è <b>ricorrente</b> se $f_i=1$, <b>transitorio</b> se $f_i<1$.
+> La probabilità di ritorno, {fᵢ}, è la probabilità di tornare almeno una volta. Se vale 1 lo stato è ricorrente, se è minore di 1 è transitorio.
+
+--- clip: ricorrenzamk
+@0 > Calcoliamola per lo stato 1 della catena a cinque stati.
+@1 > Da 1, con probabilità un mezzo si resta in 1: è un ritorno immediato.
+@2 > Con probabilità un quarto si va in 2, e da lì si torna in 1 solo con probabilità un quarto. Questo contributo vale un sedicesimo.
+@3 > Con probabilità un quarto si va in 5, e non si torna più. In tutto {f₁ = 9/16::effe 1 vale nove sedicesimi}, meno di 1: lo stato 1 è transitorio.
+@4 > Ogni volta che torna in 1, la catena ricomincia da capo. Quindi tornare almeno {k} volte ha probabilità nove sedicesimi alla {k}: il numero di visite è geometrico.
+@5 > Simuliamo 60 partenze da 1. Ogni blocco è una partenza, messa nella colonna del suo numero di visite.
+@6 > In media le visite sono 1 diviso 1 meno nove sedicesimi, cioè 16 settimi, circa 2,29.
+@7 > Lo stato 3 è diverso. Da 3 si va in 4 e da 4 si torna in 3, sempre: la probabilità di ritorno è 1, e lo stato si visita infinite volte.
+@8 > Ecco la differenza. Uno stato ricorrente si rivisita per sempre. Uno stato transitorio, dopo un tempo finito, viene abbandonato per sempre.
+
+--- Quante visite in tutto
+[f] P_i(\text{almeno } k+1 \text{ visite})=f_i^{\,k}\qquad\quad f_i<1\ \Rightarrow\ E_i[N_i]=\frac{1}{1-f_i}
+> Mettiamolo in formula, contando anche la partenza come visita. Visitare {i} almeno {k + 1} volte vuol dire riuscire a tornare {k} volte, e ogni volta si riparte da capo. Se {fᵢ} è minore di 1, il numero di visite è una geometrica, e la sua media è 1 fratto {1 − fᵢ}.
+[nota:Proprietà forte di Markov] «Riparte da capo» è applicato a un istante <b>aleatorio</b>, quello del ritorno: è un fatto che qui accettiamo.
+> C'è un dettaglio nascosto. Diciamo che la catena riparte da capo a un istante che è esso stesso casuale, quello del ritorno. È la proprietà forte di Markov, e qui la accettiamo senza dimostrarla.
+
+=== 5.16
+--- Basta guardare se la classe è chiusa
+[def:Tempo medio di ritorno] $m_i=E_i[T_i]$. Uno stato ricorrente è <b>positivo</b> se $m_i<\infty$, <b>nullo</b> se $m_i=\infty$.
+> Se il ritorno è certo, resta da chiedersi quanto ci si mette. Il tempo medio di ritorno può essere finito, e allora lo stato si dice ricorrente positivo, oppure infinito, e si dice ricorrente nullo.
+[teo:Catene con un numero finito di stati] (a) Gli stati di una classe <b>non chiusa</b> sono transitori. (b) Gli stati di una classe <b>chiusa</b> sono ricorrenti positivi. (c) Esiste almeno una classe chiusa e, da qualunque stato, con probabilità 1 la catena entra in una classe chiusa in un tempo finito e non ne esce più.
+> Quando gli stati sono in numero finito non serve calcolare le probabilità di ritorno: basta il grafo. Le classi non chiuse sono fatte di stati transitori, quelle chiuse di stati ricorrenti positivi. E la catena, prima o poi, entra in una classe chiusa e ci resta. Le classi chiuse sono i suoi possibili destini.
+
+--- Perché è vero
+[dim:(a) Da una classe non chiusa si può fuggire] Da $i$ c'è un cammino, che non ripassa da $i$, verso uno stato $k$ da cui si esce in $j$. Da $j$ non si torna: $f_i\le 1-p_{ik}^{(m)}\,p_{kj}<1$.
+> Punto {a}. Se la classe non è chiusa, da {i} c'è un cammino che porta all'uscita senza ripassare da {i}. Una volta usciti non si torna, altrimenti lo stato di arrivo comunicherebbe con {i}. Quindi c'è una probabilità positiva di non tornare mai.
+[dim:(b) In una classe chiusa finita il ritorno è rapido] Da ogni stato di $C$ si raggiunge $i$ in al più $|C|$ passi, con probabilità almeno $\delta>0$. Quindi $P_i(T_i>r|C|)\le(1-\delta)^r$.
+> Punto {b}. Nella classe chiusa, da ogni stato c'è un cammino corto verso {i}, lungo al più quanti sono gli stati della classe. Gli stati sono finiti, quindi la probabilità di questi cammini non scende sotto un certo {δ} positivo. Ogni volta che passa quel numero di passi, la probabilità di non essere ancora tornati si riduce almeno del fattore {1 − δ}.
+[f] m_i=\sum_{n\ge0}P_i(T_i>n)\ \le\ |C|\sum_{r\ge0}(1-\delta)^r=\frac{|C|}{\delta}<\infty
+> Quella probabilità tende a zero, quindi il ritorno è certo. E la formula delle code, con una serie geometrica, dice che il tempo medio è finito.
+[dim:(c) Il destino] Ogni stato transitorio è visitato un numero finito di volte, e i transitori sono in numero finito: da un certo momento in poi la catena non ne tocca più.
+> Punto {c}. Ogni stato transitorio si visita un numero finito di volte, e gli stati transitori sono finiti. Quindi da un certo momento in poi la catena non ne tocca più nessuno: è entrata in una classe chiusa.
+[es] Catena a cinque stati: 1 e 2 transitori; 3, 4, 5 ricorrenti positivi, con $m_3=m_4=2$ e $m_5=1$.
+> Nella catena a cinque stati, 1 e 2 sono transitori, gli altri ricorrenti. Qui i tempi medi di ritorno si leggono dal grafo: 2 passi per gli stati 3 e 4, che si alternano, e 1 passo per lo stato 5. Se invece la catena finita è irriducibile, tutti gli stati sono ricorrenti positivi.
+
+=== 5.17
+--- La procedura in quattro passi
+[li] <b>Grafo</b>: una freccia per ogni $p_{ij}>0$. $\;$ <b>Classi</b>: gruppi di stati che si raggiungono a vicenda.
+> Per classificare una catena finita si procede sempre così. Primo, disegni il grafo. Secondo, trovi le classi, cioè i gruppi di stati che si raggiungono a vicenda.
+[li] <b>Esce una freccia?</b> Sì: classe non chiusa, stati transitori. No: classe chiusa, stati ricorrenti.
+> Terzo, per ogni classe chiedi se esce qualche freccia. Se sì, i suoi stati sono transitori. Se no, sono ricorrenti.
+[li] <b>Periodo</b> di ogni classe chiusa: 1 se c'è un cappio, altrimenti MCD delle lunghezze dei cicli.
+> Quarto, per ogni classe chiusa cerchi il periodo: 1 se c'è un cappio, altrimenti il massimo comun divisore delle lunghezze dei cicli.
+
+--- Un esempio da svolgere
+[f] P=\begin{pmatrix}1/2&1/2&0&0&0\\1/2&1/2&0&0&0\\1/3&0&1/3&1/3&0\\0&0&0&0&1\\0&0&0&1&0\end{pmatrix}
+> Ecco una matrice con cinque stati. Ferma il video, disegna il grafo e classifica la catena. Poi confronta.
+[li] Classi: $\{1,2\}$ chiusa, $\{3\}$ non chiusa, $\{4,5\}$ chiusa.
+> Da 1 e da 2 non si va altrove, quindi insieme formano una classe chiusa. Anche 4 e 5 si scambiano fra loro e formano una classe chiusa. Da 3 si va in 1 e in 4, ma a 3 non arriva nessuna freccia da altri stati: 3 è una classe da solo, non chiusa.
+[li] Periodi: 1 per $\{1,2\}$, che ha un cappio; 2 per $\{4,5\}$.
+> La prima classe ha un cappio, quindi periodo 1. Fra 4 e 5 ci si alterna, quindi periodo 2.
+[li] Ricorrenti: 1, 2, 4, 5. Transitorio: 3, con $f_3=p_{33}=\frac13$.
+> Gli stati ricorrenti sono 1, 2, 4 e 5. Lo stato 3 è transitorio, e la sua probabilità di ritorno è un terzo, quella del cappio: una volta usciti non si rientra.
+
+=== 5.18
+--- Con infiniti stati il grafo non basta
+[teo:Criterio] $i$ è ricorrente $\iff \displaystyle\sum_{n\ge0}p_{ii}^{(n)}=\infty$
+> Un approfondimento: che cosa cambia se gli stati sono infiniti? Il grafo non basta più, servono anche i valori delle probabilità. Un criterio che vale sempre è questo: {i} è ricorrente se e solo se la somma delle probabilità di trovarsi in {i} a ogni istante, partendo da {i}, è infinita.
+[dim] $E_i[N_i]=\sum_n P_i(X_n=i)=\sum_n p_{ii}^{(n)}$, che è $\frac{1}{1-f_i}$ se $f_i<1$ e $\infty$ se $f_i=1$.
+> Il motivo è che quella somma è il numero medio di visite, per la linearità del valore atteso. Se {fᵢ} è minore di 1 le visite sono in media un numero finito, se è 1 sono infinite.
+
+--- La passeggiata sui numeri interi
+[es] A ogni passo $+1$ con probabilità $p$, $-1$ con probabilità $q=1-p$, con $0<p<1$. Irriducibile, periodo 2.
+> L'esempio classico è la passeggiata sui numeri interi. A ogni passo vai avanti di 1 con probabilità {p}, oppure indietro di 1 con probabilità {q}. Da ogni intero si raggiunge ogni altro, e per tornare a zero servono tanti passi avanti quanti indietro.
+[f] p_{00}^{(2n)}=\binom{2n}{n}p^nq^n\ \approx\ \frac{(4pq)^n}{\sqrt{\pi n}}
+> La probabilità di essere in zero dopo {2n::due enne} passi è una binomiale: metà passi avanti e metà indietro. Con la formula di Stirling si stima così. Qui {π} è il numero 3,14.
+[li] $p=\frac12$: $4pq=1$, i termini vanno come $\frac{1}{\sqrt n}$ e la serie diverge. <b>Ricorrente</b>, ma <b>nullo</b>: $m_0=\infty$.
+> Se {p} è un mezzo, {4pq::quattro pi cu} vale 1. I termini scendono solo come 1 su radice di {n}, e la somma è infinita: lo stato è ricorrente. Però il tempo medio di ritorno è infinito, un risultato classico che accettiamo: è ricorrente nullo. Torna sempre, ma ci mette in media un tempo infinito.
+[li] $p\ne\frac12$: $4pq<1$, la serie converge. <b>Transitorio</b>. Con $p=0{,}6$: $\;\frac{1}{|p-q|}=5$ visite in media, $f_0=0{,}8$.
+> Se invece {p} è diverso da un mezzo, {4pq::quattro pi cu} è minore di 1, la serie converge come una geometrica, e lo stato è transitorio. Con {p = 0,6} le visite a zero sono in media 5, quindi la probabilità di ritorno è 0,8.
+[att] Tutti gli stati transitori: con infiniti stati è possibile, con un numero finito no.
+> Qui ogni stato si visita un numero finito di volte, eppure la passeggiata non finisce mai, perché attraversa infiniti stati. In una catena finita non può succedere.
+
+=== 5.19
+--- Condizionare sul primo passo
+[idea:Analisi del primo passo] Chiediti dove ti porta il <b>primo</b> passo; da lì riparti come se fosse l'inizio.
+> Ecco il metodo più importante del capitolo, l'analisi del primo passo. Ti chiedi dove ti porta il primo passo. Per la proprietà di Markov, da lì riparti come se fosse l'inizio.
+[f] p_{11}^{(3)}=0{,}8\times\underbrace{0{,}72}_{\text{dal sole}}+0{,}2\times\underbrace{0{,}56}_{\text{dalla pioggia}}=0{,}688
+> Nel meteo, sole fra tre giorni partendo dal sole. Domani c'è il sole con probabilità 0,8, e restano due giorni partendo dal sole. Oppure piove, con probabilità 0,2, e restano due giorni partendo dalla pioggia. Viene di nuovo 0,688.
+[] Se il tempo d'arrivo <b>non è fissato</b>, la quantità cercata diventa un'incognita.
+> Molti sistemi hanno stati da cui non si torna: il pacco consegnato o smarrito, il giocatore senza soldi. Le domande sono due: come va a finire, e quanto ci vuole. Il tempo d'arrivo non è fissato, e la quantità cercata entra nel conto come incognita.
+
+--- clip: primopasso
+@0 > Quanto ci vuole? Lanci un dado finché esce un 6. Chiama {t} il numero medio di lanci.
+@1 > Guarda il primo lancio. Con probabilità un sesto esce il 6, e hai finito con un lancio. Con cinque sesti hai speso un lancio, e sei di nuovo al punto di partenza.
+@2 > La media delle medie mette insieme i due casi: {t} è uguale a 1 più cinque sesti di {t}.
+@3 > L'incognita compare da tutte e due le parti. Porti a sinistra i cinque sesti, resta {t/6 = 1::un sesto di ti uguale a 1}, e quindi {t = 6}. È la media della geometrica, senza sommare nessuna serie.
+@4 > Come va a finire? Con lo stesso dado vinci se esce 6, perdi se esce 1 oppure 2, e altrimenti rilanci. Con che probabilità vinci?
+@5 > Chiamala {h}. Con un sesto hai vinto, con due sesti hai perso, con un mezzo sei daccapo, e la probabilità è di nuovo {h}. Risolvi, e trovi un terzo.
+@6 > Il conto torna: il gioco si decide la prima volta che esce 1, 2 oppure 6, e tu vinci con una sola di queste tre facce.
+@7 > Se gli stati da cui si riparte sono più di uno, serve un'incognita per ciascuno, e un'equazione per ciascuno.
+@8 > Ogni equazione somma, freccia per freccia, la probabilità per il valore nello stato di arrivo: 1 nel traguardo {A}, 0 negli altri stati {B} in cui ci si ferma. Per i tempi si aggiunge 1, il passo appena fatto.
+
+=== 5.20
+--- Il teorema
+[] $A$ = il traguardo; $B$ = gli altri stati in cui ci si ferma; $S_0$ = gli stati <b>in gioco</b>.
+> Dividi gli stati in tre gruppi. {A} è il traguardo che ti interessa. {B} sono gli altri stati in cui ci si ferma, e può anche mancare. Tutti i rimanenti sono gli stati in gioco.
+[teo:Ipotesi] $S$ finito, $A$ e $B$ disgiunti, e da <b>ogni</b> stato di $S_0$ si può raggiungere $A\cup B$.
+> Le ipotesi: stati in numero finito, e da ogni stato in gioco si deve poter raggiungere un bersaglio.
+[teo:Equazioni del primo passo] Il primo istante $\tau$ in cui la catena entra in $A\cup B$ è finito con probabilità 1 e ha media finita. $\;h_i=P_i(X_\tau\in A)$ e $t_i=E_i[\tau]$ sono le <b>uniche</b> soluzioni di:
+> Allora l'attesa {τ} finisce con probabilità 1 e ha media finita. Le incognite sono {hᵢ}, la probabilità di arrivare in {A} prima che in {B} partendo da {i}, e {tᵢ}, il numero medio di passi prima di fermarsi.
+[f] h_i=\sum_{j\in S_0}p_{ij}\,h_j+\sum_{j\in A}p_{ij}\qquad\qquad t_i=1+\sum_{j\in S_0}p_{ij}\,t_j
+> Per le probabilità: se il primo passo porta in {A} hai già vinto, se porta in {B} hai perso e il contributo è zero, se resti in gioco riparti da dove sei arrivato. Per i tempi: spendi un passo, e poi ti resta il tempo medio dal nuovo stato, zero se sei arrivato.
+[dim] Si condiziona su $X_1$: probabilità totali per $h$, media delle medie per $t$. Dopo il primo passo la catena riparte da $X_1$ come dal tempo 0.
+> Perché valgono? Si condiziona sullo stato dopo un passo. Per la proprietà di Markov e l'omogeneità la catena riparte da lì. Con le probabilità totali ottieni la prima famiglia, con la media delle medie della sezione 3.24 la seconda.
+[ric:Quale A, quale B] Quale classe chiusa? $\;$ Quale stato assorbente per primo? $\;$ Tempo per raggiungere $j$: $A=\{j\}$, $B=\varnothing$.
+> Le domande tipiche sono tre: in quale classe chiusa finisce la catena, quale di due stati assorbenti si raggiunge per primo, e quanto ci vuole per arrivare in uno stato {j}. Nell'ultimo caso {B} è vuoto, e {j} non deve essere per forza assorbente.
+
+=== 5.21
+--- Tre passi, e un controllo prima
+[ric:Procedura] 1. Individua $S_0$, $A$, $B$. $\;$ 2. Un'equazione per ogni stato in gioco. $\;$ 3. Risolvi il sistema.
+> La procedura è sempre la stessa. Individui gli stati in gioco e i bersagli. Scrivi un'equazione per ogni stato in gioco. Risolvi il sistema lineare.
+[tab] Valore sui bersagli | in $A$ | in $B$ | termine in più // probabilità $h$ | 1 | 0 | nessuno // tempi $t$ | 0 | 0 | $1\,+$
+> I valori sui bersagli: per le probabilità 1 in {A} e 0 in {B}. Per i tempi zero in tutti e due, perché chi è arrivato non ha più niente da aspettare, ma con 1 in più davanti alla somma.
+[att:Controlla l'ipotesi] Catena a cinque stati, $A=\{5\}$, $B=\varnothing$: da 3 e 4 non si arriva in 5. $\;t_3=1+t_4$ e $t_4=1+t_3$ danno $t_3=2+t_3$: impossibile.
+> Prima però controlla l'ipotesi. Nella catena a cinque stati prendi come unico bersaglio lo stato 5. Da 3 e da 4 non ci si arriva mai, e infatti le equazioni dei tempi si contraddicono. Quelle delle probabilità avrebbero invece infinite soluzioni.
+[] Rimedio: $B=\{3,4\}$. Per i tempi cambia la domanda: è finito il tempo medio per entrare in $A\cup B$, non quello per arrivare in 5.
+> Il rimedio è mettere fra i bersagli, in {B}, anche gli stati da cui {A} non si raggiunge. Per i tempi va cambiata la domanda: il tempo medio per arrivare in 5 non è finito, perché c'è una probabilità positiva di non arrivarci mai.
+
+--- Perché la soluzione è una sola
+[dim:L'attesa è finita] Da ogni stato in gioco c'è un cammino di al più $|S_0|$ passi verso l'uscita: $P_i(\tau>r|S_0|)\le(1-\delta)^r$, quindi $E_i[\tau]\le\frac{|S_0|}{\delta}$.
+> Che l'attesa sia finita si dimostra come nella sezione 5.16: da ogni stato in gioco c'è un cammino corto verso l'uscita, quindi restare dentro a lungo ha una probabilità che decresce in modo geometrico.
+[f] h=Qh+r\ \Rightarrow\ h=Q^nh+(I+Q+\dots+Q^{n-1})\,r,\qquad Q^n\to0
+> Per l'unicità, scrivi il sistema con le matrici. {Q} contiene le probabilità di passare da uno stato in gioco a un altro, {r} quelle di entrare subito in {A}. Sostituisci {h} dentro sé stessa tante volte: la potenza di {Q} tende a zero, perché misura la probabilità di essere ancora in gioco. Resta una formula che non dipende dalla soluzione scelta, quindi la soluzione è una sola.
+
+=== 5.22
+--- In quale classe finisce?
+[es] Catena a cinque stati. Da 1: $\frac12$ in 1, $\frac14$ in 2, $\frac14$ in 5. Da 2: $\frac14$ in 1, $\frac14$ in 3, $\frac12$ in 5. $\;S_0=\{1,2\}$, $A=\{3,4\}$, $B=\{5\}$.
+> Applichiamo la procedura alla catena a cinque stati. In gioco ci sono 1 e 2. Con quale probabilità si finisce nella classe di 3 e 4, invece che in 5?
+[f] h_1=\tfrac12h_1+\tfrac14h_2\qquad\qquad h_2=\tfrac14h_1+\tfrac14\cdot1
+> Da 1 la freccia verso 5 porta in {B}, e contribuisce zero. Da 2 la freccia verso 3 porta nel traguardo, e contribuisce un quarto.
+[f] h_1=\tfrac12h_2\ \Rightarrow\ \tfrac78h_2=\tfrac14\ \Rightarrow\ h_2=\tfrac27,\quad h_1=\tfrac17
+> Dalla prima, {h₁} è metà di {h₂}. Sostituisci nella seconda, e trovi due settimi partendo da 2 e un settimo partendo da 1. Con la probabilità che resta si finisce in 5: cinque settimi partendo da 2, sei settimi partendo da 1.
+
+--- E in quanto tempo?
+[f] t_1=1+\tfrac12t_1+\tfrac14t_2\qquad\qquad t_2=1+\tfrac14t_1
+> Per i tempi i coefficienti sono gli stessi. Cambia solo il termine noto, che adesso è 1 in ogni equazione.
+[f] t_1=2+\tfrac12t_2\ \Rightarrow\ \tfrac78t_2=\tfrac32\ \Rightarrow\ t_2=\tfrac{12}7\approx1{,}71,\quad t_1=\tfrac{20}7\approx2{,}86
+> Risolvi allo stesso modo. Da 1 si resta fra gli stati transitori in media 2,86 passi, da 2 in media 1,71.
+[ric:Controllo] Rimetti i numeri nelle equazioni: $1+\frac12\cdot\frac{20}7+\frac14\cdot\frac{12}7=\frac{20}7$.
+> Un controllo da fare sempre: rimetti i numeri trovati nelle equazioni di partenza, e guarda se tornano.
+
+=== 5.23
+--- Una sola matrice per tutte le risposte
+[def:Matrice fondamentale] $(I-Q)^{-1}=\displaystyle\sum_{k\ge0}Q^k$. $\;$ L'entrata $(i,j)$ è il <b>numero medio di visite</b> in $j$ partendo da $i$, prima di fermarsi (contando l'istante 0).
+> Poiché i due sistemi hanno gli stessi coefficienti, si risolvono con la stessa matrice inversa, quella di {I − Q::i meno cu}. Si chiama matrice fondamentale. Ogni sua entrata è il numero medio di visite in {j}, partendo da {i}, prima di uscire dagli stati in gioco.
+[f] h=(I-Q)^{-1}r\qquad\qquad t=(I-Q)^{-1}\mathbf 1
+> Moltiplicando per il vettore {r} si ottengono le probabilità. Sommando ogni riga si ottengono i tempi medi: se sommi le visite a tutti gli stati in gioco, hai contato i passi.
+[f] I-Q=\begin{pmatrix}1/2&-1/4\\-1/4&1\end{pmatrix}\qquad (I-Q)^{-1}=\begin{pmatrix}16/7&4/7\\4/7&8/7\end{pmatrix}
+> Nella catena a cinque stati la matrice è due per due, e l'inversa si scrive subito: scambi i due elementi della diagonale, cambi segno agli altri due, e dividi per il determinante, che è {7/16::sette sedicesimi}.
+[li] Somme di riga: $\frac{16}7+\frac47=\frac{20}7$ e $\frac47+\frac87=\frac{12}7$. $\;$ Con $r=(0;\frac14)$: $h=(\frac17;\frac27)$.
+> Le somme di riga sono i tempi di prima. Moltiplicando per {r} ritrovi le probabilità.
+[li] Visite in 1 partendo da 1: $\frac{16}7=\frac{1}{1-9/16}$
+> E la prima entrata, 16 settimi, è il numero medio di visite che avevamo calcolato con la probabilità di ritorno.
+
+--- Esercizio guidato: dagli scaffali alla cassa
+[es:Esercizio 5.B] Minuto per minuto. Scaffali (C): 0,4 resta, 0,3 in camerino, 0,3 esce. Camerino (K): 0,5 compra, 0,2 torna agli scaffali, 0,3 esce.
+> In un negozio, chi è fra gli scaffali un minuto dopo è ancora lì con probabilità 0,4, è in camerino con 0,3, è uscito con 0,3. Chi è in camerino compra con probabilità 0,5, torna fra gli scaffali con 0,2, esce con 0,3. Con che probabilità compra chi comincia dagli scaffali? E quanti minuti resta?
+[f] \begin{gathered}h_C=0{,}4\,h_C+0{,}3\,h_K\qquad h_K=0{,}2\,h_C+0{,}5\\ h_K=\tfrac59\approx0{,}556\qquad h_C=\tfrac5{18}\approx0{,}278\end{gathered}
+> In gioco ci sono scaffali e camerino, e il traguardo è l'acquisto. Dalla prima equazione, la probabilità dagli scaffali è metà di quella dal camerino. Compra il 27,8% di chi parte dagli scaffali, e il 55,6% di chi va subito in camerino.
+[f] \begin{gathered}t_C=1+0{,}4\,t_C+0{,}3\,t_K\qquad t_K=1+0{,}2\,t_C\\ t_C=\tfrac{65}{27}\approx2{,}41\qquad t_K=\tfrac{40}{27}\approx1{,}48\end{gathered}
+> Per i tempi cambia il termine noto. Chi comincia dagli scaffali resta in media 2,41 minuti, chi comincia dal camerino 1,48.
+
+=== 5.24
+--- clip: patternmk
+@0 > Lanci una moneta equilibrata finché escono due teste di fila. Sembra una domanda sui lanci, ma diventa una catena se lo stato ricorda il progresso: 0 nessun progresso, 1 l'ultimo lancio è testa, 2 due teste di fila, e ci si ferma.
+@1 > Una croce subito dopo una testa cancella il progresso, e si torna nello stato 0.
+@2 > Scriviamo le equazioni dei tempi. Ogni freccia dà un termine, più 1 per il lancio appena fatto. Lo stato 2 contribuisce zero.
+@3 > Sostituendo {t₁}, resta un quarto di {t₀} uguale a tre mezzi. Quindi {t₀ = 6}: servono in media 6 lanci.
+@4 > Ora aspettiamo la sequenza testa croce. Dallo stato 1 una nuova testa lascia il progresso intatto, perché l'ultimo lancio è ancora una testa, e solo la croce chiude.
+@5 > Quindi {t₁} vale 2, e {t₀} vale 4: in media 4 lanci.
+@6 > Per una testa sola bastano in media 2 lanci. Per due teste di fila non ne servono 4, ma 6.
+@7 > Tutte e due le sequenze hanno probabilità un quarto su due lanci fissati, ma non si fanno aspettare allo stesso modo. Conta quanto progresso si perde quando si sbaglia.
+
+=== 5.25
+--- Il bersaglio non deve essere assorbente
+[] Distributore: quante ore passano in media prima del primo guasto? $\;A=\{3\}$, $B=\varnothing$, in gioco 1 (regolare) e 2 (lento).
+> Il teorema non chiede che l'arrivo sia definitivo, perché quello che succede dopo non compare nelle equazioni. Quindi si applica anche a una catena irriducibile. Nel distributore: quante ore passano in media prima del primo guasto?
+[f] t_1=1+0{,}8t_1+0{,}2t_2\qquad\qquad t_2=1+0{,}3t_1+0{,}5t_2
+> In gioco ci sono regolare e lento. La freccia da lento a guasto porta nel bersaglio, e contribuisce zero.
+[f] t_2=2+0{,}6t_1\ \Rightarrow\ 0{,}08\,t_1=1{,}4\ \Rightarrow\ t_1=17{,}5\ \text{ore},\quad t_2=12{,}5\ \text{ore}
+> Ricavi {t₂} dalla seconda, sostituisci nella prima, e trovi 17,5 ore partendo da regolare, 12,5 partendo da lento.
+[es:La domanda opposta] Quanto dura un guasto? $\;s_3=1+0{,}6\,s_3\ \Rightarrow\ s_3=2{,}5$ ore: la media $\frac{1}{0{,}4}$ di una geometrica.
+> E quanto dura in media un guasto? Ora il bersaglio è regolare. Da guasto, con probabilità 0,6 si resta guasti: il tempo medio è 2,5 ore, la media di una geometrica di parametro 0,4.
+
+=== 5.26
+--- Il gioco
+[fig] 5.26#1
+> L'esempio più famoso. Un giocatore ha {i} euro. A ogni partita ne punta uno: vince con probabilità {p}, perde con probabilità {q = 1 − p}, indipendentemente dalle partite precedenti. Smette quando arriva a 0, la rovina, oppure a {N::enne grande}, l'obiettivo. Nel disegno l'obiettivo è 4.
+[f] h_0=0,\qquad h_N=1,\qquad h_i=p\,h_{i+1}+q\,h_{i-1}\quad(0<i<N)
+> Con che probabilità {hᵢ} arriva all'obiettivo prima della rovina? Sono le equazioni del primo passo: dopo una partita il capitale è salito o sceso di uno, e si ricomincia da lì. Agli estremi i valori sono 0 e 1.
+
+--- Come si risolve
+[f] p\,(h_{i+1}-h_i)=q\,(h_i-h_{i-1})\ \Rightarrow\ d_i=\rho\,d_{i-1}=\rho^i d_0,\quad \rho=\frac qp
+> Il trucco è guardare le differenze. Scrivi {hᵢ} come {(p + q)hᵢ::p più q, per acca i}, e sposta i termini. Ogni differenza fra due valori vicini è {ρ} volte la precedente, dove {ρ} è il rapporto {q/p::cu fratto pi}.
+[f] h_i=d_0\,(1+\rho+\dots+\rho^{i-1}),\qquad h_N=1\ \Rightarrow\ h_i=\frac{1+\rho+\dots+\rho^{i-1}}{1+\rho+\dots+\rho^{N-1}}
+> Sommando le differenze da zero in su si ricostruisce {hᵢ}. La condizione che in {N::enne grande} valga 1 fissa la prima differenza.
+[li] $\rho=1$: $h_i=\dfrac iN$ $\qquad\rho\ne1$: $h_i=\dfrac{1-\rho^i}{1-\rho^N}$
+> Se il gioco è equo {ρ} vale 1, ogni somma ha addendi tutti uguali a 1, e resta la frazione di strada già fatta. Altrimenti usi la somma geometrica finita.
+
+=== 5.27
+--- clip: rovinamk
+@0 > Rivediamo il gioco. Il giocatore ha {i} euro, ne punta uno alla volta, e smette a 0 oppure a {N::enne grande}.
+@1 > Cerchiamo la probabilità di arrivare all'obiettivo prima della rovina. Dopo una partita si riparte da un euro in più oppure da un euro in meno.
+@2 > Nel gioco equo ogni valore è la media dei due vicini. I valori stanno quindi su una retta, da 0 a 1.
+@3 > Dieci giocatori partono con 3 euro, in un gioco equo, e si fermano a 0 oppure a 10.
+@4 > Alla fine 3 su 10 sono arrivati a 10, come dice la formula. In media il gioco dura 21 partite, cioè 3 per 7: il capitale iniziale per la distanza dall'obiettivo.
+@5 > Alla roulette, puntando sul rosso, si vince con probabilità {18/37}, circa 0,4865. Lo svantaggio è di poco più di un punto percentuale, e sembra trascurabile.
+@6 > Eppure la probabilità di raddoppiare, da 10 a 20 euro, scende da 0,5 a 0,368, e il gioco dura in media 97,7 partite. Un piccolo svantaggio, ripetuto molte volte, pesa molto.
+
+--- Le formule e la durata media
+[teo:Rovina del giocatore] Con $0<p<1$ e $\rho=\frac qp$, il gioco finisce con probabilità 1 e la rovina ha probabilità $1-h_i$.
+> Riassumiamo. Il gioco finisce con probabilità 1, quindi la rovina è l'evento contrario.
+[tab] | $p=\frac12$ | $p\ne\frac12$ // arrivare a $N$ prima di 0 | $\frac iN$ | $\frac{1-\rho^i}{1-\rho^N}$ // numero medio di partite | $i\,(N-i)$ | $\frac{i}{q-p}-\frac{N}{q-p}\cdot\frac{1-\rho^i}{1-\rho^N}$
+> Ecco le formule. Nel gioco equo la durata media è {i} per {N − i::enne grande meno i}. Nel gioco non equo compare di nuovo la probabilità di arrivare all'obiettivo.
+[dim:La durata] $D_0=D_N=0$, $\;D_i=1+p\,D_{i+1}+q\,D_{i-1}$. Per $p=\frac12$ si verifica che $i(N-i)$ le soddisfa: la soluzione è unica, quindi è quella.
+> La durata si dimostra con le equazioni dei tempi. La soluzione è unica: basta indovinarne una e verificare che funziona. Per il caso non equo si parte da {i/(q − p)::i fratto cu meno pi}, e si aggiusta con le soluzioni dell'equazione senza l'1.
+
+--- Contro una banca infinitamente ricca
+[f] N\to\infty:\qquad P(\text{rovina})=\begin{cases}1&\text{se }p\le\frac12\\[4pt] \big(\frac qp\big)^i&\text{se }p>\frac12\end{cases}
+> E se il giocatore non si ferma mai? Con {p} minore o uguale a un mezzo la rovina è certa, anche nel gioco equo. Con {p} maggiore di un mezzo, la probabilità di rovina è {q/p::cu fratto pi} elevato al capitale iniziale: con {p = 0,6} e 2 euro vale quattro noni.
+[nota:Una variante] $p=\frac12$ e barriera riflettente in 0 (da 0 si torna sempre in 1): da $i$ si arriva a $N$ in media dopo $N^2-i^2$ passi.
+> Una variante: gioco equo, ma a 0 non ci si ferma, si rimbalza a 1. Con le stesse equazioni il tempo medio per arrivare a {N::enne grande} è {N² − i²::enne grande al quadrato meno i al quadrato}.
+[es] $N=4$, $i=2$, $p=0{,}6$: $\rho=\frac23$, $\;h_2=\dfrac{1-4/9}{1-16/81}=\dfrac9{13}\approx0{,}692$
+> Prova tu: 2 crediti, obiettivo 4, probabilità di vincere una partita 0,6. Il rapporto è due terzi, e la formula dà {9/13::nove tredicesimi}, circa 0,692. Il controllo di buon senso: parte da metà strada con il gioco a favore, quindi deve stare sopra un mezzo.
+
+=== 5.28
+--- clip: stazionariamk
+@0 > Che cosa succede se lasci girare la catena a lungo? Facciamolo con il meteo, una volta partendo dal sole e una volta dalla pioggia.
+@1 > Le barre sono la legge del tempo al giorno {n}. Al giorno 1 il sole vale 0,8 oppure 0,4. Al giorno 3 vale 0,688 oppure 0,624.
+@2 > Al giorno 10 i due valori sono 0,6667 e 0,6666: non si distinguono più. La catena ha dimenticato da dove è partita.
+@3 > Resta due terzi di sole. Nella formula a due stati il termine che ricorda la partenza è moltiplicato per {0,4ⁿ}, che tende a zero.
+@4 > Il limite non è un vettore qualunque. La legge di domani è la legge di oggi per {P}. Se tutte e due tendono allo stesso vettore, che chiamo {π}, allora {π = πP}.
+@5 > Vediamo che cosa significa. Prendo 15 copie del meteo, 10 al sole e 5 con la pioggia, cioè due terzi e un terzo, e le faccio muovere.
+@6 > Dal sole ne escono 2, e ne entrano 2. Esce quanto entra, e restano 10 e 5.
+@7 > Con tre stati, nel distributore, si sommano tutte le frecce che entrano in uno stato. Per regolare: 0,5 più 0,075 più 0,05, cioè proprio 0,625.
+@8 > Una legge che un passo lascia uguale si dice stazionaria. La catena continua a muoversi: è la sua legge a non cambiare.
+
+--- Una cautela sul limite
+[f] \mu^{(n+1)}=\mu^{(n)}P\quad\text{e}\quad\mu^{(n)}\to\pi\qquad\Longrightarrow\qquad\pi=\pi P
+> Il ragionamento dice che cosa succede se la legge si stabilizza: allora il limite soddisfa questa equazione.
+[att] Non dice che la legge si stabilizzi <b>in ogni</b> catena. $\;$ E da qui in poi $\pi$ è un vettore di probabilità, non 3,14.
+> Non dice però che si stabilizzi in ogni catena: servono delle ipotesi, e le vedremo nella sezione 5.32. Attenzione anche al simbolo: da qui in poi {π} è un vettore di probabilità, non il numero 3,14.
+
+=== 5.29
+--- La definizione, e il conto dei flussi
+[def:Distribuzione stazionaria (o invariante)] $\pi_i\ge0$, $\;\sum_i\pi_i=1$ e $\;\pi P=\pi$, cioè $\pi_j=\displaystyle\sum_i\pi_i\,p_{ij}$ per ogni $j$.
+> Una distribuzione {π} è stazionaria per la matrice {P} se, moltiplicata per {P}, resta uguale. Se {X₀} ha legge {π}, allora anche {X₁} ha legge {π}, e così ogni {Xₙ}.
+[f] \underbrace{\pi_j\sum_{i\ne j}p_{ji}}_{\text{esce da } j}\;=\;\underbrace{\sum_{i\ne j}\pi_i\,p_{ij}}_{\text{entra in } j}
+> Togliendo da tutte e due le parti il termine di chi resta fermo, l'equazione diventa un bilancio: per ogni stato, la probabilità che esce è uguale a quella che entra.
+[ric:Due stati] $\pi_1a=\pi_2b\ \Rightarrow\ \pi=\Big(\dfrac{b}{a+b},\ \dfrac{a}{a+b}\Big)$. Meteo: $\Big(\dfrac23,\dfrac13\Big)$.
+> Con due stati si risolve a occhio. Il flusso da 1 a 2 deve uguagliare quello da 2 a 1. Nel meteo, dove {a} è 0,2 e {b} è 0,4, viene due terzi e un terzo. Se oggi c'è il sole con probabilità due terzi, è così anche domani.
+
+=== 5.30
+--- Il metodo, sul distributore
+[ric:Procedura] 1. Le equazioni di $\pi P=\pi$, una per <b>colonna</b>. $\;$ 2. Scartane una. $\;$ 3. Aggiungi $\sum_i\pi_i=1$. $\;$ 4. Risolvi e normalizza.
+> Con più stati, si fa così. Scrivi un'equazione per ogni stato, usando le colonne di {P}. Le equazioni sono dipendenti, quindi una si scarta. Al suo posto metti la condizione che la somma sia 1.
+[f] \begin{aligned}\pi_1&=0{,}8\,\pi_1+0{,}3\,\pi_2+0{,}4\,\pi_3\\ \pi_2&=0{,}2\,\pi_1+0{,}5\,\pi_2\\ \pi_3&=0{,}2\,\pi_2+0{,}6\,\pi_3\end{aligned}
+> Nel distributore le equazioni sono tre, una per ogni colonna della matrice.
+[f] \pi_2=0{,}4\,\pi_1,\qquad \pi_3=0{,}5\,\pi_2=0{,}2\,\pi_1
+> Conviene esprimere tutto con un'incognita sola. Dalla seconda, {π₂} è 0,4 volte {π₁}. Dalla terza, {π₃} è metà di {π₂}, cioè 0,2 volte {π₁}. La prima, che avanza, serve da controllo.
+[f] \pi_1\,(1+0{,}4+0{,}2)=1\ \Rightarrow\ \pi=\Big(\tfrac58,\ \tfrac14,\ \tfrac18\Big)=(0{,}625;\ 0{,}25;\ 0{,}125)
+> Normalizzi, e trovi 0,625, 0,25 e 0,125. Sono proprio i tre numeri che erano comparsi nella potenza 50 della matrice.
+[att] Usare le <b>righe</b> dà solo $1=1$. Le equazioni di $\pi P=\pi$ stanno nelle <b>colonne</b>.
+> L'errore che fanno tutti è usare le righe. Le righe hanno somma 1 per costruzione, e non dicono niente su {π}.
+[nota:Al computer] $\pi$ è un autovettore di $P^T$ con autovalore 1, normalizzato a somma 1.
+> Al computer si cerca un autovettore della matrice trasposta, con autovalore 1, e lo si divide per la somma delle sue componenti.
+
+=== 5.31
+--- Il teorema
+[teo:Esistenza e unicità] Catena con $S$ finito. (a) Esiste almeno una distribuzione stazionaria. (b) Se la catena è <b>irriducibile</b>, la stazionaria è <b>unica</b> e $\pi_i>0$ per ogni stato.
+> Il sistema ha sempre una soluzione? Con un numero finito di stati sì. È una sola? Se la catena è irriducibile sì, e tutte le sue componenti sono positive.
+[li] Più classi chiuse: <b>infinite</b> stazionarie, una per classe e tutte le loro medie pesate. Con $P=I$ ogni distribuzione è stazionaria.
+> L'ipotesi non si può togliere. Se ci sono più classi chiuse, ognuna ha la sua stazionaria, e ogni media pesata di queste è ancora stazionaria: ce ne sono infinite.
+[li] Stati transitori: $\pi_i=0$. Con <b>una sola</b> classe chiusa la stazionaria è unica.
+> Agli stati transitori ogni stazionaria dà probabilità zero, perché si visitano solo un numero finito di volte. Quindi, se la classe chiusa è una sola, la stazionaria è unica anche in presenza di stati transitori.
+[nota:Infiniti stati] Una catena irriducibile ha una stazionaria se e solo se è ricorrente <b>positiva</b>.
+> Con infiniti stati serve di più: la catena irriducibile deve essere ricorrente positiva. Questo lo accettiamo. La passeggiata simmetrica sugli interi, che è ricorrente nulla, non ne ha nessuna.
+
+--- L'idea della dimostrazione
+[dim:(a) Esistenza] $\nu_n=\dfrac1n\displaystyle\sum_{k=0}^{n-1}\mu P^k$ $\;\Rightarrow\;$ $\nu_nP-\nu_n=\dfrac1n(\mu P^n-\mu)\to0$
+> Per l'esistenza si prende la media delle leggi dei primi {n} istanti. Moltiplicarla per {P} la cambia pochissimo, al più di {1/n::uno fratto enne}, perché i termini si cancellano a catena. Le distribuzioni su un insieme finito formano un insieme chiuso e limitato, quindi una sottosuccessione converge, e il suo limite è stazionario.
+[dim:(b) Positività] $\pi_j\ge\pi_i\,p_{ij}^{(n)}>0$ se $\pi_i>0$ e da $i$ si raggiunge $j$ in $n$ passi.
+> La positività: almeno uno stato ha probabilità positiva, e da lì si raggiungono tutti gli altri. Quindi tutte le componenti sono positive.
+[dim:(b) Unicità] Due stazionarie $\pi,\pi'$; $t=\min_i\frac{\pi_i}{\pi'_i}$. Il vettore $\pi-t\pi'\ge0$ ha una componente nulla ed è invariante: deve essere $0$. Quindi $\pi=t\pi'$ e $t=1$.
+> L'unicità: se ce ne fossero due, sottrai dalla prima il più grande multiplo della seconda che lascia tutto non negativo. Ottieni un vettore invariante con una componente nulla. Per la positività deve essere tutto nullo, quindi le due sono proporzionali, e avendo somma 1 coincidono.
+
+=== 5.32
+--- Il teorema
+[teo:Convergenza all'equilibrio] $S$ finito, catena <b>irriducibile</b> e <b>aperiodica</b>, $\pi$ la sua stazionaria. Allora per ogni $i,j$: $\;p_{ij}^{(n)}\to\pi_j$, e $\;|p_{ij}^{(n)}-\pi_j|\le C\gamma^n$ con $C>0$, $0<\gamma<1$.
+> Che {π} esista non vuol dire che la catena ci arrivi. Il teorema di convergenza lo garantisce con tre ipotesi: stati in numero finito, catena irriducibile, catena {aperiodica::aperiòdica}. Allora la probabilità di essere in {j} tende a quella stazionaria, qualunque sia la partenza, e con velocità geometrica.
+
+--- clip: convergenzamk
+@0 > Vediamo il teorema all'opera, e poi che cosa succede quando manca un'ipotesi.
+@1 > Il distributore è irriducibile e {aperiodico::aperiòdico}. Ogni riga di {P^{n}} è la legge dello stato dopo {n} ore, da una certa partenza.
+@2 > Le righe si assomigliano sempre di più. Dopo 10 passi differiscono da {π} per meno di 0,0005, e dopo 50 sono indistinguibili.
+@3 > Togliamo l'aperiodicità. La catena che alterna 1, 2, 1, 2 ha come stazionaria un mezzo e un mezzo, ma le sue potenze valgono l'identità per {n} pari e {P} per {n} dispari.
+@4 > Le righe non diventano mai uguali a {π}: non c'è convergenza.
+@5 > Togliamo l'irriducibilità. Se {P} è l'identità, ogni stato è una classe chiusa, e la catena resta dove è partita.
+@6 > Un limite c'è, ma dipende dalla partenza.
+@7 > Con due stati la formula della sezione 5.10 mostra tutto insieme, grazie al fattore {1 − a − b} elevato alla {n}.
+@8 > Nel meteo sparisce. Se {a} e {b} valgono 1 oscilla. Se valgono 0 non cambia. Si converge, da ogni partenza, quando {a + b} è strettamente fra 0 e 2.
+
+--- La dimostrazione, in tre passi
+[dim:1. Una potenza tutta positiva] Irriducibile e aperiodica con $S$ finito: esiste $r$ tale che $P^r$ ha <b>tutte</b> le entrate $>0$.
+> Primo passo. Uno stato {aperiodico::aperiòdico} può essere rivisitato a tutti i tempi abbastanza grandi: è un fatto sui numeri interi che accettiamo. Insieme all'irriducibilità, dice che da un certo {r} in poi si può andare da ogni stato a ogni altro in esattamente {r} passi.
+[dim:2. Minimo e massimo si avvicinano] $\alpha_n=\min_ip_{ij}^{(n)}$ non scende, $\beta_n=\max_ip_{ij}^{(n)}$ non sale, perché $p_{ij}^{(n+1)}=\sum_kp_{ik}\,p_{kj}^{(n)}$ è una <b>media</b>.
+> Secondo passo. Fissa una colonna, e guarda il valore più piccolo e il più grande. Ogni nuovo valore è una media pesata dei precedenti, quindi il minimo non scende e il massimo non sale.
+[dim:3. La distanza si accorcia] $\beta_{n+r}-\alpha_{n+r}\le(1-\delta)(\beta_n-\alpha_n)$, con $\delta>0$: tende a 0 in modo geometrico.
+> Terzo passo. Poiché {P^{r}} ha tutte le entrate positive, ogni {r} passi le medie si mescolano davvero, e la distanza si riduce di un fattore fisso minore di 1. Minimo e massimo tendono allo stesso numero, e tutta la colonna con loro. I limiti formano una distribuzione stazionaria, quindi sono {π}.
+
+=== 5.33 Il teorema {ergodico::ergòdico} e i tempi medi di ritorno
+--- Una sola storia, osservata a lungo
+[teo:Teorema ergodico] $S$ finito, catena <b>irriducibile</b> (l'aperiodicità non serve), partenza qualsiasi. $V_n(i)$ = quante volte la catena è in $i$ nei primi $n$ istanti. Con probabilità 1, per ogni $i$: $\;\dfrac{V_n(i)}n\to\pi_i=\dfrac1{m_i}$
+> Il teorema di convergenza parla della legge a un istante lontano. Il teorema {ergodico::ergòdico} segue una sola storia, osservata a lungo. Se la catena è finita e irriducibile, con probabilità 1 la frazione di tempo passata in {i} tende a {πᵢ}. E {πᵢ} è l'inverso del tempo medio di ritorno in {i}.
+[f] \frac1n\sum_{k=0}^{n-1}f(X_k)\ \to\ \sum_i\pi_i\,f(i)
+> Più in generale, la media nel tempo di una funzione dello stato, per esempio un costo, tende alla media calcolata con {π}. È la legge dei grandi numeri, senza l'indipendenza.
+
+--- clip: ergodicomk
+@0 > Seguiamo una sola storia del meteo, invece di molte copie a un istante.
+@1 > Ogni quadratino è un giorno, di sole o di pioggia, e i contatori salgono.
+@2 > Le barre sono la frazione di tempo passata in ogni stato. All'inizio ballano, poi si assestano.
+@3 > A lungo andare i giorni di sole sono due terzi, quelli di pioggia un terzo: i valori di {π}.
+@4 > Ora i tempi di ritorno. Fra un giorno di pioggia e il successivo passano 6, 8, 1, 1, 6 giorni, e così via. Ne faccio la media.
+@5 > Fa 3: su 36 giorni 12 sono di pioggia, uno ogni 3. Se {π} vale un terzo, il tempo medio di ritorno è il suo inverso.
+@6 > Per il sole il ritorno arriva in media dopo tre mezzi. Il primo passo conferma: 1, più 0,2 per i 2,5 giorni di attesa quando piove, fa 1,5.
+@7 > E senza aperiodicità? La catena che alterna 1 e 2 passa metà del tempo in ciascuno stato.
+@8 > Le potenze di {P} non convergono, ma la frazione di tempo sì: il teorema {ergodico::ergòdico} regge.
+
+--- Perché è vero
+[dim:Cicli] A ogni ritorno in $i$ la catena riparte da capo: le durate $T^{(1)},T^{(2)},\dots$ dei cicli sono indipendenti, con la stessa legge e media $m_i$.
+> L'idea è tagliare la storia in cicli, da una visita in {i} alla successiva. A ogni ritorno la catena riparte da capo, quindi le durate dei cicli sono indipendenti e con la stessa legge.
+[dim:Legge forte] $\dfrac{T^{(1)}+\dots+T^{(k)}}k\to m_i\ \Rightarrow\ \dfrac{V_n(i)}n\to\dfrac1{m_i}$ con probabilità 1.
+> Per la legge forte dei grandi numeri {k} cicli durano circa {k} volte {mᵢ}. C'è quindi una visita ogni {mᵢ} passi, e la frazione di tempo è {1/mᵢ::uno fratto emme i}. Partendo dalla stazionaria, la media di quella frazione è {πᵢ}: i due numeri coincidono.
+
+--- Il distributore a regime
+[es] $\pi=(0{,}625;\,0{,}25;\,0{,}125)$. Guasto un'ora su otto; tempo medio di ritorno in guasto $m_3=\dfrac1{0{,}125}=8$ ore.
+> Nel distributore {π₃} vale un ottavo. Quindi, a lungo andare, è guasto un'ora su otto, e il tempo medio di ritorno in guasto è 8 ore.
+[f] m_3=1+0{,}4\times17{,}5+0{,}6\times0=8
+> Controllo con il primo passo. Da guasto, con probabilità 0,4 si va in regolare, e da lì il prossimo guasto arriva in media dopo 17,5 ore. Con probabilità 0,6 si è già di nuovo in guasto. Fa 8.
+[es:Tiri liberi] Dopo un canestro si segna con 0,9, dopo un errore con 0,6. $\;\pi_C\cdot0{,}1=\pi_E\cdot0{,}6\Rightarrow\pi=\big(\frac67,\frac17\big)$: un errore ogni 7 tiri.
+> Un altro esempio. Un giocatore, dopo un canestro, segna ancora con probabilità 0,9. Dopo un errore, segna con 0,6. Bilanciando i flussi, i canestri sono sei settimi dei tiri, e in media c'è un errore ogni 7 tiri.
+
+=== 5.34
+--- Uguagliare i flussi coppia per coppia
+[def:Bilancio dettagliato] $\pi_i\,p_{ij}=\pi_j\,p_{ji}$ per <b>ogni coppia</b> di stati. La catena si dice <b>reversibile</b> rispetto a $\pi$.
+> La stazionarietà uguaglia, per ogni stato, il totale che esce e il totale che entra. Il bilancio dettagliato chiede di più: che i flussi siano uguali coppia per coppia. In questo caso la catena si dice reversibile, perché, se parte da {π}, filmata e proiettata al contrario ha la stessa legge.
+[teo] Se $\pi$ soddisfa il bilancio dettagliato, allora $\pi$ è stazionaria.
+> Se una distribuzione soddisfa il bilancio dettagliato, è stazionaria.
+[dim] $\displaystyle\sum_i\pi_i\,p_{ij}=\sum_i\pi_j\,p_{ji}=\pi_j\sum_ip_{ji}=\pi_j$
+> Basta sommare su {i}: a destra {πⱼ} si raccoglie, e resta la somma della riga {j}, che è 1.
+[ric:Come si usa] Risolvi le equazioni a due termini e normalizza. Se una soluzione c'è, è stazionaria; se la catena è irriducibile, è <b>la</b> stazionaria.
+> In pratica provi a risolvere queste equazioni, che hanno due soli termini, e poi normalizzi. Se una soluzione c'è e la catena è irriducibile, hai trovato l'unica stazionaria.
+[att] È sufficiente, <b>non necessario</b>. Rotazione $1\to2\to3\to1$: $\pi$ è uniforme, ma $\pi_1p_{12}=\frac13$ e $\pi_2p_{21}=0$.
+> Se invece non c'è, non puoi concludere niente. Nella rotazione da 1 a 2, da 2 a 3, da 3 a 1, la stazionaria è uniforme, ma il flusso va in un verso solo. Anche il distributore non è reversibile.
+
+=== 5.35
+--- clip: bilanciomk
+@0 > Il bilancio dettagliato uguaglia i flussi coppia per coppia. Vediamo dove funziona.
+@1 > Nel meteo, da sole a pioggia passano due terzi per 0,2, cioè {2/15::due quindicesimi}. Da pioggia a sole un terzo per 0,4: lo stesso.
+@2 > Se vale per ogni coppia, sommando si ritrova che {π} è stazionaria.
+@3 > Nella rotazione, invece, {π} è uniforme, ma il flusso va in un solo verso.
+@4 > Primo caso in cui basta: la sala d'attesa del barbiere. Si passa solo fra stati vicini, quindi si bilanciano le coppie di stati consecutivi.
+@5 > Si sale con 0,3 e si scende con 0,5: ogni componente è 0,6 volte la precedente.
+@6 > Quindi {π} è proporzionale a 1, 0,6, 0,36, 0,216. Dividi per la somma, e trovi che le sedie sono tutte occupate il 9,9% del tempo.
+@7 > Secondo caso: il turista fra le quattro piazze. Ogni strada porta un decimo in tutti e due i versi.
+@8 > Perciò {π} è proporzionale al numero di strade di ogni piazza, il grado: 3, 2, 3 e 2, diviso 10.
+@9 > Nella piazza 1 si torna in media ogni {10/3} passi, nella piazza 2 ogni 5.
+
+--- La passeggiata su un grafo, in generale
+[teo] Grafo connesso con $m$ collegamenti: $\;\pi_v=\dfrac{\text{grado}(v)}{2m}$
+> In generale, su un grafo connesso con {m} collegamenti, la stazionaria di un nodo è il suo grado diviso {2m::due emme}. La somma dei gradi è {2m::due emme}, perché ogni collegamento ha due estremi.
+[dim] $\pi_v\,p_{vw}=\dfrac{\text{grado}(v)}{2m}\cdot\dfrac1{\text{grado}(v)}=\dfrac1{2m}=\pi_w\,p_{wv}$
+> Il bilancio dettagliato si verifica subito: il grado si semplifica, e ogni collegamento porta lo stesso flusso nei due versi.
+[es:Il custode] Quattro sale in fila, 1–2–3–4: gradi $(1,2,2,1)$, $\;\pi=\big(\frac16,\frac13,\frac13,\frac16\big)$, ritorno alla sala 1 ogni 6 passi.
+> Un custode fa la ronda fra quattro sale in fila, e a ogni passo va a caso in una sala vicina. I collegamenti sono 3, i gradi 1, 2, 2, 1. Alla sala 1 torna in media ogni 6 passi.
+[att] Periodo 2: $p_{11}^{(n)}=0$ per $n$ dispari, quindi non converge. Le frazioni di tempo invece sì.
+> La probabilità di essere nella sala 1 dopo {n} passi converge? No: le sale pari e dispari si alternano, il periodo è 2. Eppure {π} esiste, e le frazioni di tempo tendono a {π}.
+
+=== 5.36 {PageRank::péig rènk}: il navigatore casuale
+--- Un navigatore che clicca a caso
+[idea] Pagine = stati, link = frecce. L'importanza di una pagina è la <b>frazione di tempo</b> che ci passa un navigatore casuale.
+> Un'applicazione famosa. Le pagine del web sono gli stati, i link sono le frecce, e un navigatore a ogni passo clicca a caso uno dei link della pagina. L'importanza di una pagina, il suo {PageRank::péig rènk}, è la frazione di tempo che il navigatore ci passa.
+[att:Tre difetti] Pagine senza link in uscita; gruppi di pagine che non rimandano al resto (classi chiuse); catena periodica.
+> Così com'è, il modello ha tre difetti. Una pagina senza link non ha una riga valida. Un gruppo chiuso di pagine intrappola il navigatore. E la catena può essere periodica.
+[f] G=d\,L+(1-d)\,\frac1N\,J\qquad d=0{,}85,\quad J=\text{matrice di tutti }1
+> Il rimedio è il teletrasporto. Con probabilità {d}, di solito 0,85, clicca un link della pagina. Altrimenti salta a una pagina qualsiasi, scelta a caso fra tutte. {L} è la matrice dei link: una pagina senza link in uscita ha una riga uniforme.
+
+--- clip: pagerank
+@0 > Vediamolo su quattro pagine: sono gli stati, e i link sono le frecce.
+@1 > {A} rimanda a {B} e a {C}, {B} rimanda a {C}, {C} ad {A}, {D} a {C}. Da {A} si va in {B} oppure in {C} con probabilità un mezzo.
+@2 > Con probabilità 0,85 il navigatore clicca un link, con probabilità 0,15 salta a una pagina qualsiasi.
+@3 > Tutte le entrate di {G} valgono almeno 0,0375, quindi sono positive. La catena è irriducibile e {aperiodica::aperiòdica}, e ha una sola stazionaria.
+@4 > Partiamo da barre uguali, e moltiplichiamo più volte per {G}. Ogni barra riceve la quota del teletrasporto, più quello che arriva dai link.
+@5 > Dopo pochi passi le barre si assestano su 0,3725, 0,1958, 0,3941 e 0,0375.
+@6 > {C}, con tre link in arrivo, è la più importante. {D}, che nessuno cita, ha solo il minimo garantito.
+@7 > Per il web vero non si risolve il sistema: si itera. A ogni passo la distanza da {π} si moltiplica per al più 0,85.
+@8 > Dopo circa 90 iterazioni la distanza è sotto un milionesimo. Con le quattro pagine ne bastano 27.
+
+--- Le equazioni, pagina per pagina
+[f] \begin{aligned}\pi_D&=0{,}0375 &\pi_A&=0{,}0375+0{,}85\,\pi_C\\ \pi_B&=0{,}0375+0{,}425\,\pi_A &\pi_C&=0{,}0375+0{,}425\,\pi_A+0{,}85\,\pi_B+0{,}85\,\pi_D\end{aligned}
+> A mano, si scrive un'equazione per pagina: il minimo del teletrasporto, 0,15 diviso 4, più 0,85 per i contributi dei link in arrivo. Una pagina con due link dà metà del suo peso a ciascuno: per questo compare 0,425.
+[f] \pi_A=0{,}0375+0{,}85\,(0{,}10125+0{,}78625\,\pi_A)\ \Rightarrow\ \pi_A\approx0{,}3725
+> Sostituendo le prime nella quarta resta una sola incognita, e si trova 0,3725. Le altre seguono. Un buon esercizio è rifare il conto da capo.
+[nota:Perché l'iterazione è veloce] $(\mu-\nu)G=d\,(\mu-\nu)L$, quindi dopo $n$ passi la distanza da $\pi$ è al più $2d^n$.
+> E perché l'iterazione converge in fretta? Prendi due distribuzioni e fai la differenza: il teletrasporto, uguale per tutte, si cancella, e quello che resta è moltiplicato per {d}. Dopo {n} passi la distanza da {π} è al più {2dⁿ::due per d alla enne}.
+
+=== 5.38
+--- Domande sulla struttura della catena
+[nota:Domanda 1] Il futuro dipende dagli ultimi $k$ giorni, e il tempo ha $m$ valori. Quanti stati servono per avere una catena di Markov?
+> Qualche domanda. Dopo ognuna ferma il video e rispondi a voce. Prima. Il tempo di domani dipende dagli ultimi {k} giorni, e ogni giorno ha {m} valori possibili. Quanti stati servono?
+[ric:Risposta] $m^k$: lo stato è la sequenza degli ultimi $k$ valori. Con $m=2$ e $k=10$ sono 1024.
+> Lo stato è la sequenza degli ultimi {k} valori, quindi {m} alla {k}. Con 2 valori e 10 giorni sono già 1024, e altrettante sono le probabilità da stimare. Per questo si tiene {k} il più piccolo possibile.
+[nota:Domanda 2] Vero o falso: se $p_{ii}=0$ per ogni stato, la catena è periodica.
+> Seconda. Se nessuno stato ha un cappio, la catena è per forza periodica?
+[ric:Falso] Tre caselle a triangolo, ogni volta in una delle altre due: si torna in 2 passi e in 3, $\mathrm{MCD}(2,3)=1$.
+> No. Su tre caselle a triangolo, saltando ogni volta in una delle altre due, si può tornare in 2 passi e anche in 3. Il periodo è 1.
+[nota:Domanda 3] Classi $\{1,2\}$ non chiusa e $\{3,4\}$ chiusa. Il tempo medio di ritorno in 1 è finito?
+> Terza. Una catena ha due classi: 1 e 2, da cui si può uscire, e 3 e 4, da cui non si esce. Il tempo medio di ritorno in 1 è finito?
+[ric:No] Con probabilità positiva non si torna mai: $T_1=\infty$, e la media è infinita. La stazionaria è unica, ma vale 0 su 1 e 2.
+> No: con probabilità positiva non si torna mai, quindi la media è infinita. La stazionaria c'è, ed è unica, ma dà zero agli stati 1 e 2.
+
+--- Domande sul lungo andare
+[nota:Domanda 4] $\pi=(0{,}3;\,0{,}5;\,0{,}2)$: a regime la catena sta ferma nello stato 2?
+> Quarta. Se la stazionaria è 0,3, 0,5 e 0,2, a regime la catena sta ferma nello stato 2?
+[ric:No] Stazionaria è la <b>legge</b>, non la traiettoria: in 2 passa metà del tempo.
+> No. La catena salta di continuo. È la legge a restare uguale, e nello stato 2 la catena passa metà del tempo.
+[nota:Domanda 5] Ascensore: si guasta con 0,1, resta guasto con 0,5, quindi $\pi_G=\frac16$. «Allora un guasto dura in media 6 ore.»
+> Quinta. Un ascensore, controllato ogni ora, si guasta con probabilità 0,1, e se è guasto lo resta con 0,5. A regime è guasto un sesto del tempo. Allora un guasto dura in media 6 ore?
+[ric:No] 6 è il tempo di <b>ritorno</b>. Un guasto dura $\frac1{0{,}5}=2$ ore, e ne comincia uno ogni $10+2=12$ ore.
+> No. 6 ore è il tempo medio di ritorno, che conta anche i casi in cui il guasto continua. Un guasto dura in media 2 ore, e ne comincia uno ogni 12. Sono tre domande diverse.
+[nota:Domanda 6] $P$ ha tutte le righe uguali a $\nu$. Che cosa sono $X_1,X_2,\dots$?
+> Sesta. Se tutte le righe della matrice sono uguali, che cosa diventano le variabili della catena?
+[ric:Risposta] Indipendenti, tutte con legge $\nu$: il teorema ergodico diventa la legge forte dei grandi numeri.
+> Diventano prove indipendenti con la stessa legge, perché lo stato attuale non conta. E il teorema {ergodico::ergòdico} diventa la legge forte dei grandi numeri.
+[nota:Domanda 7] 10 euro, 1 euro a partita, banca illimitata, $p=0{,}51$. La rovina è certa?
+> Ultima. Con 10 euro, contro una banca illimitata, vinci ogni partita con probabilità 0,51 e non ti fermi mai. La rovina è certa?
+[ric:No] $\Big(\dfrac{0{,}49}{0{,}51}\Big)^{10}\approx0{,}67$
+> No, perché {p} supera un mezzo. La rovina ha probabilità circa 0,67. Con {p} minore o uguale a un mezzo sarebbe certa.
+
+=== 5.39
+--- Due portieri che si alternano
+[es:Esercizio 1] Dopo P gioca R con probabilità 0,7; dopo R torna P con 0,8. Oggi gioca P. Con che probabilità gioca P fra $n$ partite?
+> Primo esercizio: due stati, un numero qualsiasi di passi. Dopo il primo portiere gioca la riserva con probabilità 0,7. Dopo la riserva torna il primo con 0,8.
+[f] a=0{,}7,\ b=0{,}8:\qquad p_{PP}^{(n)}=\frac8{15}+\frac7{15}\Big(-\frac12\Big)^n\ \to\ \frac8{15}\approx0{,}533
+> Si usa la formula chiusa. Il fattore è {−0,5::meno 0,5}, negativo: i valori sono 0,3, 0,65, 0,475, 0,5625, e stanno a turno sotto e sopra il limite, con scarti che si dimezzano.
+
+--- Quanto si aspetta testa croce testa?
+[es:Esercizio 2] Moneta equa. Attesa media di TCT? E di TTC? Tu punti su TTC, un amico su TCT: chi vince?
+> Secondo: l'attesa di una sequenza. Un compagno dice: ogni sequenza di tre lanci ha probabilità un ottavo, quindi aspetto 8 lanci.
+[f] \begin{gathered}t_0=1+\tfrac12t_T+\tfrac12t_0\qquad t_T=1+\tfrac12t_{TC}+\tfrac12t_T\qquad t_{TC}=1+\tfrac12t_0\\ t_{TC}=6,\quad t_T=8,\quad t_0=10\end{gathered}
+> Per testa croce testa gli stati sono il progresso fatto: niente, testa, testa croce. Risolvendo vengono 10 lanci, non 8. Per testa testa croce ne vengono 8: l'attesa dipende dalla struttura della sequenza.
+[f] \begin{gathered}h_0=h_T\qquad h_{TT}=1\qquad h_{TC}=\tfrac12h_0\\ h_T=\tfrac12h_{TT}+\tfrac12h_{TC}\ \Rightarrow\ h_0=\tfrac23\end{gathered}
+> Nella sfida ci sono due stati assorbenti. Dopo due teste hai già vinto, perché prima o poi arriva una croce. Vinci tu con probabilità due terzi.
+
+--- Quattro monete sul tavolo
+[es:Esercizio 3] A ogni mossa giri una moneta a caso fra 4. $X_n$ = numero di teste. Distribuzione stazionaria e ritorno a «tutte croci»?
+> Terzo: dal meccanismo alla stazionaria. Con {i} teste, la moneta scelta mostra testa con probabilità {i/4::i fratto 4}, e allora si scende di uno. Altrimenti si sale di uno.
+[f] \pi_0\cdot1=\pi_1\cdot\tfrac14,\quad \pi_1\cdot\tfrac34=\pi_2\cdot\tfrac12,\ \dots\ \Rightarrow\ \pi=\tfrac1{16}(1,\,4,\,6,\,4,\,1)
+> Si passa solo fra stati vicini, quindi basta il bilancio dettagliato. Viene la binomiale con 4 prove e probabilità un mezzo. A tutte croci si torna in media ogni 16 mosse. Il periodo è 2, perciò la legge non converge, ma le frazioni di tempo sì.
+
+--- Tre catene, tre comportamenti
+[f] \def\arraystretch{1.35}A=\begin{pmatrix}\frac12&\frac12&0\\\frac14&\frac12&\frac14\\0&\frac12&\frac12\end{pmatrix}\quad B=\begin{pmatrix}0&1&0\\\frac12&0&\frac12\\0&1&0\end{pmatrix}\quad C=\begin{pmatrix}1&0&0\\0&1&0\\\frac12&\frac14&\frac14\end{pmatrix}
+> Quarto: quali teoremi valgono per queste tre catene?
+[tab] | A | B | C // irriducibile | sì | sì | no: 1 e 2 assorbenti // periodo | 1 | 2 | 1 per ogni classe chiusa // stazionarie | $(\frac14,\frac12,\frac14)$ | $(\frac14,\frac12,\frac14)$ | infinite: $(a,1-a,0)$ // $P^n$ | converge a righe uguali | non converge | converge, righe diverse
+> {A} è irriducibile e {aperiodica::aperiòdica}: vale tutto. {B} ha la stessa stazionaria, ma periodo 2: le potenze oscillano, e convergono solo le frazioni di tempo. {C} ha due stati assorbenti: le stazionarie sono infinite, e il limite dipende dalla partenza. Da 3 si finisce in 1 con probabilità due terzi, e in 2 con un terzo.
+
+--- Dove finisce, e con quale legge limite
+[es:Esercizio 5] Sei stati. Da 1: 2 o 6 ($\frac12$). Da 2: 1, 3 o 6 ($\frac13$). Da 3: 4. Da 4: 3 ($\frac23$) o 5 ($\frac13$). Da 5: 3. Il 6 è assorbente. Si parte da 1.
+> Ultimo: più classi chiuse. Le classi chiuse sono due: 3, 4 e 5 insieme, e il 6 da solo.
+[f] h_1=\tfrac12h_2,\quad h_2=\tfrac13h_1+\tfrac13\ \Rightarrow\ h_2=\tfrac25,\quad h_1=\tfrac15
+> Prima domanda, quale classe: con il primo passo si trova che da 1 si finisce fra 3, 4 e 5 con probabilità un quinto.
+[f] \begin{gathered}\nu=\big(\tfrac37,\,\tfrac37,\,\tfrac17\big)\qquad \lim_{n\to\infty}P(X_n=6)=\tfrac45\\ \lim_{n\to\infty}P(X_n=j)=\tfrac15\,\nu_j:\quad \tfrac3{35},\ \tfrac3{35},\ \tfrac1{35}\quad(j=3,4,5)\end{gathered}
+> Seconda, che cosa succede dentro: quella classe è irriducibile e {aperiodica::aperiòdica}, con stazionaria tre settimi, tre settimi, un settimo. La legge limite è il prodotto: probabilità di entrare nella classe, per la stazionaria della classe.
+
+=== 5.40
+--- Un compito completo: il taxi fra tre zone
+[f] P=\begin{pmatrix}0{,}7&0{,}2&0{,}1\\0{,}1&0{,}4&0{,}5\\0{,}6&0{,}4&0\end{pmatrix}\qquad 1=\text{centro},\ 2=\text{stazione},\ 3=\text{aeroporto}
+> Un compito che usa tutto il capitolo. Un taxi lavora fra centro, stazione e aeroporto, e questa è la matrice delle corse. Il turno comincia in centro.
+[li] Stazione, aeroporto, centro: $0{,}2\times0{,}5\times0{,}6=0{,}06$. $\;$ Dopo due corse: $(0{,}57;\,0{,}26;\,0{,}17)$.
+> Le prime tre corse finiscono, nell'ordine, a stazione, aeroporto e centro? È un percorso, e si moltiplica: 0,06. Dopo due corse, all'aeroporto? È un arrivo, e si somma: 0,17.
+[li] Giro $1\to2\to3\to1$ e $p_{11}=0{,}7>0$: irriducibile e aperiodica.
+> C'è un giro che tocca tutte le zone, e in centro c'è un cappio: la catena è irriducibile e {aperiodica::aperiòdica}.
+[li] $t_1=1+0{,}7t_1+0{,}2t_2$, $\;t_2=1+0{,}1t_1+0{,}4t_2$ $\;\Rightarrow\;t_1=5$, $\;t_2=2{,}5$ corse.
+> Quante corse prima di arrivare all'aeroporto? Primo passo, con l'aeroporto come bersaglio: in media 5 partendo dal centro, 2,5 dalla stazione.
+[li] $\pi=(0{,}5;\,0{,}3;\,0{,}2)$. $\;$ Con 8, 12 e 35 euro a corsa: $4+3{,}6+7=14{,}60$ euro.
+> A lungo andare? Con le colonne si trova {π}: metà delle corse finisce in centro, tre su dieci alla stazione, una su cinque all'aeroporto. Se rendono 8, 12 e 35 euro, l'incasso medio è 14,60 euro a corsa.
+[li] Ritorno all'aeroporto: $\frac1{0{,}2}=5$ e $1+0{,}6\times5+0{,}4\times2{,}5=5$.
+> All'aeroporto si torna in media ogni 5 corse, e il primo passo lo conferma: 1, più 0,6 per 5, più 0,4 per 2,5.
+
+--- In breve: il gioco ai vantaggi
+[es:Compito] Tennis, parità: vince chi fa due punti di fila. A vince ogni punto con probabilità 0,6. $\;h_0=0{,}36+0{,}48\,h_0$, $\quad t_0=2+0{,}48\,t_0$
+> L'altro compito, in breve. A tennis, dalla parità, vince chi fa due punti di seguito, e {A} vince ogni punto con probabilità 0,6. Guarda due punti alla volta: con 0,36 ha vinto {A}, con 0,48 si torna in parità.
+[ric] $h_0=\frac9{13}\approx0{,}692$, $\quad t_0=\frac{50}{13}\approx3{,}85$ punti. $\;$ Due stati assorbenti: infinite stazionarie.
+> {A} vince con probabilità 0,692, e si giocano in media 3,85 punti. È una rovina del giocatore con obiettivo 4 e capitale 2. Gli stati assorbenti sono due, quindi le stazionarie sono infinite.
+
+=== 5.41
+--- Che cosa cerchi, quale formula usi
+[tab] Che cosa cerchi | Formula // un percorso | $\mu_{i_0}\,p_{i_0i_1}\cdots p_{i_{n-1}i_n}$ // la legge dopo $n$ passi | $\mu P^n$, un passo alla volta // arrivare in $A$ prima che in $B$ | $h_i=\sum_{j\in S_0}p_{ij}h_j+\sum_{j\in A}p_{ij}$ // in quanti passi, in media | $t_i=1+\sum_{j\in S_0}p_{ij}t_j$ // la stazionaria | $\pi P=\pi$, $\ \sum_i\pi_i=1$ // tempo medio di ritorno | $m_i=\frac1{\pi_i}$
+> Riassumiamo. Per un percorso si moltiplica. Per la legge dopo {n} passi si usa la matrice, un passo alla volta. Per una probabilità di arrivo o un tempo medio si scrivono le equazioni del primo passo. Per il lungo andare serve la stazionaria, e il suo inverso dà i tempi di ritorno.
+[li] <b>Finita</b>: classi chiuse ricorrenti, le altre transitorie; una $\pi$ esiste. <b>Irriducibile</b>: $\pi$ unica e teorema ergodico. <b>Anche aperiodica</b>: $p_{ij}^{(n)}\to\pi_j$.
+> E le ipotesi. Con stati in numero finito una stazionaria esiste sempre. Se la catena è anche irriducibile è unica, e vale il teorema {ergodico::ergòdico}. Se è anche {aperiodica::aperiòdica}, la legge converge.
+
+--- Gli errori che costano di più
+[li] Stato incompleto. $\;$ Riga con somma diversa da 1. $\;$ Confondere percorso e arrivo.
+> Gli errori da evitare. Scegliere uno stato che non contiene tutta l'informazione. Dimenticare il caso in cui resti dove sei. Confondere un percorso con uno stato d'arrivo.
+[li] Periodo = ciclo più corto. $\;$ «$1\,+$» dimenticato nei tempi, o messo nelle probabilità.
+> Prendere per periodo il ciclo più corto. Dimenticare l'1 nelle equazioni dei tempi, o metterlo in quelle delle probabilità.
+[li] Righe al posto delle colonne per $\pi$. $\;$ «Stazionaria» = ferma. $\;$ Convergenza senza aperiodicità.
+> Cercare {π} con le righe invece che con le colonne. Credere che stazionaria voglia dire ferma. E usare il teorema di convergenza senza controllare che la catena sia irriducibile e {aperiodica::aperiòdica}.

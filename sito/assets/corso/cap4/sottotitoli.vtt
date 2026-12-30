@@ -1,0 +1,3817 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.306
+Capitolo 4. Convergenza e teoremi limite.
+
+00:00:04.339 --> 00:00:08.401
+Nei capitoli 2 e 3 hai descritto una variabile aleatoria alla volta:
+
+00:00:08.441 --> 00:00:10.680
+la sua legge, la media, la varianza.
+
+00:00:10.720 --> 00:00:12.332
+Adesso la domanda cambia:
+
+00:00:12.372 --> 00:00:15.294
+che cosa succede quando le variabili sono tante?
+
+00:00:16.009 --> 00:00:19.188
+Cominciamo con due disuguaglianze, Markov e Chebyshev,
+
+00:00:19.228 --> 00:00:22.850
+che danno garanzie conoscendo soltanto la media e la varianza.
+
+00:00:23.570 --> 00:00:26.651
+Poi diamo un significato preciso alla parola convergere,
+
+00:00:26.691 --> 00:00:31.386
+che per le variabili aleatorie ne ha quattro, e dimostriamo la legge dei grandi numeri:
+
+00:00:31.426 --> 00:00:34.716
+la media di tante osservazioni si avvicina al valore atteso.
+
+00:00:35.409 --> 00:00:39.321
+Il teorema limite centrale dice come si distribuisce l'errore della media,
+
+00:00:39.361 --> 00:00:43.729
+e ti permette di calcolare le probabilità di una somma con la tavola della normale.
+
+00:00:44.450 --> 00:00:48.671
+Infine il processo di Poisson descrive gli arrivi che avvengono a caso nel tempo,
+
+00:00:48.711 --> 00:00:51.177
+e rimette insieme la Poisson e l'esponenziale.
+
+00:00:52.350 --> 00:00:55.721
+Sezione 4.1. La disuguaglianza di Markov.
+
+00:00:56.779 --> 00:01:00.056
+Un treno regionale ha un ritardo medio di 200 secondi.
+
+00:01:00.096 --> 00:01:03.543
+Con che probabilità il ritardo è di almeno 1 000 secondi?
+
+00:01:03.583 --> 00:01:06.630
+La legge non la conosci, ma puoi fare un bilancio.
+
+00:01:06.670 --> 00:01:09.489
+Su 10 treni il ritardo totale è 2 000 secondi:
+
+00:01:09.529 --> 00:01:10.804
+è il nostro budget.
+
+00:01:11.280 --> 00:01:15.383
+Se un treno arriva a 1 000 secondi, da solo si prende metà del budget.
+
+00:01:16.680 --> 00:01:20.637
+Con due treni il budget è finito, e tutti gli altri devono stare a zero,
+
+00:01:20.677 --> 00:01:22.793
+perché un ritardo non è mai negativo.
+
+00:01:23.239 --> 00:01:26.961
+Un terzo treno farebbe salire la media a 300, e non è possibile.
+
+00:01:27.001 --> 00:01:30.280
+Quindi al più un treno su cinque arriva a 1 000 secondi.
+
+00:01:30.760 --> 00:01:32.780
+Il ragionamento vale per ogni soglia a:
+
+00:01:32.820 --> 00:01:35.943
+la probabilità di raggiungerla è al più la media divisa per a.
+
+00:01:36.439 --> 00:01:39.178
+Con soglia 400 il tetto sale a un mezzo.
+
+00:01:39.218 --> 00:01:43.409
+Con soglia 200, che è la media stessa, vale 1 e non dice nulla.
+
+00:01:43.879 --> 00:01:46.376
+Quanto è largo questo tetto?
+
+00:01:46.416 --> 00:01:52.797
+Se il ritardo fosse esponenziale, la probabilità esatta sarebbe e⁻⁵ ≈ 0,0067.
+
+00:01:52.837 --> 00:01:55.889
+Il tetto è trenta volte più grande.
+
+00:01:56.359 --> 00:01:59.794
+Eppure, senza altre informazioni, non si può fare meglio.
+
+00:01:59.834 --> 00:02:03.781
+La variabile che vale 0 con probabilità quattro quinti e 1 000 con
+
+00:02:03.821 --> 00:02:07.939
+probabilità un quinto ha media 200, e raggiunge esattamente il tetto.
+
+00:02:09.060 --> 00:02:10.106
+Ecco l'enunciato.
+
+00:02:10.146 --> 00:02:14.038
+Se X non è mai negativa e ha media finita, per ogni soglia a positiva la
+
+00:02:14.078 --> 00:02:17.660
+probabilità che X sia almeno a è al più il valore atteso diviso a.
+
+00:02:18.370 --> 00:02:21.654
+Per dimostrarlo, confronta X con la variabile che vale a
+
+00:02:21.694 --> 00:02:24.535
+quando X raggiunge la soglia, e zero altrimenti:
+
+00:02:24.575 --> 00:02:26.751
+è a moltiplicato per un'indicatrice.
+
+00:02:26.791 --> 00:02:30.740
+X non sta mai sotto quella variabile, proprio perché non è negativa.
+
+00:02:31.449 --> 00:02:34.726
+Passa ai valori attesi, che conservano le disuguaglianze:
+
+00:02:34.766 --> 00:02:38.150
+la media di un'indicatrice è la probabilità del suo evento.
+
+00:02:38.190 --> 00:02:40.651
+Dividi per a, e la dimostrazione è finita.
+
+00:02:41.370 --> 00:02:45.029
+Un uso tipico è smascherare un dato impossibile.
+
+00:02:45.069 --> 00:02:49.867
+Un bar dichiara che alla cassa si aspettano in media 40 secondi,
+
+00:02:49.907 --> 00:02:53.495
+ma che il 70% dei clienti ne aspetta almeno 60.
+
+00:02:53.535 --> 00:02:58.048
+Per Markov quella probabilità è al più 40 su 60, cioè 0,667.
+
+00:02:58.088 --> 00:03:00.538
+Quindi 0,7 non può essere vero.
+
+00:03:01.710 --> 00:03:05.096
+Sezione 4.2. La disuguaglianza di Chebyshev.
+
+00:03:06.140 --> 00:03:07.917
+Markov usa soltanto la media.
+
+00:03:07.957 --> 00:03:13.424
+Se conosci anche la varianza, puoi controllare gli scostamenti dalla media da entrambe le parti.
+
+00:03:13.464 --> 00:03:17.940
+Il trucco è applicare Markov al quadrato dello scarto, che non è mai negativo.
+
+00:03:18.400 --> 00:03:23.230
+Il quadrato dello scarto ha per media la varianza, σ², per definizione.
+
+00:03:23.270 --> 00:03:27.062
+Nel disegno è l'altezza media dei punti sulla parabola.
+
+00:03:27.102 --> 00:03:31.543
+Con una tolleranza di due sigma, la soglia per il quadrato è 4σ².
+
+00:03:32.000 --> 00:03:36.038
+I punti sopra la soglia sono proprio quelli fuori dalla fascia.
+
+00:03:36.078 --> 00:03:41.457
+Markov allora dice che la probabilità di distare dalla media almeno ε è al più σ²/ε².
+
+00:03:41.497 --> 00:03:43.709
+È la disuguaglianza di Chebyshev.
+
+00:03:44.159 --> 00:03:51.221
+Se misuri lo scostamento in deviazioni standard, cioè ε = kσ, il tetto diventa 1/k².
+
+00:03:51.261 --> 00:03:54.287
+Se k non supera 1, non dice nulla.
+
+00:03:54.759 --> 00:03:59.499
+Con k = 2, fuori dalla fascia c'è al più un quarto della probabilità,
+
+00:03:59.539 --> 00:04:02.053
+quindi dentro ce n'è almeno il 75%.
+
+00:04:02.520 --> 00:04:07.798
+Con k = 3 il tetto scende a un nono, e dentro c'è almeno l'88,9%.
+
+00:04:07.838 --> 00:04:11.421
+Con k = 10 fuori resta al più un centesimo.
+
+00:04:11.879 --> 00:04:15.781
+E tutto questo vale per qualunque legge con quella media e quella varianza.
+
+00:04:16.900 --> 00:04:22.071
+L'unica ipotesi è che il momento secondo sia finito, così esistono la media e la varianza.
+
+00:04:22.111 --> 00:04:25.675
+Non serve che X sia positiva, e non serve conoscere la legge.
+
+00:04:26.370 --> 00:04:28.567
+La dimostrazione sta in una riga.
+
+00:04:28.607 --> 00:04:32.680
+Lo scarto supera ε esattamente quando il suo quadrato supera ε².
+
+00:04:32.720 --> 00:04:37.398
+Poi si applica Markov, e la media del quadrato dello scarto è la varianza.
+
+00:04:38.089 --> 00:04:40.136
+Un esempio con una trappola.
+
+00:04:40.176 --> 00:04:45.547
+In un negozio entrano in media 500 clienti all'ora, con deviazione standard 40.
+
+00:04:45.587 --> 00:04:49.719
+Vuoi una garanzia sulla probabilità di averne fra 430 e 600.
+
+00:04:49.759 --> 00:04:52.783
+Ma l'intervallo non è centrato nella media:
+
+00:04:52.823 --> 00:04:55.260
+a sinistra dista 70, a destra 100.
+
+00:04:55.970 --> 00:05:01.597
+Prendi allora l'intervallo centrato più grande che ci sta dentro, quello di raggio 70.
+
+00:05:01.637 --> 00:05:05.124
+Chebyshev dà un tetto per la probabilità di uscirne,
+
+00:05:05.164 --> 00:05:08.336
+e passando al complementare trovi almeno 0,673.
+
+00:05:08.376 --> 00:05:10.351
+Usare 100 sarebbe sbagliato:
+
+00:05:10.391 --> 00:05:13.815
+l'intervallo da 400 a 600 esce da quello richiesto.
+
+00:05:14.990 --> 00:05:16.001
+Sezione 4.3.
+
+00:05:16.041 --> 00:05:18.891
+Quanto sono larghe queste maggiorazioni.
+
+00:05:19.939 --> 00:05:22.197
+Quanto sono larghe queste maggiorazioni?
+
+00:05:22.237 --> 00:05:25.538
+Confrontiamo il tetto di Chebyshev con la probabilità esatta
+
+00:05:25.578 --> 00:05:28.305
+di uscire dalla fascia, in due leggi che conosci:
+
+00:05:28.345 --> 00:05:29.975
+la normale e l'esponenziale.
+
+00:05:30.439 --> 00:05:36.890
+A cinque deviazioni standard la normale dà circa 6 casi su 10 milioni, Chebyshev uno su 25.
+
+00:05:36.930 --> 00:05:41.878
+Il tetto scende come 1/k², la coda della normale molto più in fretta.
+
+00:05:42.319 --> 00:05:44.419
+Eppure Chebyshev non è sbagliata:
+
+00:05:44.459 --> 00:05:46.558
+per certe leggi è un'uguaglianza.
+
+00:05:46.598 --> 00:05:51.589
+La variabile che vale −2, 0 e 2, con probabilità un ottavo, tre quarti e un ottavo,
+
+00:05:51.629 --> 00:05:56.446
+sta a due deviazioni standard dalla media con probabilità esattamente un quarto.
+
+00:05:56.920 --> 00:06:00.362
+Se della legge non sai altro, il tetto non si può abbassare.
+
+00:06:00.839 --> 00:06:03.218
+A che cosa serve allora?
+
+00:06:03.258 --> 00:06:07.106
+A dare garanzie senza conoscere la legge.
+
+00:06:07.146 --> 00:06:13.499
+Per il 95% Chebyshev chiede 4,47 deviazioni standard, la normale 1,96.
+
+00:06:13.539 --> 00:06:17.041
+Per il 99% ne chiede 10, contro 2,58.
+
+00:06:17.519 --> 00:06:18.769
+Un esempio:
+
+00:06:18.809 --> 00:06:24.270
+spedisci 1 000 uova, e ognuna si rompe con probabilità 0,02.
+
+00:06:24.310 --> 00:06:26.849
+In media se ne rompono 20.
+
+00:06:26.889 --> 00:06:30.201
+Con che probabilità sono almeno 40?
+
+00:06:30.241 --> 00:06:37.078
+Markov dice al più 0,5, Chebyshev al più 0,049, il valore esatto è 0,000043.
+
+00:06:37.519 --> 00:06:40.393
+La varianza ha migliorato la garanzia di dieci volte.
+
+00:06:40.433 --> 00:06:45.504
+Ma Chebyshev non sa che la legge è binomiale, e il valore vero è ancora mille volte più piccolo.
+
+00:06:46.620 --> 00:06:48.121
+Rivediamo il conto.
+
+00:06:48.161 --> 00:06:52.813
+Il numero di uova rotte è binomiale, con media 20 e varianza 19,6.
+
+00:06:53.529 --> 00:06:57.216
+Se sono almeno 40, la distanza dalla media è almeno 20:
+
+00:06:57.256 --> 00:07:01.132
+a questo secondo evento, più grande, si applica Chebyshev.
+
+00:07:01.850 --> 00:07:05.117
+Non prendere mai il tetto per il valore della probabilità.
+
+00:07:05.157 --> 00:07:08.584
+Se il problema ti dà la legge, calcola la probabilità esatta.
+
+00:07:09.290 --> 00:07:13.118
+C'è però un secondo uso, più profondo, che regge tutto il capitolo.
+
+00:07:13.158 --> 00:07:17.095
+Per dimostrare che una probabilità tende a zero non serve calcolarla:
+
+00:07:17.135 --> 00:07:19.547
+basta trovarle un tetto che tende a zero.
+
+00:07:20.710 --> 00:07:24.511
+Sezione 4.4. La media di enne osservazioni.
+
+00:07:25.540 --> 00:07:28.528
+Da qui in poi, salvo avviso, le variabili X₁,
+
+00:07:28.568 --> 00:07:32.113
+X₂ e così via sono indipendenti e con la stessa legge:
+
+00:07:32.153 --> 00:07:33.535
+si abbrevia in iid.
+
+00:07:33.575 --> 00:07:36.749
+Sₙ è la somma delle prime n, Mₙ è la loro media.
+
+00:07:37.449 --> 00:07:40.523
+Per la linearità, il valore atteso della media è ancora μ.
+
+00:07:41.250 --> 00:07:44.952
+Le varianze si sommano, perché le covarianze sono nulle.
+
+00:07:44.992 --> 00:07:49.194
+Quando dividi per n, la varianza si divide per n², e resta σ²/n.
+
+00:07:49.234 --> 00:07:52.438
+Per questi conti l'indipendenza non serve tutta:
+
+00:07:52.478 --> 00:07:55.993
+basta che le variabili siano a due a due incorrelate.
+
+00:07:57.100 --> 00:07:59.625
+Vediamolo con le attese al pronto soccorso,
+
+00:07:59.665 --> 00:08:02.847
+esponenziali con media e deviazione standard di un'ora.
+
+00:08:02.887 --> 00:08:05.740
+Ogni punto è la media delle attese di n pazienti.
+
+00:08:06.199 --> 00:08:11.432
+Più pazienti si mettono nella media, più i punti si stringono attorno a un'ora.
+
+00:08:11.472 --> 00:08:16.387
+Con 4 pazienti l'ampiezza dimezza, con 16 dimezza ancora, e ancora con 64.
+
+00:08:16.839 --> 00:08:21.638
+Il centro resta fermo su μ, mentre la varianza diventa σ²/n.
+
+00:08:24.279 --> 00:08:27.492
+La deviazione standard scende quindi come 1/√n:
+
+00:08:27.532 --> 00:08:31.126
+per dimezzarla servono quattro volte le osservazioni.
+
+00:08:31.600 --> 00:08:33.885
+Applichiamo Chebyshev a Mₙ.
+
+00:08:33.925 --> 00:08:38.462
+La probabilità di sbagliare di ε o più è al più σ²/(nε²).
+
+00:08:38.502 --> 00:08:41.613
+Con una tolleranza di mezz'ora fa 4/n.
+
+00:08:42.080 --> 00:08:46.294
+Il valore esatto scende molto più in fretta:
+
+00:08:46.334 --> 00:08:54.892
+0,014 con 25 pazienti, contro il tetto di 0,16, e circa 6 su un milione con 100, contro 0,04.
+
+00:08:56.070 --> 00:08:59.606
+Sezione 4.5. Convergere in probabilità.
+
+00:09:00.659 --> 00:09:04.632
+Che cosa vuol dire che una successione di variabili aleatorie converge?
+
+00:09:04.672 --> 00:09:08.057
+Ogni esito ω ti dà una successione di numeri, la sua storia,
+
+00:09:08.097 --> 00:09:11.695
+e in più c'è la probabilità, che dice quanto pesa ciascun esito.
+
+00:09:11.735 --> 00:09:14.691
+Per questo i significati ragionevoli sono più d'uno.
+
+00:09:15.409 --> 00:09:16.769
+Il primo è questo.
+
+00:09:16.809 --> 00:09:21.286
+Xₙ converge a X in probabilità se, comunque fissi una tolleranza ε,
+
+00:09:21.326 --> 00:09:25.039
+la probabilità che Xₙ disti da X più di ε tende a zero.
+
+00:09:25.730 --> 00:09:30.280
+A ogni n guardi un evento diverso, e chiedi solo che sia sempre più improbabile.
+
+00:09:30.320 --> 00:09:33.723
+Gli esiti cattivi possono cambiare da un istante all'altro.
+
+00:09:34.450 --> 00:09:36.144
+Un caso lo hai appena visto.
+
+00:09:36.184 --> 00:09:40.914
+Per la media di n osservazioni il tetto di Chebyshev tende a zero, e la probabilità,
+
+00:09:40.954 --> 00:09:44.058
+schiacciata fra zero e il tetto, tende a zero con lui.
+
+00:09:45.179 --> 00:09:46.597
+Un secondo esempio.
+
+00:09:46.637 --> 00:09:51.478
+Scegli a caso un numero ω fra 0 e 1, e poni Xₙ uguale a ω elevato alla n.
+
+00:09:51.518 --> 00:09:53.443
+Il candidato limite è zero.
+
+00:09:53.919 --> 00:09:58.122
+Con tolleranza un mezzo, un esito è cattivo se ωⁿ supera un mezzo.
+
+00:09:58.162 --> 00:09:59.880
+Sono i numeri vicini a 1.
+
+00:10:00.360 --> 00:10:08.907
+Quando n cresce la curva si schiaccia, e l'insieme dei cattivi si restringe.
+
+00:10:08.947 --> 00:10:11.483
+È lungo 1 − ε^(1/n):
+
+00:10:11.523 --> 00:10:15.132
+0,5, poi 0,29, 0,067 e 0,0069.
+
+00:10:15.600 --> 00:10:19.161
+La definizione chiede che questo accada per ogni tolleranza.
+
+00:10:19.201 --> 00:10:21.300
+Ecco le curve per tre valori di ε.
+
+00:10:22.679 --> 00:10:28.003
+Con una tolleranza più piccola il calo è più lento, ma la probabilità arriva sempre a zero.
+
+00:10:28.043 --> 00:10:30.543
+Quindi ωⁿ converge a zero in probabilità.
+
+00:10:31.750 --> 00:10:32.797
+Sezione 4.6.
+
+00:10:32.837 --> 00:10:35.381
+La legge debole dei grandi numeri.
+
+00:10:36.419 --> 00:10:41.339
+Se lanci un dado tante volte, la media dei punteggi si avvicina a 3,5.
+
+00:10:41.379 --> 00:10:44.020
+Ma non è mai obbligata a valere 3,5:
+
+00:10:44.060 --> 00:10:45.428
+le medie ballano.
+
+00:10:45.879 --> 00:10:50.087
+Ogni linea è una serie di lanci, e mostra la media dei primi n.
+
+00:10:50.127 --> 00:10:53.890
+All'inizio balla molto, poi si stabilizza attorno a 3,5.
+
+00:10:54.360 --> 00:11:01.214
+Fissa una fascia di ampiezza 0,5 attorno a 3,5 e, a ogni n, conta quante medie stanno dentro.
+
+00:11:01.254 --> 00:11:02.848
+Sono sempre di più.
+
+00:11:03.320 --> 00:11:05.009
+Il motivo lo conosci:
+
+00:11:05.049 --> 00:11:09.991
+Mₙ ha media μ e varianza σ²/n, e il tetto di Chebyshev tende a zero.
+
+00:11:10.440 --> 00:11:14.798
+Le medie che cadono davvero fuori, in arancio, restano sotto il tetto blu.
+
+00:11:14.838 --> 00:11:19.929
+Con una fascia più stretta serve un n più grande, ma il risultato vale per ogni fascia.
+
+00:11:20.399 --> 00:11:21.816
+Le ipotesi però servono.
+
+00:11:21.856 --> 00:11:24.730
+Se la varianza della variabile numero i è proprio i,
+
+00:11:24.770 --> 00:11:28.945
+la varianza della media resta almeno un mezzo, e le medie non si concentrano.
+
+00:11:29.399 --> 00:11:33.053
+Quando le variabili sono iid, invece, basta che esista la media.
+
+00:11:33.093 --> 00:11:34.628
+È il teorema di Khinchin:
+
+00:11:34.668 --> 00:11:36.909
+la varianza può anche essere infinita.
+
+00:11:38.019 --> 00:11:39.665
+Ecco l'enunciato completo.
+
+00:11:39.705 --> 00:11:44.102
+Le variabili sono indipendenti, ma basta che siano a due a due incorrelate.
+
+00:11:44.142 --> 00:11:47.191
+Hanno la stessa media e la stessa varianza, finita.
+
+00:11:47.231 --> 00:11:50.674
+Allora la media delle prime n converge a μ in probabilità.
+
+00:11:50.714 --> 00:11:53.370
+La dimostrazione è Chebyshev applicata a Mₙ.
+
+00:11:54.090 --> 00:11:58.132
+Se medie e varianze sono diverse, la stessa strada funziona ancora,
+
+00:11:58.172 --> 00:12:01.697
+purché la somma delle varianze divisa per n² tenda a zero.
+
+00:12:01.737 --> 00:12:06.412
+Succede, per esempio, quando le varianze sono tutte sotto una stessa costante.
+
+00:12:06.452 --> 00:12:09.575
+In quel caso Mₙ si avvicina alla media delle medie.
+
+00:12:10.289 --> 00:12:13.345
+Nel teorema di Khinchin basta che la media esista finita.
+
+00:12:13.385 --> 00:12:15.070
+Chebyshev lì non si può usare:
+
+00:12:15.110 --> 00:12:18.216
+la dimostrazione arriverà con le funzioni caratteristiche.
+
+00:12:19.389 --> 00:12:22.508
+Sezione 4.7. Il teorema di Bernoulli:
+
+00:12:22.548 --> 00:12:23.818
+le frequenze.
+
+00:12:24.859 --> 00:12:27.619
+Il caso più importante è quello delle frequenze.
+
+00:12:27.659 --> 00:12:32.572
+Ripeti lo stesso esperimento in modo indipendente, e segui un evento A di probabilità p.
+
+00:12:32.612 --> 00:12:35.694
+A ogni prova scrivi 1 se A si verifica e 0 altrimenti:
+
+00:12:35.734 --> 00:12:38.871
+la media di questi numeri è la frequenza relativa di A.
+
+00:12:39.570 --> 00:12:43.145
+Ogni prova è una Bernoulli, con media p e varianza p(1 − p).
+
+00:12:43.185 --> 00:12:47.721
+Questa varianza non supera mai un quarto, perché la differenza è un quadrato.
+
+00:12:47.761 --> 00:12:50.545
+L'uguaglianza c'è solo quando p vale un mezzo.
+
+00:12:51.250 --> 00:12:53.098
+Ne esce il teorema di Bernoulli:
+
+00:12:53.138 --> 00:12:56.874
+la frequenza relativa di un evento si avvicina alla sua probabilità.
+
+00:12:56.914 --> 00:13:01.804
+L'ultimo tetto non contiene p, quindi lo puoi usare proprio quando p è la quantità ignota.
+
+00:13:01.844 --> 00:13:06.368
+È questo teorema che giustifica l'interpretazione della probabilità come frequenza.
+
+00:13:07.090 --> 00:13:09.913
+Con 1 000 lanci di una moneta equa,
+
+00:13:09.953 --> 00:13:15.715
+la probabilità che la frequenza disti da un mezzo almeno 0,05 è al più 0,1.
+
+00:13:15.755 --> 00:13:20.414
+Il valore esatto è 0,0017, quasi sessanta volte più piccolo.
+
+00:13:21.590 --> 00:13:25.310
+Sezione 4.8. Prove con probabilità diverse.
+
+00:13:26.339 --> 00:13:28.468
+E se le prove non sono tutte uguali?
+
+00:13:28.508 --> 00:13:32.644
+Pensa ai tiri liberi di giocatori diversi, ognuno con la sua percentuale.
+
+00:13:32.684 --> 00:13:37.036
+La prova numero i riesce con probabilità pᵢ, e le prove restano indipendenti.
+
+00:13:37.730 --> 00:13:43.301
+La somma dei successi non è più una binomiale, ma media e varianza si calcolano prova per prova.
+
+00:13:43.341 --> 00:13:46.500
+La frequenza ha per media la media delle probabilità.
+
+00:13:46.540 --> 00:13:51.495
+Ogni varianza è al più un quarto, quindi la varianza della frequenza è al più 1/(4n).
+
+00:13:52.210 --> 00:13:53.491
+Chebyshev fa il resto:
+
+00:13:53.531 --> 00:13:57.100
+la frequenza dei successi si avvicina alla media delle probabilità.
+
+00:13:57.809 --> 00:14:01.555
+Consegni un volantino a 1 000 famiglie:
+
+00:14:01.595 --> 00:14:07.982
+500 rispondono con probabilità 0,1, le altre 500 con probabilità 0,3.
+
+00:14:08.022 --> 00:14:12.824
+La frequenza attesa è 0,2, e la varianza è 0,00015.
+
+00:14:13.529 --> 00:14:18.103
+La probabilità di scostarsi di almeno 0,05 è al più 0,06.
+
+00:14:18.143 --> 00:14:23.775
+Il tetto generale, che non conosce le singole probabilità, darebbe 0,1.
+
+00:14:24.950 --> 00:14:26.093
+Sezione 4.9.
+
+00:14:26.133 --> 00:14:29.347
+Quanto è veloce, e quante prove servono.
+
+00:14:30.379 --> 00:14:33.907
+La dimostrazione non dice solo che l'errore tende a zero:
+
+00:14:33.947 --> 00:14:35.662
+dice anche a che velocità.
+
+00:14:35.702 --> 00:14:39.581
+Per una moneta equa lo scarto tipico della frequenza è 1/(2√n).
+
+00:14:40.039 --> 00:14:41.905
+Con 100 lanci vale 0,05.
+
+00:14:41.945 --> 00:14:45.851
+Con il quadruplo dei lanci l'errore tipico si dimezza.
+
+00:14:46.320 --> 00:14:51.292
+Con 10 000 lanci vale 0,005, con un milione 0,0005.
+
+00:14:51.332 --> 00:14:56.395
+Una cifra decimale in più costa cento volte i lanci.
+
+00:14:56.840 --> 00:15:01.574
+Se vuoi una garanzia, imponi che il tetto di Chebyshev non superi δ,
+
+00:15:01.614 --> 00:15:04.492
+la probabilità di sbagliare che accetti.
+
+00:15:04.532 --> 00:15:07.277
+Ricavi n maggiore o uguale a σ²/(ε²δ).
+
+00:15:07.720 --> 00:15:08.650
+Proviamo.
+
+00:15:08.690 --> 00:15:12.683
+Vuoi stimare la frazione di pezzi difettosi con un
+
+00:15:12.723 --> 00:15:16.566
+errore minore di 0,02 e probabilità almeno 0,95:
+
+00:15:16.606 --> 00:15:18.284
+quindi δ vale 0,05.
+
+00:15:18.324 --> 00:15:22.317
+La varianza non la conosci, ma è al più un quarto.
+
+00:15:22.357 --> 00:15:24.184
+Servono 12 500 pezzi.
+
+00:15:24.639 --> 00:15:28.973
+Se sai già che il difetto è raro, con p al più 0,1,
+
+00:15:29.013 --> 00:15:33.188
+la varianza è al più 0,09, e bastano 4 500 pezzi.
+
+00:15:33.639 --> 00:15:34.866
+E nella realtà?
+
+00:15:34.906 --> 00:15:41.129
+Con 12 500 pezzi, in 30 controlli simulati la frequenza resta sempre dentro la tolleranza.
+
+00:15:41.600 --> 00:15:45.397
+Il numero è prudente, perché Chebyshev deve valere per qualunque legge.
+
+00:15:48.779 --> 00:15:50.421
+Un po' di vocabolario.
+
+00:15:50.461 --> 00:15:55.079
+La media del quadrato dell'errore si chiama errore quadratico medio,
+
+00:15:55.119 --> 00:15:58.054
+e la sua radice, σ/√n, è lo scarto tipico.
+
+00:15:58.769 --> 00:16:00.434
+Il metodo ha quattro passi.
+
+00:16:00.474 --> 00:16:02.248
+Scrivi il tetto di Chebyshev.
+
+00:16:02.288 --> 00:16:04.668
+Maggiora la varianza, se non la conosci.
+
+00:16:04.708 --> 00:16:08.846
+Imponi che il risultato non superi la probabilità di errore che accetti.
+
+00:16:08.886 --> 00:16:09.506
+Isola n.
+
+00:16:10.210 --> 00:16:11.230
+Per esempio:
+
+00:16:11.270 --> 00:16:16.002
+quanti clienti devi osservare per stimare la probabilità di un reso,
+
+00:16:16.042 --> 00:16:19.648
+con errore minore di 0,05 e probabilità almeno 0,9?
+
+00:16:19.688 --> 00:16:23.558
+Il tetto deve essere al più 0,1, e trovi 1 000 clienti.
+
+00:16:24.710 --> 00:16:28.124
+Sezione 4.10. Che cosa la legge non dice.
+
+00:16:29.179 --> 00:16:31.163
+Sono uscite dieci teste di fila.
+
+00:16:31.203 --> 00:16:34.930
+Ora tocca a croce, perché la frequenza deve tornare a un mezzo?
+
+00:16:34.970 --> 00:16:36.785
+No: la moneta non ha memoria.
+
+00:16:37.240 --> 00:16:42.336
+Il lancio successivo dà testa con probabilità un mezzo, qualunque cosa sia uscita prima.
+
+00:16:42.799 --> 00:16:46.013
+Allora perché la frequenza torna verso un mezzo?
+
+00:16:46.053 --> 00:16:47.202
+Per diluizione.
+
+00:16:47.242 --> 00:16:52.271
+Supponi che nei primi 100 lanci escano 60 teste, cioè 10 più delle 50 attese.
+
+00:16:52.720 --> 00:16:58.144
+I lanci nuovi sono imparziali, e in media danno metà teste.
+
+00:16:58.184 --> 00:17:04.736
+Dopo 1 000 lanci ti aspetti 60 + 450 = 510 teste, e la frequenza è 0,51.
+
+00:17:05.200 --> 00:17:08.219
+Dopo 10 000 lanci te ne aspetti 5 010.
+
+00:17:08.259 --> 00:17:14.701
+Le 10 teste in più ci sono ancora, nessuno le ha restituite, ma la frequenza è 0,501.
+
+00:17:15.160 --> 00:17:18.823
+Per questo la legge riguarda la frequenza e non il conteggio.
+
+00:17:18.863 --> 00:17:22.869
+Le teste in più rispetto alla metà hanno uno scarto tipico di √n/2.
+
+00:17:23.319 --> 00:17:28.005
+Vale 5 dopo 100 lanci, 50 dopo 10 000, 500 dopo un milione:
+
+00:17:28.045 --> 00:17:31.680
+cresce. A calare è lo scarto della frequenza.
+
+00:17:32.160 --> 00:17:34.529
+E la legge non vale senza le sue ipotesi.
+
+00:17:34.569 --> 00:17:36.564
+Se ripeti sempre lo stesso lancio,
+
+00:17:36.604 --> 00:17:40.473
+la media è sempre uguale a quel lancio, e non si avvicina a un mezzo.
+
+00:17:41.579 --> 00:17:44.365
+Riassumiamo. Gli scarti non si compensano:
+
+00:17:44.405 --> 00:17:45.470
+si diluiscono.
+
+00:17:46.170 --> 00:17:48.534
+E la legge debole parla di un n alla volta.
+
+00:17:48.574 --> 00:17:51.655
+Non dice nulla sulla storia intera di una serie di prove:
+
+00:17:51.695 --> 00:17:54.264
+per quella servirà un altro modo di convergere.
+
+00:17:55.429 --> 00:17:57.784
+Sezione 4.11. Monte Carlo:
+
+00:17:57.824 --> 00:17:59.780
+simulare per stimare.
+
+00:18:00.819 --> 00:18:04.181
+La legge dei grandi numeri è anche uno strumento di calcolo.
+
+00:18:04.221 --> 00:18:07.688
+Se non sai calcolare una probabilità, puoi stimarla simulando.
+
+00:18:07.728 --> 00:18:13.002
+Scegliamo punti a caso nel quadrato di lato 1, dove la probabilità di una regione è la sua area.
+
+00:18:13.480 --> 00:18:19.250
+Il quarto di cerchio ha area π/4, quindi ogni punto ci cade dentro con quella probabilità.
+
+00:18:19.720 --> 00:18:21.056
+Ripeti molte volte:
+
+00:18:21.096 --> 00:18:25.424
+per il teorema di Bernoulli la frazione dei punti dentro tende a π/4,
+
+00:18:25.464 --> 00:18:27.937
+e quattro volte la frazione tende a π.
+
+00:18:28.400 --> 00:18:30.386
+Ecco la stima al crescere di n:
+
+00:18:30.426 --> 00:18:32.645
+all'inizio oscilla, poi si assesta.
+
+00:18:33.559 --> 00:18:37.698
+La stima ha media π e scarto tipico 1,64/√n:
+
+00:18:37.738 --> 00:18:41.093
+è la fascia gialla, che si stringe.
+
+00:18:41.559 --> 00:18:48.132
+Con un milione di punti la stima è 3,1423, contro 3,1416.
+
+00:18:48.599 --> 00:18:58.746
+Lo scarto tipico vale 0,16 con 100 punti, circa 0,016 con 10 000 e circa 0,0016 con un milione.
+
+00:18:59.200 --> 00:19:02.702
+Anche qui una cifra decimale in più costa cento volte i punti.
+
+00:19:03.279 --> 00:19:08.424
+E se vuoi la garanzia di Chebyshev, per un errore minore di 0,01
+
+00:19:08.464 --> 00:19:12.998
+con probabilità almeno 0,95 servono circa 540 000 punti.
+
+00:19:14.099 --> 00:19:17.223
+Da dove viene quello scarto tipico?
+
+00:19:17.263 --> 00:19:21.036
+La frequenza ha varianza p(1 − p) fratto n.
+
+00:19:21.076 --> 00:19:28.743
+Moltiplicando per 4 la varianza si moltiplica per 16, e con p = π/4 fa circa 2,70 fratto n.
+
+00:19:28.783 --> 00:19:31.095
+La radice di 2,70 è 1,64.
+
+00:19:31.809 --> 00:19:34.530
+Lo stesso metodo stima qualunque valore atteso.
+
+00:19:34.570 --> 00:19:38.860
+Simuli tante copie indipendenti di X, applichi la funzione g e fai la media.
+
+00:19:38.900 --> 00:19:42.325
+È la legge dei grandi numeri applicata alle variabili g(Xᵢ),
+
+00:19:42.365 --> 00:19:46.330
+e per la versione con Chebyshev basta che la loro varianza sia finita.
+
+00:19:47.509 --> 00:19:51.364
+Sezione 4.12. Convergere in media quadratica.
+
+00:19:52.419 --> 00:19:55.961
+Il secondo modo di convergere guarda l'errore quadratico medio.
+
+00:19:56.001 --> 00:20:00.931
+Xₙ converge a X in media quadratica se la media del quadrato della distanza tende a zero.
+
+00:20:00.971 --> 00:20:03.230
+I momenti secondi devono essere finiti.
+
+00:20:03.930 --> 00:20:09.426
+Per la media di n osservazioni l'errore quadratico medio è la varianza di Mₙ, che tende a zero.
+
+00:20:10.130 --> 00:20:13.988
+Anche per il numero a caso elevato alla n basta un integrale:
+
+00:20:14.028 --> 00:20:17.286
+il momento secondo vale 1/(2n + 1), e tende a zero.
+
+00:20:18.009 --> 00:20:22.318
+La convergenza in media quadratica è più forte di quella in probabilità.
+
+00:20:22.358 --> 00:20:26.610
+La dimostrazione è ancora Markov, applicata al quadrato della distanza:
+
+00:20:26.650 --> 00:20:29.871
+il numeratore tende a zero per ipotesi, ed ε è fisso.
+
+00:20:31.029 --> 00:20:34.912
+Sezione 4.13. Convergere quasi certamente.
+
+00:20:35.940 --> 00:20:38.182
+Il terzo modo guarda le storie intere.
+
+00:20:38.222 --> 00:20:40.736
+Un esito ω ti dà una successione di numeri,
+
+00:20:40.776 --> 00:20:43.943
+e la domanda naturale è se quella successione converge.
+
+00:20:43.983 --> 00:20:49.160
+La convergenza è quasi certa se le storie che convergono formano un evento di probabilità 1.
+
+00:20:49.890 --> 00:20:52.588
+Quasi certamente significa con probabilità 1.
+
+00:20:52.628 --> 00:20:57.171
+Qualche storia può non convergere, ma tutte insieme quelle storie pesano zero.
+
+00:20:57.890 --> 00:21:01.757
+Riprendi ωⁿ, per n uguale a 1, 2, 5 e 20.
+
+00:21:01.797 --> 00:21:04.884
+Fissa un esito, per esempio 0,9:
+
+00:21:04.924 --> 00:21:10.181
+i valori scendono, 0,9, 0,81, 0,59, 0,12, e vanno a zero.
+
+00:21:10.221 --> 00:21:17.041
+Solo in ω = 1 il valore resta 1, ma quel punto da solo ha probabilità zero.
+
+00:21:17.081 --> 00:21:21.123
+Quindi la convergenza a zero è quasi certa.
+
+00:21:21.849 --> 00:21:24.918
+Anche questa convergenza implica quella in probabilità.
+
+00:21:25.609 --> 00:21:26.894
+Chiama Bₙ l'evento:
+
+00:21:26.934 --> 00:21:29.888
+da n in poi c'è almeno uno scarto maggiore di ε.
+
+00:21:29.928 --> 00:21:31.557
+Questi eventi decrescono.
+
+00:21:31.597 --> 00:21:36.336
+Un esito che sta in tutti ha scarti grandi infinite volte, quindi non converge:
+
+00:21:36.376 --> 00:21:38.582
+l'intersezione ha probabilità zero.
+
+00:21:38.622 --> 00:21:42.324
+Per la continuità della probabilità anche P(Bₙ) tende a zero,
+
+00:21:42.364 --> 00:21:45.088
+e lo scarto all'istante n è contenuto in Bₙ.
+
+00:21:46.269 --> 00:21:49.530
+Sezione 4.14. I viceversa sono falsi:
+
+00:21:49.570 --> 00:21:51.301
+l'onda e il picco.
+
+00:21:52.339 --> 00:21:54.981
+Le due implicazioni non si possono invertire.
+
+00:21:55.021 --> 00:21:57.335
+Primo controesempio: l'onda che scorre.
+
+00:21:57.375 --> 00:22:00.399
+Le variabili valgono 1 su un intervallo e 0 altrove.
+
+00:22:00.439 --> 00:22:04.668
+A ogni blocco gli intervalli si dimezzano e scorrono da sinistra a destra.
+
+00:22:04.708 --> 00:22:07.076
+La probabilità di valere 1 tende a zero,
+
+00:22:07.116 --> 00:22:10.962
+quindi c'è convergenza in probabilità, e anche in media quadratica.
+
+00:22:11.440 --> 00:22:13.464
+Ora fissa un esito, 0,3.
+
+00:22:13.504 --> 00:22:16.929
+In ogni riga la retta attraversa una cella:
+
+00:22:16.969 --> 00:22:23.639
+quindi quella storia vale 1 per n uguale a 1, 2, 5, 10, 20, e così via, infinite volte.
+
+00:22:24.079 --> 00:22:26.015
+E vale 0 infinite altre volte.
+
+00:22:26.055 --> 00:22:29.502
+La storia non converge, e questo succede per ogni esito:
+
+00:22:29.542 --> 00:22:31.769
+la convergenza quasi certa non c'è.
+
+00:22:32.240 --> 00:22:35.549
+Secondo controesempio: il picco che si alza.
+
+00:22:35.589 --> 00:22:39.317
+Xₙ vale n sull'intervallo da 0 a 1/n, e 0 altrove.
+
+00:22:39.759 --> 00:22:43.093
+Se ω è positivo, da un certo punto in poi il picco gli
+
+00:22:43.133 --> 00:22:45.769
+passa a sinistra e la storia resta a zero.
+
+00:22:45.809 --> 00:22:49.840
+Solo in ω = 0 il valore cresce, ma quel punto ha probabilità zero:
+
+00:22:49.880 --> 00:22:51.702
+c'è convergenza quasi certa.
+
+00:22:52.160 --> 00:22:55.293
+Però il momento secondo vale n, e tende a infinito:
+
+00:22:55.333 --> 00:22:57.427
+in media quadratica non converge.
+
+00:22:57.467 --> 00:22:59.504
+Perfino la media resta sempre 1.
+
+00:22:59.960 --> 00:23:03.833
+Quindi la convergenza in probabilità non implica nessuna delle altre due,
+
+00:23:03.873 --> 00:23:06.323
+e queste due non sono confrontabili fra loro.
+
+00:23:08.659 --> 00:23:10.415
+Tieni a mente questa tabella.
+
+00:23:10.455 --> 00:23:13.897
+L'onda converge in media quadratica ma non quasi certamente.
+
+00:23:13.937 --> 00:23:15.474
+Il picco fa il contrario.
+
+00:23:16.170 --> 00:23:18.264
+Il picco insegna anche un'altra cosa:
+
+00:23:18.304 --> 00:23:22.013
+la media può restare ferma a 1 anche se quasi ogni storia va a zero.
+
+00:23:22.730 --> 00:23:25.528
+Un risultato da conoscere, senza dimostrazione:
+
+00:23:25.568 --> 00:23:29.090
+da una successione che converge in probabilità si può sempre
+
+00:23:29.130 --> 00:23:32.652
+estrarre una sottosuccessione che converge quasi certamente.
+
+00:23:32.692 --> 00:23:36.993
+Nell'onda, per esempio, basta prendere il primo intervallo di ogni blocco.
+
+00:23:38.149 --> 00:23:39.203
+Sezione 4.15.
+
+00:23:39.243 --> 00:23:44.479
+Il primo lemma di Borel–Cantelli e un criterio per la convergenza quasi certa.
+
+00:23:45.500 --> 00:23:50.551
+Per dimostrare la convergenza quasi certa serve uno strumento che parli di infinite volte.
+
+00:23:50.591 --> 00:23:52.556
+Un esito sta in questo evento se,
+
+00:23:52.596 --> 00:23:57.106
+per quanto avanti tu vada nella successione, trovi ancora un Aₙ che si verifica.
+
+00:23:57.809 --> 00:24:00.142
+Serve anche la subadditività numerabile:
+
+00:24:00.182 --> 00:24:04.295
+la probabilità di un'unione infinita è al più la somma delle probabilità,
+
+00:24:04.335 --> 00:24:06.506
+anche se gli eventi si sovrappongono.
+
+00:24:06.546 --> 00:24:10.011
+Per dimostrarla, togli a ogni evento quelli che lo precedono:
+
+00:24:10.051 --> 00:24:13.408
+ottieni pezzi disgiunti, più piccoli, con la stessa unione.
+
+00:24:14.130 --> 00:24:16.476
+Ecco il primo lemma di Borel e Cantelli.
+
+00:24:16.516 --> 00:24:18.809
+Se la somma delle probabilità è finita,
+
+00:24:18.849 --> 00:24:22.334
+con probabilità 1 accade soltanto un numero finito di eventi.
+
+00:24:22.374 --> 00:24:23.907
+L'indipendenza non serve.
+
+00:24:24.609 --> 00:24:29.009
+Se gli eventi accadono infinite volte, ne accade almeno uno dal numero N in poi.
+
+00:24:29.049 --> 00:24:32.603
+Quindi la probabilità è al più la coda di una serie convergente,
+
+00:24:32.643 --> 00:24:34.506
+che diventa piccola quanto vuoi.
+
+00:24:35.619 --> 00:24:37.339
+Ne segue un criterio comodo.
+
+00:24:37.379 --> 00:24:42.453
+Per la convergenza in probabilità bastava che le probabilità di scarto tendessero a zero.
+
+00:24:42.493 --> 00:24:47.677
+Se in più la loro somma è finita, per ogni tolleranza, allora la convergenza è quasi certa.
+
+00:24:48.369 --> 00:24:52.244
+Per ogni tolleranza del tipo 1/m, il primo lemma dice che gli scarti
+
+00:24:52.284 --> 00:24:55.669
+più grandi si ripetono infinite volte con probabilità zero.
+
+00:24:55.709 --> 00:24:59.040
+Anche l'unione di tutti questi eventi ha probabilità zero,
+
+00:24:59.080 --> 00:25:01.596
+e fuori da quell'unione la storia converge.
+
+00:25:02.289 --> 00:25:03.111
+Esempio.
+
+00:25:03.151 --> 00:25:08.426
+Prendi n numeri uniformi fra 0 e 1, indipendenti, e guarda il massimo.
+
+00:25:08.466 --> 00:25:13.167
+Dista da 1 più di ε solo se tutti i numeri stanno sotto 1 − ε:
+
+00:25:13.207 --> 00:25:15.321
+la probabilità è (1 − ε)ⁿ.
+
+00:25:16.049 --> 00:25:18.289
+È una serie geometrica, e converge.
+
+00:25:18.329 --> 00:25:21.152
+Quindi il massimo tende a 1 quasi certamente.
+
+00:25:22.309 --> 00:25:23.527
+Sezione 4.16.
+
+00:25:23.567 --> 00:25:26.410
+Il secondo lemma di Borel–Cantelli.
+
+00:25:27.460 --> 00:25:31.258
+Che cosa succede se la somma delle probabilità diverge?
+
+00:25:31.298 --> 00:25:35.616
+Prendi un test automatico che, alla versione n di un programma,
+
+00:25:35.656 --> 00:25:40.300
+fallisce con probabilità pₙ, indipendentemente dalle altre versioni.
+
+00:25:40.340 --> 00:25:41.991
+Primo caso: pₙ = 1/n².
+
+00:25:42.440 --> 00:25:46.136
+La somma è π²/6, circa 1,64: è finita.
+
+00:25:46.176 --> 00:25:52.985
+Dopo la decima versione, con probabilità 0,91 non ci sono più fallimenti.
+
+00:25:53.440 --> 00:25:54.516
+È il primo lemma:
+
+00:25:54.556 --> 00:25:56.907
+con probabilità 1 i fallimenti finiscono.
+
+00:25:58.400 --> 00:26:00.320
+Secondo caso: pₙ = 1/n.
+
+00:26:00.360 --> 00:26:05.404
+Il test fallisce sempre più di rado, ma la serie armonica diverge.
+
+00:26:05.880 --> 00:26:07.384
+Qui vale il secondo lemma:
+
+00:26:07.424 --> 00:26:11.298
+se gli eventi sono indipendenti e la somma delle probabilità è infinita,
+
+00:26:11.338 --> 00:26:13.513
+con probabilità 1 ne accadono infiniti.
+
+00:26:13.960 --> 00:26:15.413
+Lo vedi anche dal conto.
+
+00:26:15.453 --> 00:26:18.561
+Dalla versione 11 alla versione 1 000 la probabilità di
+
+00:26:18.601 --> 00:26:21.495
+nessun fallimento è 10 su 1 000, cioè un centesimo.
+
+00:26:21.535 --> 00:26:23.202
+Andando avanti tende a zero:
+
+00:26:23.242 --> 00:26:25.496
+prima o poi un altro fallimento arriva.
+
+00:26:25.960 --> 00:26:29.338
+In tutti e due i casi la probabilità di fallire in una singola
+
+00:26:29.378 --> 00:26:32.654
+versione tende a zero, ma l'esito a lungo termine è opposto.
+
+00:26:32.694 --> 00:26:36.021
+È la differenza fra convergenza in probabilità e quasi certa.
+
+00:26:36.480 --> 00:26:38.316
+L'indipendenza serve davvero.
+
+00:26:38.356 --> 00:26:43.377
+Se tutti gli eventi sono lo stesso evento, di probabilità un mezzo, la serie diverge,
+
+00:26:43.417 --> 00:26:46.733
+ma accade infinite volte solo con probabilità un mezzo.
+
+00:26:47.859 --> 00:26:49.211
+Fissiamo l'enunciato.
+
+00:26:49.251 --> 00:26:53.606
+Mettendo insieme i due lemmi, per eventi indipendenti non c'è via di mezzo:
+
+00:26:53.646 --> 00:26:58.224
+o ne accadono solo un numero finito, o ne accadono infiniti, con probabilità 1.
+
+00:26:58.930 --> 00:26:59.512
+L'idea:
+
+00:26:59.552 --> 00:27:03.815
+la probabilità che da un certo punto in poi non accada più nulla è zero.
+
+00:27:03.855 --> 00:27:06.363
+Per dimostrarlo serve una disuguaglianza:
+
+00:27:06.403 --> 00:27:07.666
+1 − x è al più e⁻ˣ.
+
+00:27:07.706 --> 00:27:12.252
+Si vede dal grafico, perché la retta è la tangente alla curva nel punto zero.
+
+00:27:12.970 --> 00:27:16.888
+La probabilità che fra N ed m non accada nessun evento è un prodotto,
+
+00:27:16.928 --> 00:27:19.056
+perché gli eventi sono indipendenti.
+
+00:27:19.096 --> 00:27:24.316
+Ogni fattore è al più un esponenziale, e il prodotto diventa l'esponenziale di meno la somma.
+
+00:27:24.356 --> 00:27:27.895
+La somma cresce all'infinito, quindi il prodotto tende a zero.
+
+00:27:28.609 --> 00:27:31.544
+Un esempio: quali convergenze a zero valgono?
+
+00:27:31.584 --> 00:27:34.336
+Xₙ è diverso da zero con probabilità 1/n².
+
+00:27:34.376 --> 00:27:37.370
+Questa tende a zero, quindi in probabilità sì.
+
+00:27:37.410 --> 00:27:40.587
+La somma è finita, quindi anche quasi certamente.
+
+00:27:40.627 --> 00:27:43.258
+Ma il momento secondo vale 1 per ogni n:
+
+00:27:43.298 --> 00:27:44.897
+in media quadratica no.
+
+00:27:46.069 --> 00:27:47.344
+Sezione 4.17.
+
+00:27:47.384 --> 00:27:50.205
+La legge forte dei grandi numeri.
+
+00:27:51.259 --> 00:27:52.506
+Torniamo alle medie.
+
+00:27:52.546 --> 00:27:57.707
+Quando simuli o misuri, hai in mano una sola serie di prove, e aggiorni la media dopo ognuna.
+
+00:27:57.747 --> 00:28:00.495
+La domanda naturale è se quella storia converge.
+
+00:28:00.535 --> 00:28:03.605
+La legge debole non risponde, perché scarti sempre più
+
+00:28:03.645 --> 00:28:06.875
+improbabili potrebbero comunque ripetersi infinite volte.
+
+00:28:07.569 --> 00:28:09.955
+Risponde la legge forte dei grandi numeri.
+
+00:28:09.995 --> 00:28:12.803
+Se le variabili sono iid e la media esiste finita,
+
+00:28:12.843 --> 00:28:16.125
+allora con probabilità 1 la media campionaria converge a μ.
+
+00:28:16.165 --> 00:28:18.340
+La varianza può anche essere infinita.
+
+00:28:19.460 --> 00:28:23.924
+Lancia una moneta equa e, dopo ogni lancio, aggiorna la frequenza di teste.
+
+00:28:23.964 --> 00:28:25.235
+Ottieni una storia.
+
+00:28:25.680 --> 00:28:28.917
+Ripetiamo 40 volte: ogni curva è una storia.
+
+00:28:28.957 --> 00:28:33.151
+Attorno a un mezzo tracciamo la fascia di tolleranza 0,05.
+
+00:28:33.599 --> 00:28:36.290
+La legge debole fotografa un istante alla volta,
+
+00:28:36.330 --> 00:28:39.337
+e conta le storie fuori dalla fascia in quell'istante.
+
+00:28:39.799 --> 00:28:42.720
+Dopo 100 lanci ne sono fuori 13 su 40.
+
+00:28:42.760 --> 00:28:45.469
+La storia viola, per ora, è dentro.
+
+00:28:45.920 --> 00:28:49.861
+Dopo 300 lanci ne sono fuori 4, e fra loro c'è la viola.
+
+00:28:50.319 --> 00:28:53.110
+Dopo 600 ne resta fuori una sola, la viola.
+
+00:28:53.150 --> 00:28:57.506
+La fotografia conta gli scarti di oggi, ma non dice nulla sul futuro.
+
+00:28:57.960 --> 00:28:59.820
+La legge forte guarda la coda:
+
+00:28:59.860 --> 00:29:03.063
+quante storie escono ancora, da questo istante in poi?
+
+00:29:03.519 --> 00:29:06.881
+Ogni storia ha un ultimo sbaglio, segnato dal cerchietto.
+
+00:29:06.921 --> 00:29:10.171
+Quando lo superi, la storia diventa blu e non esce più.
+
+00:29:10.640 --> 00:29:13.083
+Alla fine nessuna storia esce più dalla fascia.
+
+00:29:13.559 --> 00:29:15.806
+È questa la convergenza quasi certa.
+
+00:29:15.846 --> 00:29:20.950
+Quasi, perché la storia in cui esce sempre testa esiste, ma la sua probabilità è zero.
+
+00:29:22.059 --> 00:29:23.694
+La differenza sta tutta qui.
+
+00:29:23.734 --> 00:29:27.934
+La legge debole dice che è piccola la probabilità di sbagliare all'istante N.
+
+00:29:27.974 --> 00:29:33.115
+La legge forte dice che è piccola la probabilità di sbagliare anche una sola volta da N in poi.
+
+00:29:33.155 --> 00:29:35.889
+Per questo la legge forte contiene quella debole.
+
+00:29:37.069 --> 00:29:38.272
+Sezione 4.18.
+
+00:29:38.312 --> 00:29:41.416
+La dimostrazione con il quarto momento.
+
+00:29:42.460 --> 00:29:46.655
+Dimostriamo la legge forte nel caso in cui il momento quarto è finito.
+
+00:29:46.695 --> 00:29:51.291
+La strada è il criterio di Borel e Cantelli, che vuole probabilità sommabili.
+
+00:29:51.331 --> 00:29:55.069
+Il tetto di Chebyshev scende come 1/n, e quella serie diverge.
+
+00:29:55.109 --> 00:29:58.618
+Allora si applica Markov alla quarta potenza dello scarto.
+
+00:29:59.329 --> 00:30:00.975
+Primo, togli la media:
+
+00:30:01.015 --> 00:30:03.957
+lavori con Yᵢ = Xᵢ − μ, che ha media zero.
+
+00:30:03.997 --> 00:30:08.170
+Lo scarto della media campionaria è la somma Dₙ divisa per n.
+
+00:30:08.890 --> 00:30:11.645
+Poi sviluppi la quarta potenza della somma.
+
+00:30:11.685 --> 00:30:17.236
+Se in un termine un indice compare una volta sola, la sua media è zero per l'indipendenza.
+
+00:30:17.276 --> 00:30:20.805
+Restano i termini con quattro indici uguali, che sono n,
+
+00:30:20.845 --> 00:30:23.660
+e quelli con due coppie, che sono 3n(n − 1).
+
+00:30:23.700 --> 00:30:26.218
+Il totale è al più una costante per n².
+
+00:30:26.930 --> 00:30:29.704
+Ora Markov sulla quarta potenza.
+
+00:30:29.744 --> 00:30:34.709
+n² sopra ed n⁴ sotto lasciano 1/n², e questa serie converge.
+
+00:30:35.410 --> 00:30:37.902
+Il criterio di Borel e Cantelli conclude:
+
+00:30:37.942 --> 00:30:40.323
+la media converge a μ quasi certamente.
+
+00:30:40.363 --> 00:30:43.362
+Per le frequenze, dove le variabili valgono 0 o 1,
+
+00:30:43.402 --> 00:30:47.134
+tutti i momenti sono finiti e la dimostrazione vale così com'è.
+
+00:30:48.259 --> 00:30:49.089
+Un esempio.
+
+00:30:49.129 --> 00:30:53.260
+Moltiplichi n numeri uniformi fra 0 e 1 e prendi la radice ennesima:
+
+00:30:53.300 --> 00:30:55.056
+è la loro media geometrica.
+
+00:30:55.096 --> 00:30:56.447
+A che cosa converge?
+
+00:30:57.170 --> 00:31:01.914
+Passa ai logaritmi, e la media geometrica diventa una media aritmetica.
+
+00:31:01.954 --> 00:31:07.336
+Il logaritmo di un'uniforme, cambiato di segno, è un'esponenziale di parametro 1:
+
+00:31:07.376 --> 00:31:09.823
+quindi la media dei logaritmi è −1.
+
+00:31:09.863 --> 00:31:12.821
+Per la legge forte il logaritmo tende a −1,
+
+00:31:12.861 --> 00:31:17.350
+e per la continuità dell'esponenziale il limite è 1/e, circa 0,368.
+
+00:31:18.509 --> 00:31:22.234
+Sezione 4.19. Senza media, niente legge.
+
+00:31:22.274 --> 00:31:23.431
+La Cauchy.
+
+00:31:24.460 --> 00:31:27.544
+La legge dei grandi numeri vuole che la media esista.
+
+00:31:27.584 --> 00:31:29.462
+Che cosa succede se non esiste?
+
+00:31:29.502 --> 00:31:34.669
+Partiamo da osservazioni normali, e seguiamo la media corrente da 1 a 100 000 osservazioni.
+
+00:31:35.119 --> 00:31:38.763
+Le tre storie si assestano presto, e si stringono attorno a zero.
+
+00:31:40.519 --> 00:31:43.982
+Con osservazioni di Cauchy, che non hanno media, è diverso:
+
+00:31:44.022 --> 00:31:46.261
+la media corrente non si assesta mai.
+
+00:31:46.720 --> 00:31:50.374
+Ogni tanto arriva un valore enorme, e la media salta di colpo.
+
+00:31:50.839 --> 00:31:57.706
+All'osservazione numero 9 302 arriva quasi 14 000, e la media sale di 1,5.
+
+00:31:58.160 --> 00:32:04.733
+Alla numero 46 447 ne arriva uno enorme e negativo, e la media scende di 1,3.
+
+00:32:04.773 --> 00:32:07.672
+Succede anche con n grandissimo.
+
+00:32:08.119 --> 00:32:09.626
+Il motivo è sorprendente:
+
+00:32:09.666 --> 00:32:13.679
+la media di n Cauchy indipendenti ha la stessa legge di una sola Cauchy.
+
+00:32:13.719 --> 00:32:15.332
+Mediare non serve a niente.
+
+00:32:15.799 --> 00:32:19.122
+La probabilità che la media disti da zero più di 1 è un mezzo
+
+00:32:19.162 --> 00:32:22.018
+con un'osservazione, e resta un mezzo con centomila.
+
+00:32:22.480 --> 00:32:25.983
+Senza media, quindi, non vale nemmeno la legge debole.
+
+00:32:27.700 --> 00:32:31.318
+La funzione caratteristica della Cauchy è e^(−|t|).
+
+00:32:31.358 --> 00:32:35.443
+Quella della media è la potenza n-esima, calcolata in t/n:
+
+00:32:35.483 --> 00:32:38.769
+la n si semplifica, e ritrovi la stessa legge.
+
+00:32:39.490 --> 00:32:41.333
+Non è una stranezza della Cauchy.
+
+00:32:41.373 --> 00:32:45.355
+Se le variabili sono iid e il valore atteso del valore assoluto è infinito,
+
+00:32:45.395 --> 00:32:49.377
+con probabilità 1 la media campionaria non converge a nessun numero finito.
+
+00:32:50.089 --> 00:32:55.687
+Se quel valore atteso è infinito, la somma delle probabilità che |Xₙ| ≥ n diverge.
+
+00:32:55.727 --> 00:33:00.144
+Per il secondo lemma di Borel e Cantelli succede infinite volte.
+
+00:33:00.184 --> 00:33:03.356
+Ma se Mₙ convergesse, Xₙ/n tenderebbe a zero,
+
+00:33:03.396 --> 00:33:07.224
+e quindi da un certo punto in poi non succederebbe più.
+
+00:33:07.264 --> 00:33:08.863
+È una contraddizione.
+
+00:33:09.569 --> 00:33:11.280
+Mettendo insieme i due teoremi:
+
+00:33:11.320 --> 00:33:14.082
+per variabili iid la media campionaria si stabilizza
+
+00:33:14.122 --> 00:33:16.483
+se e solo se il valore atteso esiste finito.
+
+00:33:17.669 --> 00:33:20.737
+Sezione 4.20. Convergere in legge.
+
+00:33:21.779 --> 00:33:26.789
+L'ultimo modo di convergere confronta soltanto le leggi, cioè le funzioni di ripartizione.
+
+00:33:26.829 --> 00:33:30.066
+Xₙ converge in legge a X se le ripartizioni convergono in
+
+00:33:30.106 --> 00:33:33.074
+ogni punto in cui la ripartizione limite è continua.
+
+00:33:33.769 --> 00:33:38.051
+Le variabili possono anche essere definite su spazi di probabilità diversi,
+
+00:33:38.091 --> 00:33:40.677
+perché non si confrontano mai i loro valori.
+
+00:33:40.717 --> 00:33:44.889
+Per questo, a destra della freccia, puoi scrivere direttamente una legge.
+
+00:33:45.609 --> 00:33:48.248
+Perché si escludono i punti di salto?
+
+00:33:48.288 --> 00:33:51.319
+Prendi le costanti 1/n, che tendono a zero.
+
+00:33:51.359 --> 00:33:54.063
+La ripartizione, in blu, salta in 1/n;
+
+00:33:54.103 --> 00:33:57.265
+quella del limite, in arancio, salta in zero.
+
+00:33:57.305 --> 00:34:00.205
+In ogni punto diverso da zero convergono.
+
+00:34:00.245 --> 00:34:01.185
+In zero no:
+
+00:34:01.225 --> 00:34:03.995
+la blu vale sempre 0, l'arancio vale 1.
+
+00:34:04.035 --> 00:34:08.372
+Se quel punto contasse, dovremmo dire che 1/n non tende a zero.
+
+00:34:09.090 --> 00:34:11.417
+L'hai già incontrata nel capitolo 2:
+
+00:34:11.457 --> 00:34:15.324
+la binomiale con n prove e probabilità λ/n tende alla Poisson.
+
+00:34:15.364 --> 00:34:18.283
+E anche il nostro ωⁿ converge in legge a zero,
+
+00:34:18.323 --> 00:34:22.071
+perché la sua ripartizione tende a 1 in ogni punto positivo.
+
+00:34:23.230 --> 00:34:25.689
+Sezione 4.21. Chi implica chi:
+
+00:34:25.729 --> 00:34:27.453
+il quadro d'insieme.
+
+00:34:28.500 --> 00:34:30.759
+Abbiamo quattro modi di convergere:
+
+00:34:30.799 --> 00:34:34.769
+quasi certamente, in media quadratica, in probabilità, in legge.
+
+00:34:34.809 --> 00:34:36.656
+Mettiamo in ordine i legami.
+
+00:34:37.119 --> 00:34:41.504
+Quasi certa implica in probabilità, e media quadratica implica in probabilità:
+
+00:34:41.544 --> 00:34:42.637
+le hai già viste.
+
+00:34:43.079 --> 00:34:45.690
+La probabilità implica la legge.
+
+00:34:45.730 --> 00:34:53.054
+Per n grande la ripartizione di Xₙ resta stretta fra F(x − ε) ed F(x + ε), e poi ε tende a zero.
+
+00:34:53.519 --> 00:34:55.610
+Nessun altro verso vale in generale.
+
+00:34:55.650 --> 00:34:59.231
+L'onda che scorre converge in probabilità e in media quadratica.
+
+00:34:59.679 --> 00:35:04.613
+Ma ogni esito viene visitato infinite volte, quindi non converge quasi certamente.
+
+00:35:05.079 --> 00:35:07.827
+Il picco che si alza converge quasi certamente.
+
+00:35:09.920 --> 00:35:14.205
+Ma il suo momento secondo esplode, quindi non converge in media quadratica.
+
+00:35:14.679 --> 00:35:15.794
+Resta la legge.
+
+00:35:15.834 --> 00:35:18.590
+X è il lancio di una moneta, e Xₙ è 1 − X.
+
+00:35:18.630 --> 00:35:21.933
+La legge è la stessa, ma la distanza vale sempre 1:
+
+00:35:21.973 --> 00:35:24.425
+in legge converge, in probabilità no.
+
+00:35:24.880 --> 00:35:25.960
+C'è un'eccezione:
+
+00:35:26.000 --> 00:35:31.029
+se il limite è una costante, la convergenza in legge basta per avere quella in probabilità.
+
+00:35:31.480 --> 00:35:32.288
+In sintesi:
+
+00:35:32.328 --> 00:35:35.627
+la probabilità sta al centro, la legge è la più debole,
+
+00:35:35.667 --> 00:35:38.682
+quasi certa e media quadratica non si confrontano.
+
+00:35:39.820 --> 00:35:42.210
+Vediamo la dimostrazione che mancava.
+
+00:35:42.250 --> 00:35:45.411
+Se Xₙ sta sotto una soglia, e dista da X al più ε,
+
+00:35:45.451 --> 00:35:48.494
+allora X sta sotto quella soglia aumentata di ε.
+
+00:35:48.534 --> 00:35:51.399
+Nell'altro verso si ragiona allo stesso modo.
+
+00:35:51.439 --> 00:35:54.956
+Con le probabilità diventa questa doppia disuguaglianza.
+
+00:35:55.650 --> 00:35:59.306
+Prima fai crescere n, e le probabilità di scarto spariscono.
+
+00:35:59.346 --> 00:36:00.981
+Poi fai tendere ε a zero:
+
+00:36:01.021 --> 00:36:05.660
+se F è continua in quel punto, i due estremi si chiudono sullo stesso valore,
+
+00:36:05.700 --> 00:36:08.780
+e la ripartizione in mezzo è costretta a seguirli.
+
+00:36:08.820 --> 00:36:10.743
+Ecco dove serve la continuità.
+
+00:36:11.449 --> 00:36:13.038
+E per il limite costante?
+
+00:36:13.078 --> 00:36:16.687
+La ripartizione di una costante c vale 0 prima di c e 1 dopo.
+
+00:36:16.727 --> 00:36:21.291
+Quindi la probabilità che Xₙ cada fuori dalla fascia attorno a c tende a zero:
+
+00:36:21.331 --> 00:36:23.762
+è proprio la convergenza in probabilità.
+
+00:36:24.949 --> 00:36:28.266
+Sezione 4.22. Somme di tante variabili:
+
+00:36:28.306 --> 00:36:29.437
+la campana.
+
+00:36:30.460 --> 00:36:31.737
+Cambiamo domanda.
+
+00:36:31.777 --> 00:36:34.748
+Una cassiera serve 100 clienti indipendenti.
+
+00:36:34.788 --> 00:36:39.076
+Ognuno richiede in media 200 secondi, con deviazione standard 80.
+
+00:36:39.519 --> 00:36:43.464
+Con che probabilità il totale supera 21 000 secondi, quasi sei ore?
+
+00:36:43.504 --> 00:36:49.076
+Della forma dei tempi non sai altro, e quindi la legge esatta della somma non la puoi calcolare.
+
+00:36:49.519 --> 00:36:53.582
+Guardiamo da vicino che cosa succede quando si somma, usando i dadi.
+
+00:36:53.622 --> 00:36:55.690
+Un dado solo ha una forma piatta.
+
+00:36:56.159 --> 00:36:58.153
+Con due dadi compare una punta:
+
+00:36:58.193 --> 00:37:01.521
+il 7 si ottiene in sei modi, il 2 e il 12 in uno solo.
+
+00:37:02.000 --> 00:37:05.780
+Con quattro dadi la punta si arrotonda, e somiglia già a una campana.
+
+00:37:06.239 --> 00:37:08.334
+Con 10 dadi la campana è netta.
+
+00:37:08.374 --> 00:37:12.541
+La media cresce come n, la dispersione soltanto come radice di n.
+
+00:37:13.000 --> 00:37:17.081
+Con 30 dadi la curva è più a destra e più larga, ma la forma è la stessa.
+
+00:37:17.960 --> 00:37:19.973
+Succede anche con i 100 clienti:
+
+00:37:20.013 --> 00:37:22.140
+se ripeti la giornata tante volte,
+
+00:37:22.180 --> 00:37:25.961
+i totali si raccolgono in una campana attorno a 20 000 secondi.
+
+00:37:26.440 --> 00:37:29.538
+La probabilità che cerchi è l'area a destra di 21 000.
+
+00:37:29.578 --> 00:37:32.353
+Per calcolarla serve il teorema limite centrale.
+
+00:37:33.509 --> 00:37:37.165
+Sezione 4.23. Il teorema limite centrale.
+
+00:37:38.220 --> 00:37:39.994
+Prendiamo un caso estremo:
+
+00:37:40.034 --> 00:37:43.803
+tempi esponenziali di media 1, una legge molto asimmetrica.
+
+00:37:43.843 --> 00:37:44.831
+Sommiamone n.
+
+00:37:45.280 --> 00:37:48.262
+La somma ha media n e deviazione standard √n:
+
+00:37:48.302 --> 00:37:51.964
+la curva si sposta a destra e si allarga senza fermarsi.
+
+00:37:52.440 --> 00:37:54.601
+Per fermarla bisogna standardizzare.
+
+00:37:54.641 --> 00:37:57.848
+Prima sottrai la media, e le curve si centrano in zero.
+
+00:37:58.320 --> 00:38:00.603
+Poi dividi per la deviazione standard.
+
+00:38:00.643 --> 00:38:03.037
+Adesso tutte hanno media 0 e varianza 1.
+
+00:38:03.480 --> 00:38:06.426
+Chiamiamo Zₙ la somma standardizzata.
+
+00:38:06.466 --> 00:38:13.709
+Con un solo addendo la probabilità di stare sotto lo zero è 0,6321, mentre per la normale è 0,5.
+
+00:38:14.159 --> 00:38:18.299
+Con 2 e con 5 addendi la curva si raddrizza, e la probabilità scende.
+
+00:38:18.760 --> 00:38:21.967
+Con 10 e con 30 addendi la forma è già quasi la campana.
+
+00:38:24.159 --> 00:38:26.840
+Con 100 addendi siamo a 0,5133:
+
+00:38:26.880 --> 00:38:29.482
+le due curve quasi coincidono.
+
+00:38:29.960 --> 00:38:31.831
+È il teorema limite centrale:
+
+00:38:31.871 --> 00:38:35.769
+qualunque sia la legge di partenza, con media e varianza finite,
+
+00:38:35.809 --> 00:38:38.490
+Zₙ converge in legge alla normale standard.
+
+00:38:39.620 --> 00:38:40.777
+Le ipotesi sono:
+
+00:38:40.817 --> 00:38:46.286
+variabili indipendenti, con la stessa legge, media e varianza finite, varianza positiva.
+
+00:38:46.326 --> 00:38:47.005
+La tesi:
+
+00:38:47.045 --> 00:38:51.556
+in ogni punto x la ripartizione della somma standardizzata tende a Φ(x).
+
+00:38:52.250 --> 00:38:58.185
+In pratica, per n grande, tratti la somma come una normale con media nμ e varianza nσ²,
+
+00:38:58.225 --> 00:39:02.913
+e la media campionaria come una normale con media μ e varianza σ²/n.
+
+00:39:02.953 --> 00:39:07.838
+È un'approssimazione, e il teorema non dice quanto sia grande l'errore.
+
+00:39:08.530 --> 00:39:12.278
+La legge dei grandi numeri dice che la media si avvicina a μ.
+
+00:39:12.318 --> 00:39:14.317
+Questo teorema dice anche come:
+
+00:39:14.357 --> 00:39:18.164
+lo scarto è dell'ordine di σ/√n, e ha la forma di una campana.
+
+00:39:18.204 --> 00:39:21.777
+Questa formula ti dà la probabilità di un errore al più ε.
+
+00:39:22.489 --> 00:39:25.711
+L'errore più comune è credere che i dati diventino normali.
+
+00:39:25.751 --> 00:39:29.853
+Un milione di tempi di attesa ha lo stesso istogramma asimmetrico di sempre.
+
+00:39:29.893 --> 00:39:32.079
+Una campana è la legge del loro totale,
+
+00:39:32.119 --> 00:39:35.599
+cioè come varierebbe il totale se ripetessi tutto l'esperimento.
+
+00:39:36.750 --> 00:39:40.763
+Sezione 4.24. Un primo calcolo con la somma.
+
+00:39:41.820 --> 00:39:44.273
+Torniamo alla cassiera. Primo passo:
+
+00:39:44.313 --> 00:39:47.016
+media e deviazione standard della somma.
+
+00:39:47.056 --> 00:39:48.886
+La media è 20 000 secondi.
+
+00:39:48.926 --> 00:39:53.561
+La deviazione standard si moltiplica per la radice di 100, non per 100:
+
+00:39:53.601 --> 00:39:54.247
+fa 800.
+
+00:39:54.969 --> 00:39:57.777
+Secondo passo: standardizza la soglia.
+
+00:39:57.817 --> 00:40:01.642
+21 000 sta a 1,25 deviazioni standard sopra la media.
+
+00:40:02.369 --> 00:40:05.387
+Terzo passo: leggi la tavola.
+
+00:40:05.427 --> 00:40:10.206
+La probabilità è circa 0,1056, poco più del 10%.
+
+00:40:10.929 --> 00:40:12.956
+Confrontalo con Chebyshev.
+
+00:40:12.996 --> 00:40:17.779
+Per uno scarto di almeno 1 000 secondi, da una parte o dall'altra,
+
+00:40:17.819 --> 00:40:22.671
+Chebyshev garantisce al più 0,64, mentre il teorema dà circa 0,211.
+
+00:40:22.711 --> 00:40:26.184
+Una è una garanzia, l'altro un'approssimazione.
+
+00:40:26.889 --> 00:40:33.963
+Un corriere fa 48 consegne, e per ognuna perde un tempo uniforme fra 0 e 10 minuti.
+
+00:40:34.003 --> 00:40:39.850
+La somma ha media 240 e varianza 400, quindi deviazione standard 20.
+
+00:40:39.890 --> 00:40:43.611
+Superare 250 minuti ha probabilità 0,3085.
+
+00:40:44.789 --> 00:40:49.366
+Sezione 4.25. De Moivre–Laplace: la binomiale.
+
+00:40:50.420 --> 00:40:54.143
+Il caso più usato è quello in cui gli addendi valgono 0 o 1.
+
+00:40:54.183 --> 00:40:57.964
+Lancia una moneta 10 volte e scrivi 1 per testa, 0 per croce.
+
+00:40:58.440 --> 00:41:00.127
+La somma conta le teste:
+
+00:41:00.167 --> 00:41:02.224
+è una binomiale, con media np.
+
+00:41:02.679 --> 00:41:06.908
+La normale con la stessa media e la stessa varianza passa già vicino alle colonne.
+
+00:41:07.679 --> 00:41:10.312
+Facciamo crescere n e ingrandiamo il disegno:
+
+00:41:10.352 --> 00:41:13.475
+le colonne si assottigliano, la curva resta la stessa.
+
+00:41:13.920 --> 00:41:19.903
+Con 160 lanci curva e colonne quasi coincidono, con 640 non si distinguono più.
+
+00:41:20.360 --> 00:41:23.798
+Standardizzata, la binomiale tende alla normale standard:
+
+00:41:23.838 --> 00:41:26.079
+è il teorema di De Moivre e Laplace.
+
+00:41:26.519 --> 00:41:28.209
+E se p non è un mezzo?
+
+00:41:28.249 --> 00:41:31.535
+Con p = 0,2 e 10 prove le colonne sono storte.
+
+00:41:32.000 --> 00:41:35.698
+Ma al crescere di n la forma si raddrizza, per ogni p fisso.
+
+00:41:36.199 --> 00:41:38.144
+Attenzione alla parola fisso.
+
+00:41:38.184 --> 00:41:43.917
+Se p diventa sempre più piccolo e np resta costante, il limite è la Poisson, non la campana.
+
+00:41:45.019 --> 00:41:47.981
+L'enunciato è il teorema limite centrale applicato a n
+
+00:41:48.021 --> 00:41:51.035
+Bernoulli indipendenti, e la dimostrazione è tutta qui.
+
+00:41:52.190 --> 00:41:55.885
+Sezione 4.26. La correzione di continuità.
+
+00:41:56.940 --> 00:42:00.566
+La binomiale assume solo valori interi, la normale è continua.
+
+00:42:00.606 --> 00:42:02.344
+Ecco un dettaglio che conta.
+
+00:42:02.384 --> 00:42:05.511
+Sedici lanci di una moneta equa danno queste colonne.
+
+00:42:05.960 --> 00:42:08.734
+La curva ha media 8 e deviazione standard 2.
+
+00:42:08.774 --> 00:42:13.542
+Vuoi la probabilità di al più 10 teste, cioè la somma delle colonne da 0 a 10.
+
+00:42:14.000 --> 00:42:17.819
+Se fermi la curva a 10, tagli a metà l'ultima colonna.
+
+00:42:17.859 --> 00:42:21.745
+Il confine giusto è dove la colonna finisce, cioè 10,5.
+
+00:42:22.199 --> 00:42:25.851
+Il valore esatto è 0,8949.
+
+00:42:26.320 --> 00:42:30.563
+Senza correzione z vale 1, e ottieni 0,8413:
+
+00:42:30.603 --> 00:42:32.704
+manca mezza colonna.
+
+00:42:33.159 --> 00:42:38.311
+Con la correzione z vale 1,25, e ottieni 0,8944.
+
+00:42:38.351 --> 00:42:43.402
+L'errore scende da 0,05 a meno di un millesimo.
+
+00:42:43.880 --> 00:42:51.605
+Per un valore singolo la correzione è indispensabile, perché senza l'area sarebbe zero.
+
+00:42:51.645 --> 00:42:56.128
+Per esattamente 8 teste dà 0,1974, contro 0,1964.
+
+00:42:56.599 --> 00:42:57.322
+La regola:
+
+00:42:57.362 --> 00:43:00.919
+scrivi l'evento con minore o uguale, oppure maggiore o uguale,
+
+00:43:00.959 --> 00:43:03.371
+e allarga di mezza unità verso l'esterno.
+
+00:43:05.620 --> 00:43:08.466
+Ecco i quattro casi. Non impararli a memoria:
+
+00:43:08.506 --> 00:43:11.943
+chiediti se la barra di k è dentro o fuori dall'evento.
+
+00:43:11.983 --> 00:43:12.709
+Al più k:
+
+00:43:12.749 --> 00:43:15.419
+è dentro, e il confine è mezza unità dopo.
+
+00:43:15.459 --> 00:43:16.244
+Meno di k:
+
+00:43:16.284 --> 00:43:18.954
+è fuori, e il confine è mezza unità prima.
+
+00:43:18.994 --> 00:43:22.253
+Per almeno k e più di k si ragiona allo stesso modo.
+
+00:43:22.969 --> 00:43:26.013
+Per un intervallo allarghi da tutte e due le parti.
+
+00:43:26.053 --> 00:43:29.041
+La correzione vale per ogni somma a valori interi:
+
+00:43:29.081 --> 00:43:30.667
+binomiale, Poisson, dadi.
+
+00:43:30.707 --> 00:43:32.910
+Per le grandezze continue non serve.
+
+00:43:33.610 --> 00:43:36.898
+Vicino al centro puoi anche leggere direttamente l'altezza:
+
+00:43:36.938 --> 00:43:41.176
+la probabilità di un singolo valore è circa la densità normale in quel punto.
+
+00:43:41.216 --> 00:43:43.659
+È il teorema locale di De Moivre e Laplace.
+
+00:43:44.829 --> 00:43:46.061
+Sezione 4.27.
+
+00:43:46.101 --> 00:43:48.829
+Quando l'approssimazione è buona.
+
+00:43:49.860 --> 00:43:51.236
+Quando ti puoi fidare?
+
+00:43:51.276 --> 00:43:54.179
+La regola pratica chiede che i successi attesi e i
+
+00:43:54.219 --> 00:43:56.903
+fallimenti attesi siano tutti e due almeno 10.
+
+00:43:56.943 --> 00:43:58.974
+È una convenzione, non un teorema.
+
+00:43:59.014 --> 00:44:02.462
+Se p è vicino a 1, conta i fallimenti al posto dei successi.
+
+00:44:03.170 --> 00:44:03.861
+Tre casi.
+
+00:44:03.901 --> 00:44:07.070
+Con p piccolo e due successi attesi vince la Poisson.
+
+00:44:07.110 --> 00:44:11.686
+Con p uguale a un mezzo la normale è quasi esatta, e la Poisson sbaglia molto.
+
+00:44:11.726 --> 00:44:16.866
+Con p piccolo ma 50 successi attesi le due sono vicine, e la normale è di poco migliore.
+
+00:44:17.570 --> 00:44:20.480
+L'errore cresce quando p si allontana da un mezzo,
+
+00:44:20.520 --> 00:44:25.726
+perché la binomiale diventa asimmetrica, e la correzione di continuità non può farci niente.
+
+00:44:26.860 --> 00:44:31.096
+Una scuola assegna 400 iscritti a due sezioni con una moneta equa.
+
+00:44:31.136 --> 00:44:34.701
+Con che probabilità alla sezione A ne vanno almeno 215?
+
+00:44:35.409 --> 00:44:37.166
+Riconosci una binomiale.
+
+00:44:37.206 --> 00:44:41.209
+La media è 200, la varianza 100, la deviazione standard 10.
+
+00:44:41.249 --> 00:44:44.161
+La regola pratica è ampiamente rispettata.
+
+00:44:44.889 --> 00:44:50.943
+Almeno 215 include la barra del 215, che comincia a 214,5.
+
+00:44:50.983 --> 00:45:00.575
+Quindi z vale 1,45, e la probabilità è 0,0735, uguale al valore esatto fino alla quarta cifra.
+
+00:45:01.289 --> 00:45:04.562
+Senza la correzione troveresti 0,0668:
+
+00:45:04.602 --> 00:45:07.086
+nelle code mezza unità pesa.
+
+00:45:07.809 --> 00:45:09.518
+E il problema inverso.
+
+00:45:09.558 --> 00:45:14.899
+In una palestra i presenti sono in media 100, con deviazione standard 8,660.
+
+00:45:14.939 --> 00:45:19.877
+Quanti armadietti servono perché manchino con probabilità al più l'1%?
+
+00:45:20.570 --> 00:45:23.914
+Più di c presenti ha il confine in c più un mezzo.
+
+00:45:23.954 --> 00:45:28.553
+Imponi che il valore standardizzato superi il quantile 2,326, isoli c,
+
+00:45:28.593 --> 00:45:30.872
+e arrotondi all'intero superiore:
+
+00:45:30.912 --> 00:45:32.063
+120 armadietti.
+
+00:45:33.230 --> 00:45:36.757
+Sezione 4.28. Poisson e altre somme.
+
+00:45:37.780 --> 00:45:43.321
+Il teorema vale per ogni somma di variabili indipendenti con la stessa legge e varianza finita.
+
+00:45:43.361 --> 00:45:47.663
+Una Poisson di parametro intero m è la somma di m Poisson di parametro 1.
+
+00:45:47.703 --> 00:45:53.244
+Quindi, se il parametro è grande, si comporta come una normale con media e varianza uguali a λ.
+
+00:45:53.969 --> 00:45:59.118
+Un centralino riceve in media 100 chiamate al minuto.
+
+00:45:59.158 --> 00:46:03.487
+Con che probabilità ne arrivano da 90 a 110?
+
+00:46:03.527 --> 00:46:11.133
+I valori sono interi, quindi allarghi da 89,5 a 110,5, e z vale più o meno 1,05.
+
+00:46:11.173 --> 00:46:15.775
+Ottieni 0,7062, contro il valore esatto 0,7065.
+
+00:46:16.489 --> 00:46:20.032
+Anche la somma di n esponenziali, cioè una Gamma,
+
+00:46:20.072 --> 00:46:24.628
+si approssima con una normale, che ha media n/λ e varianza n/λ².
+
+00:46:24.668 --> 00:46:28.548
+Qui i valori sono continui, e la correzione non serve.
+
+00:46:29.710 --> 00:46:33.079
+Sezione 4.29. Quanti dati servono.
+
+00:46:34.100 --> 00:46:37.312
+Torniamo alla domanda: quanti dati servono?
+
+00:46:37.352 --> 00:46:43.747
+Vuoi stimare la frazione di pezzi difettosi con un errore al più 0,02 e probabilità 0,95.
+
+00:46:44.199 --> 00:46:48.945
+Con 100 pezzi, nella fascia di tolleranza cade solo il 31% dell'area.
+
+00:46:48.985 --> 00:46:51.371
+Aumentando n la curva si stringe.
+
+00:46:51.840 --> 00:46:55.682
+Serve che ε√n/σ arrivi almeno a 1,96.
+
+00:46:55.722 --> 00:47:00.985
+Nel caso peggiore σ è un mezzo, e trovi 2 401 pezzi.
+
+00:47:01.440 --> 00:47:03.622
+Chebyshev ne garantiva 12 500:
+
+00:47:03.662 --> 00:47:06.302
+il teorema ne chiede circa un quinto.
+
+00:47:07.039 --> 00:47:13.195
+Se sai che p è al più 0,1 ne bastano 865, contro 4 500.
+
+00:47:13.639 --> 00:47:17.015
+Lo stesso rapporto vale per la stima di π:
+
+00:47:17.055 --> 00:47:20.133
+circa 104 000 punti invece di 540 000.
+
+00:47:20.599 --> 00:47:21.877
+Un altro esempio:
+
+00:47:21.917 --> 00:47:27.526
+la durata di una batteria ha deviazione standard 80 minuti, nota da misure precedenti.
+
+00:47:27.566 --> 00:47:32.421
+Vuoi la durata media con un errore di al più 10 minuti e probabilità 0,95.
+
+00:47:32.880 --> 00:47:37.176
+Fai 1,96 × 80/10, ed elevi al quadrato:
+
+00:47:37.216 --> 00:47:40.303
+245,9, quindi 246 batterie.
+
+00:47:40.343 --> 00:47:47.060
+Per dimezzare l'errore a 5 minuti ne servono 984, il quadruplo.
+
+00:47:48.180 --> 00:47:53.323
+Chiedi che la probabilità di un errore al più ε sia almeno 1 − δ.
+
+00:47:53.363 --> 00:47:59.483
+Equivale a chiedere che ε√n/σ superi il quantile z, quello con Φ(z) = 1 − δ/2.
+
+00:47:59.523 --> 00:48:02.037
+Isola n, ed eleva al quadrato.
+
+00:48:02.730 --> 00:48:07.851
+I quantili da ricordare sono 1,96 per il 95% e 2,576 per il 99%.
+
+00:48:07.891 --> 00:48:10.963
+La sigma è quella di un singolo dato:
+
+00:48:11.003 --> 00:48:13.999
+per una frequenza è al più un mezzo.
+
+00:48:14.039 --> 00:48:16.884
+E si arrotonda sempre per eccesso.
+
+00:48:17.610 --> 00:48:19.295
+E se la sigma non la conosci?
+
+00:48:19.335 --> 00:48:22.328
+La sostituisci con la deviazione standard campionaria.
+
+00:48:22.368 --> 00:48:24.263
+Lo autorizza il lemma di Slutsky:
+
+00:48:24.303 --> 00:48:28.761
+se il numeratore converge in legge e il denominatore converge in probabilità a una
+
+00:48:28.801 --> 00:48:33.101
+costante diversa da zero, il rapporto converge in legge al rapporto dei limiti.
+
+00:48:33.809 --> 00:48:37.668
+Qui il numeratore tende alla normale standard, e la deviazione standard
+
+00:48:37.708 --> 00:48:41.826
+campionaria divisa per quella vera tende a 1 per la legge dei grandi numeri.
+
+00:48:41.866 --> 00:48:44.425
+Quindi per n grande le formule restano valide.
+
+00:48:45.589 --> 00:48:49.094
+Sezione 4.30. Quando il teorema non basta.
+
+00:48:50.140 --> 00:48:52.081
+Il teorema ha dei limiti. Primo:
+
+00:48:52.121 --> 00:48:54.008
+la varianza deve essere finita.
+
+00:48:54.048 --> 00:48:57.586
+La media di n Cauchy resta una Cauchy, senza nessuna campana.
+
+00:48:57.626 --> 00:49:02.540
+Se la media esiste ma la varianza è infinita, la media campionaria converge lo stesso,
+
+00:49:02.580 --> 00:49:06.228
+però con fluttuazioni più grandi e un limite che non è normale.
+
+00:49:06.929 --> 00:49:10.287
+Secondo: n piccolo, o legge molto asimmetrica.
+
+00:49:10.327 --> 00:49:14.161
+Il teorema di Berry ed Esseen dà un tetto all'errore:
+
+00:49:14.201 --> 00:49:20.209
+è dell'ordine di 1/√n, ed è più alto quando la legge è asimmetrica o ha code pesanti.
+
+00:49:20.249 --> 00:49:26.054
+Per 100 esponenziali garantisce un errore sotto 0,121, mentre quello vero è 0,013.
+
+00:49:26.769 --> 00:49:27.823
+Terzo: le code.
+
+00:49:27.863 --> 00:49:31.967
+L'errore assoluto è minuscolo, ma quello relativo può essere enorme.
+
+00:49:32.007 --> 00:49:35.881
+Per 100 esponenziali di media 1, superare 150 ha una probabilità
+
+00:49:35.921 --> 00:49:39.392
+circa venti volte più grande di quella che dà la normale.
+
+00:49:39.432 --> 00:49:42.443
+Per gli eventi rarissimi servono altri strumenti.
+
+00:49:43.170 --> 00:49:44.627
+Quarto: l'indipendenza.
+
+00:49:44.667 --> 00:49:47.455
+Se gli addendi sono sempre la stessa variabile,
+
+00:49:47.495 --> 00:49:50.616
+la somma ha la forma di quella variabile, per ogni n.
+
+00:49:50.656 --> 00:49:55.552
+Quanto alla stessa legge, esistono versioni più generali, di Lindeberg e di Ljapunov,
+
+00:49:55.592 --> 00:49:58.435
+che chiedono che nessun addendo domini la somma.
+
+00:49:59.589 --> 00:50:00.671
+Sezione 4.31.
+
+00:50:00.711 --> 00:50:04.629
+Lo sviluppo della funzione caratteristica vicino a zero.
+
+00:50:05.660 --> 00:50:08.868
+Prepariamo la dimostrazione del teorema limite centrale.
+
+00:50:08.908 --> 00:50:10.276
+Servono tre strumenti:
+
+00:50:10.316 --> 00:50:14.119
+il primo dice com'è fatta la funzione caratteristica vicino a zero.
+
+00:50:14.849 --> 00:50:19.351
+Se la media esiste, vicino a zero la funzione caratteristica è 1 più iμt,
+
+00:50:19.391 --> 00:50:21.887
+più un resto trascurabile rispetto a t.
+
+00:50:21.927 --> 00:50:26.428
+Se esiste anche il momento secondo, lo sviluppo arriva al secondo ordine,
+
+00:50:26.468 --> 00:50:30.498
+e il coefficiente è meno metà del momento secondo, che è σ² + μ².
+
+00:50:31.210 --> 00:50:32.641
+È la formula di Taylor.
+
+00:50:32.681 --> 00:50:36.839
+Le derivate della funzione caratteristica in zero sono legate ai momenti:
+
+00:50:36.879 --> 00:50:39.892
+la prima è iμ, la seconda è meno il momento secondo.
+
+00:50:40.610 --> 00:50:43.295
+Il caso che useremo è quello standardizzato:
+
+00:50:43.335 --> 00:50:47.780
+con media zero e varianza 1 restano 1 meno t²/2, più un resto trascurabile.
+
+00:50:47.820 --> 00:50:53.174
+Della legge di partenza non rimane altro, ed è per questo che il limite è sempre lo stesso.
+
+00:50:54.349 --> 00:50:58.254
+Sezione 4.32. Un limite con numeri complessi.
+
+00:50:59.300 --> 00:51:03.047
+Il secondo strumento è il limite che fa nascere l'esponenziale.
+
+00:51:03.087 --> 00:51:05.365
+Lo conosci con un numero reale fisso.
+
+00:51:05.405 --> 00:51:09.265
+Qui il numero è complesso, e può cambiare con n, purché converga.
+
+00:51:09.969 --> 00:51:15.337
+Per dimostrarlo confronta a = 1 + zₙ/n con b, l'esponenziale dello stesso numero.
+
+00:51:15.377 --> 00:51:18.899
+La potenza n-esima di b tende già a quello che vuoi.
+
+00:51:18.939 --> 00:51:22.271
+Resta da controllare la differenza delle potenze.
+
+00:51:22.969 --> 00:51:27.470
+La differenza delle potenze è al più n volte la differenza delle basi,
+
+00:51:27.510 --> 00:51:29.802
+per un fattore che resta limitato.
+
+00:51:29.842 --> 00:51:34.466
+Le basi differiscono solo dal secondo ordine in poi, cioè di circa 1/n².
+
+00:51:34.506 --> 00:51:37.657
+Moltiplicando per n resta 1/n, che tende a zero.
+
+00:51:38.829 --> 00:51:39.860
+Sezione 4.33.
+
+00:51:39.900 --> 00:51:42.755
+Dalle funzioni caratteristiche alle leggi:
+
+00:51:42.795 --> 00:51:44.392
+la continuità di Lévy.
+
+00:51:45.420 --> 00:51:49.328
+Il terzo strumento è il ponte fra le funzioni caratteristiche e le leggi.
+
+00:51:49.368 --> 00:51:52.866
+Il teorema di Lévy dice che Xₙ converge in legge a X se e solo se
+
+00:51:52.906 --> 00:51:55.789
+le funzioni caratteristiche convergono in ogni punto.
+
+00:51:56.489 --> 00:51:58.198
+C'è una versione più generale:
+
+00:51:58.238 --> 00:52:01.437
+se il limite è una funzione qualunque, ma continua in zero,
+
+00:52:01.477 --> 00:52:06.835
+allora quella funzione è la funzione caratteristica di una variabile, e le leggi convergono alla sua.
+
+00:52:07.940 --> 00:52:10.011
+Mettiamo insieme i tre strumenti.
+
+00:52:10.051 --> 00:52:15.147
+Se le leggi convergono, convergono anche le funzioni caratteristiche, punto per punto.
+
+00:52:15.599 --> 00:52:19.544
+Per esempio, la binomiale con n prove e media 2 tende alla Poisson.
+
+00:52:19.584 --> 00:52:25.156
+Le colonne si assestano e, nel piano complesso, la curva si srotola fino a quella della Poisson.
+
+00:52:25.599 --> 00:52:28.610
+Lévy dice anche il contrario, che è la parte utile:
+
+00:52:28.650 --> 00:52:32.327
+se convergono le funzioni caratteristiche, convergono le leggi.
+
+00:52:32.800 --> 00:52:39.209
+A t fissato, la funzione caratteristica della binomiale ha proprio la forma (1 + z/n)ⁿ.
+
+00:52:39.679 --> 00:52:42.801
+Moltiplicando n volte per lo stesso numero si traccia
+
+00:52:42.841 --> 00:52:45.463
+un cammino che, per n grande, arriva in e^z:
+
+00:52:45.503 --> 00:52:48.069
+è la funzione caratteristica della Poisson.
+
+00:52:48.519 --> 00:52:52.445
+È il limite notevole dell'esponenziale, esteso ai numeri complessi.
+
+00:52:52.485 --> 00:52:55.014
+Per Lévy, la binomiale tende alla Poisson.
+
+00:52:55.480 --> 00:52:57.118
+Terzo pezzo, lo sviluppo.
+
+00:52:57.158 --> 00:53:00.128
+Per una moneta che vale più o meno 1 la funzione
+
+00:53:00.168 --> 00:53:03.717
+caratteristica è il coseno, e vicino a zero è 1 meno t²/2.
+
+00:53:04.159 --> 00:53:09.938
+La somma standardizzata di n monete ha per funzione caratteristica cos(t/√n)ⁿ.
+
+00:53:09.978 --> 00:53:14.550
+Al crescere di n si avvicina a quella della normale standard.
+
+00:53:15.000 --> 00:53:17.250
+Sviluppo, lemma e continuità di Lévy:
+
+00:53:17.290 --> 00:53:19.261
+è lo schema della dimostrazione.
+
+00:53:20.429 --> 00:53:21.673
+Sezione 4.34.
+
+00:53:21.713 --> 00:53:25.372
+La dimostrazione del teorema limite centrale.
+
+00:53:26.420 --> 00:53:28.050
+L'obiettivo è uno solo:
+
+00:53:28.090 --> 00:53:32.258
+mostrare che la funzione caratteristica di Zₙ tende, per ogni t,
+
+00:53:32.298 --> 00:53:35.538
+a e^(−t²/2), che è quella della normale standard.
+
+00:53:36.250 --> 00:53:38.678
+Passo 1. Standardizza ogni addendo:
+
+00:53:38.718 --> 00:53:43.298
+le Yₖ hanno media 0 e varianza 1, e Zₙ è la loro somma divisa per √n.
+
+00:53:43.338 --> 00:53:46.842
+La funzione caratteristica di una somma di variabili
+
+00:53:46.882 --> 00:53:50.765
+indipendenti è il prodotto, e i fattori sono tutti uguali:
+
+00:53:50.805 --> 00:53:52.790
+ottieni una potenza n-esima.
+
+00:53:52.830 --> 00:53:55.385
+Dividere per √n divide l'argomento t.
+
+00:53:56.090 --> 00:53:57.138
+Passo 2.
+
+00:53:57.178 --> 00:54:03.305
+Con t fissato, t/√n tende a zero, quindi puoi usare lo sviluppo:
+
+00:54:03.345 --> 00:54:08.655
+1 meno t²/(2n), più un resto rₙ piccolo rispetto a 1/n.
+
+00:54:08.695 --> 00:54:13.190
+Lo scrivi come 1 più zₙ/n, e zₙ tende a −t²/2.
+
+00:54:13.889 --> 00:54:16.876
+Passo 3. Elevi alla n e applichi il lemma:
+
+00:54:16.916 --> 00:54:18.587
+il limite è e^(−t²/2).
+
+00:54:19.289 --> 00:54:19.945
+Passo 4.
+
+00:54:19.985 --> 00:54:23.595
+Quella è la funzione caratteristica della normale standard.
+
+00:54:23.635 --> 00:54:29.216
+Per il teorema di Lévy Zₙ converge in legge alla normale standard, e il teorema è dimostrato.
+
+00:54:30.340 --> 00:54:32.420
+Controlla dove entrano le ipotesi.
+
+00:54:32.460 --> 00:54:36.884
+L'indipendenza e la stessa legge servono nel passo 1, per avere una potenza.
+
+00:54:36.924 --> 00:54:40.958
+La varianza finita serve nel passo 2, per arrivare al secondo ordine.
+
+00:54:40.998 --> 00:54:44.082
+La varianza positiva serve per poter standardizzare.
+
+00:54:44.809 --> 00:54:47.716
+La stessa tecnica dimostra la legge di Khinchin.
+
+00:54:47.756 --> 00:54:50.776
+Se esiste solo la media, ti fermi al primo ordine:
+
+00:54:50.816 --> 00:54:55.536
+la funzione caratteristica di Mₙ tende a e^(iμt), che è quella della costante μ.
+
+00:54:55.576 --> 00:54:57.576
+Quindi Mₙ converge in legge a μ.
+
+00:54:57.616 --> 00:55:01.485
+Il limite è una costante, e allora converge anche in probabilità.
+
+00:55:02.670 --> 00:55:06.450
+Sezione 4.35. Il processo di Poisson.
+
+00:55:07.500 --> 00:55:10.599
+Clienti che entrano in un negozio, chiamate, guasti:
+
+00:55:10.639 --> 00:55:13.963
+eventi che avvengono in istanti casuali, uno alla volta.
+
+00:55:14.003 --> 00:55:15.813
+Puoi descriverli in tre modi.
+
+00:55:15.853 --> 00:55:20.523
+Nₜ conta gli arrivi fino al tempo t, ed è una scala che sale di 1 a ogni arrivo.
+
+00:55:20.563 --> 00:55:22.765
+Le Tₙ sono gli istanti degli arrivi.
+
+00:55:22.805 --> 00:55:25.849
+Le Xₖ sono le attese fra un arrivo e il successivo.
+
+00:55:26.570 --> 00:55:28.457
+La definizione chiede tre cose.
+
+00:55:28.497 --> 00:55:31.762
+Si parte da zero, e gli arrivi avvengono uno alla volta.
+
+00:55:31.802 --> 00:55:34.901
+I conteggi su intervalli disgiunti sono indipendenti:
+
+00:55:34.941 --> 00:55:37.986
+quello che è successo prima non dice niente su dopo.
+
+00:55:38.026 --> 00:55:40.630
+Il conteggio in un intervallo è una Poisson,
+
+00:55:40.670 --> 00:55:44.210
+con media λ per la lunghezza, dovunque si trovi l'intervallo.
+
+00:55:44.929 --> 00:55:46.838
+λ si chiama intensità, o ritmo:
+
+00:55:46.878 --> 00:55:49.676
+è il numero medio di arrivi per unità di tempo.
+
+00:55:49.716 --> 00:55:54.575
+Se è espressa all'ora e il problema parla di minuti, converti prima di moltiplicare.
+
+00:55:55.700 --> 00:55:59.222
+I clienti entrano in un negozio a caso, in media 2 al minuto.
+
+00:56:00.000 --> 00:56:02.909
+Il conteggio parte da zero e sale di 1 a ogni arrivo.
+
+00:56:03.440 --> 00:56:07.028
+Gli stessi arrivi si leggono come istanti, oppure come attese.
+
+00:56:07.480 --> 00:56:09.839
+In media il conteggio cresce come λt.
+
+00:56:11.280 --> 00:56:15.289
+Prendi una finestra di 3 minuti e conta gli arrivi in sette giorni diversi:
+
+00:56:15.329 --> 00:56:16.929
+il numero cambia ogni volta.
+
+00:56:17.400 --> 00:56:20.784
+Se sposti la finestra, la legge del conteggio non cambia:
+
+00:56:20.824 --> 00:56:22.357
+conta solo la lunghezza.
+
+00:56:22.800 --> 00:56:25.456
+È una Poisson di media 2 per 3, cioè 6.
+
+00:56:27.760 --> 00:56:32.048
+Supponi che nella prima finestra arrivino 9 clienti, oppure soltanto 2.
+
+00:56:32.088 --> 00:56:35.107
+Cambia qualcosa per la seconda, che non la tocca?
+
+00:56:35.559 --> 00:56:35.909
+No:
+
+00:56:35.949 --> 00:56:41.192
+è sempre una Poisson di media 6, perché su finestre disgiunte i conteggi sono indipendenti.
+
+00:56:41.639 --> 00:56:44.630
+E da qualunque istante il processo riparte da capo,
+
+00:56:44.670 --> 00:56:47.660
+con la stessa intensità, senza memoria del passato.
+
+00:56:48.829 --> 00:56:52.255
+Sezione 4.36. Più conteggi insieme.
+
+00:56:53.300 --> 00:56:57.543
+Due conteggi che partono da zero, come N₁ ed N₃, non sono indipendenti,
+
+00:56:57.583 --> 00:56:59.827
+perché il secondo contiene il primo.
+
+00:56:59.867 --> 00:57:02.568
+Lo sono gli incrementi sui tratti disgiunti.
+
+00:57:02.608 --> 00:57:08.222
+Il metodo è quindi tradurre i conteggi in incrementi, e moltiplicare le probabilità di Poisson.
+
+00:57:08.929 --> 00:57:11.902
+Per esempio, con intensità 2 al secondo:
+
+00:57:11.942 --> 00:57:15.257
+2 arrivi entro 1 secondo e 5 entro 3 secondi.
+
+00:57:15.297 --> 00:57:20.119
+Vuol dire 2 arrivi nel primo tratto e 3 nel secondo, che è lungo 2.
+
+00:57:20.159 --> 00:57:25.322
+Moltiplichi una Poisson di media 2 per una di media 4, e ottieni 0,0529.
+
+00:57:26.050 --> 00:57:26.782
+Attenzione:
+
+00:57:26.822 --> 00:57:31.523
+sapere che il totale in un'ora è una Poisson non basta per avere un processo di Poisson.
+
+00:57:31.563 --> 00:57:34.615
+Gli arrivi potrebbero cadere tutti nello stesso istante.
+
+00:57:34.655 --> 00:57:38.273
+Servono l'indipendenza e il ritmo costante su tutti gli intervalli.
+
+00:57:39.429 --> 00:57:43.063
+Sezione 4.37. Le attese fra gli arrivi.
+
+00:57:44.100 --> 00:57:46.017
+Passiamo dai conteggi alle attese.
+
+00:57:46.057 --> 00:57:50.603
+I clienti arrivano al ritmo di 2 al minuto, e le attese sono le lunghezze dei tratti.
+
+00:57:51.079 --> 00:57:54.980
+La prima attesa supera t se e solo se fino a t non arriva nessuno.
+
+00:57:55.020 --> 00:57:56.612
+La probabilità è e^(−λt):
+
+00:57:56.652 --> 00:57:58.470
+è la coda di un'esponenziale.
+
+00:57:58.920 --> 00:58:02.913
+Anche le altre attese hanno la stessa legge, e sono indipendenti fra loro.
+
+00:58:03.719 --> 00:58:06.554
+Hai già aspettato un minuto e non è arrivato nessuno.
+
+00:58:06.594 --> 00:58:08.419
+Quanto manca al prossimo cliente?
+
+00:58:09.480 --> 00:58:11.252
+Il processo riparte da capo:
+
+00:58:11.292 --> 00:58:15.103
+l'attesa che resta è ancora esponenziale, in media mezzo minuto.
+
+00:58:15.559 --> 00:58:19.753
+Le due finestre sono disgiunte, quindi indipendenti:
+
+00:58:19.793 --> 00:58:25.651
+la probabilità di aspettare altri 0,7 minuti è 0,2466, la stessa di prima.
+
+00:58:26.119 --> 00:58:28.439
+Ecco il ponte fra conteggi e istanti.
+
+00:58:28.479 --> 00:58:32.928
+Almeno 3 arrivi entro t, e il terzo arrivo entro t, sono lo stesso evento.
+
+00:58:33.400 --> 00:58:37.849
+Il terzo istante è la somma di tre attese esponenziali indipendenti:
+
+00:58:37.889 --> 00:58:40.219
+è una Gamma, con media 1,5 minuti.
+
+00:58:41.340 --> 00:58:43.422
+Mettiamo tutto in un teorema.
+
+00:58:43.462 --> 00:58:47.475
+Le attese sono indipendenti ed esponenziali di parametro λ.
+
+00:58:47.515 --> 00:58:52.492
+L'istante dell'arrivo numero n è una Gamma, con media n/λ e varianza n/λ².
+
+00:58:52.532 --> 00:58:55.451
+E poi c'è il ponte fra conteggi e istanti.
+
+00:58:56.170 --> 00:58:58.205
+Perché le attese sono indipendenti?
+
+00:58:58.245 --> 00:59:02.889
+Calcoli la probabilità di un arrivo in ciascuno di n intervallini e nessuno altrove:
+
+00:59:02.929 --> 00:59:05.603
+i conteggi su tratti disgiunti si moltiplicano.
+
+00:59:05.643 --> 00:59:08.105
+Al limite ottieni la densità degli istanti.
+
+00:59:08.145 --> 00:59:10.500
+L'ultimo istante è la somma delle attese,
+
+00:59:10.540 --> 00:59:13.853
+quindi la densità si spezza in un prodotto di esponenziali.
+
+00:59:14.570 --> 00:59:19.175
+Vale anche il viceversa, e puoi definire il processo in tre modi equivalenti.
+
+00:59:19.215 --> 00:59:20.264
+Per incrementi.
+
+00:59:20.304 --> 00:59:22.616
+Con attese esponenziali indipendenti.
+
+00:59:22.656 --> 00:59:26.344
+Oppure dicendo che in un tempo piccolo h arriva un evento con
+
+00:59:26.384 --> 00:59:30.186
+probabilità circa λh, e due o più con probabilità trascurabile.
+
+00:59:30.889 --> 00:59:33.126
+L'ultima immagine è la più intuitiva:
+
+00:59:33.166 --> 00:59:36.125
+una moneta lanciata in ogni intervallino di tempo.
+
+00:59:36.165 --> 00:59:40.567
+Rendendo gli intervallini sempre più corti, la binomiale diventa la Poisson,
+
+00:59:40.607 --> 00:59:45.065
+la geometrica diventa l'esponenziale, la binomiale negativa diventa la Gamma.
+
+00:59:46.230 --> 00:59:49.791
+Sezione 4.38. Dalle attese ai conteggi.
+
+00:59:50.820 --> 00:59:55.320
+Per sapere se l'arrivo numero n avviene entro t non serve nessun integrale:
+
+00:59:55.360 --> 00:59:59.400
+passi al conteggio, e sommi le probabilità di Poisson da 0 a n − 1.
+
+01:00:00.130 --> 01:00:04.158
+A uno sportello arrivano 0,5 clienti al minuto.
+
+01:00:04.198 --> 01:00:06.712
+Nessun cliente in 10 minuti:
+
+01:00:06.752 --> 01:00:09.823
+la media è 5, e la probabilità e⁻⁵.
+
+01:00:09.863 --> 01:00:13.892
+Più di 4 minuti fra un cliente e il successivo:
+
+01:00:13.932 --> 01:00:15.567
+e⁻², cioè 0,1353.
+
+01:00:16.289 --> 01:00:19.557
+Un pronto soccorso riceve 3 pazienti all'ora.
+
+01:00:19.597 --> 01:00:23.202
+Con che probabilità il quarto arriva entro un'ora?
+
+01:00:23.242 --> 01:00:25.835
+Traduci: almeno 4 arrivi in un'ora.
+
+01:00:25.875 --> 01:00:28.670
+Il conteggio è una Poisson di media 3.
+
+01:00:28.710 --> 01:00:33.395
+Togli da 1 le probabilità di 0, 1, 2 e 3 arrivi, e ottieni 0,3528.
+
+01:00:34.090 --> 01:00:36.918
+Media e deviazione standard vengono dalla Gamma:
+
+01:00:36.958 --> 01:00:39.400
+quattro terzi di ora, e due terzi di ora.
+
+01:00:40.589 --> 01:00:43.417
+Sezione 4.39. Sovrapposizione:
+
+01:00:43.457 --> 01:00:45.357
+sommare due flussi.
+
+01:00:46.380 --> 01:00:49.119
+Che cosa succede se si sommano due flussi?
+
+01:00:49.159 --> 01:00:54.737
+Gli ordini arrivano dal sito, 3 al minuto, e dall'app, 2 al minuto, in modo indipendente.
+
+01:00:55.199 --> 01:00:57.519
+Mettiamoli sulla stessa linea del tempo.
+
+01:00:59.000 --> 01:01:00.385
+I conteggi si sommano.
+
+01:01:03.000 --> 01:01:08.769
+Il flusso totale è ancora un processo di Poisson, di intensità 3 + 2 = 5 al minuto.
+
+01:01:09.239 --> 01:01:10.624
+Chi arriva per primo?
+
+01:01:10.664 --> 01:01:14.215
+Da un istante fissato partono due attese, una per sorgente.
+
+01:01:14.679 --> 01:01:19.220
+Il primo ordine arriva al minimo delle due, che è un'esponenziale di parametro 5.
+
+01:01:19.679 --> 01:01:22.981
+Da un altro istante la gara riparte, e può vincere l'app.
+
+01:01:23.440 --> 01:01:25.812
+Il sito vince con probabilità 3 su 5:
+
+01:01:25.852 --> 01:01:28.284
+la sua intensità divisa per il totale.
+
+01:01:28.760 --> 01:01:31.905
+In mezzo minuto arrivano in media 2,5 ordini.
+
+01:01:33.599 --> 01:01:37.926
+La probabilità che non ne arrivi nessuno è e^(−2,5),
+
+01:01:37.966 --> 01:01:41.981
+quindi almeno uno arriva con probabilità 0,9179.
+
+01:01:42.440 --> 01:01:46.343
+E il prossimo ordine viene dall'app con probabilità 0,4.
+
+01:01:47.460 --> 01:01:49.947
+I due processi devono essere indipendenti.
+
+01:01:49.987 --> 01:01:52.475
+La dimostrazione controlla la definizione:
+
+01:01:52.515 --> 01:01:56.871
+due arrivi simultanei hanno probabilità zero, i conteggi su tratti disgiunti
+
+01:01:56.911 --> 01:02:01.212
+restano indipendenti, e la somma di due Poisson indipendenti è una Poisson.
+
+01:02:01.929 --> 01:02:06.226
+In un ufficio postale arrivano clienti per le spedizioni, 1 al minuto,
+
+01:02:06.266 --> 01:02:08.335
+e per i bollettini, 3 al minuto.
+
+01:02:08.375 --> 01:02:10.093
+Insieme fanno 4 al minuto.
+
+01:02:10.809 --> 01:02:12.957
+Nessuno nei primi 30 secondi:
+
+01:02:12.997 --> 01:02:15.608
+mezzo minuto per 4 fa 2, quindi e⁻².
+
+01:02:15.648 --> 01:02:19.652
+Il primo cliente è una spedizione con probabilità 1 su 4.
+
+01:02:20.369 --> 01:02:23.335
+Il quinto cliente entro un minuto:
+
+01:02:23.375 --> 01:02:28.081
+almeno 5 arrivi per una Poisson di media 4, cioè 0,3712.
+
+01:02:29.269 --> 01:02:31.982
+Sezione 4.40. Assottigliamento:
+
+01:02:32.022 --> 01:02:33.790
+filtrare un flusso.
+
+01:02:34.820 --> 01:02:36.742
+Adesso l'operazione contraria:
+
+01:02:36.782 --> 01:02:38.070
+filtrare un flusso.
+
+01:02:38.110 --> 01:02:42.457
+A un casello passano 100 veicoli al minuto, come un processo di Poisson.
+
+01:02:42.920 --> 01:02:48.652
+Ogni veicolo, indipendentemente dagli altri, è un camion con probabilità 0,02.
+
+01:02:49.119 --> 01:02:54.840
+I camion formano un processo di Poisson di intensità 2 al minuto, le auto uno di intensità 98.
+
+01:02:55.320 --> 01:03:01.797
+La probabilità che in un minuto non passi nessun camion è e⁻², cioè 0,1353.
+
+01:03:02.239 --> 01:03:07.470
+Quindi almeno un camion passa con probabilità 0,8647.
+
+01:03:07.920 --> 01:03:11.471
+La parte sorprendente è che i due flussi sono indipendenti.
+
+01:03:11.511 --> 01:03:15.861
+Se sai che sono passate 90 auto, i camion restano una Poisson di media 2.
+
+01:03:16.320 --> 01:03:20.820
+La probabilità di nessun camion è sempre 0,1353.
+
+01:03:21.280 --> 01:03:25.618
+Se invece sai che i veicoli in tutto sono stati 100, la domanda è un'altra:
+
+01:03:25.658 --> 01:03:27.392
+i camion sono una binomiale.
+
+01:03:27.840 --> 01:03:34.576
+La probabilità di nessun camion diventa 0,98 alla 100, cioè 0,1326.
+
+01:03:35.039 --> 01:03:39.326
+Con 500 veicoli in tutto è 0,98 alla 500, quasi zero.
+
+01:03:39.366 --> 01:03:43.197
+Il totale dice qualcosa sui camion, le auto no.
+
+01:03:44.300 --> 01:03:45.804
+Fissiamo l'enunciato.
+
+01:03:45.844 --> 01:03:50.931
+Una moneta, indipendente da tutto il resto, assegna a ogni arrivo un'etichetta.
+
+01:03:50.971 --> 01:03:56.615
+I due flussi filtrati sono processi di Poisson indipendenti, di intensità pλ e (1 − p)λ.
+
+01:03:56.655 --> 01:03:59.024
+Con più di due tipi vale lo stesso.
+
+01:03:59.730 --> 01:04:00.452
+Il conto:
+
+01:04:00.492 --> 01:04:03.620
+per avere k arrivi del primo tipo ed m del secondo
+
+01:04:03.660 --> 01:04:06.846
+servono k + m arrivi in tutto, e poi una binomiale.
+
+01:04:07.570 --> 01:04:11.279
+I fattoriali si semplificano, e resta il prodotto di due Poisson.
+
+01:04:11.319 --> 01:04:13.888
+Questo dà insieme le leggi e l'indipendenza.
+
+01:04:14.610 --> 01:04:16.263
+Vale anche il contrario:
+
+01:04:16.303 --> 01:04:21.887
+in un flusso ottenuto sommandone due, le etichette sono lanci indipendenti di una moneta.
+
+01:04:21.927 --> 01:04:25.516
+Nell'esempio degli ordini, i primi tre vengono tutti dal
+
+01:04:25.556 --> 01:04:28.903
+sito con probabilità tre quinti al cubo, cioè 0,216.
+
+01:04:30.069 --> 01:04:31.310
+Sezione 4.41.
+
+01:04:31.350 --> 01:04:34.548
+Dato il numero di arrivi, dove cadono?.
+
+01:04:35.580 --> 01:04:38.331
+Il registro di un'ora riporta una sola telefonata.
+
+01:04:38.371 --> 01:04:39.882
+In che momento è arrivata?
+
+01:04:40.360 --> 01:04:42.074
+Raccogliamo tanti giorni così:
+
+01:04:42.114 --> 01:04:44.449
+ogni pallino è la telefonata di un giorno.
+
+01:04:44.960 --> 01:04:46.817
+Si dispongono in modo uniforme.
+
+01:04:46.857 --> 01:04:50.722
+Nel primo quarto d'ora ne cade un quarto, qualunque sia l'intensità.
+
+01:04:51.199 --> 01:04:53.041
+Se il registro ne riporta 3,
+
+01:04:53.081 --> 01:04:57.274
+si comportano come tre punti scelti a caso, uniformi e indipendenti.
+
+01:04:57.719 --> 01:05:01.085
+Messi in ordine, sono gli istanti T₁, T₂ e T₃.
+
+01:05:02.320 --> 01:05:06.057
+Fra i giorni con 3 telefonate e tre punti a caso non c'è differenza.
+
+01:05:07.280 --> 01:05:09.289
+Quante ne cadono nel primo quarto d'ora?
+
+01:05:12.280 --> 01:05:16.466
+Ognuna cade lì con probabilità un quarto, indipendentemente dalle altre:
+
+01:05:16.506 --> 01:05:18.134
+il numero è una binomiale.
+
+01:05:18.599 --> 01:05:23.877
+Esattamente una: 27 su 64, cioè 0,4219.
+
+01:05:23.917 --> 01:05:26.968
+Tutte e tre: 1 su 64.
+
+01:05:28.100 --> 01:05:28.896
+In generale:
+
+01:05:28.936 --> 01:05:31.719
+se sai che fino al tempo t ci sono stati n arrivi,
+
+01:05:31.759 --> 01:05:34.698
+quelli che cadono in un tratto seguono una binomiale,
+
+01:05:34.738 --> 01:05:38.671
+con probabilità di successo pari alla lunghezza del tratto divisa per t.
+
+01:05:39.369 --> 01:05:42.027
+Il conto è una probabilità condizionale.
+
+01:05:42.067 --> 01:05:46.440
+Sopra ci sono k arrivi entro s ed n − k dopo, che sono indipendenti;
+
+01:05:46.480 --> 01:05:48.218
+sotto, n arrivi in tutto.
+
+01:05:48.258 --> 01:05:51.589
+Gli esponenziali e le potenze di λ si semplificano:
+
+01:05:51.629 --> 01:05:53.857
+per questo l'intensità non conta.
+
+01:05:55.029 --> 01:05:59.003
+Sezione 4.42. Simulare un processo di Poisson.
+
+01:06:00.060 --> 01:06:02.534
+Come si simula un processo di Poisson?
+
+01:06:02.574 --> 01:06:04.629
+La prima ricetta usa le attese:
+
+01:06:04.669 --> 01:06:07.383
+ne generi tante, esponenziali, e le sommi.
+
+01:06:07.840 --> 01:06:13.727
+Ogni attesa nasce da un numero uniforme U, con la formula meno logaritmo di 1 − U, diviso λ.
+
+01:06:14.199 --> 01:06:18.600
+Sommando ogni attesa all'istante corrente ottieni gli arrivi, uno dopo l'altro.
+
+01:06:19.079 --> 01:06:22.536
+Quando superi il tempo finale ti fermi, e scarti l'ultimo.
+
+01:06:23.400 --> 01:06:28.552
+La seconda ricetta parte dal numero totale di arrivi, che è una Poisson di media λT:
+
+01:06:28.592 --> 01:06:29.201
+qui 20.
+
+01:06:29.679 --> 01:06:33.031
+Poi sparge quei punti a caso, uniformi e indipendenti.
+
+01:06:34.280 --> 01:06:35.797
+E infine li mette in ordine.
+
+01:06:38.480 --> 01:06:41.028
+Le due ricette producono lo stesso processo.
+
+01:06:43.440 --> 01:06:47.174
+Per controllare il codice, ripeti la simulazione 10 000 volte:
+
+01:06:47.214 --> 01:06:50.034
+la media dei conteggi deve essere vicina a 20.
+
+01:06:50.480 --> 01:06:54.510
+E anche la varianza, perché in una Poisson media e varianza coincidono.
+
+01:06:55.620 --> 01:06:57.460
+In Python bastano poche righe:
+
+01:06:57.500 --> 01:07:02.714
+aggiungi un'attesa alla volta, registri l'arrivo, e ti fermi appena superi il tempo finale.
+
+01:07:03.409 --> 01:07:05.034
+Un errore frequente:
+
+01:07:05.074 --> 01:07:10.235
+alcune librerie vogliono il ritmo λ, altre la scala, cioè la media 1/λ.
+
+01:07:10.275 --> 01:07:13.217
+Se li scambi, simuli un altro processo.
+
+01:07:14.389 --> 01:07:17.960
+Sezione 4.43. Quando il modello non regge.
+
+01:07:19.019 --> 01:07:22.224
+Il processo di Poisson è un modello, e può non reggere.
+
+01:07:22.264 --> 01:07:23.049
+Primo caso:
+
+01:07:23.089 --> 01:07:26.019
+il ritmo cambia nel tempo, come nell'ora di punta.
+
+01:07:26.059 --> 01:07:29.429
+Usi un'intensità variabile, e la media è il suo integrale.
+
+01:07:29.469 --> 01:07:33.003
+Oppure ti limiti a una fascia oraria in cui è quasi costante.
+
+01:07:33.730 --> 01:07:34.301
+Secondo:
+
+01:07:34.341 --> 01:07:36.953
+gli arrivi a gruppi, come un pullman di turisti.
+
+01:07:36.993 --> 01:07:40.880
+L'indizio è che i conteggi hanno una varianza molto maggiore della media,
+
+01:07:40.920 --> 01:07:42.869
+mentre per una Poisson sono uguali.
+
+01:07:43.570 --> 01:07:44.084
+Terzo:
+
+01:07:44.124 --> 01:07:49.522
+attese regolari, o che dipendono dall'età, come un autobus con orario o un pezzo che si usura.
+
+01:07:49.562 --> 01:07:52.130
+L'esponenziale non ha memoria, il pezzo sì.
+
+01:07:53.309 --> 01:07:57.022
+Sezione 4.45. Domande di verifica.
+
+01:07:58.060 --> 01:07:59.475
+Adesso qualche domanda.
+
+01:07:59.515 --> 01:08:02.655
+Dopo ognuna ferma il video e prova a rispondere a voce.
+
+01:08:02.695 --> 01:08:04.380
+Prima domanda. Vero o falso:
+
+01:08:04.420 --> 01:08:09.123
+la disuguaglianza di Markov vale anche se la variabile può assumere valori negativi.
+
+01:08:09.849 --> 01:08:10.613
+Falso.
+
+01:08:10.653 --> 01:08:17.205
+Prendi una variabile che vale 10 con probabilità 0,6 e −5 con probabilità 0,4.
+
+01:08:17.245 --> 01:08:24.601
+La media è 4, e Markov darebbe al più 0,4, mentre la probabilità di arrivare a 10 è 0,6.
+
+01:08:25.329 --> 01:08:25.963
+Seconda.
+
+01:08:26.003 --> 01:08:29.890
+Se due successioni convergono in legge, a due limiti indipendenti,
+
+01:08:29.930 --> 01:08:33.144
+la loro somma converge in legge alla somma dei limiti?
+
+01:08:33.850 --> 01:08:34.211
+No.
+
+01:08:34.251 --> 01:08:37.080
+Prendi la stessa normale standard Z, e poi −Z.
+
+01:08:37.120 --> 01:08:40.753
+Ognuna ha legge normale standard, ma la somma è sempre zero,
+
+01:08:40.793 --> 01:08:44.311
+mentre la somma di due normali indipendenti ha varianza 2.
+
+01:08:44.351 --> 01:08:48.328
+La convergenza in legge non vede come le variabili stanno insieme.
+
+01:08:49.460 --> 01:08:50.003
+Terza.
+
+01:08:50.043 --> 01:08:54.378
+La legge dei grandi numeri dice che lo scarto della media tende a zero.
+
+01:08:54.418 --> 01:09:00.154
+Il teorema limite centrale dice che lo stesso scarto, moltiplicato per √n, tende a una normale.
+
+01:09:00.194 --> 01:09:01.612
+È una contraddizione?
+
+01:09:02.329 --> 01:09:05.149
+No: è lo stesso scarto guardato a due scale.
+
+01:09:05.189 --> 01:09:08.067
+Senza ingrandimento la varianza tende a zero.
+
+01:09:08.107 --> 01:09:13.011
+Il fattore √n compensa esattamente lo schiacciamento, e lascia vedere la forma.
+
+01:09:13.729 --> 01:09:14.465
+Quarta.
+
+01:09:14.505 --> 01:09:20.806
+Vuoi dimezzare la probabilità di sbagliare, da 0,05 a 0,025, con la stessa tolleranza.
+
+01:09:20.846 --> 01:09:26.372
+Quanti dati in più servono, con Chebyshev e con il teorema limite centrale?
+
+01:09:27.090 --> 01:09:32.254
+Con Chebyshev il doppio, perché n è inversamente proporzionale a δ.
+
+01:09:32.294 --> 01:09:38.925
+Con il teorema limite centrale il quantile passa da 1,96 a 2,24, e basta il 31% in più.
+
+01:09:40.060 --> 01:09:40.750
+Quinta.
+
+01:09:40.790 --> 01:09:46.260
+Una polizza paga 1 euro con probabilità 0,99 e 1 000 euro con probabilità 0,01.
+
+01:09:46.300 --> 01:09:51.438
+La media dei pagamenti di 100 polizze si può approssimare con una normale?
+
+01:09:52.130 --> 01:09:52.484
+No.
+
+01:09:52.524 --> 01:09:55.643
+In più di un caso su tre non capita nessun sinistro,
+
+01:09:55.683 --> 01:09:58.688
+e la media osservata è 1 euro contro i 10,99 veri.
+
+01:09:58.728 --> 01:10:01.113
+La varianza è finita e il teorema vale,
+
+01:10:01.153 --> 01:10:04.554
+ma 100 polizze sono troppo poche per un evento così raro.
+
+01:10:05.250 --> 01:10:05.768
+Sesta.
+
+01:10:05.808 --> 01:10:11.301
+In un minuto arrivano delle richieste, e ciascuna è di un certo tipo con probabilità un quarto.
+
+01:10:11.341 --> 01:10:15.939
+I conteggi dei due tipi sono indipendenti se il totale è fisso, per esempio 60?
+
+01:10:15.979 --> 01:10:18.621
+E se gli arrivi sono un processo di Poisson?
+
+01:10:19.329 --> 01:10:23.265
+Con il totale fisso no, perché se ne conosci uno conosci anche l'altro.
+
+01:10:23.305 --> 01:10:26.340
+Con il processo di Poisson sì, per l'assottigliamento:
+
+01:10:26.380 --> 01:10:29.892
+l'indipendenza nasce proprio dal fatto che il totale è casuale.
+
+01:10:30.609 --> 01:10:31.300
+Settima.
+
+01:10:31.340 --> 01:10:36.414
+Le attese fra due autobus hanno media 2 minuti e deviazione standard 0,5 minuti.
+
+01:10:36.454 --> 01:10:38.727
+Può essere un processo di Poisson?
+
+01:10:39.449 --> 01:10:39.766
+No.
+
+01:10:39.806 --> 01:10:42.723
+In un processo di Poisson le attese sono esponenziali,
+
+01:10:42.763 --> 01:10:45.221
+e la deviazione standard è uguale alla media.
+
+01:10:45.261 --> 01:10:46.241
+Qui è un quarto:
+
+01:10:46.281 --> 01:10:48.025
+le attese sono troppo regolari.
+
+01:10:49.190 --> 01:10:52.229
+Sezione 4.46. Esercizi.
+
+01:10:53.260 --> 01:10:54.371
+Primo esercizio.
+
+01:10:54.411 --> 01:10:56.501
+Un rimborso, in migliaia di euro,
+
+01:10:56.541 --> 01:11:00.416
+ha media 2 e deviazione standard 3, e della legge non sai altro.
+
+01:11:00.456 --> 01:11:03.353
+Maggiora la probabilità che arrivi almeno a 10.
+
+01:11:04.050 --> 01:11:05.434
+Markov dà 0,2.
+
+01:11:05.474 --> 01:11:08.282
+Per Chebyshev riscrivi l'evento:
+
+01:11:08.322 --> 01:11:14.059
+arrivare a 10 vuol dire distare dalla media almeno 8, e trovi 0,1406.
+
+01:11:14.770 --> 01:11:17.145
+Per quali soglie Chebyshev è migliore?
+
+01:11:17.185 --> 01:11:20.365
+Confronti i due tetti, e trovi che conviene sopra 8.
+
+01:11:20.405 --> 01:11:21.803
+Sotto 8 vince Markov.
+
+01:11:21.843 --> 01:11:25.368
+Nel dubbio calcolali tutti e due, e prendi il più piccolo.
+
+01:11:26.500 --> 01:11:27.801
+Secondo esercizio:
+
+01:11:27.841 --> 01:11:31.704
+quali di queste successioni tendono a zero, e in quali modi?
+
+01:11:31.744 --> 01:11:33.717
+Un'esponenziale divisa per n.
+
+01:11:33.757 --> 01:11:37.864
+Un picco di altezza n su eventi indipendenti di probabilità 1/n.
+
+01:11:37.904 --> 01:11:39.999
+Lo scarto della media dei dadi.
+
+01:11:40.039 --> 01:11:42.499
+Lo stesso scarto moltiplicato per √n.
+
+01:11:43.210 --> 01:11:45.246
+Il primo converge in tutti i modi:
+
+01:11:45.286 --> 01:11:49.562
+il momento secondo tende a zero, e le probabilità di scarto sono sommabili.
+
+01:11:49.602 --> 01:11:51.966
+Il secondo converge solo in probabilità:
+
+01:11:52.006 --> 01:11:55.190
+per il secondo lemma di Borel e Cantelli il picco torna
+
+01:11:55.230 --> 01:11:57.867
+infinite volte, e il momento secondo esplode.
+
+01:11:58.569 --> 01:12:00.489
+Il terzo converge in tutti i modi,
+
+01:12:00.529 --> 01:12:04.046
+per la legge forte e perché la varianza della media tende a zero.
+
+01:12:04.086 --> 01:12:04.923
+Il quarto no:
+
+01:12:04.963 --> 01:12:09.666
+per il teorema limite centrale tende in legge a una normale, che non è la costante zero.
+
+01:12:10.779 --> 01:12:13.829
+Terzo esercizio: trova gli errori.
+
+01:12:13.869 --> 01:12:18.626
+Su 400 lampadine, ognuna difettosa con probabilità 0,1,
+
+01:12:18.666 --> 01:12:23.992
+un collega stima la probabilità di averne più di 45 difettose.
+
+01:12:24.032 --> 01:12:28.870
+Prende media 40, deviazione standard 36, e trova 0,4443.
+
+01:12:29.569 --> 01:12:31.328
+Gli errori sono due.
+
+01:12:31.368 --> 01:12:35.149
+36 è la varianza, e la deviazione standard è 6.
+
+01:12:35.189 --> 01:12:39.794
+E più di 45 significa almeno 46, quindi il confine è 45,5.
+
+01:12:40.489 --> 01:12:45.719
+Il risultato giusto è 0,1788, e il valore esatto è 0,1786.
+
+01:12:45.759 --> 01:12:48.609
+C'era un campanello d'allarme:
+
+01:12:48.649 --> 01:12:57.109
+con deviazione standard 36, su una media di 40, sarebbero normali 4 lampadine difettose come 76.
+
+01:12:58.220 --> 01:12:59.387
+Quarto esercizio.
+
+01:12:59.427 --> 01:13:05.138
+Lo sportello A riceve 4 clienti al minuto e lo sportello B ne riceve 6, con flussi indipendenti.
+
+01:13:05.178 --> 01:13:09.739
+Con che probabilità A riceve il terzo cliente prima che B riceva il secondo?
+
+01:13:10.449 --> 01:13:11.772
+Il tempo non conta:
+
+01:13:11.812 --> 01:13:14.141
+conta solo l'ordine delle etichette,
+
+01:13:14.181 --> 01:13:18.049
+che sono lanci indipendenti di una moneta con probabilità 0,4.
+
+01:13:18.089 --> 01:13:20.714
+Nei primi 4 clienti la gara è già decisa:
+
+01:13:20.754 --> 01:13:23.024
+A vince se gliene toccano almeno 3.
+
+01:13:23.729 --> 01:13:26.425
+È una binomiale con 4 prove:
+
+01:13:26.465 --> 01:13:29.247
+esattamente 3, più tutti e 4.
+
+01:13:29.287 --> 01:13:31.641
+La probabilità è 0,1792.
+
+01:13:32.779 --> 01:13:33.954
+Ultimo esercizio.
+
+01:13:33.994 --> 01:13:38.116
+In un'ora sono arrivate 6 telefonate, ma l'intensità non la conosci.
+
+01:13:38.156 --> 01:13:43.608
+Con che probabilità esattamente 2 sono arrivate nella mezz'ora fra le 10 e 20 e le 10 e 50?
+
+01:13:43.648 --> 01:13:47.192
+E con che probabilità la prima è arrivata dopo le 10 e 20?
+
+01:13:47.890 --> 01:13:52.332
+Il totale è dato, quindi gli arrivi sono 6 punti uniformi.
+
+01:13:52.372 --> 01:13:58.550
+Ognuno cade in quella mezz'ora con probabilità un mezzo, e la binomiale dà 0,2344.
+
+01:13:58.590 --> 01:14:04.261
+La prima dopo le 10 e 20 vuol dire che tutti e 6 evitano i primi 20 minuti:
+
+01:14:04.301 --> 01:14:07.008
+due terzi alla sesta, cioè 0,0878.
+
+01:14:07.048 --> 01:14:08.888
+L'intensità non serve.
+
+01:14:10.070 --> 01:14:14.275
+Sezione 4.47. Compiti sul capitolo 4.
+
+01:14:15.300 --> 01:14:17.431
+Svolgiamo un compito intero.
+
+01:14:17.471 --> 01:14:22.656
+Una macchina si guasta come un processo di Poisson, 0,5 guasti al giorno.
+
+01:14:22.696 --> 01:14:27.746
+Ogni guasto è grave con probabilità 0,2, indipendentemente dagli altri.
+
+01:14:27.786 --> 01:14:32.700
+Una riparazione costa in media 400 euro, con deviazione standard 150.
+
+01:14:33.409 --> 01:14:34.356
+Domanda a.
+
+01:14:34.396 --> 01:14:39.217
+Con che probabilità in una settimana non c'è nessun guasto grave?
+
+01:14:39.257 --> 01:14:41.049
+È un assottigliamento:
+
+01:14:41.089 --> 01:14:44.501
+i guasti gravi hanno intensità 0,1 al giorno.
+
+01:14:44.541 --> 01:14:48.587
+In 7 giorni la media è 0,7, e la probabilità è 0,4966.
+
+01:14:49.289 --> 01:14:50.216
+Domanda b.
+
+01:14:50.256 --> 01:14:53.254
+Sai che ci sono stati 4 guasti in tutto.
+
+01:14:53.294 --> 01:14:56.637
+Il totale è fissato, quindi usi la binomiale:
+
+01:14:56.677 --> 01:15:00.159
+esattamente uno è grave con probabilità 0,4096.
+
+01:15:00.199 --> 01:15:02.023
+Il ritmo non serve più.
+
+01:15:02.729 --> 01:15:06.616
+Domanda c. Almeno 20 guasti in 30 giorni.
+
+01:15:06.656 --> 01:15:10.368
+Il conteggio è una Poisson di media 15.
+
+01:15:10.408 --> 01:15:14.993
+Con la normale il confine è 19,5, e trovi 0,1230.
+
+01:15:15.033 --> 01:15:17.611
+Il valore esatto è 0,1248.
+
+01:15:18.329 --> 01:15:19.336
+Domanda d.
+
+01:15:19.376 --> 01:15:22.552
+Il quinto guasto arriva entro 6 giorni?
+
+01:15:22.592 --> 01:15:24.272
+Passi al conteggio:
+
+01:15:24.312 --> 01:15:27.638
+almeno 5 guasti in 6 giorni, con media 3.
+
+01:15:27.678 --> 01:15:29.732
+La probabilità è 0,1847.
+
+01:15:29.772 --> 01:15:35.864
+In media il quinto guasto arriva dopo 10 giorni, con deviazione standard 4,47.
+
+01:15:36.569 --> 01:15:37.522
+Domanda e.
+
+01:15:37.562 --> 01:15:42.131
+Con che probabilità 20 riparazioni costano più di 8 800 euro?
+
+01:15:42.171 --> 01:15:44.825
+È una somma di costi indipendenti:
+
+01:15:44.865 --> 01:15:48.937
+media 8 000, deviazione standard 150 per radice di 20.
+
+01:15:48.977 --> 01:15:51.844
+Il teorema limite centrale dà 0,1170.
+
+01:15:51.884 --> 01:15:55.602
+I costi sono continui, e la correzione non serve.
+
+01:15:56.789 --> 01:16:00.245
+Sezione 4.48. Il capitolo in breve.
+
+01:16:01.300 --> 01:16:02.845
+Riassumiamo il capitolo.
+
+01:16:02.885 --> 01:16:07.602
+Se conosci solo la media usa Markov, se conosci anche la varianza usa Chebyshev.
+
+01:16:07.642 --> 01:16:11.284
+Per decidere quante prove servono, Chebyshev dà una garanzia,
+
+01:16:11.324 --> 01:16:15.248
+il teorema limite centrale un'approssimazione molto più economica.
+
+01:16:15.970 --> 01:16:17.354
+I modi di convergere:
+
+01:16:17.394 --> 01:16:22.765
+quasi certa e media quadratica implicano la probabilità, e la probabilità implica la legge.
+
+01:16:22.805 --> 01:16:27.094
+I viceversa sono falsi, tranne quando il limite in legge è una costante.
+
+01:16:27.810 --> 01:16:30.956
+La media campionaria converge a μ se la media esiste:
+
+01:16:30.996 --> 01:16:33.471
+in probabilità, e anche quasi certamente.
+
+01:16:33.511 --> 01:16:37.272
+La somma standardizzata converge in legge alla normale standard,
+
+01:16:37.312 --> 01:16:39.452
+se la varianza è finita e positiva.
+
+01:16:40.170 --> 01:16:45.766
+Nel processo di Poisson i conteggi sono Poisson, le attese esponenziali, gli istanti Gamma.
+
+01:16:46.489 --> 01:16:50.294
+Il ponte trasforma una domanda sugli istanti in una sui conteggi.
+
+01:16:50.334 --> 01:16:54.195
+I flussi indipendenti si sommano e si filtrano, e, dato il totale,
+
+01:16:54.235 --> 01:16:56.146
+gli arrivi sono punti uniformi.
+
+01:16:57.260 --> 01:16:59.016
+E gli errori che costano di più.
+
+01:16:59.056 --> 01:17:01.712
+Prendere un tetto per il valore della probabilità.
+
+01:17:01.752 --> 01:17:03.758
+Credere che gli scarti si compensino.
+
+01:17:04.449 --> 01:17:08.088
+Confondere la convergenza in probabilità con quella quasi certa.
+
+01:17:08.128 --> 01:17:12.252
+Applicare il teorema limite centrale ai dati, invece che alla loro somma.
+
+01:17:12.970 --> 01:17:17.820
+Dimenticare la correzione di continuità, o spostare il confine dalla parte sbagliata.
+
+01:17:17.860 --> 01:17:20.183
+Usare la normale dove serve la Poisson.
+
+01:17:20.890 --> 01:17:22.343
+Mescolare minuti e ore.
+
+01:17:22.383 --> 01:17:25.497
+E scambiare un totale casuale con un totale già noto:
+
+01:17:25.537 --> 01:17:30.865
+nel primo caso i flussi filtrati sono indipendenti, nel secondo i tipi seguono una binomiale.

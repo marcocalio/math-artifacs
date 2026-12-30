@@ -1,0 +1,854 @@
+=== inizio Convergenza e teoremi limite
+
+--- Che cosa impari in questo capitolo
+[] Finora hai studiato una variabile aleatoria alla volta. Che cosa succede quando le variabili sono <b>tante</b>?
+> Nei capitoli 2 e 3 hai descritto una variabile aleatoria alla volta: la sua legge, la media, la varianza. Adesso la domanda cambia: che cosa succede quando le variabili sono tante?
+[li] <b>Maggiorare</b>: Markov e Chebyshev, garanzie che usano solo media e varianza.
+> Cominciamo con due disuguaglianze, Markov e Chebyshev, che danno garanzie conoscendo soltanto la media e la varianza.
+[li] <b>Convergere</b>: quattro significati diversi, e la legge dei grandi numeri.
+> Poi diamo un significato preciso alla parola convergere, che per le variabili aleatorie ne ha quattro, e dimostriamo la legge dei grandi numeri: la media di tante osservazioni si avvicina al valore atteso.
+[li] <b>La campana</b>: il teorema limite centrale e l'approssimazione normale.
+> Il teorema limite centrale dice come si distribuisce l'errore della media, e ti permette di calcolare le probabilità di una somma con la tavola della normale.
+[li] <b>Gli arrivi nel tempo</b>: il processo di Poisson.
+> Infine il processo di Poisson descrive gli arrivi che avvengono a caso nel tempo, e rimette insieme la Poisson e l'esponenziale.
+
+=== 4.1
+--- clip: markovdis
+@0 > Un treno regionale ha un ritardo medio di 200 secondi. Con che probabilità il ritardo è di almeno 1 000 secondi? La legge non la conosci, ma puoi fare un bilancio. Su 10 treni il ritardo totale è 2 000 secondi: è il nostro budget.
+@1 > Se un treno arriva a 1 000 secondi, da solo si prende metà del budget.
+@2 > Con due treni il budget è finito, e tutti gli altri devono stare a zero, perché un ritardo non è mai negativo.
+@3 > Un terzo treno farebbe salire la media a 300, e non è possibile. Quindi al più un treno su cinque arriva a 1 000 secondi.
+@4 > Il ragionamento vale per ogni soglia {a}: la probabilità di raggiungerla è al più la media divisa per {a}.
+@5 > Con soglia 400 il tetto sale a un mezzo. Con soglia 200, che è la media stessa, vale 1 e non dice nulla.
+@6 > Quanto è largo questo tetto? Se il ritardo fosse esponenziale, la probabilità esatta sarebbe {e⁻⁵ ≈ 0,0067::e alla meno 5, circa 0,0067}. Il tetto è trenta volte più grande.
+@7 > Eppure, senza altre informazioni, non si può fare meglio. La variabile che vale 0 con probabilità quattro quinti e 1 000 con probabilità un quinto ha media 200, e raggiunge esattamente il tetto.
+
+--- Markov: enunciato e dimostrazione
+[teo:Disuguaglianza di Markov] Se $X \ge 0$ e $E[X]$ è finita, per ogni $a > 0$ vale $P(X \ge a) \le \dfrac{E[X]}{a}$
+> Ecco l'enunciato. Se {X} non è mai negativa e ha media finita, per ogni soglia {a} positiva la probabilità che {X} sia almeno {a} è al più il valore atteso diviso {a}.
+[f] X \ge a\,\mathbf 1_{\{X \ge a\}}
+> Per dimostrarlo, confronta {X} con la variabile che vale {a} quando {X} raggiunge la soglia, e zero altrimenti: è {a} moltiplicato per un'indicatrice. {X} non sta mai sotto quella variabile, proprio perché non è negativa.
+[f] E[X] \;\ge\; a\,P(X \ge a)
+> Passa ai valori attesi, che conservano le disuguaglianze: la media di un'indicatrice è la probabilità del suo evento. Dividi per {a}, e la dimostrazione è finita.
+[es:Il bar] «In media si aspettano 40 secondi, ma il 70% dei clienti ne aspetta almeno 60.» Per Markov $P(T \ge 60) \le \frac{40}{60} \approx 0{,}667$: è <b>impossibile</b>.
+> Un uso tipico è smascherare un dato impossibile. Un bar dichiara che alla cassa si aspettano in media 40 secondi, ma che il 70% dei clienti ne aspetta almeno 60. Per Markov quella probabilità è al più 40 su 60, cioè 0,667. Quindi 0,7 non può essere vero.
+
+=== 4.2
+--- clip: chebyshev
+@0 > Markov usa soltanto la media. Se conosci anche la varianza, puoi controllare gli scostamenti dalla media da entrambe le parti. Il trucco è applicare Markov al quadrato dello scarto, che non è mai negativo.
+@1 > Il quadrato dello scarto ha per media la varianza, {σ²}, per definizione. Nel disegno è l'altezza media dei punti sulla parabola. Con una tolleranza di due sigma, la soglia per il quadrato è {4σ²}.
+@2 > I punti sopra la soglia sono proprio quelli fuori dalla fascia. Markov allora dice che la probabilità di distare dalla media almeno {ε} è al più {σ²/ε²::sigma quadro fratto epsilon quadro}. È la disuguaglianza di Chebyshev.
+@3 > Se misuri lo scostamento in deviazioni standard, cioè {ε = kσ}, il tetto diventa {1/k²::uno fratto cappa quadro}. Se {k} non supera 1, non dice nulla.
+@4 > Con {k = 2}, fuori dalla fascia c'è al più un quarto della probabilità, quindi dentro ce n'è almeno il 75%.
+@5 > Con {k = 3} il tetto scende a un nono, e dentro c'è almeno l'88,9%. Con {k = 10} fuori resta al più un centesimo.
+@6 > E tutto questo vale per qualunque legge con quella media e quella varianza.
+
+--- Chebyshev: enunciato, dimostrazione, esempio
+[teo:Disuguaglianza di Chebyshev] Se $E[X^2] < \infty$, con media $\mu$ e varianza $\sigma^2$, per ogni $\varepsilon > 0$ vale $P(|X - \mu| \ge \varepsilon) \le \dfrac{\sigma^2}{\varepsilon^2}$
+> L'unica ipotesi è che il momento secondo sia finito, così esistono la media e la varianza. Non serve che {X} sia positiva, e non serve conoscere la legge.
+[dim] $P(|X - \mu| \ge \varepsilon) = P\big((X - \mu)^2 \ge \varepsilon^2\big) \le \dfrac{E[(X-\mu)^2]}{\varepsilon^2} = \dfrac{\sigma^2}{\varepsilon^2}$
+> La dimostrazione sta in una riga. Lo scarto supera {ε} esattamente quando il suo quadrato supera {ε²::epsilon quadro}. Poi si applica Markov, e la media del quadrato dello scarto è la varianza.
+[es:Il negozio] In un'ora entrano in media 500 clienti, con $\sigma = 40$. Quanto vale almeno ${P(430 < X < 600)}$?
+> Un esempio con una trappola. In un negozio entrano in media 500 clienti all'ora, con deviazione standard 40. Vuoi una garanzia sulla probabilità di averne fra 430 e 600. Ma l'intervallo non è centrato nella media: a sinistra dista 70, a destra 100.
+[f] P(430 < X < 600) \ge P(|X - 500| < 70) \ge 1 - \frac{40^2}{70^2} = \frac{33}{49} \approx 0{,}673
+> Prendi allora l'intervallo centrato più grande che ci sta dentro, quello di raggio 70. Chebyshev dà un tetto per la probabilità di uscirne, e passando al complementare trovi almeno 0,673. Usare 100 sarebbe sbagliato: l'intervallo da 400 a 600 esce da quello richiesto.
+
+=== 4.3
+--- clip: larghe
+@0 > Quanto sono larghe queste maggiorazioni? Confrontiamo il tetto di Chebyshev con la probabilità esatta di uscire dalla fascia, in due leggi che conosci: la normale e l'esponenziale.
+@1 > A cinque deviazioni standard la normale dà circa 6 casi su 10 milioni, Chebyshev uno su 25. Il tetto scende come {1/k²::uno fratto cappa quadro}, la coda della normale molto più in fretta.
+@2 > Eppure Chebyshev non è sbagliata: per certe leggi è un'uguaglianza. La variabile che vale {−2::meno 2}, 0 e 2, con probabilità un ottavo, tre quarti e un ottavo, sta a due deviazioni standard dalla media con probabilità esattamente un quarto.
+@3 > Se della legge non sai altro, il tetto non si può abbassare.
+@4 > A che cosa serve allora? A dare garanzie senza conoscere la legge. Per il 95% Chebyshev chiede 4,47 deviazioni standard, la normale 1,96. Per il 99% ne chiede 10, contro 2,58.
+@5 > Un esempio: spedisci 1 000 uova, e ognuna si rompe con probabilità 0,02. In media se ne rompono 20. Con che probabilità sono almeno 40? Markov dice al più 0,5, Chebyshev al più 0,049, il valore esatto è 0,000043.
+@6 > La varianza ha migliorato la garanzia di dieci volte. Ma Chebyshev non sa che la legge è binomiale, e il valore vero è ancora mille volte più piccolo.
+
+--- Il conto delle uova, e a che cosa serve un tetto
+[f] \mathrm{Var}(N) = 1000 \times 0{,}02 \times 0{,}98 = 19{,}6
+> Rivediamo il conto. Il numero di uova rotte è binomiale, con media 20 e varianza 19,6.
+[f] P(N \ge 40) \le P(|N - 20| \ge 20) \le \frac{19{,}6}{20^2} = 0{,}049
+> Se sono almeno 40, la distanza dalla media è almeno 20: a questo secondo evento, più grande, si applica Chebyshev.
+[att] Una maggiorazione è un <b>tetto</b>, non una stima. Se conosci la legge, usa la legge.
+> Non prendere mai il tetto per il valore della probabilità. Se il problema ti dà la legge, calcola la probabilità esatta.
+[idea] Per dimostrare che una probabilità tende a 0 basta una maggiorazione che tende a 0.
+> C'è però un secondo uso, più profondo, che regge tutto il capitolo. Per dimostrare che una probabilità tende a zero non serve calcolarla: basta trovarle un tetto che tende a zero.
+
+=== 4.4 La media di enne osservazioni
+--- Somma e media di n osservazioni
+[def:Notazione] $X_1, X_2, \dots$ sono <b>iid</b>: indipendenti e con la stessa legge, media $\mu$ e varianza $\sigma^2$. $\quad S_n = X_1 + \dots + X_n, \quad M_n = \dfrac{S_n}{n}$
+> Da qui in poi, salvo avviso, le variabili {X₁}, {X₂} e così via sono indipendenti e con la stessa legge: si abbrevia in {iid::i i di}. {Sₙ} è la somma delle prime {n}, {Mₙ} è la loro media.
+[f] E[M_n] = \frac{\mu + \dots + \mu}{n} = \mu
+> Per la linearità, il valore atteso della media è ancora {μ}.
+[f] \mathrm{Var}(S_n) = n\sigma^2 \quad\Longrightarrow\quad \mathrm{Var}(M_n) = \frac{n\sigma^2}{n^2} = \frac{\sigma^2}{n}
+> Le varianze si sommano, perché le covarianze sono nulle. Quando dividi per {n}, la varianza si divide per {n²::enne quadro}, e resta {σ²/n::sigma quadro fratto enne}. Per questi conti l'indipendenza non serve tutta: basta che le variabili siano a due a due incorrelate.
+
+--- clip: medianoss
+@0 > Vediamolo con le attese al pronto soccorso, esponenziali con media e deviazione standard di un'ora. Ogni punto è la media delle attese di {n} pazienti.
+@1 > Più pazienti si mettono nella media, più i punti si stringono attorno a un'ora. Con 4 pazienti l'ampiezza dimezza, con 16 dimezza ancora, e ancora con 64.
+@2 > Il centro resta fermo su {μ}, mentre la varianza diventa {σ²/n::sigma quadro fratto enne}.
+@3 > La deviazione standard scende quindi come {1/√n::uno fratto radice di enne}: per dimezzarla servono quattro volte le osservazioni.
+@4 > Applichiamo Chebyshev a {Mₙ}. La probabilità di sbagliare di {ε} o più è al più {σ²/(nε²)::sigma quadro fratto enne epsilon quadro}. Con una tolleranza di mezz'ora fa {4/n::quattro fratto enne}.
+@5 > Il valore esatto scende molto più in fretta: 0,014 con 25 pazienti, contro il tetto di 0,16, e circa 6 su un milione con 100, contro 0,04.
+
+=== 4.5
+--- La definizione
+[] Per ogni esito $\omega$ hai una successione di numeri $X_1(\omega), X_2(\omega), \dots$: la <b>storia</b> di quell'esito.
+> Che cosa vuol dire che una successione di variabili aleatorie converge? Ogni esito {ω} ti dà una successione di numeri, la sua storia, e in più c'è la probabilità, che dice quanto pesa ciascun esito. Per questo i significati ragionevoli sono più d'uno.
+[def:Convergenza in probabilità] $X_n \xrightarrow{P} X$ se per ogni $\varepsilon > 0$ vale $\displaystyle\lim_{n\to\infty} P(|X_n - X| > \varepsilon) = 0$
+> Il primo è questo. {Xₙ} converge a {X} in probabilità se, comunque fissi una tolleranza {ε}, la probabilità che {Xₙ} disti da {X} più di {ε} tende a zero.
+[nota] A ogni $n$ si guarda un evento diverso: gli esiti «cattivi» possono cambiare da un $n$ all'altro. (Con $\ge \varepsilon$ al posto di $> \varepsilon$ la definizione è equivalente.)
+> A ogni {n} guardi un evento diverso, e chiedi solo che sia sempre più improbabile. Gli esiti cattivi possono cambiare da un istante all'altro.
+[es] $P(|M_n - \mu| \ge \varepsilon) \le \dfrac{\sigma^2}{n\varepsilon^2} \to 0$, quindi $M_n \xrightarrow{P} \mu$
+> Un caso lo hai appena visto. Per la media di {n} osservazioni il tetto di Chebyshev tende a zero, e la probabilità, schiacciata fra zero e il tetto, tende a zero con lui.
+
+--- clip: convprob
+@0 > Un secondo esempio. Scegli a caso un numero {ω} fra 0 e 1, e poni {Xₙ} uguale a {ω} elevato alla {n}. Il candidato limite è zero.
+@1 > Con tolleranza un mezzo, un esito è cattivo se {ωⁿ::omega alla enne} supera un mezzo. Sono i numeri vicini a 1.
+@2 > Quando {n} cresce la curva si schiaccia, e l'insieme dei cattivi si restringe. È lungo {1 − ε^{1/n}::uno meno la radice ennesima di epsilon}: 0,5, poi 0,29, 0,067 e 0,0069.
+@3 > La definizione chiede che questo accada per ogni tolleranza. Ecco le curve per tre valori di {ε}.
+@4 > Con una tolleranza più piccola il calo è più lento, ma la probabilità arriva sempre a zero. Quindi {ωⁿ::omega alla enne} converge a zero in probabilità.
+
+=== 4.6
+--- clip: lgndebole
+@0 > Se lanci un dado tante volte, la media dei punteggi si avvicina a 3,5. Ma non è mai obbligata a valere 3,5: le medie ballano.
+@1 > Ogni linea è una serie di lanci, e mostra la media dei primi {n}. All'inizio balla molto, poi si stabilizza attorno a 3,5.
+@2 > Fissa una fascia di ampiezza 0,5 attorno a 3,5 e, a ogni {n}, conta quante medie stanno dentro. Sono sempre di più.
+@3 > Il motivo lo conosci: {Mₙ} ha media {μ} e varianza {σ²/n::sigma quadro fratto enne}, e il tetto di Chebyshev tende a zero.
+@4 > Le medie che cadono davvero fuori, in arancio, restano sotto il tetto blu. Con una fascia più stretta serve un {n} più grande, ma il risultato vale per ogni fascia.
+@5 > Le ipotesi però servono. Se la varianza della variabile numero {i} è proprio {i}, la varianza della media resta almeno un mezzo, e le medie non si concentrano.
+@6 > Quando le variabili sono {iid::i i di}, invece, basta che esista la media. È il teorema di Khinchin: la varianza può anche essere infinita.
+
+--- La legge debole: enunciato e varianti
+[teo:Legge debole dei grandi numeri] $X_1, X_2, \dots$ indipendenti (basta a due a due incorrelate), stessa media $\mu$, stessa varianza $\sigma^2 < \infty$. Per ogni $\varepsilon > 0$: $\;P(|M_n - \mu| \ge \varepsilon) \le \dfrac{\sigma^2}{n\varepsilon^2}$, quindi $M_n \xrightarrow{P} \mu$
+> Ecco l'enunciato completo. Le variabili sono indipendenti, ma basta che siano a due a due incorrelate. Hanno la stessa media e la stessa varianza, finita. Allora la media delle prime {n} converge a {μ} in probabilità. La dimostrazione è Chebyshev applicata a {Mₙ}.
+[teo:Medie e varianze diverse] $X_i$ a due a due incorrelate, con varianze finite. Se $\dfrac{\sigma_1^2 + \dots + \sigma_n^2}{n^2} \to 0$, allora $P(|M_n - E[M_n]| \ge \varepsilon) \to 0$
+> Se medie e varianze sono diverse, la stessa strada funziona ancora, purché la somma delle varianze divisa per {n²::enne quadro} tenda a zero. Succede, per esempio, quando le varianze sono tutte sotto una stessa costante. In quel caso {Mₙ} si avvicina alla media delle medie.
+[teo:Khinchin (senza dimostrazione)] $X_i$ iid con $E|X_1| < \infty$ e $\mu = E[X_1]$ $\;\Longrightarrow\; M_n \xrightarrow{P} \mu$
+> Nel teorema di Khinchin basta che la media esista finita. Chebyshev lì non si può usare: la dimostrazione arriverà con le funzioni caratteristiche.
+
+=== 4.7
+--- Dalla media alla frequenza
+[] $X_i = 1$ se $A$ si verifica alla prova $i$, altrimenti $0$. Allora $M_n = f_n$, la <b>frequenza relativa</b> di $A$.
+> Il caso più importante è quello delle frequenze. Ripeti lo stesso esperimento in modo indipendente, e segui un evento {A} di probabilità {p}. A ogni prova scrivi 1 se {A} si verifica e 0 altrimenti: la media di questi numeri è la frequenza relativa di {A}.
+[f] \mathrm{Var}(X_i) = p(1-p) \le \frac14, \qquad\text{perché}\quad \frac14 - p(1-p) = \Big(p - \frac12\Big)^2 \ge 0
+> Ogni prova è una Bernoulli, con media {p} e varianza {p(1 − p)::pi per uno meno pi}. Questa varianza non supera mai un quarto, perché la differenza è un quadrato. L'uguaglianza c'è solo quando {p} vale un mezzo.
+[teo:Teorema di Bernoulli] $P(|f_n - p| \ge \varepsilon) \le \dfrac{p(1-p)}{n\varepsilon^2} \le \dfrac{1}{4n\varepsilon^2}$, quindi $f_n \xrightarrow{P} p$
+> Ne esce il teorema di Bernoulli: la frequenza relativa di un evento si avvicina alla sua probabilità. L'ultimo tetto non contiene {p}, quindi lo puoi usare proprio quando {p} è la quantità ignota. È questo teorema che giustifica l'interpretazione della probabilità come frequenza.
+[es:Moneta equa, 1000 lanci] $P\big(|f_{1000} - \tfrac12| \ge 0{,}05\big) \le \dfrac{0{,}25}{1000 \times 0{,}05^2} = 0{,}1$ $\quad$ (esatto: circa $0{,}0017$)
+> Con 1 000 lanci di una moneta equa, la probabilità che la frequenza disti da un mezzo almeno 0,05 è al più 0,1. Il valore esatto è 0,0017, quasi sessanta volte più piccolo.
+
+=== 4.8
+--- Ogni prova con la sua probabilità
+[] La prova $i$ riesce con probabilità $p_i$: per esempio, tiri liberi di giocatori diversi.
+> E se le prove non sono tutte uguali? Pensa ai tiri liberi di giocatori diversi, ognuno con la sua percentuale. La prova numero {i} riesce con probabilità {pᵢ}, e le prove restano indipendenti.
+[f] E[f_n] = \frac{p_1 + \dots + p_n}{n}, \qquad \mathrm{Var}(f_n) = \frac{1}{n^2}\sum_{i=1}^n p_i(1-p_i) \le \frac{1}{4n}
+> La somma dei successi non è più una binomiale, ma media e varianza si calcolano prova per prova. La frequenza ha per media la media delle probabilità. Ogni varianza è al più un quarto, quindi la varianza della frequenza è al più {1/(4n)::uno fratto quattro enne}.
+[f] P\big(|f_n - E[f_n]| \ge \varepsilon\big) \le \frac{1}{4n\varepsilon^2} \longrightarrow 0
+> Chebyshev fa il resto: la frequenza dei successi si avvicina alla media delle probabilità.
+[es:Volantini] 500 famiglie rispondono con probabilità 0,1 e 500 con probabilità 0,3. $E[f] = 0{,}2$ e $\mathrm{Var}(f) = \dfrac{500 \times 0{,}09 + 500 \times 0{,}21}{1000^2} = 0{,}00015$
+> Consegni un volantino a 1 000 famiglie: 500 rispondono con probabilità 0,1, le altre 500 con probabilità 0,3. La frequenza attesa è 0,2, e la varianza è 0,00015.
+[f] P(|f - 0{,}2| \ge 0{,}05) \le \frac{0{,}00015}{0{,}05^2} = 0{,}06
+> La probabilità di scostarsi di almeno 0,05 è al più 0,06. Il tetto generale, che non conosce le singole probabilità, darebbe 0,1.
+
+=== 4.9
+--- clip: quanteprove
+@0 > La dimostrazione non dice solo che l'errore tende a zero: dice anche a che velocità. Per una moneta equa lo scarto tipico della frequenza è {1/(2√n)::uno fratto due radice di enne}.
+@1 > Con 100 lanci vale 0,05. Con il quadruplo dei lanci l'errore tipico si dimezza.
+@2 > Con 10 000 lanci vale 0,005, con un milione 0,0005. Una cifra decimale in più costa cento volte i lanci.
+@3 > Se vuoi una garanzia, imponi che il tetto di Chebyshev non superi {δ}, la probabilità di sbagliare che accetti. Ricavi {n} maggiore o uguale a {σ²/(ε²δ)::sigma quadro fratto epsilon quadro delta}.
+@4 > Proviamo. Vuoi stimare la frazione di pezzi difettosi con un errore minore di 0,02 e probabilità almeno 0,95: quindi {δ} vale 0,05. La varianza non la conosci, ma è al più un quarto. Servono 12 500 pezzi.
+@5 > Se sai già che il difetto è raro, con {p} al più 0,1, la varianza è al più 0,09, e bastano 4 500 pezzi.
+@6 > E nella realtà? Con 12 500 pezzi, in 30 controlli simulati la frequenza resta sempre dentro la tolleranza.
+@7 > Il numero è prudente, perché Chebyshev deve valere per qualunque legge.
+
+--- Il metodo per dimensionare
+[f] \sqrt{E[(M_n - \mu)^2]} = \frac{\sigma}{\sqrt n}
+> Un po' di vocabolario. La media del quadrato dell'errore si chiama errore quadratico medio, e la sua radice, {σ/√n}, è lo scarto tipico.
+[ric:Quante prove servono?] 1. Scrivi il tetto $\frac{\sigma^2}{n\varepsilon^2}$.<br>2. Maggiora ciò che non conosci (per una frequenza $\sigma^2 \le \frac14$).<br>3. Imponi che il risultato sia $\le \delta$.<br>4. Isola $n$.
+> Il metodo ha quattro passi. Scrivi il tetto di Chebyshev. Maggiora la varianza, se non la conosci. Imponi che il risultato non superi la probabilità di errore che accetti. Isola {n}.
+[f] \frac{1/4}{n \cdot 0{,}05^2} \le 0{,}1 \iff n \ge \frac{0{,}25}{0{,}0025 \times 0{,}1} = 1000
+> Per esempio: quanti clienti devi osservare per stimare la probabilità di un reso, con errore minore di 0,05 e probabilità almeno 0,9? Il tetto deve essere al più 0,1, e trovi 1 000 clienti.
+
+=== 4.10
+--- clip: nondice
+@0 > Sono uscite dieci teste di fila. Ora tocca a croce, perché la frequenza deve tornare a un mezzo? No: la moneta non ha memoria.
+@1 > Il lancio successivo dà testa con probabilità un mezzo, qualunque cosa sia uscita prima.
+@2 > Allora perché la frequenza torna verso un mezzo? Per diluizione. Supponi che nei primi 100 lanci escano 60 teste, cioè 10 più delle 50 attese.
+@3 > I lanci nuovi sono imparziali, e in media danno metà teste. Dopo 1 000 lanci ti aspetti {60 + 450 = 510::60 più 450, cioè 510} teste, e la frequenza è 0,51.
+@4 > Dopo 10 000 lanci te ne aspetti 5 010. Le 10 teste in più ci sono ancora, nessuno le ha restituite, ma la frequenza è 0,501.
+@5 > Per questo la legge riguarda la frequenza e non il conteggio. Le teste in più rispetto alla metà hanno uno scarto tipico di {√n/2::radice di enne fratto due}.
+@6 > Vale 5 dopo 100 lanci, 50 dopo 10 000, 500 dopo un milione: cresce. A calare è lo scarto della frequenza.
+@7 > E la legge non vale senza le sue ipotesi. Se ripeti sempre lo stesso lancio, la media è sempre uguale a quel lancio, e non si avvicina a un mezzo.
+
+--- Due avvertenze
+[att] Gli scarti <b>non si compensano</b>: i lanci vecchi vengono diluiti, non corretti. Lo scarto del conteggio, $S_n - \frac n2$, non tende a 0: la sua ampiezza tipica cresce come $\sqrt n$.
+> Riassumiamo. Gli scarti non si compensano: si diluiscono.
+[att] È un'affermazione su <b>ogni $n$ fissato</b>, non sulla storia intera $M_1, M_2, M_3, \dots$
+> E la legge debole parla di un {n} alla volta. Non dice nulla sulla storia intera di una serie di prove: per quella servirà un altro modo di convergere.
+
+=== 4.11
+--- clip: montecarlo
+@0 > La legge dei grandi numeri è anche uno strumento di calcolo. Se non sai calcolare una probabilità, puoi stimarla simulando. Scegliamo punti a caso nel quadrato di lato 1, dove la probabilità di una regione è la sua area.
+@1 > Il quarto di cerchio ha area {π/4::pi greco quarti}, quindi ogni punto ci cade dentro con quella probabilità.
+@2 > Ripeti molte volte: per il teorema di Bernoulli la frazione dei punti dentro tende a {π/4::pi greco quarti}, e quattro volte la frazione tende a {π}.
+@3 > Ecco la stima al crescere di {n}: all'inizio oscilla, poi si assesta.
+@4 > La stima ha media {π} e scarto tipico {1,64/√n::1,64 fratto radice di enne}: è la fascia gialla, che si stringe.
+@5 > Con un milione di punti la stima è 3,1423, contro 3,1416.
+@6 > Lo scarto tipico vale 0,16 con 100 punti, circa 0,016 con 10 000 e circa 0,0016 con un milione.
+@7 > Anche qui una cifra decimale in più costa cento volte i punti.
+@8 > E se vuoi la garanzia di Chebyshev, per un errore minore di 0,01 con probabilità almeno 0,95 servono circa 540 000 punti.
+
+--- Il metodo Monte Carlo in generale
+[f] \mathrm{Var}(4f_n) = \frac{16\,p(1-p)}{n} = \frac{\pi(4-\pi)}{n} \approx \frac{2{,}70}{n}
+> Da dove viene quello scarto tipico? La frequenza ha varianza {p(1 − p)::pi per uno meno pi} fratto {n}. Moltiplicando per 4 la varianza si moltiplica per 16, e con {p = π/4::pi uguale a pi greco quarti} fa circa 2,70 fratto {n}. La radice di 2,70 è 1,64.
+[teo:Stimare una media simulando] $X_1, \dots, X_n$ simulate, iid con la legge di $X$: $\quad\dfrac{g(X_1) + \dots + g(X_n)}{n} \xrightarrow{P} E[g(X)]$
+> Lo stesso metodo stima qualunque valore atteso. Simuli tante copie indipendenti di {X}, applichi la funzione {g} e fai la media. È la legge dei grandi numeri applicata alle variabili {g(Xᵢ)}, e per la versione con Chebyshev basta che la loro varianza sia finita.
+
+=== 4.12
+--- L'errore quadratico medio tende a zero
+[def:Convergenza in media quadratica] $X_n \xrightarrow{L^2} X$ se $E[X_n^2]$ ed $E[X^2]$ sono finiti e $E[(X_n - X)^2] \to 0$
+> Il secondo modo di convergere guarda l'errore quadratico medio. {Xₙ} converge a {X} in media quadratica se la media del quadrato della distanza tende a zero. I momenti secondi devono essere finiti.
+[es:La media] $E[(M_n - \mu)^2] = \dfrac{\sigma^2}{n} \to 0 \;\Longrightarrow\; M_n \xrightarrow{L^2} \mu$
+> Per la media di {n} osservazioni l'errore quadratico medio è la varianza di {Mₙ}, che tende a zero.
+[es:Il numero elevato alla n] $E[X_n^2] = \displaystyle\int_0^1 \omega^{2n}\,d\omega = \frac{1}{2n+1} \to 0$
+> Anche per il numero a caso elevato alla {n} basta un integrale: il momento secondo vale {1/(2n + 1)::uno fratto due enne più uno}, e tende a zero.
+[teo] $X_n \xrightarrow{L^2} X \;\Longrightarrow\; X_n \xrightarrow{P} X \qquad$ perché $\;P(|X_n - X| > \varepsilon) \le \dfrac{E[(X_n - X)^2]}{\varepsilon^2} \to 0$
+> La convergenza in media quadratica è più forte di quella in probabilità. La dimostrazione è ancora Markov, applicata al quadrato della distanza: il numeratore tende a zero per ipotesi, ed {ε} è fisso.
+
+=== 4.13
+--- Guardare le storie una per una
+[def:Convergenza quasi certa] $X_n \xrightarrow{q.c.} X$ se $P\big(\{\omega : X_n(\omega) \to X(\omega)\}\big) = 1$
+> Il terzo modo guarda le storie intere. Un esito {ω} ti dà una successione di numeri, e la domanda naturale è se quella successione converge. La convergenza è quasi certa se le storie che convergono formano un evento di probabilità 1.
+[] Gli esiti in cui la convergenza fallisce possono esistere, ma tutti insieme hanno probabilità 0.
+> Quasi certamente significa con probabilità 1. Qualche storia può non convergere, ma tutte insieme quelle storie pesano zero.
+[fig] 4.13#1
+> Riprendi {ωⁿ::omega alla enne}, per {n} uguale a 1, 2, 5 e 20. Fissa un esito, per esempio 0,9: i valori scendono, 0,9, 0,81, 0,59, 0,12, e vanno a zero. Solo in {ω = 1} il valore resta 1, ma quel punto da solo ha probabilità zero. Quindi la convergenza a zero è quasi certa.
+[teo] $X_n \xrightarrow{q.c.} X \;\Longrightarrow\; X_n \xrightarrow{P} X$
+> Anche questa convergenza implica quella in probabilità.
+[dim] $B_n = $ «da $n$ in poi c'è almeno uno scarto maggiore di $\varepsilon$». I $B_n$ decrescono, quindi $P(|X_n - X| > \varepsilon) \le P(B_n) \to P\big(\bigcap_n B_n\big) = 0$
+> Chiama {Bₙ} l'evento: da {n} in poi c'è almeno uno scarto maggiore di {ε}. Questi eventi decrescono. Un esito che sta in tutti ha scarti grandi infinite volte, quindi non converge: l'intersezione ha probabilità zero. Per la continuità della probabilità anche {P(Bₙ)} tende a zero, e lo scarto all'istante {n} è contenuto in {Bₙ}.
+
+=== 4.14 I viceversa sono falsi: l'onda e il picco
+--- clip: ondapicco
+@0 > Le due implicazioni non si possono invertire. Primo controesempio: l'onda che scorre. Le variabili valgono 1 su un intervallo e 0 altrove. A ogni blocco gli intervalli si dimezzano e scorrono da sinistra a destra. La probabilità di valere 1 tende a zero, quindi c'è convergenza in probabilità, e anche in media quadratica.
+@1 > Ora fissa un esito, 0,3. In ogni riga la retta attraversa una cella: quindi quella storia vale 1 per {n} uguale a 1, 2, 5, 10, 20, e così via, infinite volte.
+@2 > E vale 0 infinite altre volte. La storia non converge, e questo succede per ogni esito: la convergenza quasi certa non c'è.
+@3 > Secondo controesempio: il picco che si alza. {Xₙ} vale {n} sull'intervallo da 0 a {1/n::uno fratto enne}, e 0 altrove.
+@4 > Se {ω} è positivo, da un certo punto in poi il picco gli passa a sinistra e la storia resta a zero. Solo in {ω = 0} il valore cresce, ma quel punto ha probabilità zero: c'è convergenza quasi certa.
+@5 > Però il momento secondo vale {n}, e tende a infinito: in media quadratica non converge. Perfino la media resta sempre 1.
+@6 > Quindi la convergenza in probabilità non implica nessuna delle altre due, e queste due non sono confrontabili fra loro.
+
+--- Che cosa ricordare dei due controesempi
+[tab] Successione | in probabilità | in media quadratica | quasi certamente // l'onda che scorre | sì | sì | <b>no</b> // il picco che si alza | sì | <b>no</b> | sì
+> Tieni a mente questa tabella. L'onda converge in media quadratica ma non quasi certamente. Il picco fa il contrario.
+[att] Il limite delle medie può non essere la media del limite: nel picco $E[X_n] = n \cdot \frac1n = 1$, ma il limite è 0.
+> Il picco insegna anche un'altra cosa: la media può restare ferma a 1 anche se quasi ogni storia va a zero.
+[nota] Se $X_n \xrightarrow{P} X$, una <b>sottosuccessione</b> converge quasi certamente (senza dimostrazione).
+> Un risultato da conoscere, senza dimostrazione: da una successione che converge in probabilità si può sempre estrarre una sottosuccessione che converge quasi certamente. Nell'onda, per esempio, basta prendere il primo intervallo di ogni blocco.
+
+=== 4.15
+--- Un evento che accade infinite volte
+[def:«Infinite volte»] $\{A_n \text{ accade infinite volte}\} = \displaystyle\bigcap_{N \ge 1}\ \bigcup_{n \ge N} A_n$
+> Per dimostrare la convergenza quasi certa serve uno strumento che parli di infinite volte. Un esito sta in questo evento se, per quanto avanti tu vada nella successione, trovi ancora un {Aₙ} che si verifica.
+[f] P(A_1 \cup A_2 \cup \dots) \;\le\; P(A_1) + P(A_2) + \dots
+> Serve anche la subadditività numerabile: la probabilità di un'unione infinita è al più la somma delle probabilità, anche se gli eventi si sovrappongono. Per dimostrarla, togli a ogni evento quelli che lo precedono: ottieni pezzi disgiunti, più piccoli, con la stessa unione.
+[teo:Primo lemma di Borel–Cantelli] Se $\sum_n P(A_n) < \infty$, allora $P(A_n \text{ accade infinite volte}) = 0$
+> Ecco il primo lemma di Borel e Cantelli. Se la somma delle probabilità è finita, con probabilità 1 accade soltanto un numero finito di eventi. L'indipendenza non serve.
+[dim] Per ogni $N$: $\; P(\text{infinite volte}) \le P\Big(\displaystyle\bigcup_{n\ge N} A_n\Big) \le \sum_{n \ge N} P(A_n) \xrightarrow[N \to \infty]{} 0$
+> Se gli eventi accadono infinite volte, ne accade almeno uno dal numero {N} in poi. Quindi la probabilità è al più la coda di una serie convergente, che diventa piccola quanto vuoi.
+
+--- Un criterio per la convergenza quasi certa
+[teo:Criterio] Se per ogni $\varepsilon > 0$ vale $\sum_n P(|X_n - X| > \varepsilon) < \infty$, allora $X_n \xrightarrow{q.c.} X$
+> Ne segue un criterio comodo. Per la convergenza in probabilità bastava che le probabilità di scarto tendessero a zero. Se in più la loro somma è finita, per ogni tolleranza, allora la convergenza è quasi certa.
+[dim] Con $\varepsilon = \frac1m$, $m = 1, 2, 3, \dots$: ogni «scarto oltre $\frac1m$ infinite volte» ha probabilità 0, e anche la loro unione.
+> Per ogni tolleranza del tipo {1/m::uno fratto emme}, il primo lemma dice che gli scarti più grandi si ripetono infinite volte con probabilità zero. Anche l'unione di tutti questi eventi ha probabilità zero, e fuori da quell'unione la storia converge.
+[es:Il massimo di n uniformi] $Y_n = \max(U_1, \dots, U_n)$: $\quad P(|Y_n - 1| > \varepsilon) = P(Y_n < 1 - \varepsilon) = (1 - \varepsilon)^n$
+> Esempio. Prendi {n} numeri uniformi fra 0 e 1, indipendenti, e guarda il massimo. Dista da 1 più di {ε} solo se tutti i numeri stanno sotto {1 − ε}: la probabilità è {(1 − ε)ⁿ::uno meno epsilon, alla enne}.
+[f] \sum_{n \ge 1} (1-\varepsilon)^n = \frac{1-\varepsilon}{\varepsilon} < \infty \;\Longrightarrow\; Y_n \xrightarrow{q.c.} 1
+> È una serie geometrica, e converge. Quindi il massimo tende a 1 quasi certamente.
+
+=== 4.16
+--- clip: borelcantelli
+@0 > Che cosa succede se la somma delle probabilità diverge? Prendi un test automatico che, alla versione {n} di un programma, fallisce con probabilità {pₙ}, indipendentemente dalle altre versioni. Primo caso: {pₙ = 1/n²::pi enne uguale a uno fratto enne quadro}.
+@1 > La somma è {π²/6::pi greco quadro sesti}, circa 1,64: è finita. Dopo la decima versione, con probabilità 0,91 non ci sono più fallimenti.
+@2 > È il primo lemma: con probabilità 1 i fallimenti finiscono.
+@3 > Secondo caso: {pₙ = 1/n::pi enne uguale a uno fratto enne}. Il test fallisce sempre più di rado, ma la serie armonica diverge.
+@4 > Qui vale il secondo lemma: se gli eventi sono indipendenti e la somma delle probabilità è infinita, con probabilità 1 ne accadono infiniti.
+@5 > Lo vedi anche dal conto. Dalla versione 11 alla versione 1 000 la probabilità di nessun fallimento è 10 su 1 000, cioè un centesimo. Andando avanti tende a zero: prima o poi un altro fallimento arriva.
+@6 > In tutti e due i casi la probabilità di fallire in una singola versione tende a zero, ma l'esito a lungo termine è opposto. È la differenza fra convergenza in probabilità e quasi certa.
+@7 > L'indipendenza serve davvero. Se tutti gli eventi sono lo stesso evento, di probabilità un mezzo, la serie diverge, ma accade infinite volte solo con probabilità un mezzo.
+
+--- Il secondo lemma: enunciato e dimostrazione
+[teo:Secondo lemma di Borel–Cantelli] Se gli $A_n$ sono <b>indipendenti</b> e $\sum_n P(A_n) = \infty$, allora $P(A_n \text{ accade infinite volte}) = 1$
+> Fissiamo l'enunciato. Mettendo insieme i due lemmi, per eventi indipendenti non c'è via di mezzo: o ne accadono solo un numero finito, o ne accadono infiniti, con probabilità 1.
+[fig] 4.16#1
+> L'idea: la probabilità che da un certo punto in poi non accada più nulla è zero. Per dimostrarlo serve una disuguaglianza: {1 − x::uno meno ics} è al più {e⁻ˣ::e alla meno ics}. Si vede dal grafico, perché la retta è la tangente alla curva nel punto zero.
+[f] P\Big(\bigcap_{n=N}^{m} A_n^c\Big) = \prod_{n=N}^{m} \big(1 - P(A_n)\big) \le \exp\Big(-\sum_{n=N}^{m} P(A_n)\Big) \xrightarrow[m\to\infty]{} 0
+> La probabilità che fra {N} ed {m} non accada nessun evento è un prodotto, perché gli eventi sono indipendenti. Ogni fattore è al più un esponenziale, e il prodotto diventa l'esponenziale di meno la somma. La somma cresce all'infinito, quindi il prodotto tende a zero.
+[es:Raro e pesante] $X_n = n$ con probabilità $\frac{1}{n^2}$, altrimenti $0$, indipendenti. In probabilità: <b>sì</b>. Quasi certamente: <b>sì</b>, perché $\sum \frac{1}{n^2} < \infty$. In media quadratica: <b>no</b>, perché $E[X_n^2] = n^2 \cdot \frac{1}{n^2} = 1$.
+> Un esempio: quali convergenze a zero valgono? {Xₙ} è diverso da zero con probabilità {1/n²::uno fratto enne quadro}. Questa tende a zero, quindi in probabilità sì. La somma è finita, quindi anche quasi certamente. Ma il momento secondo vale 1 per ogni {n}: in media quadratica no.
+
+=== 4.17
+--- La domanda sulla storia
+[] In mano hai <b>una sola</b> successione di medie: $M_1, M_2, M_3, \dots$ Quella storia converge a $\mu$?
+> Torniamo alle medie. Quando simuli o misuri, hai in mano una sola serie di prove, e aggiorni la media dopo ognuna. La domanda naturale è se quella storia converge. La legge debole non risponde, perché scarti sempre più improbabili potrebbero comunque ripetersi infinite volte.
+[teo:Legge forte dei grandi numeri (Kolmogorov; senza dimostrazione)] $X_1, X_2, \dots$ iid con $E|X_1| < \infty$ e $\mu = E[X_1]$ $\;\Longrightarrow\; P\Big(\displaystyle\lim_{n \to \infty} M_n = \mu\Big) = 1$
+> Risponde la legge forte dei grandi numeri. Se le variabili sono {iid::i i di} e la media esiste finita, allora con probabilità 1 la media campionaria converge a {μ}. La varianza può anche essere infinita.
+
+--- clip: lgnforte
+@0 > Lancia una moneta equa e, dopo ogni lancio, aggiorna la frequenza di teste. Ottieni una storia.
+@1 > Ripetiamo 40 volte: ogni curva è una storia. Attorno a un mezzo tracciamo la fascia di tolleranza 0,05.
+@2 > La legge debole fotografa un istante alla volta, e conta le storie fuori dalla fascia in quell'istante.
+@3 > Dopo 100 lanci ne sono fuori 13 su 40. La storia viola, per ora, è dentro.
+@4 > Dopo 300 lanci ne sono fuori 4, e fra loro c'è la viola.
+@5 > Dopo 600 ne resta fuori una sola, la viola. La fotografia conta gli scarti di oggi, ma non dice nulla sul futuro.
+@6 > La legge forte guarda la coda: quante storie escono ancora, da questo istante in poi?
+@7 > Ogni storia ha un ultimo sbaglio, segnato dal cerchietto. Quando lo superi, la storia diventa blu e non esce più.
+@8 > Alla fine nessuna storia esce più dalla fascia.
+@9 > È questa la convergenza quasi certa. Quasi, perché la storia in cui esce sempre testa esiste, ma la sua probabilità è zero.
+
+--- Debole e forte a confronto
+[tab] Legge | Che cosa tende a 0 quando $N \to \infty$ // debole | la probabilità di sbagliare <b>all'istante</b> $N$ // forte | la probabilità di sbagliare <b>in almeno un istante</b> da $N$ in poi
+> La differenza sta tutta qui. La legge debole dice che è piccola la probabilità di sbagliare all'istante {N}. La legge forte dice che è piccola la probabilità di sbagliare anche una sola volta da {N} in poi. Per questo la legge forte contiene quella debole.
+
+=== 4.18
+--- La strategia, e il quarto momento
+[idea] Chebyshev dà $\frac{\sigma^2}{n\varepsilon^2}$, e $\sum \frac1n$ diverge: non basta. Con la <b>quarta potenza</b> si ottiene $\frac{C}{n^2}$, che è sommabile.
+> Dimostriamo la legge forte nel caso in cui il momento quarto è finito. La strada è il criterio di Borel e Cantelli, che vuole probabilità sommabili. Il tetto di Chebyshev scende come {1/n::uno fratto enne}, e quella serie diverge. Allora si applica Markov alla quarta potenza dello scarto.
+[] Passo 0. $Y_i = X_i - \mu$ ha media 0, e $M_n - \mu = \dfrac{D_n}{n}$ con $D_n = Y_1 + \dots + Y_n$.
+> Primo, togli la media: lavori con {Yᵢ = Xᵢ − μ}, che ha media zero. Lo scarto della media campionaria è la somma {Dₙ} divisa per {n}.
+[f] E[D_n^4] = n\,E[Y^4] + 3n(n-1)\,\big(E[Y^2]\big)^2 \;\le\; C\,n^2
+> Poi sviluppi la quarta potenza della somma. Se in un termine un indice compare una volta sola, la sua media è zero per l'indipendenza. Restano i termini con quattro indici uguali, che sono {n}, e quelli con due coppie, che sono {3n(n − 1)::tre enne per enne meno uno}. Il totale è al più una costante per {n²::enne quadro}.
+[f] P\Big(\Big|\frac{D_n}{n}\Big| \ge \varepsilon\Big) = P\big(D_n^4 \ge (n\varepsilon)^4\big) \le \frac{C n^2}{n^4 \varepsilon^4} = \frac{C}{\varepsilon^4} \cdot \frac{1}{n^2}
+> Ora Markov sulla quarta potenza. {n²::Enne quadro} sopra ed {n⁴::enne alla quarta} sotto lasciano {1/n²::uno fratto enne quadro}, e questa serie converge.
+[ric:Conclusione] Le probabilità di scarto sono sommabili per ogni $\varepsilon$: per il criterio di Borel–Cantelli $M_n \xrightarrow{q.c.} \mu$.
+> Il criterio di Borel e Cantelli conclude: la media converge a {μ} quasi certamente. Per le frequenze, dove le variabili valgono 0 o 1, tutti i momenti sono finiti e la dimostrazione vale così com'è.
+
+--- Un esempio: la media geometrica
+[es] $U_1, U_2, \dots$ uniformi su $[0,1]$, indipendenti. A che cosa converge ${G_n = (U_1 U_2 \cdots U_n)^{1/n}}$?
+> Un esempio. Moltiplichi {n} numeri uniformi fra 0 e 1 e prendi la radice ennesima: è la loro media geometrica. A che cosa converge?
+[f] \ln G_n = \frac1n \sum_{i=1}^n \ln U_i \xrightarrow{q.c.} E[\ln U_1] = -1 \;\Longrightarrow\; G_n \xrightarrow{q.c.} e^{-1} \approx 0{,}368
+> Passa ai logaritmi, e la media geometrica diventa una media aritmetica. Il logaritmo di un'uniforme, cambiato di segno, è un'esponenziale di parametro 1: quindi la media dei logaritmi è {−1::meno 1}. Per la legge forte il logaritmo tende a {−1::meno 1}, e per la continuità dell'esponenziale il limite è {1/e::uno fratto e}, circa 0,368.
+
+=== 4.19 Senza media, niente legge. La Cauchy
+--- clip: cauchylgn
+@0 > La legge dei grandi numeri vuole che la media esista. Che cosa succede se non esiste? Partiamo da osservazioni normali, e seguiamo la media corrente da 1 a 100 000 osservazioni.
+@1 > Le tre storie si assestano presto, e si stringono attorno a zero.
+@2 > Con osservazioni di Cauchy, che non hanno media, è diverso: la media corrente non si assesta mai.
+@3 > Ogni tanto arriva un valore enorme, e la media salta di colpo.
+@4 > All'osservazione numero 9 302 arriva quasi 14 000, e la media sale di 1,5.
+@5 > Alla numero 46 447 ne arriva uno enorme e negativo, e la media scende di 1,3. Succede anche con {n} grandissimo.
+@6 > Il motivo è sorprendente: la media di {n} Cauchy indipendenti ha la stessa legge di una sola Cauchy. Mediare non serve a niente.
+@7 > La probabilità che la media disti da zero più di 1 è un mezzo con un'osservazione, e resta un mezzo con centomila.
+@8 > Senza media, quindi, non vale nemmeno la legge debole.
+
+--- Il conto, e il viceversa della legge forte
+[f] \varphi_{M_n}(t) = \Big(\varphi\big(\tfrac tn\big)\Big)^n = \Big(e^{-|t|/n}\Big)^n = e^{-|t|}
+> La funzione caratteristica della Cauchy è {e^{−|t|}::e alla meno valore assoluto di ti}. Quella della media è la potenza {n}-esima, calcolata in {t/n::ti fratto enne}: la {n} si semplifica, e ritrovi la stessa legge.
+[teo:Viceversa della legge forte] Se le $X_i$ sono iid con $E|X_1| = \infty$, con probabilità 1 $M_n$ non converge a nessun numero finito.
+> Non è una stranezza della Cauchy. Se le variabili sono {iid::i i di} e il valore atteso del valore assoluto è infinito, con probabilità 1 la media campionaria non converge a nessun numero finito.
+[dim] $E|X_1| = \infty \Rightarrow \sum_n P(|X_n| \ge n) = \infty$, quindi $|X_n| \ge n$ infinite volte. Ma se $M_n \to L$ allora $\dfrac{X_n}{n} = M_n - \dfrac{n-1}{n}\,M_{n-1} \to 0$.
+> Se quel valore atteso è infinito, la somma delle probabilità che {|Xₙ| ≥ n::il valore assoluto di ics enne arrivi almeno a enne} diverge. Per il secondo lemma di Borel e Cantelli succede infinite volte. Ma se {Mₙ} convergesse, {Xₙ/n} tenderebbe a zero, e quindi da un certo punto in poi non succederebbe più. È una contraddizione.
+[ric] Per variabili iid: $M_n$ converge q.c. a un numero finito $\iff E|X_1| < \infty$.
+> Mettendo insieme i due teoremi: per variabili {iid::i i di} la media campionaria si stabilizza se e solo se il valore atteso esiste finito.
+
+=== 4.20
+--- Il quarto modo: convergono le leggi
+[def:Convergenza in legge] $X_n \xrightarrow{d} X$ se $F_n(x) \to F(x)$ per ogni $x$ in cui $F$ è <b>continua</b>
+> L'ultimo modo di convergere confronta soltanto le leggi, cioè le funzioni di ripartizione. {Xₙ} converge in legge a {X} se le ripartizioni convergono in ogni punto in cui la ripartizione limite è continua.
+[] Contano solo le ripartizioni: le $X_n$ possono vivere su spazi diversi, e si scrive anche $X_n \xrightarrow{d} N(0,1)$.
+> Le variabili possono anche essere definite su spazi di probabilità diversi, perché non si confrontano mai i loro valori. Per questo, a destra della freccia, puoi scrivere direttamente una legge.
+[grafico] -0.6 1.2 | x>=0.3?1:0.025 | x>=0?1.03:0 | scalini | ymax 1.2 | segna 0:0 0.3:1/n
+> Perché si escludono i punti di salto? Prendi le costanti {1/n::uno fratto enne}, che tendono a zero. La ripartizione, in blu, salta in {1/n::uno fratto enne}; quella del limite, in arancio, salta in zero. In ogni punto diverso da zero convergono. In zero no: la blu vale sempre 0, l'arancio vale 1. Se quel punto contasse, dovremmo dire che {1/n::uno fratto enne} non tende a zero.
+[es:Due casi già noti] $\mathrm{Bin}\big(n, \tfrac{\lambda}{n}\big) \xrightarrow{d} \mathrm{Poisson}(\lambda)$. $\quad$ Per $\omega^n$: $F_n(x) = x^{1/n} \to 1$ se $0 < x \le 1$, quindi ${\omega^n \xrightarrow{d} 0}$.
+> L'hai già incontrata nel capitolo 2: la binomiale con {n} prove e probabilità {λ/n::lambda fratto enne} tende alla Poisson. E anche il nostro {ωⁿ::omega alla enne} converge in legge a zero, perché la sua ripartizione tende a 1 in ogni punto positivo.
+
+=== 4.21
+--- clip: legami
+@0 > Abbiamo quattro modi di convergere: quasi certamente, in media quadratica, in probabilità, in legge. Mettiamo in ordine i legami.
+@1 > Quasi certa implica in probabilità, e media quadratica implica in probabilità: le hai già viste.
+@2 > La probabilità implica la legge. Per {n} grande la ripartizione di {Xₙ} resta stretta fra {F(x − ε)} ed {F(x + ε)}, e poi {ε} tende a zero.
+@3 > Nessun altro verso vale in generale. L'onda che scorre converge in probabilità e in media quadratica.
+@4 > Ma ogni esito viene visitato infinite volte, quindi non converge quasi certamente.
+@5 > Il picco che si alza converge quasi certamente.
+@6 > Ma il suo momento secondo esplode, quindi non converge in media quadratica.
+@7 > Resta la legge. {X} è il lancio di una moneta, e {Xₙ} è {1 − X}. La legge è la stessa, ma la distanza vale sempre 1: in legge converge, in probabilità no.
+@8 > C'è un'eccezione: se il limite è una costante, la convergenza in legge basta per avere quella in probabilità.
+@9 > In sintesi: la probabilità sta al centro, la legge è la più debole, quasi certa e media quadratica non si confrontano.
+
+--- Dalla probabilità alla legge
+[f] F(x-\varepsilon) - q_n \le F_n(x) \le F(x+\varepsilon) + q_n, \quad q_n = P(|X_n - X| > \varepsilon)
+> Vediamo la dimostrazione che mancava. Se {Xₙ} sta sotto una soglia, e dista da {X} al più {ε}, allora {X} sta sotto quella soglia aumentata di {ε}. Nell'altro verso si ragiona allo stesso modo. Con le probabilità diventa questa doppia disuguaglianza.
+[] Prima $n \to \infty$: $q_n$ sparisce. Poi $\varepsilon \to 0$: gli estremi tendono a $F(x)$, se $F$ è continua in $x$.
+> Prima fai crescere {n}, e le probabilità di scarto spariscono. Poi fai tendere {ε} a zero: se {F} è continua in quel punto, i due estremi si chiudono sullo stesso valore, e la ripartizione in mezzo è costretta a seguirli. Ecco dove serve la continuità.
+[dim:Il limite costante] $P(|X_n - c| > \varepsilon) \le F_n(c-\varepsilon) + 1 - F_n(c+\varepsilon) \to 0 + 1 - 1 = 0$
+> E per il limite costante? La ripartizione di una costante {c} vale 0 prima di {c} e 1 dopo. Quindi la probabilità che {Xₙ} cada fuori dalla fascia attorno a {c} tende a zero: è proprio la convergenza in probabilità.
+
+=== 4.22
+--- clip: campana
+@0 > Cambiamo domanda. Una cassiera serve 100 clienti indipendenti. Ognuno richiede in media 200 secondi, con deviazione standard 80.
+@1 > Con che probabilità il totale supera 21 000 secondi, quasi sei ore? Della forma dei tempi non sai altro, e quindi la legge esatta della somma non la puoi calcolare.
+@2 > Guardiamo da vicino che cosa succede quando si somma, usando i dadi. Un dado solo ha una forma piatta.
+@3 > Con due dadi compare una punta: il 7 si ottiene in sei modi, il 2 e il 12 in uno solo.
+@4 > Con quattro dadi la punta si arrotonda, e somiglia già a una campana.
+@5 > Con 10 dadi la campana è netta. La media cresce come {n}, la dispersione soltanto come radice di {n}.
+@6 > Con 30 dadi la curva è più a destra e più larga, ma la forma è la stessa.
+@7 > Succede anche con i 100 clienti: se ripeti la giornata tante volte, i totali si raccolgono in una campana attorno a 20 000 secondi.
+@8 > La probabilità che cerchi è l'area a destra di 21 000. Per calcolarla serve il teorema limite centrale.
+
+=== 4.23
+--- clip: tlcstandard
+@0 > Prendiamo un caso estremo: tempi esponenziali di media 1, una legge molto asimmetrica. Sommiamone {n}.
+@1 > La somma ha media {n} e deviazione standard {√n}: la curva si sposta a destra e si allarga senza fermarsi.
+@2 > Per fermarla bisogna standardizzare. Prima sottrai la media, e le curve si centrano in zero.
+@3 > Poi dividi per la deviazione standard. Adesso tutte hanno media 0 e varianza 1.
+@4 > Chiamiamo {Zₙ} la somma standardizzata. Con un solo addendo la probabilità di stare sotto lo zero è 0,6321, mentre per la normale è 0,5.
+@5 > Con 2 e con 5 addendi la curva si raddrizza, e la probabilità scende.
+@6 > Con 10 e con 30 addendi la forma è già quasi la campana.
+@7 > Con 100 addendi siamo a 0,5133: le due curve quasi coincidono.
+@8 > È il teorema limite centrale: qualunque sia la legge di partenza, con media e varianza finite, {Zₙ} converge in legge alla normale standard.
+
+--- Il teorema limite centrale: enunciato e uso
+[teo:Teorema limite centrale] $X_1, X_2, \dots$ iid, con media $\mu$ e varianza $\sigma^2$ finite, $\sigma^2 > 0$. Allora ${Z_n = \dfrac{S_n - n\mu}{\sigma\sqrt n} \xrightarrow{d} N(0,1)}$, cioè ${P(Z_n \le x) \to \Phi(x)}$ per ogni $x$
+> Le ipotesi sono: variabili indipendenti, con la stessa legge, media e varianza finite, varianza positiva. La tesi: in ogni punto {x} la ripartizione della somma standardizzata tende a {Φ(x)}.
+[f] S_n \approx N(n\mu,\; n\sigma^2), \qquad M_n \approx N\Big(\mu,\; \frac{\sigma^2}{n}\Big)
+> In pratica, per {n} grande, tratti la somma come una normale con media {nμ} e varianza {nσ²}, e la media campionaria come una normale con media {μ} e varianza {σ²/n::sigma quadro fratto enne}. È un'approssimazione, e il teorema non dice quanto sia grande l'errore.
+[f] P(|M_n - \mu| \le \varepsilon) \approx 2\,\Phi\Big(\frac{\varepsilon\sqrt n}{\sigma}\Big) - 1
+> La legge dei grandi numeri dice che la media si avvicina a {μ}. Questo teorema dice anche come: lo scarto è dell'ordine di {σ/√n}, e ha la forma di una campana. Questa formula ti dà la probabilità di un errore al più {ε}.
+[att] A diventare normale è la <b>somma</b> (o la media), non i dati.
+> L'errore più comune è credere che i dati diventino normali. Un milione di tempi di attesa ha lo stesso istogramma asimmetrico di sempre. Una campana è la legge del loro totale, cioè come varierebbe il totale se ripetessi tutto l'esperimento.
+
+=== 4.24
+--- La cassiera: tre passi
+[f] E[S] = 100 \times 200 = 20\,000, \qquad \sigma_S = 80 \times \sqrt{100} = 800
+> Torniamo alla cassiera. Primo passo: media e deviazione standard della somma. La media è 20 000 secondi. La deviazione standard si moltiplica per la radice di 100, non per 100: fa 800.
+[f] z = \frac{21\,000 - 20\,000}{800} = 1{,}25
+> Secondo passo: standardizza la soglia. 21 000 sta a 1,25 deviazioni standard sopra la media.
+[f] P(S > 21\,000) \approx 1 - \Phi(1{,}25) = 1 - 0{,}8944 = 0{,}1056
+> Terzo passo: leggi la tavola. La probabilità è circa 0,1056, poco più del 10%.
+[nota] ${P(|S - 20\,000| \ge 1000)}$: Chebyshev garantisce al più ${\dfrac{800^2}{1000^2} = 0{,}64}$; il teorema dà circa $2 \times 0{,}1056 \approx 0{,}211$.
+> Confrontalo con Chebyshev. Per uno scarto di almeno 1 000 secondi, da una parte o dall'altra, Chebyshev garantisce al più 0,64, mentre il teorema dà circa 0,211. Una è una garanzia, l'altro un'approssimazione.
+[es:Il corriere] 48 parcheggi, ciascuno uniforme fra 0 e 10 minuti: $E[S] = 240$, ${\mathrm{Var}(S) = 48 \times \frac{100}{12} = 400}$, $\sigma_S = 20$. $\;{P(S > 250) \approx 1 - \Phi(0{,}5) = 0{,}3085}$
+> Un corriere fa 48 consegne, e per ognuna perde un tempo uniforme fra 0 e 10 minuti. La somma ha media 240 e varianza 400, quindi deviazione standard 20. Superare 250 minuti ha probabilità 0,3085.
+
+=== 4.25
+--- clip: demoivre
+@0 > Il caso più usato è quello in cui gli addendi valgono 0 o 1. Lancia una moneta 10 volte e scrivi 1 per testa, 0 per croce.
+@1 > La somma conta le teste: è una binomiale, con media {np::enne pi}.
+@2 > La normale con la stessa media e la stessa varianza passa già vicino alle colonne.
+@3 > Facciamo crescere {n} e ingrandiamo il disegno: le colonne si assottigliano, la curva resta la stessa.
+@4 > Con 160 lanci curva e colonne quasi coincidono, con 640 non si distinguono più.
+@5 > Standardizzata, la binomiale tende alla normale standard: è il teorema di De Moivre e Laplace.
+@6 > E se {p} non è un mezzo? Con {p = 0,2} e 10 prove le colonne sono storte.
+@7 > Ma al crescere di {n} la forma si raddrizza, per ogni {p} fisso.
+@8 > Attenzione alla parola fisso. Se {p} diventa sempre più piccolo e {np::enne pi} resta costante, il limite è la Poisson, non la campana.
+
+--- L'enunciato
+[teo:De Moivre–Laplace] $S_n \sim \mathrm{Bin}(n,p)$, $0 < p < 1$ fissato: $\;\dfrac{S_n - np}{\sqrt{np(1-p)}} \xrightarrow{d} N(0,1)$, cioè ${\mathrm{Bin}(n,p) \approx N\big(np,\; np(1-p)\big)}$
+> L'enunciato è il teorema limite centrale applicato a {n} Bernoulli indipendenti, e la dimostrazione è tutta qui.
+
+=== 4.26
+--- clip: correzione
+@0 > La binomiale assume solo valori interi, la normale è continua. Ecco un dettaglio che conta. Sedici lanci di una moneta equa danno queste colonne.
+@1 > La curva ha media 8 e deviazione standard 2. Vuoi la probabilità di al più 10 teste, cioè la somma delle colonne da 0 a 10.
+@2 > Se fermi la curva a 10, tagli a metà l'ultima colonna. Il confine giusto è dove la colonna finisce, cioè 10,5.
+@3 > Il valore esatto è 0,8949.
+@4 > Senza correzione {z} vale 1, e ottieni 0,8413: manca mezza colonna.
+@5 > Con la correzione {z} vale 1,25, e ottieni 0,8944. L'errore scende da 0,05 a meno di un millesimo.
+@6 > Per un valore singolo la correzione è indispensabile, perché senza l'area sarebbe zero. Per esattamente 8 teste dà 0,1974, contro 0,1964.
+@7 > La regola: scrivi l'evento con minore o uguale, oppure maggiore o uguale, e allarga di mezza unità verso l'esterno.
+
+--- La correzione di continuità, caso per caso
+[tab] Evento | Confine | Approssimazione // $P(X \le k)$ | $k + \frac12$ | $\Phi\big(\frac{k + 1/2 - \mu}{\sigma}\big)$ // $P(X < k) = P(X \le k-1)$ | $k - \frac12$ | $\Phi\big(\frac{k - 1/2 - \mu}{\sigma}\big)$ // $P(X \ge k)$ | $k - \frac12$ | $1 - \Phi\big(\frac{k - 1/2 - \mu}{\sigma}\big)$ // $P(X > k) = P(X \ge k+1)$ | $k + \frac12$ | $1 - \Phi\big(\frac{k + 1/2 - \mu}{\sigma}\big)$
+> Ecco i quattro casi. Non impararli a memoria: chiediti se la barra di {k} è dentro o fuori dall'evento. Al più {k}: è dentro, e il confine è mezza unità dopo. Meno di {k}: è fuori, e il confine è mezza unità prima. Per almeno {k} e più di {k} si ragiona allo stesso modo.
+[f] P(a \le X \le b) \approx \Phi\Big(\frac{b + \frac12 - \mu}{\sigma}\Big) - \Phi\Big(\frac{a - \frac12 - \mu}{\sigma}\Big)
+> Per un intervallo allarghi da tutte e due le parti. La correzione vale per ogni somma a valori interi: binomiale, Poisson, dadi. Per le grandezze continue non serve.
+[nota:Teorema locale (senza dimostrazione)] Vicino al centro $P(X = k) \approx \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-(k-\mu)^2/(2\sigma^2)}$
+> Vicino al centro puoi anche leggere direttamente l'altezza: la probabilità di un singolo valore è circa la densità normale in quel punto. È il teorema locale di De Moivre e Laplace.
+
+=== 4.27
+--- Normale o Poisson?
+[ric:Regola pratica] La normale va bene se $np \ge 10$ e $n(1-p) \ge 10$. Se $p$ è piccolo e $np$ è moderato, meglio la Poisson.
+> Quando ti puoi fidare? La regola pratica chiede che i successi attesi e i fallimenti attesi siano tutti e due almeno 10. È una convenzione, non un teorema. Se {p} è vicino a 1, conta i fallimenti al posto dei successi.
+[tab] $X$ | $k$ | $P(X \le k)$ esatto | Poisson$(np)$ | normale con correzione // Bin(100; 0,02) | 1 | 0,4033 | <b>0,4060</b> | 0,3605 // Bin(100; 0,5) | 45 | 0,1841 | 0,2669 | <b>0,1841</b> // Bin(1000; 0,05) | 40 | 0,0806 | 0,0861 | <b>0,0840</b>
+> Tre casi. Con {p} piccolo e due successi attesi vince la Poisson. Con {p} uguale a un mezzo la normale è quasi esatta, e la Poisson sbaglia molto. Con {p} piccolo ma 50 successi attesi le due sono vicine, e la normale è di poco migliore.
+[nota] Con $n = 100$ e la correzione, l'errore massimo è $0{,}0003$ per ${p = 0{,}5}$ e $0{,}0175$ per ${p = 0{,}1}$.
+> L'errore cresce quando {p} si allontana da un mezzo, perché la binomiale diventa asimmetrica, e la correzione di continuità non può farci niente.
+
+--- Esercizio guidato: l'assegnazione alle sezioni
+[es] 400 iscritti, ciascuno nella sezione A o B con una moneta equa. Con che probabilità alla A ne vanno almeno 215?
+> Una scuola assegna 400 iscritti a due sezioni con una moneta equa. Con che probabilità alla sezione {A} ne vanno almeno 215?
+[f] X \sim \mathrm{Bin}(400, \tfrac12): \quad \mu = 200, \quad \sigma^2 = 400 \times \tfrac14 = 100, \quad \sigma = 10
+> Riconosci una binomiale. La media è 200, la varianza 100, la deviazione standard 10. La regola pratica è ampiamente rispettata.
+[f] P(X \ge 215) \approx 1 - \Phi\Big(\frac{214{,}5 - 200}{10}\Big) = 1 - \Phi(1{,}45) = 0{,}0735
+> Almeno 215 include la barra del 215, che comincia a 214,5. Quindi {z} vale 1,45, e la probabilità è 0,0735, uguale al valore esatto fino alla quarta cifra.
+[att] Con il confine a 215: $1 - \Phi(1{,}5) = 0{,}0668$, cioè circa il 9% in meno.
+> Senza la correzione troveresti 0,0668: nelle code mezza unità pesa.
+[es:La palestra] $X \sim \mathrm{Bin}(400;\,\tfrac14)$ iscritti presenti, $\mu = 100$, $\sigma = 8{,}660$. Quanti armadietti $c$ perché $P(X > c) \le 0{,}01$?
+> E il problema inverso. In una palestra i presenti sono in media 100, con deviazione standard 8,660. Quanti armadietti servono perché manchino con probabilità al più l'1%?
+[f] \frac{c + \frac12 - 100}{8{,}660} \ge 2{,}326 \;\Longrightarrow\; c \ge 119{,}64 \;\Longrightarrow\; c = 120
+> Più di {c} presenti ha il confine in {c} più un mezzo. Imponi che il valore standardizzato superi il quantile 2,326, isoli {c}, e arrotondi all'intero superiore: 120 armadietti.
+
+=== 4.28
+--- La Poisson con parametro grande
+[f] \mathrm{Poisson}(\lambda) \approx N(\lambda, \lambda) \qquad \text{per } \lambda \text{ grande}
+> Il teorema vale per ogni somma di variabili indipendenti con la stessa legge e varianza finita. Una Poisson di parametro intero {m} è la somma di {m} Poisson di parametro 1. Quindi, se il parametro è grande, si comporta come una normale con media e varianza uguali a {λ}.
+[es:Il centralino] $X \sim \mathrm{Poisson}(100)$, $\sigma = 10$: $\; P(90 \le X \le 110) \approx \Phi(1{,}05) - \Phi(-1{,}05) = 0{,}7062$
+> Un centralino riceve in media 100 chiamate al minuto. Con che probabilità ne arrivano da 90 a 110? I valori sono interi, quindi allarghi da 89,5 a 110,5, e {z} vale più o meno 1,05. Ottieni 0,7062, contro il valore esatto 0,7065.
+[nota] Somma di $n$ attese $\mathrm{Exp}(\lambda)$: è una $\Gamma(n,\lambda) \approx N\big(\frac n\lambda, \frac{n}{\lambda^2}\big)$, senza correzione.
+> Anche la somma di {n} esponenziali, cioè una Gamma, si approssima con una normale, che ha media {n/λ::enne fratto lambda} e varianza {n/λ²::enne fratto lambda quadro}. Qui i valori sono continui, e la correzione non serve.
+
+=== 4.29
+--- clip: quantidati
+@0 > Torniamo alla domanda: quanti dati servono? Vuoi stimare la frazione di pezzi difettosi con un errore al più 0,02 e probabilità 0,95.
+@1 > Con 100 pezzi, nella fascia di tolleranza cade solo il 31% dell'area. Aumentando {n} la curva si stringe.
+@2 > Serve che {ε√n/σ::epsilon radice di enne fratto sigma} arrivi almeno a 1,96. Nel caso peggiore {σ} è un mezzo, e trovi 2 401 pezzi.
+@3 > Chebyshev ne garantiva 12 500: il teorema ne chiede circa un quinto.
+@4 > Se sai che {p} è al più 0,1 ne bastano 865, contro 4 500.
+@5 > Lo stesso rapporto vale per la stima di {π}: circa 104 000 punti invece di 540 000.
+@6 > Un altro esempio: la durata di una batteria ha deviazione standard 80 minuti, nota da misure precedenti. Vuoi la durata media con un errore di al più 10 minuti e probabilità 0,95.
+@7 > Fai {1,96 × 80/10::1,96 per 80 diviso 10}, ed elevi al quadrato: 245,9, quindi 246 batterie. Per dimezzare l'errore a 5 minuti ne servono 984, il quadruplo.
+
+--- La formula, e che cosa fare se σ non si conosce
+[f] 2\,\Phi\Big(\frac{\varepsilon\sqrt n}{\sigma}\Big) - 1 \ge 1 - \delta \iff \frac{\varepsilon \sqrt n}{\sigma} \ge z \iff n \ge \Big(\frac{z\,\sigma}{\varepsilon}\Big)^2
+> Chiedi che la probabilità di un errore al più {ε} sia almeno {1 − δ}. Equivale a chiedere che {ε√n/σ::epsilon radice di enne fratto sigma} superi il quantile {z}, quello con {Φ(z) = 1 − δ/2::fi di zeta uguale a uno meno delta mezzi}. Isola {n}, ed eleva al quadrato.
+[li] $z = 1{,}96$ per il 95%, $z = 2{,}576$ per il 99%. Per una frequenza $\sigma \le \frac12$. Arrotonda sempre <b>per eccesso</b>.
+> I quantili da ricordare sono 1,96 per il 95% e 2,576 per il 99%. La sigma è quella di un singolo dato: per una frequenza è al più un mezzo. E si arrotonda sempre per eccesso.
+[teo:Lemma di Slutsky (senza dimostrazione)] Se $Z_n \xrightarrow{d} Z$ e $V_n \xrightarrow{P} c \neq 0$, allora $\dfrac{Z_n}{V_n} \xrightarrow{d} \dfrac{Z}{c}$
+> E se la sigma non la conosci? La sostituisci con la deviazione standard campionaria. Lo autorizza il lemma di Slutsky: se il numeratore converge in legge e il denominatore converge in probabilità a una costante diversa da zero, il rapporto converge in legge al rapporto dei limiti.
+[f] \frac{\sqrt n\,(M_n - \mu)}{S} = \frac{\sqrt n\,(M_n-\mu)/\sigma}{S/\sigma} \xrightarrow{d} N(0,1)
+> Qui il numeratore tende alla normale standard, e la deviazione standard campionaria divisa per quella vera tende a 1 per la legge dei grandi numeri. Quindi per {n} grande le formule restano valide.
+
+=== 4.30
+--- Quattro casi in cui stare attenti
+[att:Varianza infinita] Senza $E[X^2] < \infty$ manca la $\sigma$ con cui standardizzare. Per la Cauchy $M_n$ resta una Cauchy: niente campana.
+> Il teorema ha dei limiti. Primo: la varianza deve essere finita. La media di {n} Cauchy resta una Cauchy, senza nessuna campana. Se la media esiste ma la varianza è infinita, la media campionaria converge lo stesso, però con fluttuazioni più grandi e un limite che non è normale.
+[teo:Berry–Esseen (senza dimostrazione)] Se $\rho = E|X_1 - \mu|^3 < \infty$, allora $|P(Z_n \le x) - \Phi(x)| \le \dfrac{C\rho}{\sigma^3 \sqrt n}$ per ogni $x$, con $C < \frac12$
+> Secondo: {n} piccolo, o legge molto asimmetrica. Il teorema di Berry ed Esseen dà un tetto all'errore: è dell'ordine di {1/√n::uno fratto radice di enne}, ed è più alto quando la legge è asimmetrica o ha code pesanti. Per 100 esponenziali garantisce un errore sotto 0,121, mentre quello vero è 0,013.
+[att:Eventi rari] Per 100 esponenziali $P(S_{100} > 150)$ vale $5{,}9 \cdot 10^{-6}$, la normale dà $2{,}9 \cdot 10^{-7}$.
+> Terzo: le code. L'errore assoluto è minuscolo, ma quello relativo può essere enorme. Per 100 esponenziali di media 1, superare 150 ha una probabilità circa venti volte più grande di quella che dà la normale. Per gli eventi rarissimi servono altri strumenti.
+[att:Dipendenza] Se $X_k = X_1$ per ogni $k$, allora $S_n = nX_1$ ha sempre la forma di $X_1$.
+> Quarto: l'indipendenza. Se gli addendi sono sempre la stessa variabile, la somma ha la forma di quella variabile, per ogni {n}. Quanto alla stessa legge, esistono versioni più generali, di Lindeberg e di Ljapunov, che chiedono che nessun addendo domini la somma.
+
+=== 4.31 Lo sviluppo della funzione caratteristica vicino a zero
+--- Primo strumento: lo sviluppo vicino a 0
+[] Per dimostrare il teorema limite centrale servono tre strumenti.
+> Prepariamo la dimostrazione del teorema limite centrale. Servono tre strumenti: il primo dice com'è fatta la funzione caratteristica vicino a zero.
+[teo:Sviluppo vicino a 0] Se $E|X| < \infty$: $\;{\varphi(t) = 1 + i\mu t + o(t)}$.<br>Se $E[X^2] < \infty$: $\;{\varphi(t) = 1 + i\mu t - \dfrac{\sigma^2 + \mu^2}{2}\,t^2 + o(t^2)}$.
+> Se la media esiste, vicino a zero la funzione caratteristica è 1 più {iμt}, più un resto trascurabile rispetto a {t}. Se esiste anche il momento secondo, lo sviluppo arriva al secondo ordine, e il coefficiente è meno metà del momento secondo, che è {σ² + μ²::sigma quadro più mu quadro}.
+[dim] $\varphi(0) = 1$, $\;\varphi'(0) = iE[X] = i\mu$, $\;\varphi''(0) = i^2 E[X^2] = -(\sigma^2 + \mu^2)$, poi Taylor con resto di Peano.
+> È la formula di Taylor. Le derivate della funzione caratteristica in zero sono legate ai momenti: la prima è {iμ::i per mu}, la seconda è meno il momento secondo.
+[ric] Con $\mu = 0$ e $\sigma^2 = 1$: $\quad \varphi(t) = 1 - \dfrac{t^2}{2} + o(t^2)$
+> Il caso che useremo è quello standardizzato: con media zero e varianza 1 restano 1 meno {t²/2::ti quadro mezzi}, più un resto trascurabile. Della legge di partenza non rimane altro, ed è per questo che il limite è sempre lo stesso.
+
+=== 4.32
+--- Secondo strumento: nasce l'esponenziale
+[teo:Lemma] Se $z_n \to z$, numeri <b>complessi</b>, allora $\Big(1 + \dfrac{z_n}{n}\Big)^n \to e^z$
+> Il secondo strumento è il limite che fa nascere l'esponenziale. Lo conosci con un numero reale fisso. Qui il numero è complesso, e può cambiare con {n}, purché converga.
+[dim] $a = 1 + \dfrac{z_n}{n}$, $\;b = e^{z_n/n}$. Poiché $b^n = e^{z_n} \to e^z$, basta mostrare che $a^n - b^n \to 0$.
+> Per dimostrarlo confronta {a = 1 + zₙ/n::a, cioè uno più zeta enne fratto enne,} con {b}, l'esponenziale dello stesso numero. La potenza {n}-esima di {b} tende già a quello che vuoi. Resta da controllare la differenza delle potenze.
+[f] |a^n - b^n| \;\le\; n\,|a-b|\,\max(|a|,|b|)^{n-1} \;\le\; n \cdot \frac{|z_n|^2}{n^2}\, e^{|z_n|} \;\longrightarrow\; 0
+> La differenza delle potenze è al più {n} volte la differenza delle basi, per un fattore che resta limitato. Le basi differiscono solo dal secondo ordine in poi, cioè di circa {1/n²::uno fratto enne quadro}. Moltiplicando per {n} resta {1/n::uno fratto enne}, che tende a zero.
+
+=== 4.33
+--- Terzo strumento: la continuità di Lévy
+[teo:Continuità di Lévy (senza dimostrazione)] $X_n \xrightarrow{d} X \iff \varphi_n(t) \to \varphi(t)$ per ogni $t$ reale
+> Il terzo strumento è il ponte fra le funzioni caratteristiche e le leggi. Il teorema di Lévy dice che {Xₙ} converge in legge a {X} se e solo se le funzioni caratteristiche convergono in ogni punto.
+[nota] Basta anche che $\varphi_n(t) \to \psi(t)$ per ogni $t$, con $\psi$ <b>continua in 0</b>: allora $\psi$ è la funzione caratteristica del limite.
+> C'è una versione più generale: se il limite è una funzione qualunque, ma continua in zero, allora quella funzione è la funzione caratteristica di una variabile, e le leggi convergono alla sua.
+
+--- clip: philimite
+@0 > Mettiamo insieme i tre strumenti. Se le leggi convergono, convergono anche le funzioni caratteristiche, punto per punto.
+@1 > Per esempio, la binomiale con {n} prove e media 2 tende alla Poisson. Le colonne si assestano e, nel piano complesso, la curva si srotola fino a quella della Poisson.
+@2 > Lévy dice anche il contrario, che è la parte utile: se convergono le funzioni caratteristiche, convergono le leggi.
+@3 > A {t} fissato, la funzione caratteristica della binomiale ha proprio la forma {(1 + z/n)ⁿ::uno più zeta fratto enne, alla enne}.
+@4 > Moltiplicando {n} volte per lo stesso numero si traccia un cammino che, per {n} grande, arriva in {e^z}: è la funzione caratteristica della Poisson.
+@5 > È il limite notevole dell'esponenziale, esteso ai numeri complessi. Per Lévy, la binomiale tende alla Poisson.
+@6 > Terzo pezzo, lo sviluppo. Per una moneta che vale più o meno 1 la funzione caratteristica è il coseno, e vicino a zero è 1 meno {t²/2::ti quadro mezzi}.
+@7 > La somma standardizzata di {n} monete ha per funzione caratteristica {cos(t/√n)ⁿ::il coseno di ti fratto radice di enne, elevato alla enne}. Al crescere di {n} si avvicina a quella della normale standard.
+@8 > Sviluppo, lemma e continuità di Lévy: è lo schema della dimostrazione.
+
+=== 4.34
+--- La dimostrazione, in quattro passi
+[idea] Basta far vedere che $\varphi_{Z_n}(t) \to e^{-t^2/2}$ per ogni $t$: il resto lo fa Lévy.
+> L'obiettivo è uno solo: mostrare che la funzione caratteristica di {Zₙ} tende, per ogni {t}, a {e^{−t²/2}::e alla meno ti quadro mezzi}, che è quella della normale standard.
+[f] Z_n = \frac{Y_1 + \dots + Y_n}{\sqrt n}, \quad Y_k = \frac{X_k - \mu}{\sigma} \quad\Longrightarrow\quad \varphi_{Z_n}(t) = \varphi\Big(\frac{t}{\sqrt n}\Big)^n
+> Passo 1. Standardizza ogni addendo: le {Yₖ} hanno media 0 e varianza 1, e {Zₙ} è la loro somma divisa per {√n}. La funzione caratteristica di una somma di variabili indipendenti è il prodotto, e i fattori sono tutti uguali: ottieni una potenza {n}-esima. Dividere per {√n} divide l'argomento {t}.
+[f] \varphi\Big(\frac{t}{\sqrt n}\Big) = 1 + \frac{z_n}{n}, \qquad z_n = -\frac{t^2}{2} + n\,r_n \;\longrightarrow\; -\frac{t^2}{2}
+> Passo 2. Con {t} fissato, {t/√n} tende a zero, quindi puoi usare lo sviluppo: 1 meno {t²/(2n)::ti quadro fratto due enne}, più un resto {rₙ} piccolo rispetto a {1/n::uno fratto enne}. Lo scrivi come 1 più {zₙ/n::zeta piccolo enne fratto enne}, e {zₙ::zeta piccolo enne} tende a {−t²/2::meno ti quadro mezzi}.
+[f] \varphi_{Z_n}(t) = \Big(1 + \frac{z_n}{n}\Big)^n \;\longrightarrow\; e^{-t^2/2}
+> Passo 3. Elevi alla {n} e applichi il lemma: il limite è {e^{−t²/2}::e alla meno ti quadro mezzi}.
+[ric:Passo 4] $e^{-t^2/2}$ è la funzione caratteristica di $N(0,1)$: per Lévy $Z_n \xrightarrow{d} N(0,1)$.
+> Passo 4. Quella è la funzione caratteristica della normale standard. Per il teorema di Lévy {Zₙ} converge in legge alla normale standard, e il teorema è dimostrato.
+
+--- Dove entrano le ipotesi, e la legge di Khinchin
+[li] Indipendenza e stessa legge: passo 1. $\;$ Varianza finita: passo 2. $\;$ $\sigma > 0$: per standardizzare.
+> Controlla dove entrano le ipotesi. L'indipendenza e la stessa legge servono nel passo 1, per avere una potenza. La varianza finita serve nel passo 2, per arrivare al secondo ordine. La varianza positiva serve per poter standardizzare.
+[f] \varphi_{M_n}(t) = \varphi\Big(\frac tn\Big)^n = \Big(1 + \frac{i\mu t}{n} + o\big(\tfrac1n\big)\Big)^n \longrightarrow e^{i\mu t}
+> La stessa tecnica dimostra la legge di Khinchin. Se esiste solo la media, ti fermi al primo ordine: la funzione caratteristica di {Mₙ} tende a {e^{iμt}::e alla i mu ti}, che è quella della costante {μ}. Quindi {Mₙ} converge in legge a {μ}. Il limite è una costante, e allora converge anche in probabilità.
+
+=== 4.35
+--- Tre modi di guardare gli stessi arrivi
+[fig] 4.35#1
+> Clienti che entrano in un negozio, chiamate, guasti: eventi che avvengono in istanti casuali, uno alla volta. Puoi descriverli in tre modi. {Nₜ} conta gli arrivi fino al tempo {t}, ed è una scala che sale di 1 a ogni arrivo. Le {Tₙ} sono gli istanti degli arrivi. Le {Xₖ} sono le attese fra un arrivo e il successivo.
+[def:Processo di Poisson] Ha intensità $\lambda > 0$ se:<br>1. $N_0 = 0$, e gli arrivi avvengono uno alla volta;<br>2. i conteggi su intervalli <b>disgiunti</b> sono indipendenti;<br>3. $N(s, s+t] \sim \mathrm{Poisson}(\lambda t)$ per ogni $s \ge 0$ e $t \ge 0$.
+> La definizione chiede tre cose. Si parte da zero, e gli arrivi avvengono uno alla volta. I conteggi su intervalli disgiunti sono indipendenti: quello che è successo prima non dice niente su dopo. Il conteggio in un intervallo è una Poisson, con media {λ} per la lunghezza, dovunque si trovi l'intervallo.
+[att] $\lambda$ è il numero medio di arrivi <b>per unità di tempo</b>: in $\lambda t$ le unità di tempo devono coincidere.
+> {λ} si chiama intensità, o ritmo: è il numero medio di arrivi per unità di tempo. Se è espressa all'ora e il problema parla di minuti, converti prima di moltiplicare.
+
+--- clip: poissonproc
+@0 > I clienti entrano in un negozio a caso, in media 2 al minuto.
+@1 > Il conteggio parte da zero e sale di 1 a ogni arrivo.
+@2 > Gli stessi arrivi si leggono come istanti, oppure come attese.
+@3 > In media il conteggio cresce come {λt}.
+@4 > Prendi una finestra di 3 minuti e conta gli arrivi in sette giorni diversi: il numero cambia ogni volta.
+@5 > Se sposti la finestra, la legge del conteggio non cambia: conta solo la lunghezza.
+@6 > È una Poisson di media 2 per 3, cioè 6.
+@7 > Supponi che nella prima finestra arrivino 9 clienti, oppure soltanto 2. Cambia qualcosa per la seconda, che non la tocca?
+@8 > No: è sempre una Poisson di media 6, perché su finestre disgiunte i conteggi sono indipendenti.
+@9 > E da qualunque istante il processo riparte da capo, con la stessa intensità, senza memoria del passato.
+
+=== 4.36
+--- Conteggi in più istanti
+[f] P(N_{t_1} = k_1, \dots, N_{t_m} = k_m) = \prod_{i=1}^m e^{-\lambda(t_i - t_{i-1})}\, \frac{\big(\lambda(t_i - t_{i-1})\big)^{k_i - k_{i-1}}}{(k_i - k_{i-1})!}
+> Due conteggi che partono da zero, come {N₁} ed {N₃}, non sono indipendenti, perché il secondo contiene il primo. Lo sono gli incrementi sui tratti disgiunti. Il metodo è quindi tradurre i conteggi in incrementi, e moltiplicare le probabilità di Poisson.
+[es:Due arrivi al secondo] $P(N_1 = 2,\, N_3 = 5) = P(N_1 = 2)\,P\big(N(1,3] = 3\big) = \dfrac{e^{-2}\,2^2}{2!} \cdot \dfrac{e^{-4}\,4^3}{3!} \approx 0{,}0529$
+> Per esempio, con intensità 2 al secondo: 2 arrivi entro 1 secondo e 5 entro 3 secondi. Vuol dire 2 arrivi nel primo tratto e 3 nel secondo, che è lungo 2. Moltiplichi una Poisson di media 2 per una di media 4, e ottieni 0,0529.
+[att] Un <b>solo</b> conteggio di Poisson non basta: se tutti gli $N$ arrivi cadono nello stesso istante, il totale resta Poisson, ma le attese non sono esponenziali.
+> Attenzione: sapere che il totale in un'ora è una Poisson non basta per avere un processo di Poisson. Gli arrivi potrebbero cadere tutti nello stesso istante. Servono l'indipendenza e il ritmo costante su tutti gli intervalli.
+
+=== 4.37
+--- clip: attesepoisson
+@0 > Passiamo dai conteggi alle attese. I clienti arrivano al ritmo di 2 al minuto, e le attese sono le lunghezze dei tratti.
+@1 > La prima attesa supera {t} se e solo se fino a {t} non arriva nessuno. La probabilità è {e^{−λt}::e alla meno lambda ti}: è la coda di un'esponenziale.
+@2 > Anche le altre attese hanno la stessa legge, e sono indipendenti fra loro.
+@3 > Hai già aspettato un minuto e non è arrivato nessuno. Quanto manca al prossimo cliente?
+@4 > Il processo riparte da capo: l'attesa che resta è ancora esponenziale, in media mezzo minuto.
+@5 > Le due finestre sono disgiunte, quindi indipendenti: la probabilità di aspettare altri 0,7 minuti è 0,2466, la stessa di prima.
+@6 > Ecco il ponte fra conteggi e istanti. Almeno 3 arrivi entro {t}, e il terzo arrivo entro {t}, sono lo stesso evento.
+@7 > Il terzo istante è la somma di tre attese esponenziali indipendenti: è una Gamma, con media 1,5 minuti.
+
+--- Il teorema su arrivi e attese
+[teo:Arrivi e attese] (a) $X_1, X_2, \dots$ sono indipendenti, ciascuna $\mathrm{Exp}(\lambda)$.<br>(b) $T_n = X_1 + \dots + X_n \sim \Gamma(n, \lambda)$, con media $\frac{n}{\lambda}$ e varianza $\frac{n}{\lambda^2}$.<br>(c) $\{N_t \ge n\} = \{T_n \le t\}$.
+> Mettiamo tutto in un teorema. Le attese sono indipendenti ed esponenziali di parametro {λ}. L'istante dell'arrivo numero {n} è una Gamma, con media {n/λ::enne fratto lambda} e varianza {n/λ²::enne fratto lambda quadro}. E poi c'è il ponte fra conteggi e istanti.
+[dim] Un arrivo in ciascuno degli intervallini dopo $t_1 < \dots < t_n$ e nessuno altrove: $f(t_1, \dots, t_n) = \lambda^n e^{-\lambda t_n} = \displaystyle\prod_{k=1}^n \lambda e^{-\lambda x_k}$ $\;$ (il cambio $x_k = t_k - t_{k-1}$ ha determinante 1)
+> Perché le attese sono indipendenti? Calcoli la probabilità di un arrivo in ciascuno di {n} intervallini e nessuno altrove: i conteggi su tratti disgiunti si moltiplicano. Al limite ottieni la densità degli istanti. L'ultimo istante è la somma delle attese, quindi la densità si spezza in un prodotto di esponenziali.
+[nota:Tre definizioni equivalenti] Per incrementi. $\;$ Per attese iid $\mathrm{Exp}(\lambda)$. $\;$ Infinitesimale: $P(N_h = 1) = \lambda h + o(h)$, $P(N_h \ge 2) = o(h)$, con incrementi indipendenti e stazionari.
+> Vale anche il viceversa, e puoi definire il processo in tre modi equivalenti. Per incrementi. Con attese esponenziali indipendenti. Oppure dicendo che in un tempo piccolo {h} arriva un evento con probabilità circa {λh}, e due o più con probabilità trascurabile.
+[] Lanci ripetuti con probabilità $\frac{\lambda}{m}$ in ogni intervallino lungo $\frac1m$, e $m \to \infty$: binomiale → Poisson, geometrica → esponenziale, binomiale negativa → Gamma.
+> L'ultima immagine è la più intuitiva: una moneta lanciata in ogni intervallino di tempo. Rendendo gli intervallini sempre più corti, la binomiale diventa la Poisson, la geometrica diventa l'esponenziale, la binomiale negativa diventa la Gamma.
+
+=== 4.38
+--- Il ponte: dall'istante al conteggio
+[f] P(T_n \le t) = P(N_t \ge n) = 1 - \sum_{k=0}^{n-1} e^{-\lambda t}\, \frac{(\lambda t)^k}{k!}
+> Per sapere se l'arrivo numero {n} avviene entro {t} non serve nessun integrale: passi al conteggio, e sommi le probabilità di Poisson da 0 a {n − 1}.
+[es:Lo sportello] $\lambda = 0{,}5$ al minuto. Nessun cliente in 10 minuti: $e^{-5} = 0{,}0067$. Attesa oltre 4 minuti: $e^{-2} = 0{,}1353$.
+> A uno sportello arrivano 0,5 clienti al minuto. Nessun cliente in 10 minuti: la media è 5, e la probabilità {e⁻⁵::e alla meno 5}. Più di 4 minuti fra un cliente e il successivo: {e⁻²::e alla meno 2}, cioè 0,1353.
+[es:Il pronto soccorso] $\lambda = 3$ all'ora: il quarto paziente entro un'ora?<br>$P(T_4 \le 1) = P(N_1 \ge 4) = 1 - e^{-3}\big(1 + 3 + \tfrac92 + \tfrac{27}{6}\big) = 1 - 13e^{-3} \approx 0{,}3528$
+> Un pronto soccorso riceve 3 pazienti all'ora. Con che probabilità il quarto arriva entro un'ora? Traduci: almeno 4 arrivi in un'ora. Il conteggio è una Poisson di media 3. Togli da 1 le probabilità di 0, 1, 2 e 3 arrivi, e ottieni 0,3528.
+[f] E[T_4] = \tfrac43 \text{ ore}, \qquad \sigma_{T_4} = \tfrac{\sqrt4}{3} = \tfrac23 \text{ di ora}
+> Media e deviazione standard vengono dalla Gamma: quattro terzi di ora, e due terzi di ora.
+
+=== 4.39
+--- clip: sovrapposizione
+@0 > Che cosa succede se si sommano due flussi? Gli ordini arrivano dal sito, 3 al minuto, e dall'app, 2 al minuto, in modo indipendente.
+@1 > Mettiamoli sulla stessa linea del tempo.
+@2 > I conteggi si sommano.
+@3 > Il flusso totale è ancora un processo di Poisson, di intensità {3 + 2 = 5::3 più 2, cioè 5} al minuto.
+@4 > Chi arriva per primo? Da un istante fissato partono due attese, una per sorgente.
+@5 > Il primo ordine arriva al minimo delle due, che è un'esponenziale di parametro 5.
+@6 > Da un altro istante la gara riparte, e può vincere l'app.
+@7 > Il sito vince con probabilità 3 su 5: la sua intensità divisa per il totale.
+@8 > In mezzo minuto arrivano in media 2,5 ordini.
+@9 > La probabilità che non ne arrivi nessuno è {e^{−2,5}::e alla meno 2,5}, quindi almeno uno arriva con probabilità 0,9179.
+@10 > E il prossimo ordine viene dall'app con probabilità 0,4.
+
+--- Sovrapposizione: enunciato ed esercizio
+[teo:Sovrapposizione] $N^{(1)}, N^{(2)}$ processi di Poisson <b>indipendenti</b>, di intensità $\lambda_1, \lambda_2$ $\;\Longrightarrow\;$ $N^{(1)} + N^{(2)}$ è un processo di Poisson di intensità $\lambda_1 + \lambda_2$
+> I due processi devono essere indipendenti. La dimostrazione controlla la definizione: due arrivi simultanei hanno probabilità zero, i conteggi su tratti disgiunti restano indipendenti, e la somma di due Poisson indipendenti è una Poisson.
+[es:L'ufficio postale] Spedizioni: 1 al minuto. Bollettini: 3 al minuto. Totale: $\lambda = 4$.
+> In un ufficio postale arrivano clienti per le spedizioni, 1 al minuto, e per i bollettini, 3 al minuto. Insieme fanno 4 al minuto.
+[li] Nessun cliente in 30 secondi: $e^{-4 \times 1/2} = e^{-2} = 0{,}1353$. $\;$ Il primo è una spedizione: $\frac14$.
+> Nessuno nei primi 30 secondi: mezzo minuto per 4 fa 2, quindi {e⁻²::e alla meno 2}. Il primo cliente è una spedizione con probabilità 1 su 4.
+[li] Il quinto entro un minuto: ${P(N_1 \ge 5) = 1 - e^{-4}\big(1 + 4 + 8 + \tfrac{32}{3} + \tfrac{32}{3}\big) = 0{,}3712}$
+> Il quinto cliente entro un minuto: almeno 5 arrivi per una Poisson di media 4, cioè 0,3712.
+
+=== 4.40
+--- clip: assottigliamento
+@0 > Adesso l'operazione contraria: filtrare un flusso. A un casello passano 100 veicoli al minuto, come un processo di Poisson.
+@1 > Ogni veicolo, indipendentemente dagli altri, è un camion con probabilità 0,02.
+@2 > I camion formano un processo di Poisson di intensità 2 al minuto, le auto uno di intensità 98.
+@3 > La probabilità che in un minuto non passi nessun camion è {e⁻²::e alla meno 2}, cioè 0,1353.
+@4 > Quindi almeno un camion passa con probabilità 0,8647.
+@5 > La parte sorprendente è che i due flussi sono indipendenti. Se sai che sono passate 90 auto, i camion restano una Poisson di media 2.
+@6 > La probabilità di nessun camion è sempre 0,1353.
+@7 > Se invece sai che i veicoli in tutto sono stati 100, la domanda è un'altra: i camion sono una binomiale.
+@8 > La probabilità di nessun camion diventa 0,98 alla 100, cioè 0,1326.
+@9 > Con 500 veicoli in tutto è 0,98 alla 500, quasi zero. Il totale dice qualcosa sui camion, le auto no.
+
+--- Assottigliamento: enunciato e dimostrazione
+[teo:Assottigliamento] Ogni arrivo di un processo di Poisson di intensità $\lambda$ è di tipo 1 con probabilità $p$, indipendentemente da tutto il resto. Allora i due tipi formano processi di Poisson <b>indipendenti</b>, di intensità $p\lambda$ e $(1-p)\lambda$.
+> Fissiamo l'enunciato. Una moneta, indipendente da tutto il resto, assegna a ogni arrivo un'etichetta. I due flussi filtrati sono processi di Poisson indipendenti, di intensità {pλ} e {(1 − p)λ::uno meno pi per lambda}. Con più di due tipi vale lo stesso.
+[f] P\big(N^{(1)}_t = k,\, N^{(2)}_t = m\big) = P(N_t = k+m)\,\binom{k+m}{k}\,p^k(1-p)^m
+> Il conto: per avere {k} arrivi del primo tipo ed {m} del secondo servono {k + m} arrivi in tutto, e poi una binomiale.
+[f] = \frac{e^{-p\lambda t}(p\lambda t)^k}{k!} \cdot \frac{e^{-(1-p)\lambda t}\big((1-p)\lambda t\big)^m}{m!}
+> I fattoriali si semplificano, e resta il prodotto di due Poisson. Questo dà insieme le leggi e l'indipendenza.
+[teo:Viceversa] Nella sovrapposizione ogni arrivo è di tipo 1 con probabilità $\dfrac{\lambda_1}{\lambda_1 + \lambda_2}$, indipendentemente dagli altri.
+> Vale anche il contrario: in un flusso ottenuto sommandone due, le etichette sono lanci indipendenti di una moneta. Nell'esempio degli ordini, i primi tre vengono tutti dal sito con probabilità tre quinti al cubo, cioè 0,216.
+
+=== 4.41
+--- clip: condpunti
+@0 > Il registro di un'ora riporta una sola telefonata. In che momento è arrivata?
+@1 > Raccogliamo tanti giorni così: ogni pallino è la telefonata di un giorno.
+@2 > Si dispongono in modo uniforme. Nel primo quarto d'ora ne cade un quarto, qualunque sia l'intensità.
+@3 > Se il registro ne riporta 3, si comportano come tre punti scelti a caso, uniformi e indipendenti.
+@4 > Messi in ordine, sono gli istanti {T₁}, {T₂} e {T₃}.
+@5 > Fra i giorni con 3 telefonate e tre punti a caso non c'è differenza.
+@6 > Quante ne cadono nel primo quarto d'ora?
+@7 > Ognuna cade lì con probabilità un quarto, indipendentemente dalle altre: il numero è una binomiale.
+@8 > Esattamente una: 27 su 64, cioè 0,4219. Tutte e tre: 1 su 64.
+
+--- Il teorema, e perché l'intensità sparisce
+[teo:Arrivi dato il conteggio] Dato $N_t = n$, il numero di arrivi in un tratto di lunghezza $\ell$ dentro $(0,t]$ è $\mathrm{Bin}\big(n, \frac{\ell}{t}\big)$. Gli istanti sono $n$ punti <b>uniformi e indipendenti</b> in $(0,t)$, messi in ordine.
+> In generale: se sai che fino al tempo {t} ci sono stati {n} arrivi, quelli che cadono in un tratto seguono una binomiale, con probabilità di successo pari alla lunghezza del tratto divisa per {t}.
+[f] \frac{\dfrac{e^{-\lambda s}(\lambda s)^k}{k!} \cdot \dfrac{e^{-\lambda(t-s)}\big(\lambda(t-s)\big)^{n-k}}{(n-k)!}}{\dfrac{e^{-\lambda t}(\lambda t)^n}{n!}} = \binom nk \Big(\frac st\Big)^k \Big(1 - \frac st\Big)^{n-k}
+> Il conto è una probabilità condizionale. Sopra ci sono {k} arrivi entro {s} ed {n − k} dopo, che sono indipendenti; sotto, {n} arrivi in tutto. Gli esponenziali e le potenze di {λ} si semplificano: per questo l'intensità non conta.
+
+=== 4.42
+--- clip: simulaproc
+@0 > Come si simula un processo di Poisson? La prima ricetta usa le attese: ne generi tante, esponenziali, e le sommi.
+@1 > Ogni attesa nasce da un numero uniforme {U}, con la formula meno logaritmo di {1 − U}, diviso {λ}.
+@2 > Sommando ogni attesa all'istante corrente ottieni gli arrivi, uno dopo l'altro.
+@3 > Quando superi il tempo finale ti fermi, e scarti l'ultimo.
+@4 > La seconda ricetta parte dal numero totale di arrivi, che è una Poisson di media {λT}: qui 20.
+@5 > Poi sparge quei punti a caso, uniformi e indipendenti.
+@6 > E infine li mette in ordine.
+@7 > Le due ricette producono lo stesso processo.
+@8 > Per controllare il codice, ripeti la simulazione 10 000 volte: la media dei conteggi deve essere vicina a 20.
+@9 > E anche la varianza, perché in una Poisson media e varianza coincidono.
+
+--- Il codice della prima ricetta
+[] <code style="white-space:pre;font-size:25px;line-height:1.5">def processo_di_poisson(lam, T):<br>    arrivi, t = [], 0<br>    while True:<br>        t += random.expovariate(lam)   # attesa Exp(lam)<br>        if t > T: return arrivi<br>        arrivi.append(t)</code>
+> In Python bastano poche righe: aggiungi un'attesa alla volta, registri l'arrivo, e ti fermi appena superi il tempo finale.
+[att] Controlla il parametro della libreria: è il <b>ritmo</b> $\lambda$ (random.expovariate) o la <b>scala</b> $\frac1\lambda$ (numpy)?
+> Un errore frequente: alcune librerie vogliono il ritmo {λ}, altre la scala, cioè la media {1/λ::uno fratto lambda}. Se li scambi, simuli un altro processo.
+
+=== 4.43
+--- Tre ipotesi da controllare
+[att:Il ritmo cambia] Ora di punta, picchi serali. Con intensità $\lambda(t)$: ${N(s,t] \sim \mathrm{Poisson}\Big(\displaystyle\int_s^t \lambda(u)\,du\Big)}$
+> Il processo di Poisson è un modello, e può non reggere. Primo caso: il ritmo cambia nel tempo, come nell'ora di punta. Usi un'intensità variabile, e la media è il suo integrale. Oppure ti limiti a una fascia oraria in cui è quasi costante.
+[att:Arrivi a raffica] Pullman di turisti, guasti a cascata: la varianza dei conteggi è molto maggiore della media.
+> Secondo: gli arrivi a gruppi, come un pullman di turisti. L'indizio è che i conteggi hanno una varianza molto maggiore della media, mentre per una Poisson sono uguali.
+[att:Attese regolari] Autobus con orario, componenti che si usurano: le attese non sono esponenziali.
+> Terzo: attese regolari, o che dipendono dall'età, come un autobus con orario o un pezzo che si usura. L'esponenziale non ha memoria, il pezzo sì.
+
+=== 4.45
+--- Domande sulle prime definizioni
+[nota:Domanda 1] Vero o falso: la disuguaglianza di Markov vale anche se $X$ può essere negativa.
+> Adesso qualche domanda. Dopo ognuna ferma il video e prova a rispondere a voce. Prima domanda. Vero o falso: la disuguaglianza di Markov vale anche se la variabile può assumere valori negativi.
+[ric:Falso] $X = 10$ con probabilità 0,6 e $X = -5$ con probabilità 0,4: $E[X] = 4$, ma ${P(X \ge 10) = 0{,}6 > \frac{4}{10}}$
+> Falso. Prendi una variabile che vale 10 con probabilità 0,6 e {−5::meno 5} con probabilità 0,4. La media è 4, e Markov darebbe al più 0,4, mentre la probabilità di arrivare a 10 è 0,6.
+[nota:Domanda 2] Se $X_n \xrightarrow{d} X$ e $Y_n \xrightarrow{d} Y$, con $X, Y$ indipendenti, allora $X_n + Y_n \xrightarrow{d} X + Y$?
+> Seconda. Se due successioni convergono in legge, a due limiti indipendenti, la loro somma converge in legge alla somma dei limiti?
+[ric:No] $X_n = Z$, $\;Y_n = -Z$, con $Z \sim N(0,1)$: la somma è sempre 0, mentre ${X + Y \sim N(0,2)}$.
+> No. Prendi la stessa normale standard {Z}, e poi {−Z}. Ognuna ha legge normale standard, ma la somma è sempre zero, mentre la somma di due normali indipendenti ha varianza 2. La convergenza in legge non vede come le variabili stanno insieme.
+--- Domande sulla media campionaria
+[nota:Domanda 3] $M_n - \mu \to 0$, ma $\sqrt n\,(M_n - \mu) \xrightarrow{d} N(0, \sigma^2)$. È una contraddizione?
+> Terza. La legge dei grandi numeri dice che lo scarto della media tende a zero. Il teorema limite centrale dice che lo stesso scarto, moltiplicato per {√n}, tende a una normale. È una contraddizione?
+[ric:No] $\mathrm{Var}(M_n - \mu) = \dfrac{\sigma^2}{n} \to 0$, ma $\mathrm{Var}\big(\sqrt n\,(M_n - \mu)\big) = \sigma^2$ per ogni $n$.
+> No: è lo stesso scarto guardato a due scale. Senza ingrandimento la varianza tende a zero. Il fattore {√n} compensa esattamente lo schiacciamento, e lascia vedere la forma.
+[nota:Domanda 4] Vuoi dimezzare la probabilità di errore $\delta$, da 0,05 a 0,025. Quanti dati in più servono?
+> Quarta. Vuoi dimezzare la probabilità di sbagliare, da 0,05 a 0,025, con la stessa tolleranza. Quanti dati in più servono, con Chebyshev e con il teorema limite centrale?
+[ric:Risposta] Chebyshev: il doppio. Teorema limite centrale: $\Big(\dfrac{2{,}24}{1{,}96}\Big)^2 \approx 1{,}31$, cioè il 31% in più.
+> Con Chebyshev il doppio, perché {n} è inversamente proporzionale a {δ}. Con il teorema limite centrale il quantile passa da 1,96 a 2,24, e basta il 31% in più.
+
+--- Domande sugli arrivi e sui casi difficili
+[nota:Domanda 5] Una polizza paga 1 euro con probabilità 0,99 e 1000 euro con probabilità 0,01. La media di 100 polizze è circa normale?
+> Quinta. Una polizza paga 1 euro con probabilità 0,99 e 1 000 euro con probabilità 0,01. La media dei pagamenti di 100 polizze si può approssimare con una normale?
+[ric:No] Con probabilità $0{,}99^{100} \approx 0{,}366$ non c'è nessun sinistro, e la media vale 1. Quella vera è 10,99.
+> No. In più di un caso su tre non capita nessun sinistro, e la media osservata è 1 euro contro i 10,99 veri. La varianza è finita e il teorema vale, ma 100 polizze sono troppo poche per un evento così raro.
+[nota:Domanda 6] In un minuto arrivano richieste, ciascuna di tipo 1 con probabilità $\frac14$. I due tipi sono indipendenti se il totale è <b>fisso</b>, 60? E se è un processo di Poisson?
+> Sesta. In un minuto arrivano delle richieste, e ciascuna è di un certo tipo con probabilità un quarto. I conteggi dei due tipi sono indipendenti se il totale è fisso, per esempio 60? E se gli arrivi sono un processo di Poisson?
+[ric:Risposta] Totale fisso: <b>no</b>, uno determina l'altro. Processo di Poisson: <b>sì</b>, con intensità 15 e 45.
+> Con il totale fisso no, perché se ne conosci uno conosci anche l'altro. Con il processo di Poisson sì, per l'assottigliamento: l'indipendenza nasce proprio dal fatto che il totale è casuale.
+[nota:Domanda 7] Le attese fra due autobus hanno media 2 minuti e deviazione standard 0,5. È un processo di Poisson?
+> Settima. Le attese fra due autobus hanno media 2 minuti e deviazione standard 0,5 minuti. Può essere un processo di Poisson?
+[ric:No] Le attese sarebbero esponenziali, con deviazione standard <b>uguale alla media</b>: 2 minuti, non 0,5.
+> No. In un processo di Poisson le attese sono esponenziali, e la deviazione standard è uguale alla media. Qui è un quarto: le attese sono troppo regolari.
+
+=== 4.46
+--- Quale disuguaglianza conviene?
+[es:Esercizio 1] Un rimborso $X \ge 0$, in migliaia di euro, ha media 2 e $\sigma = 3$. Maggiora $P(X \ge 10)$.
+> Primo esercizio. Un rimborso, in migliaia di euro, ha media 2 e deviazione standard 3, e della legge non sai altro. Maggiora la probabilità che arrivi almeno a 10.
+[f] P(X \ge 10) \le \frac{2}{10} = 0{,}2, \qquad P(|X - 2| \ge 8) \le \frac{3^2}{8^2} = \frac{9}{64} \approx 0{,}1406
+> Markov dà 0,2. Per Chebyshev riscrivi l'evento: arrivare a 10 vuol dire distare dalla media almeno 8, e trovi 0,1406.
+[f] \frac{9}{(a-2)^2} < \frac2a \iff (2a-1)(a-8) > 0 \iff a > 8 \qquad (a > 2)
+> Per quali soglie Chebyshev è migliore? Confronti i due tetti, e trovi che conviene sopra 8. Sotto 8 vince Markov. Nel dubbio calcolali tutti e due, e prendi il più piccolo.
+
+--- Quale convergenza?
+[es:Esercizio 2] (a) $\frac{Y_n}{n}$, con $Y_n$ iid $\mathrm{Exp}(1)$. $\;$ (b) $n\,\mathbf 1_{A_n}$, con $A_n$ indipendenti e $P(A_n) = \frac1n$. <br>(c) ${M_n - 3{,}5}$ per un dado. $\;$ (d) ${\sqrt n\,(M_n - 3{,}5)}$.
+> Secondo esercizio: quali di queste successioni tendono a zero, e in quali modi? Un'esponenziale divisa per {n}. Un picco di altezza {n} su eventi indipendenti di probabilità {1/n::uno fratto enne}. Lo scarto della media dei dadi. Lo stesso scarto moltiplicato per {√n}.
+[li] (a) $E[X_n^2] = \frac{2}{n^2} \to 0$ e $\sum_n e^{-n\varepsilon} < \infty$. $\;$ (b) $\sum_n \frac1n = \infty$ con eventi indipendenti, e ${E[X_n^2] = n}$.
+> Il primo converge in tutti i modi: il momento secondo tende a zero, e le probabilità di scarto sono sommabili. Il secondo converge solo in probabilità: per il secondo lemma di Borel e Cantelli il picco torna infinite volte, e il momento secondo esplode.
+[tab] Successione | in probabilità | quasi certamente | in media quadratica | in legge // (a) | sì | sì | sì | a 0 // (b) | sì | no | no | a 0 // (c) | sì | sì | sì | a 0 // (d) | no | no | no | $N\big(0, \frac{35}{12}\big)$
+> Il terzo converge in tutti i modi, per la legge forte e perché la varianza della media tende a zero. Il quarto no: per il teorema limite centrale tende in legge a una normale, che non è la costante zero.
+
+--- Dov'è lo sbaglio?
+[es:Esercizio 3] $X \sim \mathrm{Bin}(400;\,0{,}1)$. Un collega: «$\mu = 40$, $\sigma = np(1-p) = 36$, $z = \frac{45 - 40}{36} = 0{,}14$, quindi $P(X > 45) \approx 0{,}4443$».
+> Terzo esercizio: trova gli errori. Su 400 lampadine, ognuna difettosa con probabilità 0,1, un collega stima la probabilità di averne più di 45 difettose. Prende media 40, deviazione standard 36, e trova 0,4443.
+[f] \sigma = \sqrt{36} = 6, \qquad z = \frac{45{,}5 - 40}{6} \approx 0{,}92
+> Gli errori sono due. 36 è la varianza, e la deviazione standard è 6. E più di 45 significa almeno 46, quindi il confine è 45,5.
+[f] P(X > 45) \approx 1 - \Phi(0{,}92) = 1 - 0{,}8212 = 0{,}1788
+> Il risultato giusto è 0,1788, e il valore esatto è 0,1786. C'era un campanello d'allarme: con deviazione standard 36, su una media di 40, sarebbero normali 4 lampadine difettose come 76.
+
+--- Gara fra due flussi
+[es:Esercizio 4] Sportelli A (4 clienti al minuto) e B (6 al minuto), flussi di Poisson indipendenti. Con che probabilità A riceve il suo terzo cliente prima che B riceva il secondo?
+> Quarto esercizio. Lo sportello {A} riceve 4 clienti al minuto e lo sportello {B} ne riceve 6, con flussi indipendenti. Con che probabilità {A} riceve il terzo cliente prima che {B} riceva il secondo?
+[idea] Le etichette dei clienti successivi sono lanci indipendenti con $p = \frac{4}{10}$. Bastano i primi 4 clienti: ad A devono toccarne <b>almeno 3</b>.
+> Il tempo non conta: conta solo l'ordine delle etichette, che sono lanci indipendenti di una moneta con probabilità 0,4. Nei primi 4 clienti la gara è già decisa: {A} vince se gliene toccano almeno 3.
+[f] 4 \times 0{,}4^3 \times 0{,}6 + 0{,}4^4 = 0{,}1536 + 0{,}0256 = 0{,}1792
+> È una binomiale con 4 prove: esattamente 3, più tutti e 4. La probabilità è 0,1792.
+
+--- Dove sono caduti gli arrivi?
+[es:Esercizio 5] Fra le 10:00 e le 11:00 sono arrivate esattamente 6 telefonate. Esattamente 2 fra le 10:20 e le 10:50? La prima dopo le 10:20?
+> Ultimo esercizio. In un'ora sono arrivate 6 telefonate, ma l'intensità non la conosci. Con che probabilità esattamente 2 sono arrivate nella mezz'ora fra le 10 e 20 e le 10 e 50? E con che probabilità la prima è arrivata dopo le 10 e 20?
+[f] \binom62 \Big(\frac12\Big)^6 = \frac{15}{64} \approx 0{,}2344 \qquad\qquad \Big(\frac23\Big)^6 \approx 0{,}0878
+> Il totale è dato, quindi gli arrivi sono 6 punti uniformi. Ognuno cade in quella mezz'ora con probabilità un mezzo, e la binomiale dà 0,2344. La prima dopo le 10 e 20 vuol dire che tutti e 6 evitano i primi 20 minuti: due terzi alla sesta, cioè 0,0878. L'intensità non serve.
+
+=== 4.47
+--- Compito: la macchina utensile
+[es:Il testo] Guasti: processo di Poisson, $\lambda = 0{,}5$ al giorno. Ognuno è grave con probabilità 0,2, indipendentemente dagli altri. Riparare costa in media 400 euro, con $\sigma = 150$.
+> Svolgiamo un compito intero. Una macchina si guasta come un processo di Poisson, 0,5 guasti al giorno. Ogni guasto è grave con probabilità 0,2, indipendentemente dagli altri. Una riparazione costa in media 400 euro, con deviazione standard 150.
+[li] (a) Nessun guasto grave in 7 giorni: intensità $0{,}5 \times 0{,}2 = 0{,}1$, quindi $e^{-0{,}7} = 0{,}4966$.
+> Domanda {a}. Con che probabilità in una settimana non c'è nessun guasto grave? È un assottigliamento: i guasti gravi hanno intensità 0,1 al giorno. In 7 giorni la media è 0,7, e la probabilità è 0,4966.
+[li] (b) Dati 4 guasti in tutto, esattamente uno grave: $4 \times 0{,}2 \times 0{,}8^3 = 0{,}4096$.
+> Domanda {b}. Sai che ci sono stati 4 guasti in tutto. Il totale è fissato, quindi usi la binomiale: esattamente uno è grave con probabilità 0,4096. Il ritmo non serve più.
+[li] (c) Almeno 20 guasti in 30 giorni: $\mathrm{Poisson}(15)$, $z = \frac{19{,}5 - 15}{\sqrt{15}} \approx 1{,}16$, quindi ${1 - \Phi(1{,}16) = 0{,}1230}$.
+> Domanda {c}. Almeno 20 guasti in 30 giorni. Il conteggio è una Poisson di media 15. Con la normale il confine è 19,5, e trovi 0,1230. Il valore esatto è 0,1248.
+[li] (d) Il quinto guasto entro 6 giorni: $P(T_5 \le 6) = P(N_6 \ge 5)$, con $N_6 \sim \mathrm{Poisson}(3)$: $0{,}1847$. $\;E[T_5] = \frac{5}{0{,}5} = 10$ giorni, $\sigma = \sqrt{20} \approx 4{,}47$.
+> Domanda {d}. Il quinto guasto arriva entro 6 giorni? Passi al conteggio: almeno 5 guasti in 6 giorni, con media 3. La probabilità è 0,1847. In media il quinto guasto arriva dopo 10 giorni, con deviazione standard 4,47.
+[li] (e) 20 guasti costano più di 8800 euro: $z = \frac{8800 - 8000}{150\sqrt{20}} \approx 1{,}19$, quindi ${1 - \Phi(1{,}19) = 0{,}1170}$.
+> Domanda {e}. Con che probabilità 20 riparazioni costano più di 8 800 euro? È una somma di costi indipendenti: media 8 000, deviazione standard 150 per radice di 20. Il teorema limite centrale dà 0,1170. I costi sono continui, e la correzione non serve.
+
+=== 4.48
+--- Le formule da portare all'esame
+[tab] Che cosa cerchi | Formula // un tetto con la sola media | $P(X \ge a) \le \frac{E[X]}{a}$, se $X \ge 0$ // un tetto con la varianza | $P(|X - \mu| \ge \varepsilon) \le \frac{\sigma^2}{\varepsilon^2}$ // quante prove, con garanzia | $n \ge \frac{\sigma^2}{\varepsilon^2 \delta}$ // quante prove, approssimato | $n \ge \big(\frac{z\sigma}{\varepsilon}\big)^2$
+> Riassumiamo il capitolo. Se conosci solo la media usa Markov, se conosci anche la varianza usa Chebyshev. Per decidere quante prove servono, Chebyshev dà una garanzia, il teorema limite centrale un'approssimazione molto più economica.
+[f] \text{q.c.} \Rightarrow \text{in probabilità} \Rightarrow \text{in legge}, \qquad L^2 \Rightarrow \text{in probabilità}
+> I modi di convergere: quasi certa e media quadratica implicano la probabilità, e la probabilità implica la legge. I viceversa sono falsi, tranne quando il limite in legge è una costante.
+[f] M_n \to \mu \;\;(E|X_1| < \infty), \qquad \frac{S_n - n\mu}{\sigma\sqrt n} \xrightarrow{d} N(0,1) \;\;(0 < \sigma^2 < \infty)
+> La media campionaria converge a {μ} se la media esiste: in probabilità, e anche quasi certamente. La somma standardizzata converge in legge alla normale standard, se la varianza è finita e positiva.
+[f] N_t \sim \mathrm{Poisson}(\lambda t), \qquad X_k \sim \mathrm{Exp}(\lambda), \qquad T_n \sim \Gamma(n,\lambda)
+> Nel processo di Poisson i conteggi sono Poisson, le attese esponenziali, gli istanti Gamma.
+[f] \{N_t \ge n\} = \{T_n \le t\}, \quad \text{somma: } \lambda_1 + \lambda_2, \quad \text{filtro: } p\lambda,\, (1-p)\lambda
+> Il ponte trasforma una domanda sugli istanti in una sui conteggi. I flussi indipendenti si sommano e si filtrano, e, dato il totale, gli arrivi sono punti uniformi.
+
+--- Gli errori che costano di più
+[li] Prendere un tetto per una stima. $\;$ Credere che gli scarti si compensino.
+> E gli errori che costano di più. Prendere un tetto per il valore della probabilità. Credere che gli scarti si compensino.
+[li] Confondere «improbabile a ogni $n$» con «la storia converge». $\;$ Credere che i dati diventino normali.
+> Confondere la convergenza in probabilità con quella quasi certa. Applicare il teorema limite centrale ai dati, invece che alla loro somma.
+[li] Dimenticare la correzione di continuità, o sbagliare verso. $\;$ Usare la normale con $p$ piccolo e $np$ moderato.
+> Dimenticare la correzione di continuità, o spostare il confine dalla parte sbagliata. Usare la normale dove serve la Poisson.
+[li] Mescolare le unità in $\lambda t$. $\;$ Scambiare un totale casuale con un totale fissato.
+> Mescolare minuti e ore. E scambiare un totale casuale con un totale già noto: nel primo caso i flussi filtrati sono indipendenti, nel secondo i tipi seguono una binomiale.

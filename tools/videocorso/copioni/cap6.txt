@@ -1,0 +1,876 @@
+=== inizio Statistica di base: stime puntuali, intervalli di confidenza e test d'ipotesi
+
+--- Dai dati al parametro
+[] Finora il parametro era dato e si calcolavano probabilità. Adesso hai <b>i dati</b>, e il parametro è ciò che non conosci.
+> Nei capitoli precedenti il parametro era dato: la moneta equa, le 3 chiamate all'ora. Nella pratica succede il contrario: hai i dati, e il parametro è proprio quello che non conosci. La statistica percorre la strada inversa della probabilità, e ti dice anche quanto puoi fidarti della risposta.
+[li] <b>Stima puntuale</b>: che numero scrivo come valore del parametro?
+> Le domande sono tre. La prima: che numero scrivo come valore del parametro? È la stima puntuale.
+[li] <b>Intervallo di confidenza</b>: fra quali valori sta, e con quale affidabilità?
+> La seconda: fra quali valori posso dire che si trova, e con quale affidabilità? È l'intervallo di confidenza.
+[li] <b>Test d'ipotesi</b>: i dati sono compatibili con una certa affermazione?
+> La terza: i dati sono compatibili con un'affermazione, per esempio la nuova vetrina non cambia niente? È il test d'ipotesi.
+[] Si usano media e varianza, la normale, la legge dei grandi numeri, il teorema limite centrale. Di nuovo ci sono solo due leggi.
+> Gli strumenti li hai già: media e varianza, la normale, la legge dei grandi numeri e il teorema limite centrale. Di nuovo ci sono soltanto due leggi, il chi quadro e la {t::ti} di Student.
+
+=== 6.1
+--- clip: campionecasuale
+@0 > Vuoi sapere quanto tempo impiega una cassa a servire un cliente. Ne misuri cinque: 42, 51, 47, 39 e 56 secondi.
+@1 > La media delle cinque misure è 47 secondi.
+@2 > Domani ne misuri altri cinque e la media viene 45. Il giorno dopo, 52. Quanto puoi fidarti di quel 47?
+@3 > Per rispondere serve un passo di astrazione: vedere le cinque misure come l'esito di un esperimento che potresti ripetere.
+@4 > Prima di misurare sono variabili aleatorie, e si scrivono con la maiuscola: ogni ripetizione darebbe valori diversi.
+@5 > Dopo aver misurato sono numeri, cioè i dati, e si scrivono con la minuscola.
+@6 > Una frase con dentro una probabilità riguarda sempre le maiuscole. Sui numeri già osservati non c'è più niente di aleatorio.
+@7 > Un modello statistico è una famiglia di leggi che dipende da un parametro ignoto: qui la media {μ} dei tempi di servizio.
+@8 > Il valore vero del parametro è uno solo, ed è fisso. Un campione casuale pesca cinque tempi indipendenti da quella legge.
+@9 > Ogni campione ha la sua media. Il parametro resta fermo: cambiano i dati, e con loro le medie.
+
+--- Modello statistico e campione casuale
+[def:Modello statistico parametrico] Una famiglia di leggi $P_\theta$ per una singola osservazione; $\theta$ è il parametro, di valore vero ignoto, e $\Theta$ è l'insieme dei valori ammessi.
+> Fissiamo le definizioni. Un modello statistico parametrico è una famiglia di leggi per una singola osservazione. Il parametro si indica con {θ}, può essere uno o più numeri, e il suo valore vero non lo conosci.
+[def:Campione casuale] Di ampiezza $n$: $X_1,\dots,X_n$ <b>indipendenti</b> e tutte con la <b>stessa legge</b> $P_\theta$. In breve: iid.
+> Un campione casuale di ampiezza {n} è una sequenza di {n} variabili indipendenti, tutte con la stessa legge. Si dice in breve che sono {iid::i i di}: indipendenti e identicamente distribuite.
+[tab] Modello | Parametro | Esempio // Bernoulli | $p$ | una lampadina si accende o no // Poisson | $\lambda$ | clienti a uno sportello in un'ora // esponenziale | $\lambda$ | tempo fra due arrivi // normale | $(\mu,\sigma^2)$ | tempi di servizio, errori di misura // uniforme su $[0,\theta]$ | $\theta$ | ritardo di un treno, con massimo ignoto
+> I modelli che useremo sono cinque, e li conosci tutti. La Bernoulli per gli eventi sì o no, la Poisson per i conteggi, l'esponenziale per le attese, la normale, che ha due parametri, e l'uniforme fra zero e un massimo ignoto.
+[att] «iid» è un'<b>ipotesi</b>, non un fatto. Con osservazioni positivamente correlate le formule del capitolo sottostimano l'incertezza.
+> Attenzione: l'indipendenza è una scelta di modello. Regge per clienti diversi, misurati in momenti diversi. Non regge per un gruppo che fa la spesa insieme, o per misure prese tutte nell'ora di punta. In quei casi le formule che vedremo sottostimano l'incertezza.
+
+=== 6.2
+--- Riassumere un campione
+[def:Statistica] Una funzione $T=t(X_1,\dots,X_n)$ del <b>solo campione</b>, senza parametri incogniti. È una variabile aleatoria, con una sua legge (legge campionaria).
+> Un campione è un elenco di {n} valori, e per ragionarci servono dei numeri riassuntivi. Una statistica è una funzione del solo campione: non può contenere parametri incogniti. Il massimo, il minimo, la media sono statistiche. Poiché dipende da variabili aleatorie, una statistica è aleatoria anche lei, e ha una sua legge.
+[f] M_n=\frac{X_1+\dots+X_n}{n}\qquad\qquad S^2=\frac{1}{n-1}\sum_{i=1}^n (X_i-M_n)^2
+> Le due più importanti sono la media campionaria, {M_n}, e la varianza campionaria, {S²}: la somma dei quadrati degli scarti dalla media, divisa per {n − 1}. Perché meno uno lo dimostriamo fra poco. La radice, {S}, è la deviazione standard campionaria.
+[es:I cinque tempi di servizio] $M_5=\frac{235}{5}=47$ s &nbsp;·&nbsp; scarti: $-5,\ 4,\ 0,\ -8,\ 9$ &nbsp;·&nbsp; quadrati: $25,\ 16,\ 0,\ 64,\ 81$
+> Calcoliamole sui cinque tempi di servizio. La media è 47. Gli scarti dalla media sono meno 5, 4, 0, meno 8 e 9. La loro somma è zero, come sempre: è un buon controllo.
+[f] S^2=\frac{186}{5-1}=46{,}5\ \text{s}^2\qquad S=\sqrt{46{,}5}\approx 6{,}82\ \text{s}
+> La somma dei quadrati è 186. Diviso 4 fa 46,5, e la radice è circa 6,82 secondi.
+[att:Nelle librerie] <b>numpy</b> divide per $n$ (serve ddof=1 per avere $n-1$); <b>pandas</b> e <b>R</b> dividono per $n-1$.
+> Se usi il computer, controlla il divisore. In Python la funzione di numpy divide per {n}, a meno che tu non chieda il contrario; pandas e {R::erre} dividono per {n − 1}.
+
+=== 6.3
+--- Un'identità che tornerà spesso
+[teo:Identità sugli scarti] Per numeri qualsiasi $x_1,\dots,x_n$ con media $m$, e per ogni numero $a$:
+> Ecco un'identità semplice, che tornerà più volte. Prendi {n} numeri qualsiasi, con media {m}, e un altro numero {a::à}.
+[f] \sum_{i=1}^n (x_i-a)^2=\sum_{i=1}^n (x_i-m)^2+n(m-a)^2
+> La somma dei quadrati degli scarti da {a::à} è la somma dei quadrati degli scarti dalla media, più {n} volte il quadrato della distanza fra la media e {a::à}.
+[dim] Scrivi $x_i-a=(x_i-m)+(m-a)$ e sviluppa il quadrato. Il doppio prodotto è $2(m-a)\sum(x_i-m)=0$.
+> Per dimostrarla, aggiungi e togli la media dentro ogni parentesi, e sviluppa il quadrato. Il doppio prodotto sparisce, perché gli scarti dalla media hanno somma zero. Il quadrato della distanza compare {n} volte.
+[li] Con $a=0$: $\ \sum(x_i-m)^2=\sum x_i^2-n\,m^2$. Sui cinque tempi: $11\,231-5\cdot 47^2=186$.
+> Prima conseguenza: con {a::à} uguale a zero ottieni una scorciatoia di calcolo. Somma dei quadrati, meno {n} volte il quadrato della media. Sui cinque tempi fa 11231 meno 11045, cioè 186, come prima.
+[li] La somma dei quadrati degli scarti è <b>minima</b> per $a=m$.
+> Seconda conseguenza: la somma dei quadrati è la più piccola possibile proprio quando misuri gli scarti dalla media. La media è il numero più vicino ai dati, nel senso dei quadrati.
+
+=== 6.4
+--- Media e varianza della media campionaria
+[teo] $X_1,\dots,X_n$ iid con media $\mu$ e varianza $\sigma^2<\infty$. Allora $E[M_n]=\mu$ e $\mathrm{Var}(M_n)=\dfrac{\sigma^2}{n}$.
+> Cambiando campione cambia la media campionaria: è una variabile aleatoria. Se i dati sono indipendenti, con media {μ} e varianza {σ²} finita, il suo valore atteso è {μ}, e la sua varianza è {σ²} divisa per {n}. Non serve sapere altro sulla legge dei dati.
+[dim] $E[M_n]=\frac1n(\mu+\dots+\mu)=\mu$. Per l'indipendenza le varianze si sommano: $\mathrm{Var}(M_n)=\frac{1}{n^2}\cdot n\sigma^2=\frac{\sigma^2}{n}$.
+> La media segue dalla linearità. Per la varianza, la costante {1/n::uno fratto enne} esce al quadrato, e le varianze si sommano perché le variabili sono indipendenti: restano {n} sigma quadro fratto enne quadro.
+[def:Errore standard] La deviazione standard di $M_n$, cioè $\dfrac{\sigma}{\sqrt n}$. Se $\sigma$ è ignota si stima con $\dfrac{S}{\sqrt n}$.
+> La deviazione standard della media campionaria si chiama errore standard, ed è {σ/√n}. È l'ordine di grandezza dell'errore che commetti usando la media dei dati al posto di {μ}. Se sigma non è nota, al suo posto si mette {S}.
+[es] $\sigma=20$ s: errore standard $4$ s con $n=25$, $2$ s con $n=100$, $1$ s con $n=400$.
+> Con sigma uguale a 20 secondi, l'errore standard è 4 con 25 dati, 2 con 100, 1 con 400. Per dimezzarlo servono quattro volte i dati. Per i cinque tempi di servizio è 6,82 fratto radice di 5, circa 3 secondi.
+[att] Deviazione standard: quanto sono sparsi <b>i dati</b>. Errore standard: quanto è incerta <b>la loro media</b>.
+> Non confondere le due cose. La deviazione standard dice quanto sono sparsi i dati, e non diminuisce raccogliendone altri. L'errore standard dice quanto è incerta la media, e scende.
+
+=== 6.5
+--- Esatta o approssimata
+[li] Dati <b>normali</b>: $M_n\sim N\!\left(\mu,\frac{\sigma^2}{n}\right)$ esattamente, per ogni $n$.
+> Conosci media e varianza della media campionaria. Resta la legge. Se i dati sono normali, è esattamente normale per ogni {n}, perché è una somma di normali indipendenti divisa per {n}.
+[li] Dati <b>qualsiasi</b> con varianza finita: $\dfrac{M_n-\mu}{\sigma/\sqrt n}\xrightarrow{\ d\ }N(0,1)$, quindi per $n$ grande è circa normale.
+> Se non lo sono, per {n} grande è approssimativamente normale: è il teorema limite centrale.
+
+--- clip: mediacampionaria
+@0 > Guardiamolo succedere. Un campione di 25 clienti: i tempi sono molto dispersi, con {σ} uguale a 20 secondi. Il triangolo segna la loro media.
+@1 > Con altri 25 clienti la media cambia. Le medie si accumulano sotto, una per ogni campione.
+@2 > Si ammucchiano attorno a {μ}, molto meno disperse dei dati: la media oscilla di soli 4 secondi.
+@3 > Ingrandiamo la zona attorno a {μ}: 400 medie, ciascuna su 25 dati, formano una campana.
+@4 > Con dati normali è esattamente una normale. La sua deviazione standard è {σ/√n}, cioè 20 fratto 5, 4 secondi.
+@5 > Allora sai quanto è probabile un errore piccolo: la media dista da {μ} meno di 5 secondi con probabilità 0,789. È {2Φ(1,25) − 1}, perché 5 fratto 4 fa 1,25.
+@6 > Con 100 dati la campana si stringe: 20 fratto 10, 2 secondi.
+@7 > Con 400 dati, 1 secondo. Per dimezzare l'errore servono quattro volte i dati.
+@8 > Se invece i dati sono asimmetrici, la legge della media non è più esattamente normale.
+@9 > Con 2 dati è ancora asimmetrica, con 10 la coda si accorcia, con 50 è quasi normale.
+@10 > È il teorema limite centrale. Che bastino 30 dati è solo una convenzione: conta quanto sono asimmetrici.
+
+--- Un esercizio svolto: i giri di pista
+[es:Il testo] Sei giri di pista, in secondi: 31, 28, 35, 30, 33, 29. Calcola $M_6$, $S^2$, $S$ e l'errore standard stimato.
+> Un esercizio per fissare i conti. Un ciclista percorre sei giri di pista in 31, 28, 35, 30, 33 e 29 secondi.
+[f] M_6=\frac{186}{6}=31\qquad \text{scarti: }0,-3,4,-1,2,-2\qquad S^2=\frac{34}{5}=6{,}8
+> La media è 186 diviso 6, cioè 31. Gli scarti hanno somma zero, e i loro quadrati danno 34. Divido per 5, non per 6: la varianza campionaria è 6,8.
+[f] S=\sqrt{6{,}8}\approx 2{,}61\ \text{s}\qquad \frac{S}{\sqrt 6}\approx 1{,}06\ \text{s}
+> La deviazione standard campionaria è circa 2,61 secondi, e l'errore standard stimato è circa 1,06. Il 31, quindi, ha un'incertezza tipica di un secondo.
+
+=== 6.6
+--- Perché serve una legge nuova
+[] Se $\sigma$ è ignota si usa $S$, ma $S$ è casuale: $\dfrac{M_n-\mu}{S/\sqrt n}$ <b>non</b> è più normale.
+> Se conosci sigma, per parlare della media basta la normale. Ma quasi mai la conosci. Al suo posto metti {S}, che però è casuale, e il rapporto non è più normale. Dentro {S} c'è una somma di quadrati, quindi serve la legge di una somma di quadrati di normali.
+[def:Legge chi-quadro] $V=Z_1^2+\dots+Z_\nu^2$, con $Z_1,\dots,Z_\nu$ normali standard <b>indipendenti</b>: $V\sim\chi^2_\nu$, con $\nu$ gradi di libertà.
+> Prendi {ν} normali standard indipendenti, elevale al quadrato e somma. Quello che ottieni ha la legge chi quadro, e il numero dei quadrati, {ν}, si chiama numero di gradi di libertà.
+[grafico] 0.02 20 | Math.exp(-x/2)/2 | x*Math.exp(-x/2)/4 | Math.pow(x,3.5)*Math.exp(-x/2)/263.196 | ymax 0.5 | segna 0 5 9 15
+> Ecco la densità con 2 gradi di libertà, in blu, con 4, in arancione, e con 9, in viola. Vive solo sui numeri positivi, e non è simmetrica: ha una coda verso destra.
+[f] \chi^2_\nu=\Gamma\!\left(\tfrac{\nu}{2},\tfrac12\right)\qquad E[V]=\nu\qquad \mathrm{Var}(V)=2\nu
+> Non è del tutto nuova: è una legge Gamma, con parametri {ν/2::nu mezzi} e un mezzo. Dalle formule della Gamma ricavi la media, che è {ν}, e la varianza, che è {2ν}.
+
+=== 6.7 La {t::ti} di Student
+--- La costruzione
+[def:Legge di Student] $T=\dfrac{Z}{\sqrt{V/\nu}}$, con $Z\sim N(0,1)$ e $V\sim\chi^2_\nu$ <b>indipendenti</b>: $T\sim t_\nu$.
+> La seconda legge nuova si costruisce con una normale standard e un chi quadro, indipendenti fra loro. Dividi la normale per la radice del chi quadro diviso i suoi gradi di libertà: ottieni la {t::ti} di Student. La trovò Gosset, che nel 1908 la pubblicò con lo pseudonimo Student.
+
+--- clip: tvsnormale
+@0 > Il quadrato di una normale standard è sempre positivo, e di solito piccolo.
+@1 > Sommo i quadrati di 4 normali indipendenti e ripeto tante volte: viene una curva asimmetrica.
+@2 > Con 9 quadrati la curva si sposta e si allarga: la media è {ν}, la varianza è il doppio. È il chi quadro.
+@3 > Ora la {t::ti}. Al posto di {σ} uso {S}, quindi divido una normale per un numero casuale.
+@4 > Ogni punto va diviso per il suo denominatore. Se è piccolo, il punto si allontana da zero; se è grande, si avvicina.
+@5 > Il risultato è una campana con le code più pesanti. Con 4 gradi di libertà, oltre più o meno 2 c'è l'11,6% della probabilità, contro il 4,6% della normale.
+@6 > Con un solo grado di libertà la {t::ti} è la Cauchy, che non ha nemmeno la media. Al crescere dei gradi di libertà si avvicina alla normale.
+@7 > Lo vedi dal quantile 0,975: vale 2,776 con 4 gradi di libertà, 2,262 con 9, e 1,960 per la normale.
+@8 > Il motivo è la legge dei grandi numeri: per {ν} grande il denominatore tende a 1, non oscilla più, e {T} si avvicina a {Z}.
+
+--- Le proprietà da ricordare
+[fig] 6.7#1
+> Ricapitoliamo. La {t::ti} è simmetrica attorno a zero e ha la forma di una campana, ma è meno concentrata al centro e lascia più probabilità nelle code.
+[f] f(x)\ \propto\ \left(1+\frac{x^2}{\nu}\right)^{-\frac{\nu+1}{2}}\qquad \mathrm{Var}(T)=\frac{\nu}{\nu-2}\ \ (\nu>2)
+> La densità scende come una potenza, non come un esponenziale: per questo le code sono pesanti. La varianza esiste con più di 2 gradi di libertà, e supera sempre 1.
+
+=== 6.8
+--- L'enunciato
+[teo:Student] $X_1,\dots,X_n$ iid con legge $N(\mu,\sigma^2)$, $\sigma>0$, $n\ge 2$. Allora:
+> Ecco il teorema centrale del capitolo. L'ipotesi è forte: dati indipendenti e normali. Le conclusioni sono quattro.
+[li] (a) $M_n\sim N\!\left(\mu,\frac{\sigma^2}{n}\right)$ &nbsp;&nbsp;&nbsp; (b) $M_n$ e $S^2$ sono <b>indipendenti</b>
+> La prima la conosci: la media campionaria è normale. La seconda è sorprendente: media e varianza campionarie, calcolate sugli stessi dati, sono indipendenti. Si accetta senza dimostrazione, ed è una particolarità della normale: con altre leggi, in genere, è falsa.
+[li] (c) $\dfrac{(n-1)S^2}{\sigma^2}\sim\chi^2_{n-1}$ &nbsp;&nbsp;&nbsp; (d) $\dfrac{M_n-\mu}{S/\sqrt n}\sim t_{n-1}$
+> La terza dice che la varianza campionaria, riscalata, è un chi quadro con {n − 1} gradi di libertà. La quarta è quella che cercavamo: il rapporto con {S} al posto di sigma ha legge {t::ti} con {n − 1} gradi di libertà. Il sigma ignoto è sparito dalla formula.
+
+--- Perché n − 1 gradi di libertà
+[idea] Gli $n$ scarti $X_i-M_n$ hanno sempre somma zero: conoscendone $n-1$, l'ultimo è determinato.
+> Perché {n − 1} e non {n}? Perché gli scarti dalla media campionaria hanno sempre somma zero, quindi non sono liberi: conoscendone {n − 1}, l'ultimo è obbligato.
+[es] Scarti $-5,\ 4,\ 0,\ -8$: la loro somma è $-9$, quindi il quinto deve essere $+9$.
+> Nei cinque tempi di servizio i primi quattro scarti sono meno 5, 4, 0 e meno 8. La loro somma è meno 9, quindi il quinto deve essere 9. Su cinque scarti, solo quattro portano informazione.
+
+--- La dimostrazione di (c) e (d)
+[f] \underbrace{\sum\frac{(X_i-\mu)^2}{\sigma^2}}_{A}=\underbrace{\frac{(n-1)S^2}{\sigma^2}}_{B}+\underbrace{\frac{n(M_n-\mu)^2}{\sigma^2}}_{C}
+> Vediamo come i punti {(c)::ci} e {(d)::di} seguono dai primi due. Si parte dall'identità sugli scarti, con {a = μ::à uguale a mu}, divisa per {σ²}. Il totale {A} si spezza in due pezzi: {B}, che è quello che ci interessa, e {C}.
+[li] $A\sim\chi^2_n$: è la somma di $n$ quadrati di normali standard. &nbsp; $C\sim\chi^2_1$: è il quadrato di una sola.
+> {A} è la somma dei quadrati di {n} normali standard indipendenti, quindi è un chi quadro con {n} gradi di libertà. {C} è il quadrato della media campionaria standardizzata, quindi ne ha uno.
+[li] $B$ e $C$ sono indipendenti per (b): $\varphi_A=\varphi_B\cdot\varphi_C$
+> {B} dipende solo da {S²} e {C} solo da {M_n}, quindi sono indipendenti, e le funzioni caratteristiche si moltiplicano. Quella che ci interessa si ottiene dividendo.
+[f] \varphi_B(t)=\frac{(1-2it)^{-n/2}}{(1-2it)^{-1/2}}=(1-2it)^{-(n-1)/2}
+> La funzione caratteristica del chi quadro è una potenza, con esponente meno {ν/2::nu mezzi}. Nella divisione gli esponenti si sottraggono, e resta quella di un chi quadro con {n − 1} gradi di libertà. Per l'unicità, il punto {(c)::ci} è dimostrato.
+[f] \frac{M_n-\mu}{S/\sqrt n}=\frac{(M_n-\mu)/(\sigma/\sqrt n)}{\sqrt{\dfrac{(n-1)S^2}{\sigma^2}\Big/(n-1)}}=\frac{Z}{\sqrt{V/(n-1)}}
+> Il punto {(d)::di} adesso è immediato. Dividi sopra e sotto per sigma: al numeratore c'è una normale standard, al denominatore la radice di un chi quadro diviso i suoi gradi di libertà, e i due sono indipendenti. È la definizione della {t::ti} di Student.
+
+=== 6.9
+--- Leggere un quantile
+[def:Quantile] $t_{\nu;\,q}$ è il numero che lascia <b>a sinistra</b> probabilità $q$. Lo stesso per $\chi^2_{\nu;\,q}$.
+> Queste leggi si usano attraverso i loro quantili, che si leggono sulle tavole. Il quantile di livello {q} è il numero che lascia a sinistra probabilità {q}. Scegli la riga con i gradi di libertà, e la colonna con la probabilità.
+[tab] gradi di libertà | $q=0{,}95$ | $q=0{,}975$ | $q=0{,}99$ | $q=0{,}995$ // 4 | 2,132 | 2,776 | 3,747 | 4,604 // 8 | 1,860 | 2,306 | 2,896 | 3,355 // 9 | 1,833 | 2,262 | 2,821 | 3,250 // 15 | 1,753 | 2,131 | 2,602 | 2,947 // 30 | 1,697 | 2,042 | 2,457 | 2,750 // ∞ (normale) | 1,645 | 1,960 | 2,326 | 2,576
+> Queste sono alcune righe della tavola della {t::ti}. Con 9 gradi di libertà il quantile 0,975 è 2,262: per la simmetria, fra meno 2,262 e 2,262 c'è il 95% della probabilità. L'ultima riga è la normale: 1,645, 1,960, 2,326 e 2,576 sono numeri da sapere a memoria.
+--- Il chi-quadro, e un esempio di lettura
+[grafico] 0.02 27 | Math.pow(x,3.5)*Math.exp(-x/2)/263.196 | area 2.7 19.023 | segna 0 2.7:2,700 9 19.023:19,023
+> Il chi quadro non è simmetrico, quindi servono due quantili diversi, uno per coda. Con 9 gradi di libertà il 95% centrale sta fra 2,700 e 19,023.
+[es:Prova tu] $n=16$ dati normali, $T=\frac{M_{16}-\mu}{S/\sqrt{16}}$. Per quale $c$ vale $P(T>c)=0{,}05$?
+> Un esempio di lettura. Con 16 dati normali, per quale valore il rapporto di Student viene superato con probabilità 0,05?
+[f] T\sim t_{15}\qquad P(T\le c)=0{,}95\ \Longrightarrow\ c=t_{15;\,0{,}95}=1{,}753
+> I gradi di libertà sono 15, non 16. Avere 0,05 a destra vuol dire 0,95 a sinistra, quindi leggi 1,753. Con la normale sarebbe 1,645: la {t::ti} chiede di più, perché non conosci sigma.
+
+=== 6.10
+--- Dare un nome a ciò che stai facendo
+[es:Il lotto di lampadine] Su 200 lampadine, 7 non si accendono. Che numero scrivi come probabilità $p$ che una lampadina sia difettosa?
+> Su 200 lampadine di un lotto, 7 non si accendono. Quale probabilità di difetto scrivi? Viene spontaneo 7 su 200, cioè 0,035. Ma viene spontaneo non è un argomento: è una regola di calcolo, e un'altra regola potrebbe dare un altro numero.
+[def:Stimatore e stima] <b>Stimatore</b> di $\theta$: una statistica $\hat\theta=t(X_1,\dots,X_n)$ usata per approssimare $\theta$. <b>Stima</b>: il numero che dà sui dati osservati.
+> Uno stimatore di un parametro è una statistica usata per approssimarlo. Si indica con il cappello: {θ̂::teta stimato}. Lo stimatore è una variabile aleatoria, prima di guardare i dati. La stima è il numero che ottieni dopo. Un solo numero proposto come valore del parametro si chiama anche stima puntuale.
+[li] Stimatore: $\hat p=\dfrac{\text{difettose}}{n}$. &nbsp; Stime su lotti diversi: $0{,}02$; $0{,}035$; $0{,}055$.
+> Qui lo stimatore è la frazione di lampadine difettose. Un altro lotto con 4 difettose darebbe 0,02, uno con 11 darebbe 0,055. Lo stimatore è lo stesso, le stime cambiano.
+[idea] Non puoi sapere se <b>quella</b> stima è vicina a $p$. Puoi chiederti se <b>il metodo</b>, ripetuto su tanti campioni, si comporta bene.
+> Non puoi sapere se la tua stima è vicina al valore vero, perché il valore vero è ignoto. La domanda sensata è un'altra: il metodo, ripetuto su tanti campioni, si comporta bene?
+
+=== 6.11
+--- Tre criteri per giudicare uno stimatore
+[def:Distorsione] $b(\hat\theta)=E_\theta[\hat\theta]-\theta$. Lo stimatore è <b>non distorto</b> se $b(\hat\theta)=0$ per ogni $\theta$.
+> Servono tre criteri. Il primo è la distorsione, in inglese {bias::bàias}: il valore atteso dello stimatore meno il valore vero. Se è zero per ogni valore del parametro, lo stimatore è non distorto: in media, sui campioni possibili, coglie il valore vero.
+[def:Errore quadratico medio] $\mathrm{EQM}(\hat\theta)=E_\theta\big[(\hat\theta-\theta)^2\big]$
+> Il secondo è l'errore quadratico medio, cioè la media del quadrato dell'errore.
+[def:Consistenza] $\hat\theta_n\xrightarrow{\ P\ }\theta$ per $n\to\infty$, qualunque sia $\theta$.
+> Il terzo riguarda tanti dati: uno stimatore è consistente se converge in probabilità al valore vero, qualunque esso sia.
+
+--- clip: bersaglio
+@0 > Pensa a un tiro a segno. Il centro del bersaglio è il parametro, e ogni campione è un tiro, cioè una stima.
+@1 > I tiri formano una nuvola. La distanza fra il centro della nuvola e il centro del bersaglio è la distorsione.
+@2 > La larghezza della nuvola è la varianza. Distorsione, dispersione ed errore tipico formano un triangolo rettangolo: ecco perché i quadrati si sommano.
+@3 > Nuvola stretta e centrata: è il caso ideale, con un errore quadratico medio piccolo.
+@4 > Nuvola stretta ma spostata: la varianza è poca, ma la distorsione pesa.
+@5 > Nuvola centrata ma larghissima: lo stimatore è giusto in media, e pessimo a ogni singolo tiro.
+@6 > E questi sono i due difetti insieme. L'errore quadratico medio è sempre la varianza più la distorsione al quadrato.
+@7 > Ora la consistenza: aumentiamo i dati e contiamo i tiri che cadono fuori dal cerchio di raggio {ε}.
+@8 > Con la media campionaria la nuvola si stringe, e i tiri fuori spariscono. Se invece usi solo il primo dato, {X₁}, la nuvola è centrata, ma non si stringe mai.
+@9 > Quindi la non distorsione da sola non garantisce la consistenza.
+
+--- La formula che lega i tre criteri
+[teo:Scomposizione] $\mathrm{EQM}(\hat\theta)=\mathrm{Var}(\hat\theta)+b(\hat\theta)^2$
+> Dimostriamo la formula che hai visto nel bersaglio. Vale per ogni stimatore con varianza finita.
+[dim] $\hat\theta-\theta=(\hat\theta-E[\hat\theta])+(E[\hat\theta]-\theta)$. Nel quadrato il doppio prodotto ha media zero.
+> Aggiungi e togli il valore atteso dello stimatore. La prima parentesi è aleatoria e ha media zero, la seconda è un numero, la distorsione. Quando sviluppi il quadrato e prendi la media, il doppio prodotto sparisce. Restano la varianza e la distorsione al quadrato.
+[ric:Criterio per la consistenza] Se $b(\hat\theta_n)\to0$ e $\mathrm{Var}(\hat\theta_n)\to0$, lo stimatore è consistente. Infatti $P(|\hat\theta_n-\theta|\ge\varepsilon)\le\frac{\mathrm{EQM}}{\varepsilon^2}\to0$ per ogni $\varepsilon>0$.
+> Da qui un criterio comodo: se distorsione e varianza tendono a zero, lo stimatore è consistente. Si applica la disuguaglianza di Markov al quadrato dell'errore. La consistenza, però, è una promessa per {n} grande: non dice quanto è buono lo stimatore con 20 dati.
+
+=== 6.12
+--- L'enunciato
+[teo] $X_1,X_2,\dots$ iid con media $\mu$ e varianza $\sigma^2<\infty$. Allora $M_n$ è non distorto e consistente per $\mu$, con $\mathrm{EQM}=\frac{\sigma^2}{n}$; $S^2$ è non distorto e consistente per $\sigma^2$.
+> Mettiamo alla prova i due stimatori che conosci già. Con dati indipendenti e varianza finita, la media campionaria è uno stimatore non distorto e consistente di {μ}, e la varianza campionaria è uno stimatore non distorto e consistente di {σ²}. La normalità non serve.
+[dim:La media] $E[M_n]=\mu$, quindi $b=0$ e $\mathrm{EQM}=\mathrm{Var}(M_n)=\frac{\sigma^2}{n}\to0$.
+> Per la media è immediato: il valore atteso è {μ}, quindi l'errore quadratico medio coincide con la varianza, e tende a zero. Per la varianza bisogna capire da dove viene {n − 1}.
+
+--- clip: divisoren1
+@0 > Riprendiamo le cinque misure. Per un momento immagina di conoscere la media vera, {μ} uguale a 50. La media del campione è 47.
+@1 > La varianza campionaria somma i quadrati degli scarti dalla media del campione: 186.
+@2 > Dagli scarti dalla media vera la somma sarebbe 231. Ne mancano 45, cioè 5 volte 3 al quadrato: la media del campione sta sempre più vicina ai dati.
+@3 > Divido 186 per 5 o per 4? Viene 37,2 oppure 46,5. Un campione solo non può decidere.
+@4 > Allora simuliamo un mondo in cui la varianza vera è 64. Estraggo tanti campioni da 5, e per ognuno calcolo le due versioni.
+@5 > Le medie si assestano. Dividendo per {n} stanno troppo in basso; dividendo per {n − 1} cadono sul valore vero.
+@6 > Il difetto è sistematico: circa 51,2, cioè 0,8 volte la varianza vera. Il fattore è {n − 1} fratto {n}.
+@7 > Il motivo: in media la somma dei quadrati degli scarti è 5 volte 64 meno 64, cioè 256. Manca esattamente un sigma quadro.
+@8 > Dividendo per {n − 1} il conto torna. Con più dati la differenza svanisce: il fattore è 0,9 con 10 dati, 0,99 con 100.
+
+--- La dimostrazione, in tre righe
+[f] \sum(X_i-M_n)^2=\sum(X_i-\mu)^2-n(M_n-\mu)^2
+> In formule: si parte ancora dall'identità sugli scarti, con {a = μ::à uguale a mu}. Di tutti e due i pezzi a destra conosci il valore atteso.
+[f] E\Big[\sum(X_i-\mu)^2\Big]=n\sigma^2\qquad E\big[n(M_n-\mu)^2\big]=n\cdot\frac{\sigma^2}{n}=\sigma^2
+> Il primo è {n} volte la varianza. Il secondo è {n} volte la varianza della media campionaria, cioè una sola varianza.
+[f] E\Big[\sum(X_i-M_n)^2\Big]=(n-1)\,\sigma^2\ \Longrightarrow\ E[S^2]=\sigma^2
+> La differenza è {n − 1} volte sigma quadro. Dividendo per {n − 1} ottieni esattamente sigma quadro.
+[dim:Consistenza della varianza campionaria] $S^2=\dfrac{n}{n-1}\Big[\frac1n\sum X_i^2-M_n^2\Big]\xrightarrow{\ P\ }(\sigma^2+\mu^2)-\mu^2=\sigma^2$
+> Per la consistenza basta la legge dei grandi numeri, applicata due volte: la media dei quadrati tende a sigma quadro più mu quadro, la media dei dati tende a mu. Somme, prodotti e funzioni continue conservano la convergenza in probabilità.
+
+--- Tre conseguenze importanti
+[att] $S^2$ è non distorto, ma $S$ <b>no</b>: $(E[S])^2=\sigma^2-\mathrm{Var}(S)<\sigma^2$, quindi $E[S]<\sigma$.
+> Prima conseguenza, una trappola. La varianza campionaria è non distorta, ma la sua radice no: in media {S} sottostima sigma, di poco. La non distorsione non passa attraverso le funzioni non lineari.
+[li] <b>Bernoulli</b>: $\hat p=$ frazione di successi, $E[\hat p]=p$, $\mathrm{Var}(\hat p)=\frac{p(1-p)}{n}$, errore standard $\le\frac{1}{2\sqrt n}$.
+> Seconda: per dati Bernoulli la media campionaria è la frazione di successi, {p̂}. È non distorta e consistente, con varianza {p(1 − p)::pi per 1 meno pi} fratto {n}. Poiché {p(1 − p)::pi per 1 meno pi} non supera un quarto, l'errore standard non supera mai 1 fratto 2 radice di {n}.
+[es:Medie pesate] $T_1=\frac{X_1+X_2+X_3}{3}$ e $T_2=\frac{X_1+2X_2+3X_3}{6}$: varianze $\frac{\sigma^2}{3}\approx0{,}333\,\sigma^2$ e $\frac{14}{36}\sigma^2\approx0{,}389\,\sigma^2$.
+> Terza: confrontiamo due stimatori di mu su tre dati, la media semplice e una media con pesi uno, due e tre sesti. I pesi hanno somma 1, quindi sono tutti e due non distorti. Le varianze però sono 0,333 e 0,389 sigma quadro: vince la media semplice. Fra le medie pesate, i pesi uguali danno sempre la varianza minima.
+
+=== 6.13
+--- Una ricetta per costruire stimatori
+[idea] Per la legge dei grandi numeri $\frac1n\sum X_i^k\to E[X^k]$, che dipende da $\theta$. Imponi che siano <b>uguali</b> e risolvi.
+> Finora abbiamo giudicato stimatori già pronti. Come se ne costruisce uno? Prima ricetta: la media dei dati si avvicina alla media teorica, che dipende dal parametro. Allora imponi che siano uguali, e ricavi il parametro.
+[def:Metodo dei momenti] Se $\theta$ ha $r$ componenti, si risolve il sistema $E_\theta[X^k]=\frac1n\sum X_i^k$ per $k=1,\dots,r$.
+> Se i parametri incogniti sono due, servono due equazioni: la media e la media dei quadrati. In generale, tante equazioni quanti sono i parametri.
+[tab] Modello | Equazione | Stimatore // Bernoulli, Poisson | $E[X]=p$, $\ E[X]=\lambda$ | $M_n$ // esponenziale | $E[X]=1/\lambda$ | $\hat\lambda=1/M_n$ // uniforme su $[0,\theta]$ | $E[X]=\theta/2$ | $\hat\theta=2M_n$ // normale | $E[X]=\mu$, $\ E[X^2]=\sigma^2+\mu^2$ | $M_n$ e $\frac1n\sum(X_i-M_n)^2$
+> Ecco i risultati. Per Bernoulli e Poisson lo stimatore è la media. Per l'esponenziale è il suo reciproco. Per l'uniforme fra zero e {θ} la media teorica è la metà di {θ}, quindi lo stimatore è il doppio della media. Per la normale esce la varianza con divisore {n}, non {n − 1}.
+[es:Il ritardo del treno] Uniforme su $[0,\theta]$, ritardi $12, 37, 8, 91, 15$ minuti: $2M_5=2\cdot32{,}6=65{,}2$. Ma un ritardo è stato di 91!
+> Il metodo è semplice, e di solito consistente. Ma non sempre è buono. Il ritardo di un treno è uniforme fra zero e {θ} minuti, e ne osservi cinque: 12, 37, 8, 91 e 15. Il metodo dei momenti stima 65,2. Impossibile: hai visto un ritardo di 91, quindi {θ} vale almeno 91. Il metodo guarda solo la media, e non controlla i singoli dati.
+
+=== 6.14
+--- Un'idea migliore
+[idea] Fra tutti i valori di $\theta$, scegli quello per cui <b>i dati che hai osservato erano più probabili</b>.
+> Serve un'idea che tenga conto di tutto ciò che i dati dicono, ed è la più usata della statistica: fra tutti i valori possibili del parametro, scegli quello che rendeva più probabili i dati che hai osservato.
+
+--- clip: verosimiglianza
+@0 > Torniamo alle 200 lampadine, con 7 difettose. La probabilità di difetto, {p}, non la conosci.
+@1 > Provane un valore alla volta. Se fosse 0,01 ne aspetteresti 2, e vederne 7 sarebbe rarissimo: 0,0033.
+@2 > Con 0,02 ne aspetti 4, e vederne 7 è già più plausibile: 0,0592.
+@3 > Con 0,035 ne aspetti proprio 7, e la probabilità è la più alta: 0,1517.
+@4 > Con 0,05 ne aspetti 10, e la probabilità scende a 0,0896.
+@5 > Con 0,07 ne aspetti 14: scende ancora, a 0,0155.
+@6 > Unendo tutti i valori ottieni una curva: è la verosimiglianza, {L(p)}. I dati sono fissi, varia il parametro. Il massimo è in 7 su 200.
+@7 > Attenzione: non è una legge di probabilità su {p}. L'area sotto la curva non fa 1.
+@8 > Per trovare il massimo si passa al logaritmo, che è crescente e quindi non lo sposta. Il prodotto diventa una somma: {k} logaritmo di {p}, più {n − k} logaritmo di {1 − p}.
+@9 > Guarda la pendenza. A sinistra del massimo la derivata è positiva, nel massimo è zero, a destra è negativa.
+@10 > Uguagliando la derivata a zero si ricava {k/n::cappa fratto enne}, cioè la frazione osservata: 0,035.
+
+--- La definizione generale
+[def:Verosimiglianza] $L(\theta)=f(x_1;\theta)\cdots f(x_n;\theta)\qquad \ell(\theta)=\ln L(\theta)=\sum\ln f(x_i;\theta)$
+> In generale, la verosimiglianza è il prodotto delle densità calcolate nei dati osservati, discrete o continue, visto come funzione del parametro. È un prodotto perché i dati sono indipendenti. Il suo logaritmo è una somma, molto più facile da derivare.
+[def:Stimatore di massima verosimiglianza (MLE)] Il valore $\hat\theta$ che rende massima $L$, cioè $\ell$.
+> Lo stimatore di massima verosimiglianza, {MLE::emme elle e} dalle iniziali inglesi, è il valore del parametro che la rende massima.
+[att] $L(\theta)$ <b>non</b> è la probabilità che il parametro valga $\theta$. Ha senso solo il rapporto $L(\theta_1)/L(\theta_2)$.
+> Non leggerla come la probabilità che il parametro abbia quel valore: qui il parametro non è aleatorio. La verosimiglianza serve a confrontare due valori fra loro, quindi conta il rapporto, non il valore assoluto.
+
+=== 6.15
+--- La ricetta in quattro passi
+[ric:La ricetta] <b>1.</b> Scrivi $L(\theta)$. &nbsp; <b>2.</b> Prendi il logaritmo. &nbsp; <b>3.</b> Deriva e uguaglia a zero. &nbsp; <b>4.</b> Controlla che sia un massimo.
+> Per quasi tutti i modelli la strada è la stessa. Scrivi il prodotto, prendi il logaritmo, deriva e uguaglia a zero. Il quarto passo non saltarlo: controlla che sia un massimo, per esempio con la derivata seconda sempre negativa, oppure con la derivata prima che passa da positiva a negativa.
+[att] Se $\theta$ compare nel <b>supporto</b>, la derivata non basta: si guarda il grafico di $L$.
+> C'è un'eccezione. Se il parametro decide quali valori sono possibili, come nell'uniforme fra zero e {θ}, la derivata può non bastare, e bisogna guardare il grafico.
+
+--- Bernoulli e Poisson
+[f] \ell(p)=k\ln p+(n-k)\ln(1-p)
+> Per la Bernoulli, con {k} successi su {n} prove, è il conto delle lampadine: ecco il logaritmo della verosimiglianza.
+[f] \ell'(p)=\frac kp-\frac{n-k}{1-p}=0\ \Rightarrow\ \hat p=\frac kn
+> La derivata si annulla quando {k} per {1 − p} è uguale a {n − k} per {p}, cioè nella frazione di successi. La formula vale anche con zero successi: il massimo è in zero.
+[f] \ell(\lambda)=-n\lambda+\Big(\sum x_i\Big)\ln\lambda-\sum\ln(x_i!)
+> Per la Poisson il logaritmo ha tre termini. L'ultimo, con i fattoriali, non dipende da {λ::lambda}, quindi sparisce nella derivata.
+[f] \ell'(\lambda)=-n+\frac{\sum x_i}{\lambda}=0\ \Rightarrow\ \hat\lambda=M_n\qquad \ell''(\lambda)=-\frac{\sum x_i}{\lambda^2}<0
+> Uguagliando a zero ottieni la media dei conteggi. La derivata seconda è negativa, quindi è un massimo.
+[teo:Invarianza] Se $\hat\theta$ è l'MLE di $\theta$ e $g$ è biiettiva, l'MLE di $g(\theta)$ è $g(\hat\theta)$.
+> Una proprietà comodissima: lo stimatore di massima verosimiglianza segue le trasformazioni biiettive del parametro. Nella Poisson la probabilità di zero eventi è {e} alla meno {λ::lambda}: la stima è {e} alla meno la media dei dati, senza rifare nessun conto.
+
+--- Un esercizio completo: i tempi fra due arrivi
+[es:Il testo] Tempi esponenziali, in minuti: 0,8; 2,1; 0,3; 1,4; 0,6; 3,2; 0,9; 0,3. Stima $\lambda$ e la probabilità di un arrivo entro 1 minuto.
+> Applichiamo la ricetta all'esponenziale. A uno sportello osservi otto tempi fra un arrivo e il successivo. La loro somma è 9,6 minuti.
+[f] L(\lambda)=\lambda^n e^{-\lambda\sum x_i}\qquad \ell(\lambda)=n\ln\lambda-\lambda\sum x_i
+> La verosimiglianza è {λ::lambda} alla {n}, per l'esponenziale di meno {λ::lambda} volte la somma dei dati. Il logaritmo ha due termini.
+[f] \ell'(\lambda)=\frac n\lambda-\sum x_i=0\ \Rightarrow\ \hat\lambda=\frac{n}{\sum x_i}=\frac{8}{9{,}6}\approx0{,}833
+> La derivata si annulla nel reciproco della media: 8 diviso 9,6, cioè 0,833 clienti al minuto.
+[f] \ell''(\lambda)=-\frac{n}{\lambda^2}<0
+> La derivata seconda è negativa: è il massimo.
+[li] Entro 1 minuto, per invarianza: $1-e^{-0{,}8333}\approx0{,}565$.
+> Per invarianza, la probabilità che il prossimo cliente arrivi entro un minuto si stima mettendo la stima nella formula: 0,565.
+[li] È distorto: $E[\hat\lambda]=\dfrac{n}{n-1}\lambda$. Corretto: $\dfrac{n-1}{\sum X_i}=\dfrac{7}{9{,}6}\approx0{,}729$.
+> È non distorto? No. La somma ha legge Gamma, e da lì si ricava che il valore atteso della stima è {n} fratto {n − 1} volte {λ::lambda}: in media è un po' troppo grande. Basta sostituire {n} con {n − 1} al numeratore, e la stima corretta è 0,729. Con tanti dati la correzione diventa trascurabile.
+[es:Tocca a te: Pareto] $f(x;\theta)=\theta/x^{\theta+1}$ per $x\ge1$; dati 1,5; 2; 1,2; 4; 1,8. &nbsp; Risultato: $\hat\theta=n/\sum\ln x_i$, cioè $5/3{,}2550\approx1{,}536$.
+> Prova da solo con la legge di Pareto, che descrive i redditi. Il logaritmo della verosimiglianza è {n} logaritmo di {θ}, meno {θ} più 1 per la somma dei logaritmi dei dati. Il massimo è {n} diviso quella somma: circa 1,536.
+
+=== 6.16 La massima verosimiglianza per la normale, e le proprietà generali
+--- Due parametri insieme
+[f] \ell(\mu,\sigma^2)=-\frac n2\ln(2\pi)-\frac n2\ln\sigma^2-\frac{\sum(x_i-\mu)^2}{2\sigma^2}
+> La normale ha due parametri, quindi la verosimiglianza è funzione di tutti e due. Si massimizza in due passi.
+[dim:Primo passo, la media] Fissato $\sigma^2$, la somma $\sum(x_i-\mu)^2$ è minima per $\mu=M_n$: quindi $\hat\mu=M_n$.
+> Primo passo: tieni fissa la varianza. La media compare solo nella somma dei quadrati, con il segno meno: per massimizzare il tutto, la somma dev'essere minima. L'identità sugli scarti dice che succede nella media campionaria.
+[dim:Secondo passo, la varianza] Con $D=\sum(x_i-M_n)^2$: $\ \ell'(\sigma^2)=\dfrac{n}{2\sigma^4}\left(\dfrac Dn-\sigma^2\right)$, quindi $\hat\sigma^2=\dfrac1n\sum(x_i-M_n)^2$.
+> Secondo passo: metti la media campionaria al posto di {μ}, e deriva rispetto alla varianza. La derivata è positiva prima di {D} fratto {n} e negativa dopo: lì c'è il massimo.
+[att] L'MLE della varianza divide per $n$: è distorto, con $E[\hat\sigma^2]=\frac{n-1}{n}\sigma^2$.
+> Per la varianza, quindi, la massima verosimiglianza divide per {n}, ed è distorta: in media sottostima. È lo stesso risultato del metodo dei momenti.
+[ric:Che cosa aspettarsi da un MLE] Può essere distorto, ma in genere la distorsione tende a 0. Sotto condizioni di regolarità è consistente e, per $n$ grande, ha varianza circa minima.
+> Due fatti generali, senza dimostrazione. Uno stimatore di massima verosimiglianza può essere distorto, ma di solito la distorsione svanisce con {n}. E sotto condizioni di regolarità è consistente, con varianza vicina alla minima possibile. Per questo è il metodo da cui si parte.
+
+=== 6.17 Quando la derivata non serve: l'uniforme fra zero e {θ}
+--- clip: uniformemax
+@0 > Riprendiamo i ritardi del treno: 12, 37, 8, 91 e 15 minuti, uniformi fra zero e un massimo {θ} ignoto.
+@1 > Sposta {θ} come se fosse un muro. Se anche un solo dato lo supera, la sua densità è zero, e la verosimiglianza si annulla.
+@2 > Il metodo dei momenti metteva il muro a 65,2. Il 91 resta fuori: stima impossibile.
+@3 > Appena {θ} arriva a 91 tutti i dati sono dentro, e la verosimiglianza salta da zero al suo valore più alto.
+@4 > Poi scende, perché è {θ} alla meno 5. Il massimo sta nel punto del salto: la stima è il più grande dei dati, 91 minuti.
+@5 > La derivata qui non aiuta. A sinistra la funzione è costante, a destra decresce sempre, e nel massimo non è derivabile.
+@6 > È uno stimatore distorto? Facciamo finta che {θ} valga 100, e simuliamo 300 campioni di 5 ritardi. Di ciascuno teniamo il massimo.
+@7 > Il massimo sta sempre sotto {θ}. In media vale 83,3, cioè cinque sesti di {θ}: la distorsione è negativa.
+@8 > Per correggerlo basta riscalare, moltiplicando per sei quinti. Le stesse simulazioni, allargate, hanno media 100.
+@9 > Sui dati veri: 65,2 era impossibile, la massima verosimiglianza dà 91, la versione corretta 109,2 minuti.
+
+--- I conti per il massimo
+[f] L(\theta)=\begin{cases}\theta^{-n}&\theta\ge\max x_i\\0&\theta<\max x_i\end{cases}\qquad\Longrightarrow\qquad\hat\theta=X_{\max}
+> In formule: la verosimiglianza è {θ} alla meno {n} quando {θ} supera tutti i dati, e zero altrimenti. Il massimo è nel più grande dei dati.
+[f] P(X_{\max}\le x)=\left(\frac x\theta\right)^{n}\qquad f(x)=\frac{n\,x^{n-1}}{\theta^n}\quad(0\le x\le\theta)
+> Per la distorsione serve la legge del massimo. Il massimo è minore di {x} quando lo sono tutti i dati: per l'indipendenza si moltiplica, e derivando si ottiene la densità.
+[f] E[X_{\max}]=\int_0^\theta x\,\frac{n\,x^{n-1}}{\theta^n}\,dx=\frac{n}{n+1}\,\theta\qquad b=-\frac{\theta}{n+1}
+> Il valore atteso è {n} fratto {n + 1} volte {θ}. La distorsione è negativa, ma tende a zero.
+[ric] $\dfrac{n+1}{n}X_{\max}$ è non distorto.
+> Moltiplicando il massimo per {n + 1} fratto {n} ottieni uno stimatore non distorto.
+
+=== 6.18
+--- clip: treuniforme
+@0 > Adesso per lo stesso parametro hai tre stimatori. Mettiamoli in gara: 400 campioni di 10 dati, con {θ} uguale a 1.
+@1 > Metodo dei momenti, il doppio della media: le stime sono centrate sul valore vero, ma molto sparpagliate.
+@2 > Massimo dei dati: molto più strette, ma tutte a sinistra. La distorsione è circa meno 0,09.
+@3 > Massimo corretto, moltiplicato per 1,1: stretto come il massimo, e centrato.
+@4 > Guardiamo l'errore quadratico medio, in unità di {θ²}: 0,0333 per i momenti, 0,0152 per il massimo, 0,0083 per il massimo corretto.
+@5 > Il massimo è distorto, ma la sua varianza è così piccola che il totale batte lo stimatore dei momenti, che pure è non distorto.
+@6 > Lo batte di più del doppio, e la versione corretta di quattro volte. La distorsione, da sola, non decide.
+@7 > Al crescere di {n} tutti e tre gli errori tendono a zero: sono tutti consistenti.
+@8 > Ma quello dei momenti scende come 1 fratto {n}, gli altri come 1 fratto {n²}: molto più in fretta.
+
+--- La tabella e i conti
+[tab] Stimatore | Distorsione | EQM | con $n=10$ // $2M_n$ | $0$ | $\theta^2/(3n)$ | 0,0333 // $X_{\max}$ | $-\theta/(n+1)$ | $2\theta^2/\big((n+1)(n+2)\big)$ | 0,0152 // $(n+1)X_{\max}/n$ | $0$ | $\theta^2/\big(n(n+2)\big)$ | 0,0083
+> Ecco le formule. Per i momenti: la varianza di una uniforme è {θ²/12::teta al quadrato fratto 12}, moltiplicata per 4 e divisa per {n}.
+[f] E[X_{\max}^2]=\frac{n\,\theta^2}{n+2}\qquad \mathrm{Var}(X_{\max})=\frac{n\,\theta^2}{(n+2)(n+1)^2}
+> Per il massimo calcoli la media del quadrato con la stessa densità, e sottrai il quadrato della media. All'errore quadratico medio va poi aggiunta la distorsione al quadrato. Per la versione corretta la varianza si moltiplica per il quadrato del fattore di correzione.
+[es:Il lancio del peso] $f(x;\theta)=\frac{2x}{\theta^2}$ su $[0,\theta]$; lanci di 3, 5, 6, 9 metri. Momenti: $\hat\theta=\frac{3M_4}{2}=8{,}625$, perché $E[X]=\frac{2\theta}{3}$. MLE: $X_{\max}=9$.
+> Un altro caso dello stesso tipo. La distanza di un lancio sta fra zero e {θ}, con densità {2x::2 ics} fratto {θ²}. La media teorica è due terzi di {θ}, quindi il metodo dei momenti dà una volta e mezza la media: 8,625 metri. Ma un lancio è stato di 9 metri! La massima verosimiglianza, invece, dà il massimo dei dati, che è sempre compatibile.
+
+=== 6.19
+--- Che divisore scegliere per la varianza
+[] Dati normali, stimatori $\frac1d\sum(X_i-M_n)^2$. Per Student, $\mathrm{Var}(S^2)=2\sigma^4/(n-1)$.
+> Stesso confronto per la varianza, con dati normali. Cambiamo solo il divisore: {n − 1}, {n}, oppure {n + 1}. Il punto {(c)::ci} del teorema di Student dice che la somma dei quadrati, divisa per sigma quadro, è un chi quadro con {n − 1} gradi di libertà: media e varianza sono note.
+[tab] Divisore | Distorsione | EQM | con $n=10$ // $n-1$, cioè $S^2$ | $0$ | $2\sigma^4/(n-1)$ | 0,2222 // $n$, cioè l'MLE | $-\sigma^2/n$ | $(2n-1)\sigma^4/n^2$ | 0,1900 // $n+1$ | $-2\sigma^2/(n+1)$ | $2\sigma^4/(n+1)$ | 0,1818
+> Con 10 dati, e in unità di sigma alla quarta, gli errori quadratici medi sono 0,2222, 0,1900 e 0,1818. Anche qui lo stimatore non distorto non è il migliore: dividere per {n + 1} fa diminuire la varianza più di quanto pesi la distorsione.
+[ric:In pratica] Parti dall'MLE, correggi la distorsione se è nota e semplice, e scegli guardando l'EQM, non la sola distorsione.
+> Per la varianza si usa comunque {S²}, per la sua non distorsione e per convenzione. In generale: parti dalla massima verosimiglianza, correggi la distorsione quando è facile, e per scegliere guarda l'errore quadratico medio.
+
+=== 6.20
+--- Una stima da sola non basta
+[] $\hat p=0{,}035$ viene da un solo campione: con altre 200 lampadine poteva venire $0{,}02$ oppure $0{,}055$.
+> Passiamo alla seconda domanda del capitolo. La stima 0,035 viene da un solo lotto: con un altro poteva venire 0,02 oppure 0,055. Da sola non dice quanto è precisa. L'intervallo di confidenza la accompagna con una fascia, e dichiara quanto ti puoi fidare del procedimento.
+[def:Intervallo di confidenza] Di livello $1-\alpha$: $[T_1,T_2]$, con $T_1,T_2$ statistiche e $P_\theta(T_1\le\theta\le T_2)\ge1-\alpha$ per <b>ogni</b> valore ammesso di $\theta$.
+> È un intervallo i cui estremi sono due statistiche, quindi due numeri calcolati dai dati. La condizione è questa: qualunque sia il valore vero del parametro, l'intervallo lo contiene con probabilità almeno {1 − α}. I livelli usuali sono 90, 95 e 99%.
+[att] Sono aleatori <b>gli estremi</b>. $\theta$ è un numero fisso.
+> Guarda bene la formula: di aleatorio ci sono gli estremi, non il parametro. E la probabilità è calcolata prima di guardare i dati: riguarda il procedimento.
+[def:Copertura] La probabilità <b>effettiva</b> $P_\theta(T_1\le\theta\le T_2)$. Può essere diversa dal livello dichiarato, se la costruzione è approssimata.
+> La probabilità effettiva si chiama copertura. Se la costruzione è solo approssimata, può essere diversa dal livello dichiarato, anche di molto.
+
+=== 6.21 La quantità pivotale e l'intervallo per la media con {σ} noto
+--- Come si trovano gli estremi
+[def:Quantità pivotale, o pivot] Una funzione $Q(X_1,\dots,X_n;\theta)$ di dati e parametro, la cui <b>legge non dipende</b> dal valore di $\theta$.
+> Per costruire gli estremi si parte da una quantità pivotale, in breve un pivot. È una funzione dei dati e del parametro, la cui legge però non dipende dal parametro: è sempre la stessa, qualunque sia il valore vero.
+[es] Dati normali, $\sigma$ nota: $Z=\dfrac{M_n-\mu}{\sigma/\sqrt n}\sim N(0,1)$ per ogni $\mu$.
+> Ne conosci già una: per dati normali con sigma nota, la media campionaria standardizzata è una normale standard, qualunque sia mu.
+
+--- clip: pivotz
+@0 > Ricominciamo dalle lampadine: 7 difettose su 200. Con altre 200 potresti trovarne 4, oppure 11.
+@1 > Serve una fascia: {p} sta fra un certo valore e un altro.
+@2 > Gli estremi dipendono dal campione, quindi sono aleatori. Dopo aver guardato i dati, restano due numeri.
+@3 > Costruiamola per la media di 25 clienti, con {σ} uguale a 20 secondi. La media campionaria è una campana attorno a {μ}, che non conosci, con errore standard 4.
+@4 > Sottrai {μ} e dividi per 4: tutte le campane diventano la stessa, la normale standard. Questo è il pivot.
+@5 > La normale standard cade fra meno 1,96 e 1,96 con probabilità 0,95. Moltiplicando per 4, la media dista da {μ} al più 7,84 secondi.
+@6 > Ora isola {μ}: cambi segno, e le disuguaglianze si girano. Con una media di 212 l'intervallo va da 204,16 a 219,84.
+@7 > Un altro campione dà un'altra media e un altro intervallo. Gli estremi si muovono, {μ} resta fermo.
+@8 > I tre passaggi sono equivalenti, quindi hanno la stessa probabilità: per dati normali la copertura è esattamente 0,95.
+
+--- La formula e i livelli
+[f] M_n\ \pm\ z_{1-\alpha/2}\cdot\frac{\sigma}{\sqrt n}
+> La formula: media campionaria, più o meno il quantile della normale per l'errore standard. La quantità che si aggiunge e si toglie si chiama semi-ampiezza, o margine d'errore. Vale per dati normali con sigma nota, e in modo approssimato per {n} grande.
+[tab] Livello | Quantile | Semi-ampiezza | Intervallo (media 212, errore standard 4) // 90% | $z_{0,95}=1{,}645$ | 6,58 | [205,42; 218,58] // 95% | $z_{0,975}=1{,}960$ | 7,84 | [204,16; 219,84] // 99% | $z_{0,995}=2{,}576$ | 10,30 | [201,70; 222,30]
+> Attento al quantile: al 95% lasci 2,5% in ogni coda, quindi serve il quantile 0,975. Più livello vuol dire intervallo più largo: per sbagliare meno spesso devi dire cose meno precise. A parità di livello, l'unico modo per stringere è aumentare i dati.
+[li] Un limite da una parte sola: $M_n+z_{1-\alpha}\,\sigma/\sqrt n$ è un limite <b>superiore</b> di livello $1-\alpha$.
+> Se ti interessa un limite da una parte sola, per esempio il tempo medio è al più tanto, usi il quantile {1 − α} e un solo estremo: tutta la probabilità di sbagliare sta da un lato.
+
+=== 6.22 Che cosa vuol dire livello 95%
+--- clip: livello95
+@0 > Questo è il punto su cui quasi tutti sbagliano. Una cassa ha tempo medio {μ} uguale a 200 secondi. Prendi 25 clienti e calcoli la media.
+@1 > Costruisci l'intervallo al 95%: la media, più o meno 7,84 secondi.
+@2 > Ripeti con altri campioni. Media e intervallo cambiano ogni volta; la linea tratteggiata, il valore vero, no.
+@3 > Dopo venti campioni, 19 intervalli contengono {μ} e uno no. È l'esito più probabile.
+@4 > Quell'errore non è un difetto. In media un intervallo su venti sbaglia: è proprio il significato di 95%.
+@5 > La frase sbagliata è: con probabilità 95% {μ} sta fra 204,16 e 219,84. Il parametro è fisso: o c'è o non c'è, e tu non sai quale delle due.
+@6 > La frase giusta è: ho ottenuto questo intervallo con un procedimento che contiene {μ} nel 95% dei campioni possibili.
+@7 > Con 20 campioni indipendenti, il numero di intervalli buoni è binomiale di parametri 20 e 0,95.
+@8 > Quindi 19 ha probabilità 0,377, 20 ha 0,358, 18 ha 0,189. Anche 18 è del tutto normale.
+
+--- Che cosa puoi dire e che cosa no
+[att] No: «con probabilità 95% $\mu$ sta in [204,16; 219,84]»; «il 95% dei clienti sta in [204,16; 219,84]».
+> All'esame questa distinzione viene chiesta spesso. Non puoi dire che il parametro sta lì con probabilità 95%. E non puoi dire che ci sta il 95% dei clienti: l'intervallo riguarda la media, non i singoli.
+[ric] Sì: «il procedimento contiene $\mu$ nel 95% dei campioni possibili».
+> Assegnare una probabilità al parametro si può fare solo in un approccio diverso, quello bayesiano, che parte da una legge iniziale sul parametro.
+
+=== 6.23 Quando {σ} non è noto: l'intervallo {t::ti}
+--- Il pivot gemello
+[f] \frac{M_n-\mu}{S/\sqrt n}\sim t_{n-1}\qquad\Longrightarrow\qquad M_n\ \pm\ t_{n-1;\,1-\alpha/2}\cdot\frac{S}{\sqrt n}
+> Nella pratica sigma non si conosce, e il pivot di prima non si può calcolare. Per dati normali ne esiste uno gemello, con {S}: per il teorema di Student ha legge {t::ti} con {n − 1} gradi di libertà. La costruzione è identica, cambiano solo i quantili.
+
+--- clip: intervallot
+@0 > Il supermercato ha cambiato il lettore di codici, e i vecchi registri non valgono più. Su 9 clienti trovi media 212 e {S} uguale a 24 secondi.
+@1 > L'errore standard stimato è 24 fratto 3, cioè 8 secondi.
+@2 > Il pivot non è più normale: ha legge {t::ti} con 8 gradi di libertà.
+@3 > Assomiglia alla normale, ma ha più probabilità lontano dal centro.
+@4 > Per tenere il 95% al centro la fascia si allarga: il quantile è 2,306, invece di 1,96.
+@5 > Se usassi 1,96, al centro ci sarebbe solo il 91%.
+@6 > L'intervallo è 212 più o meno 2,306 per 8: da 193,55 a 230,45.
+@7 > Con 1,96 andrebbe da 196,32 a 227,68: troppo stretto. Un intervallo più largo è il prezzo di non conoscere {σ}.
+@8 > E se i dati non sono normali? Con dati esponenziali la copertura è circa il 90% con 10 dati, il 93% con 30, il 94% con 100.
+
+--- Senza normalità, e un esercizio
+[dim:Perché funziona con tanti dati] $\dfrac{M_n-\mu}{S/\sqrt n}=\dfrac{(M_n-\mu)/(\sigma/\sqrt n)}{S/\sigma}$: sopra $\xrightarrow{d}N(0,1)$, sotto $\xrightarrow{P}1$.
+> Con tanti dati l'intervallo funziona, in modo approssimato, anche senza normalità. Il numeratore tende alla normale per il teorema limite centrale; il denominatore tende a 1, perché {S} è consistente. Il lemma di Slutsky mette insieme le due cose.
+[es:La moka] $n=12$, media $3{,}4$ minuti, $S=0{,}6$, dati normali. Intervallo al 95%?
+> Esercizio. In 12 preparazioni una moka impiega in media 3,4 minuti, con {S} uguale a 0,6. I tempi sono normali, sigma è ignota: si usa la {t::ti}, con 11 gradi di libertà.
+[f] 3{,}4\pm 2{,}201\cdot\frac{0{,}6}{\sqrt{12}}=3{,}4\pm0{,}381\ \Rightarrow\ [3{,}02;\ 3{,}78]
+> Il quantile 0,975 è 2,201, l'errore standard stimato 0,1732. L'intervallo va da 3,02 a 3,78 minuti. Gli errori tipici sono due: usare 1,96, oppure leggere la riga 12 al posto della 11.
+
+=== 6.24
+--- Il problema: l'errore standard contiene l'incognita
+[f] \frac{\hat p-p}{\sqrt{p(1-p)/n}}\ \approx\ N(0,1)\quad\text{per } n \text{ grande}
+> Spesso il parametro è una proporzione: la frazione di lampadine difettose, o di clienti che comprano. La frazione osservata ha media {p} e varianza {p(1 − p)::pi per 1 meno pi} fratto {n}, quindi per {n} grande il pivot è circa normale. Ma l'incognita {p} compare anche al denominatore.
+[teo:Intervallo di Wald] $\hat p\ \pm\ z_{1-\alpha/2}\sqrt{\dfrac{\hat p(1-\hat p)}{n}}$, se $n\hat p\ge10$ e $n(1-\hat p)\ge10$
+> La soluzione più semplice è di Wald: nell'errore standard metti la stima al posto di {p}. Per il lemma di Slutsky, con tanti dati si può fare. La regola minima è avere almeno 10 successi e 10 insuccessi osservati. È una convenzione, non una garanzia.
+[es] 42 difettose su 600: $\hat p=0{,}07$, errore standard $\sqrt{\frac{0{,}07\cdot0{,}93}{600}}=0{,}01042$. Intervallo al 95%: $[0{,}0496;\ 0{,}0904]$.
+> Esempio: 42 lampadine difettose su 600. La frazione è 0,07, successi e insuccessi sono abbastanza. L'errore standard è 0,01042, la semi-ampiezza 1,96 volte tanto: l'intervallo va da circa 5% a circa 9%.
+
+=== 6.25
+--- Risolvere invece di sostituire
+[idea] $|\hat p-p|\le z\sqrt{\dfrac{p(1-p)}{n}}$ è una disuguaglianza di secondo grado in $p$: si risolve.
+> Wilson segue un'altra strada. Invece di sostituire {p} con la stima, risolve la disuguaglianza del pivot rispetto a {p}.
+[dim] $\left(1+\frac{z^2}{n}\right)p^2-\left(2\hat p+\frac{z^2}{n}\right)p+\hat p^2\le0,\qquad \Delta=\frac{4z^2}{n}\left[\hat p(1-\hat p)+\frac{z^2}{4n}\right]>0$
+> Eleva al quadrato e porta tutto da una parte: ottieni un trinomio di secondo grado in {p}, con il primo coefficiente positivo. Il discriminante è positivo, quindi le radici sono due, e il trinomio è negativo fra le radici: ecco l'intervallo.
+[teo:Intervallo di Wilson] $\dfrac{\hat p+\frac{z^2}{2n}}{1+\frac{z^2}{n}}\ \pm\ \dfrac{z}{1+\frac{z^2}{n}}\sqrt{\dfrac{\hat p(1-\hat p)}{n}+\dfrac{z^2}{4n^2}}\qquad(z=z_{1-\alpha/2})$
+> La formula è più lunga di quella di Wald, ma si calcola in tre pezzi: il denominatore comune, il centro, la semi-ampiezza. Il centro non è la stima, è un po' spostato verso un mezzo.
+[es] 42 su 600: $1+\frac{z^2}{n}=1{,}0064$; centro $0{,}0727$; semi-ampiezza $0{,}0205$. Intervallo $[0{,}0522;\ 0{,}0933]$.
+> Sulle 600 lampadine il centro è 0,0727 e la semi-ampiezza 0,0205: l'intervallo va da 0,0522 a 0,0933. Wald dava da 0,0496 a 0,0904. Con tanti successi, i due metodi concordano.
+
+=== 6.26
+--- clip: waldwilson
+@0 > Confrontiamo i due metodi sulle 600 lampadine, 42 difettose: la proporzione stimata è 0,07.
+@1 > Wald mette la stima nell'errore standard, e trova 0,01042.
+@2 > L'intervallo va da 0,0496 a 0,0904. La regola dei 10 successi e 10 insuccessi è rispettata: 42 e 558.
+@3 > Wilson invece risolve la disuguaglianza. Per ogni {p} possibile, sull'asse orizzontale, guarda dove può cadere la frazione osservata.
+@4 > Nel 95% dei campioni cade in questa fascia, che si allarga al crescere di {p}.
+@5 > Taglia la fascia all'altezza della frazione osservata, 0,07: i valori di {p} compatibili vanno da 0,0522 a 0,0933.
+@6 > Wald usa una fascia di larghezza fissa. Con tanti dati i due metodi quasi coincidono.
+@7 > Con 7 difettose su 200 i successi sono meno di 10. Wald va da 0,0095 a 0,0605, Wilson da 0,0171 a 0,0705: non concordano più.
+@8 > Di quale fidarsi? Contiamo la copertura vera con la binomiale. Con {p} uguale a 0,02 e 50 dati, Wald copre solo il 63,5%, Wilson il 92,2%.
+@9 > Con 1000 dati tutti e due sono vicini al 95%. Quindi, con {p} piccolo e pochi dati, scegli Wilson.
+
+--- La copertura effettiva, nominale 95%
+[tab] $p$ vero | $n=50$: Wald, Wilson | $n=200$: Wald, Wilson | $n=1000$: Wald, Wilson // 0,02 | 0,635 e 0,922 | 0,908 e 0,933 | 0,950 e 0,947 // 0,05 | 0,920 e 0,962 | 0,926 e 0,967 | 0,942 e 0,950 // 0,10 | 0,879 e 0,970 | 0,927 e 0,956 | 0,953 e 0,949 // 0,50 | 0,935 e 0,935 | 0,944 e 0,944 | 0,946 e 0,946
+> Nella tabella il primo numero è Wald, il secondo Wilson. Wilson resta vicino al 95% quasi ovunque. Wald crolla quando {p} è piccolo e i dati sono pochi. La regola pratica: nel dubbio, Wilson. Esiste anche un intervallo esatto, di Clopper e Pearson, che i programmi calcolano da soli.
+--- Pochi successi: due casi limite
+[es:Zero difetti] 0 difetti su $n$ pezzi. Wald dà $[0,0]$: assurdo. Limite sensato: $(1-p)^n\ge0{,}05\iff p\le1-0{,}05^{1/n}\approx\dfrac3n$
+> Un caso limite che capita davvero: provi {n} pezzi e non trovi nessun difetto. Wald dà un intervallo di larghezza nulla, assurdo. Ragiona così: {p} è plausibile finché la probabilità di zero difetti non scende sotto 0,05. Viene un limite di circa 3 fratto {n}: è la regola del tre. Con 0 difetti su 300 pezzi, {p} è sotto l'1%, al livello 95%.
+[es:Due clienti su trenta] Wald: $[-0{,}0226;\ 0{,}1559]$, estremo negativo. Wilson: $0{,}1159\pm0{,}0974$, cioè $[0{,}0185;\ 0{,}2132]$.
+> Un altro segnale d'allarme. Su 30 clienti, 2 comprano. Wald darebbe un estremo negativo, impossibile per una probabilità. Wilson va da 0,0185 a 0,2132: sta fra 0 e 1, ed è più lungo a destra della stima, com'è giusto per una proporzione piccola.
+
+=== 6.27
+--- Un pivot non simmetrico
+[f] P\left(\chi^2_{n-1;\,\alpha/2}\le\frac{(n-1)S^2}{\sigma^2}\le\chi^2_{n-1;\,1-\alpha/2}\right)=1-\alpha
+> Anche la varianza si può accompagnare con un intervallo. Il pivot lo dà il punto {(c)::ci} del teorema di Student: è un chi quadro con {n − 1} gradi di libertà. Non è simmetrico, quindi servono due quantili diversi.
+[f] \sigma^2\in\left[\frac{(n-1)S^2}{\chi^2_{n-1;\,1-\alpha/2}}\ ;\ \frac{(n-1)S^2}{\chi^2_{n-1;\,\alpha/2}}\right]
+> Per isolare sigma quadro si prendono i reciproci, e le disuguaglianze si girano. Il quantile grande sta al denominatore dell'estremo inferiore, quello piccolo al denominatore dell'estremo superiore. Per sigma basta poi la radice dei due estremi.
+[es:I compiti in classe] $n=10$, $S^2=25$: $\ \sigma^2\in\left[\frac{225}{19{,}023};\ \frac{225}{2{,}700}\right]=[11{,}8;\ 83{,}3]$, quindi $\sigma\in[3{,}44;\ 9{,}13]$ punti.
+> Esempio: i punteggi di 10 compiti hanno varianza campionaria 25. Con 9 gradi di libertà i quantili sono 2,700 e 19,023. La varianza sta fra 11,8 e 83,3, cioè sigma fra 3,44 e 9,13 punti. L'intervallo è larghissimo: con 10 dati la variabilità si conosce male.
+[att] Vale solo per dati <b>davvero normali</b>: qui $n$ grande non aggiusta niente.
+> E attenzione: questo intervallo vale solo per dati davvero normali. A differenza di quello per la media, non si salva con {n} grande.
+
+=== 6.28
+--- Rovesciare la formula
+[f] h=z\,\frac{\sigma}{\sqrt n}\ \Longrightarrow\ n\ge\left(\frac{z\,\sigma}{h}\right)^2
+> La semi-ampiezza dipende da {n}. Allora puoi decidere prima quanto deve valere, e ricavare quanti dati servono. Per la media la formula è questa. Si arrotonda sempre per eccesso.
+[f] \text{proporzione: }\ n\ge\frac{z^2\,p(1-p)}{h^2}\qquad\text{caso peggiore: }\ n\ge\frac{z^2}{4h^2}
+> Per una proporzione, sigma quadro diventa {p(1 − p)::pi per 1 meno pi}. Se di {p} non sai niente, usi il fatto che quel prodotto non supera un quarto.
+
+--- clip: quantidatistat
+@0 > Il guaio è che la formula contiene ciò che non conosci. Per una proporzione, il numero di persone dipende da {p}.
+@1 > Senza nessuna idea si prende il caso peggiore, {p} uguale a un mezzo. Con una semi-ampiezza di 3 punti al 95% servono 1068 persone.
+@2 > È il classico sondaggio da mille. Se invece sai già che {p} è circa 0,07, ne bastano 278.
+@3 > Per la media serve {σ}, che si stima con un campione pilota. Se dà 30 secondi, e vuoi un errore di 5, il conto con la normale dà 139 dati.
+@4 > Ma l'intervallo finale userà la {t::ti}, che è più larga: con 139 dati saresti a 5,03 secondi. Per stare sotto 5 ne servono 141.
+@5 > E dimezzare l'errore costa il quadruplo: da 5 secondi a 2,5 si passa da 139 a 554 dati.
+
+--- Un esercizio completo: i passanti
+[es:Il testo] Su 2400 passanti, 132 entrano in negozio. Intervallo al 95% e al 99% per $p$. Quanti passanti per una semi-ampiezza di $0{,}005$?
+> Un esercizio che mette insieme tutto. Una vetrina è stata guardata da 2400 passanti, e 132 sono entrati. La stima è 0,055, con 132 successi e 2268 insuccessi: Wald va bene.
+[f] \sqrt{\tfrac{0{,}055\cdot0{,}945}{2400}}=0{,}004654\quad\begin{cases}95\%:\ 0{,}055\pm0{,}0091=[0{,}0459;\,0{,}0641]\\99\%:\ 0{,}055\pm0{,}0120=[0{,}0430;\,0{,}0670]\end{cases}
+> L'errore standard è 0,004654. Moltiplicato per 1,96 dà l'intervallo al 95%, da 4,6 a 6,4%. Moltiplicato per 2,576 dà quello al 99%, più largo.
+[f] n\ge\frac{1{,}96^2\cdot0{,}055\cdot0{,}945}{0{,}005^2}=7986{,}7\ \Rightarrow\ n=7987
+> Per scendere a mezzo punto servono 7987 passanti, circa 3,3 volte quelli attuali. Senza la stima iniziale, con il caso peggiore, ne servirebbero circa 38400.
+
+=== 6.29
+--- Quale intervallo usare
+[tab] Parametro | Ipotesi | Intervallo // $\mu$ | dati normali o $n$ grande, $\sigma$ nota | $M_n\pm z_{1-\alpha/2}\,\sigma/\sqrt n$ // $\mu$ | dati normali o $n$ grande, $\sigma$ ignota | $M_n\pm t_{n-1;\,1-\alpha/2}\,S/\sqrt n$ // $p$ | $n$ grande, almeno 10 successi e 10 insuccessi | Wald: $\hat p\pm z_{1-\alpha/2}\sqrt{\hat p(1-\hat p)/n}$ // $p$ | pochi successi, o nel dubbio | Wilson // $\sigma^2$ | dati normali | $\left[\frac{(n-1)S^2}{\chi^2_{n-1;1-\alpha/2}};\ \frac{(n-1)S^2}{\chi^2_{n-1;\alpha/2}}\right]$
+> Ecco lo schema per riconoscere il problema. Chiediti prima qual è il parametro: una media, una proporzione, una varianza. Se è una media, chiediti se sigma è nota. Se è una proporzione, conta successi e insuccessi. Se è una varianza, controlla che i dati siano normali.
+--- Il meccanismo, e i suoi limiti
+[idea] Pivot → due quantili della sua legge → rovescio la disuguaglianza e isolo il parametro.
+> Il meccanismo è sempre lo stesso: un pivot, due quantili della sua legge, una disuguaglianza da rovesciare.
+[att] Dati pochi e molto asimmetrici, oppure dipendenti: queste formule non sono affidabili.
+> Se i dati sono pochi e molto asimmetrici, o dipendenti fra loro, nessuna di queste formule è affidabile. Esistono altri metodi, come il {bootstrap::bùtstrap}, che qui non trattiamo.
+
+=== 6.30
+--- Come in un processo
+[es:La nuova vetrina] La percentuale di passanti che entrano passa dal 4% al 5,5%. Miglioramento vero o fluttuazione del campione?
+> Terza domanda del capitolo. Un negozio cambia la vetrina, e la percentuale di passanti che entrano passa dal 4 al 5,5%. È un miglioramento vero, o la normale fluttuazione di un campione? Qui devi decidere, sapendo che puoi sbagliare.
+[idea] Parti da «nessun effetto» e chiediti: <b>se fosse vero</b>, quanto sarebbero sorprendenti dati come questi?
+> Il ragionamento è quello di un processo con presunzione di innocenza. Parti dall'ipotesi che non sia cambiato niente, e la tieni finché i dati non la rendono troppo poco credibile. Come in tribunale, non colpevole non vuol dire innocenza provata: vuol dire prove insufficienti.
+
+--- Il vocabolario
+[def:Test d'ipotesi] <b>Ipotesi nulla</b> $H_0:\theta\in\Theta_0$ contro <b>ipotesi alternativa</b> $H_1:\theta\in\Theta_1$, con $\Theta_0$ e $\Theta_1$ disgiunti.
+> Un test contrappone due affermazioni sul parametro. L'ipotesi nulla, {H₀}, è quella di partenza. L'ipotesi alternativa, {H₁}, è quella che vuoi dimostrare: come nel processo, è l'accusa che deve portare le prove.
+[def:Statistica test e regione di rifiuto] $T=T(X_1,\dots,X_n)$, di legge <b>nota se $H_0$ è vera</b>. Si rifiuta $H_0$ se $T$ cade nella regione $R$, scelta <b>prima</b> di guardare i dati.
+> Poi si sceglie una statistica test: un numero che misura quanto i dati si allontanano da ciò che prevede {H₀}, e di cui conosci la legge quando {H₀} è vera. La regione di rifiuto è l'insieme dei valori troppo lontani per attribuirli al caso, e si fissa prima di guardare i dati.
+[li] $H_1$ <b>unilaterale</b>: $\theta>\theta_0$ oppure $\theta<\theta_0$. &nbsp; <b>Bilaterale</b>: $\theta\ne\theta_0$. Lo decide la domanda, non i dati.
+> L'alternativa può essere da una parte sola, unilaterale, o da tutte e due, bilaterale. Se ti interessa solo se il nuovo lettore accorcia i tempi, è unilaterale. Se conta qualunque cambiamento, è bilaterale. Si decide prima dei dati.
+[att] Non rifiutare $H_0$ <b>non</b> la dimostra: i dati sono insufficienti per respingerla.
+> Se non rifiuti l'ipotesi nulla, non l'hai dimostrata. Hai soltanto dati insufficienti per dire il contrario.
+
+=== 6.31 Errori di prima e seconda specie, livello e potenza
+--- clip: testerrori
+@0 > Mettiamo i numeri sulla vetrina: su 600 passanti, la frazione che entra passa dal 4 al 5,5%.
+@1 > L'ipotesi nulla dice che la vetrina non cambia niente, cioè {p} è ancora il 4%. L'alternativa dice che {p} è più grande.
+@2 > La statistica test è la frazione osservata. La regione di rifiuto, fissata prima, è quella a destra: valori troppo lontani dal 4%.
+@3 > Ma improbabile non è impossibile. Anche se {H₀} è vera, il 5% dei campioni cade lì. Rifiutare un'ipotesi nulla vera è l'errore di prima specie, e ha probabilità {α}.
+@4 > Se invece la vetrina funziona, i dati seguono la seconda campana. Non rifiutare {H₀}, in questo caso, è l'errore di seconda specie, con probabilità {β}: qui 0,42.
+@5 > Le altre due decisioni sono giuste. La probabilità di rifiutare quando è vera l'alternativa è {1 − β}, e si chiama potenza.
+@6 > Sposta la soglia. A destra {α} scende e {β} sale, a sinistra succede il contrario. A parità di dati non puoi azzerare entrambi.
+@7 > Per questo si fissa {α} in anticipo. {β}, invece, dipende dal valore vero e dai dati che hai.
+
+--- Le definizioni
+[tab] | $H_0$ è vera | $H_1$ è vera // non rifiuto $H_0$ | corretto | errore di II specie, probabilità $\beta$ // rifiuto $H_0$ | errore di I specie, probabilità al più $\alpha$ | corretto, probabilità $1-\beta$: potenza
+> Riassumiamo le quattro situazioni. Le colonne sono la verità, che non conosci; le righe sono la tua decisione.
+[def:Livello e potenza] Il test ha livello $\alpha$ se $P_\theta(T\in R)\le\alpha$ per ogni $\theta\in\Theta_0$. Per $\theta\in\Theta_1$ la potenza è ${1-\beta(\theta)=P_\theta(T\in R)}$.
+> Il test ha livello {α} se la probabilità di rifiutare a torto non supera {α}, per ogni valore ammesso da {H₀}. La potenza è la probabilità di rifiutare a ragione, e dipende dal valore vero: si migliora soprattutto aumentando {n}.
+[ric:Che cosa mettere nell'ipotesi nulla] L'affermazione che non vuoi respingere per sbaglio: è quello l'errore che tieni sotto controllo.
+> Ora capisci perché le due ipotesi non si possono scambiare. Tu controlli solo l'errore di prima specie. In {H₀} va quindi l'affermazione che non vuoi respingere per sbaglio.
+[es:L'allarme antincendio] $H_0$ = «non c'è un incendio». I specie: suona per un toast. II specie: c'è un incendio e non suona.
+> Pensa a un allarme antincendio. L'errore di prima specie è l'allarme che suona per un toast bruciato; quello di seconda è l'incendio che non lo fa suonare. Un sensore più sensibile riduce il secondo e aumenta il primo. La scelta di {α} è una decisione sui costi.
+
+=== 6.32 Il test {z} sulla media
+--- La statistica e le tre regioni
+[f] H_0:\mu=\mu_0\qquad\qquad Z=\frac{M_n-\mu_0}{\sigma/\sqrt n}\sim N(0,1)\ \text{ se } H_0 \text{ è vera}
+> Il primo test: la media, con sigma nota, e dati normali oppure {n} grande. La statistica è il pivot dell'intervallo, calcolato nel valore {μ₀} dell'ipotesi nulla. Se {H₀} è vera, è una normale standard.
+[tab] Alternativa | Rifiuto se // $\mu>\mu_0$ | $Z>z_{1-\alpha}$ // $\mu<\mu_0$ | $Z<-z_{1-\alpha}$ // $\mu\ne\mu_0$ | $\lvert Z\rvert>z_{1-\alpha/2}$
+> Se la media vera è più grande di {μ₀}, {Z} tende a essere positiva; se è più piccola, negativa. Quindi rifiuti a destra, a sinistra, o da tutte e due le parti, secondo l'alternativa.
+[grafico] -4 4 | Math.exp(-x*x/2)/2.5066 | area -4 -1.96 | area 1.96 4 | segna -1.96:−1,96 0 1.96:1,96
+> Nel test bilaterale il livello si divide fra le due code: al 5% ne va 2,5% per parte, e la soglia è 1,96. In quello unilaterale il 5% sta tutto da un lato, e la soglia è 1,645.
+[nota:Ipotesi composta] Se $H_0$ è $\mu\le\mu_0$, la probabilità di rifiutare è massima sul bordo $\mu=\mu_0$: basta controllare lì.
+> Se l'ipotesi nulla contiene più valori, per esempio mu minore o uguale a {μ₀}, la probabilità di rifiutare a torto è massima sul bordo. Basta controllare il bordo, e il test è lo stesso. Fra un momento lo vediamo sui numeri.
+
+=== 6.33 Il {p-value::pi vàliu}
+--- Un numero al posto di sì o no
+[def:p-value] La probabilità, <b>calcolata supponendo vera $H_0$</b>, di ottenere un valore della statistica almeno tanto estremo, nella direzione di $H_1$, quanto quello osservato. Si rifiuta se è <b>minore di</b> $\alpha$.
+> Il {p-value::pi vàliu} riassume le decisioni a tutti i livelli: è la probabilità, supponendo vera l'ipotesi nulla, di ottenere un valore almeno tanto estremo quanto quello osservato. Se è piccolo, i dati sono sorprendenti. Si rifiuta quando è minore di {α}.
+
+--- clip: pvalue
+@0 > Vediamo il test sulla media e il suo {p-value::pi vàliu} su un esempio. Il tempo di servizio storico è 120 secondi, con {σ} uguale a 30. Con il nuovo lettore, 36 clienti danno una media di 111.
+@1 > L'errore standard è 30 fratto 6, cioè 5 secondi. La media osservata sta a {z} uguale a 111 meno 120, diviso 5: meno 1,8.
+@2 > Quale delle tre regioni di rifiuto serve? Dipende dall'alternativa.
+@3 > Vuoi sapere se il lettore accorcia i tempi: è unilaterale, a sinistra. Al 5% la soglia è meno 1,645. Meno 1,8 è più in là, quindi rifiuti {H₀}.
+@4 > All'1% la soglia è meno 2,326, e non la superi: non rifiuti. Stessi dati, decisioni diverse.
+@5 > Il {p-value::pi vàliu} è l'area a sinistra di meno 1,8, sotto la campana di {H₀}: 0,0359.
+@6 > È il più piccolo livello al quale rifiuteresti. Vale 0,0359: rifiuti al 5%, non all'1%.
+@7 > Ma non è la probabilità che {H₀} sia vera. È la probabilità di dati così, data {H₀}, non quella di {H₀} dati i dati. Per scambiarle servirebbe la formula di Bayes.
+@8 > Guarda che differenza fa. Su 1000 idee di vetrina, 100 funzionano. Con livello 5% e potenza 80%, rifiuti 80 volte a ragione e 45 a torto: il 36% dei rifiuti è un falso allarme.
+
+--- Come si calcola, e perché la regola funziona
+[tab] Alternativa | p-value (z osservato) // $\mu>\mu_0$ | $1-\Phi(z)$ // $\mu<\mu_0$ | $\Phi(z)$ // $\mu\ne\mu_0$ | $2\,\big(1-\Phi(\lvert z\rvert)\big)$
+> Per il test sulla media è l'area della coda: a destra, a sinistra, oppure il doppio della coda nel caso bilaterale.
+[teo] Se $H_0$ è vera e la ripartizione $F_0$ di $T$ è continua e strettamente crescente, il p-value è <b>uniforme</b> su $(0,1)$: $P(\text{p-value}<\alpha)=\alpha$.
+> Perché rifiutare quando è minore di {α} dà proprio livello {α}? Perché, sotto {H₀}, il {p-value::pi vàliu} è uniforme fra 0 e 1. Una ripartizione continua, calcolata nella sua stessa variabile, è uniforme; e la probabilità che un'uniforme sia minore di {α} è {α}.
+[es] Test bilaterale, $z=-2{,}17$: p-value $=2\cdot(1-0{,}9850)=0{,}030$. Rifiuto al 5%, non all'1%.
+> Un conto veloce. In un test bilaterale ottieni {z} uguale a meno 2,17. La coda vale 0,0150, il doppio è 0,030: rifiuti al 5% e non all'1%.
+[att] Non è $P(H_0\text{ vera})$, non è la frazione di rifiuti sbagliati, non misura la grandezza dell'effetto. E un p-value grande non prova $H_0$.
+> Ricorda che cosa non è. Non è la probabilità che {H₀} sia vera. Non è la frazione di rifiuti sbagliati. Non misura quanto è grande l'effetto. E quando è grande non dimostra l'ipotesi nulla.
+
+=== 6.34
+--- clip: potenzan
+@0 > Se il nuovo lettore ha davvero portato la media a 110 secondi, il nostro test se ne accorge? Al 5% rifiuta quando {Z} è sotto meno 1,645.
+@1 > Traduciamolo in secondi: la media di 36 clienti dev'essere sotto 120 meno 1,645 per 5, cioè 111,775. Sotto {H₀} quella fascia ha area 0,05.
+@2 > Se la media vera è 110, vale la campana tratteggiata. La potenza è la sua area dentro la fascia: {Φ(0,355)}, cioè 0,639.
+@3 > Solo il 64%. Nel 36% dei casi il test non vede un miglioramento di ben 10 secondi.
+@4 > Spostiamo la media vera. In 120 la potenza vale {α}, 0,05, e sale man mano che la media scende.
+@5 > Vale 0,26 a 115, 0,64 a 110, 0,91 a 105: più grande è l'effetto, più facile è vederlo.
+@6 > La potenza cresce anche con {n}: l'errore standard scende, e le campane si separano. Con 56 clienti si arriva all'80%.
+@7 > Quel 56 viene da una formula: la somma di due quantili, 1,645 e 0,842, per {σ} fratto l'effetto, tutto al quadrato. Fa 55,6.
+@8 > L'effetto sta al denominatore, al quadrato: per rilevarne uno grande la metà servono circa quattro volte i dati.
+
+--- La formula e la sua dimostrazione
+[dim] Alternativa $\mu<\mu_0$, valore vero $\mu_0-\delta$: $\quad \text{potenza}=\Phi\!\left(\dfrac{\delta\sqrt n}{\sigma}-z_{1-\alpha}\right)$
+> Da dove viene. Rifiuti se la media campionaria sta sotto la soglia. Se la media vera è più bassa di {δ}, standardizzi con quella, e la probabilità di rifiutare è la {Φ} dell'effetto misurato in errori standard, meno il quantile del livello.
+[f] \text{potenza}\ge1-\beta\iff\frac{\delta\sqrt n}{\sigma}\ge z_{1-\alpha}+z_{1-\beta}
+> Imponi che la potenza sia almeno {1 − β}: l'argomento di {Φ} deve superare il quantile corrispondente.
+[f] n\ge\frac{(z_{1-\alpha}+z_{1-\beta})^2\,\sigma^2}{\delta^2}
+> Isoli la radice di {n}, elevi al quadrato, e hai la formula. Per il test bilaterale si usa il quantile {1 − α/2}, con buona approssimazione, perché la coda opposta è trascurabile.
+[ric:Che cosa aumenta la potenza] più dati · un effetto più grande · $\sigma$ più piccola · un $\alpha$ più alto (che costa più errori di I specie)
+> Riassumendo: aiutano più dati, un effetto più grande, una sigma più piccola. Aiuta anche un livello più alto, ma si paga con più errori di prima specie.
+
+=== 6.35 Il test {t::ti} sulla media
+--- Quando sigma è ignota
+[f] T=\frac{M_n-\mu_0}{S/\sqrt n}\sim t_{n-1}\ \text{ se } H_0 \text{ è vera}\qquad(\text{dati normali})
+> Se sigma è ignota la sostituisci con {S}, come per l'intervallo. Per dati normali, sotto {H₀}, la statistica ha legge {t::ti} con {n − 1} gradi di libertà. Le regioni di rifiuto sono le stesse di prima, con i quantili della {t::ti}.
+
+--- clip: testt
+@0 > Una lavanderia dichiara di consegnare in media in 2 giorni. Tu sospetti che sia più lenta, e segui 10 consegne.
+@1 > La media è 2,26 giorni. {S²} è 1,484 diviso 9, quindi {S} vale 0,406.
+@2 > L'errore standard stimato è 0,1284. La media dista da 2 di 0,26 giorni: sono 2,02 errori standard.
+@3 > La legge di riferimento è la {t::ti} con 9 gradi di libertà, che ha le code più pesanti della normale.
+@4 > Alternativa unilaterale: la soglia al 5% è 1,833. Il valore 2,02 la supera, quindi rifiuti.
+@5 > All'1% la soglia è 2,821, e non la superi. Dalla tavola, il {p-value::pi vàliu} sta fra 0,01 e 0,05; quello esatto è 0,037.
+@6 > Con l'alternativa bilaterale la soglia al 5% diventa 2,262. Ora 2,02 non basta, e il {p-value::pi vàliu} raddoppia a 0,074.
+@7 > Stessi dati, conclusioni opposte. Per questo il verso dell'alternativa si sceglie prima di guardare i dati.
+@8 > Decidere unilaterale dopo aver visto che la media è sopra 2 dimezza il {p-value::pi vàliu}, e falsa il livello.
+
+--- Un esercizio: la cassa automatica
+[es:Il testo] Dichiarati 250 s per cliente. Su 8 clienti: media 262, $S=15$, dati normali. Test bilaterale di $\mu=250$.
+> Prova tu. Una cassa automatica dovrebbe impiegare 250 secondi in media. Su 8 clienti ne trovi 262, con {S} uguale a 15. L'alternativa è bilaterale.
+[f] t=\frac{262-250}{15/\sqrt8}=\frac{12}{5{,}303}=2{,}263\qquad t_{7;\,0{,}975}=2{,}365\qquad t_{7;\,0{,}95}=1{,}895
+> La statistica vale 2,263. Al 5% la soglia, con 7 gradi di libertà, è 2,365: non rifiuti. Al 10% è 1,895: rifiuti. Il {p-value::pi vàliu} sta quindi fra 0,05 e 0,10. Non rifiutare non dimostra che la media sia 250: con 8 misure, uno scarto di 12 secondi è compatibile con il caso.
+
+=== 6.36
+--- Nell'errore standard va il valore dell'ipotesi
+[f] H_0:p=p_0\qquad Z=\frac{\hat p-p_0}{\sqrt{p_0(1-p_0)/n}}\ \approx\ N(0,1)\ \text{ se } H_0 \text{ è vera}
+> Test su una proporzione. Se {H₀} è vera, il numero di successi è binomiale, e per {n} grande la frazione standardizzata è circa normale. Le regioni di rifiuto sono quelle del test {z}.
+[att] Al denominatore c'è $p_0$, <b>non</b> $\hat p$: nel test supponi vera $H_0$. Condizione: $np_0\ge10$ e $n(1-p_0)\ge10$.
+> Attenzione al denominatore: c'è {p₀}, non la stima. Nel test stai supponendo vera l'ipotesi nulla, quindi {p} vale {p₀}. Nell'intervallo di Wald, invece, non supponi niente, e usi la stima. È un errore frequente all'esame.
+[nota:Quanto è precisa] 96 successi su 1000 con $p_0=0{,}08$: p-value normale $0{,}0311$, binomiale esatto $0{,}0381$.
+> L'approssimazione non è perfetta. Con 96 successi su 1000 contro un'ipotesi dell'8%, la normale dà 0,031, il calcolo esatto con la binomiale 0,038. Qui la decisione al 5% è la stessa.
+
+=== 6.37 Confronto fra due proporzioni: il test {A/B::à bi}
+--- Il modello
+[] $X_A\sim\mathrm{Bin}(n_A,p_A)$ e $X_B\sim\mathrm{Bin}(n_B,p_B)$, <b>indipendenti</b>. Ipotesi nulla: $p_A=p_B$.
+> Confrontiamo due vetrine, quella attuale e quella nuova, esposte in giorni scelti a caso. I due gruppi di passanti sono diversi e indipendenti. L'ipotesi nulla dice che le due probabilità sono uguali, l'alternativa che sono diverse.
+[f] Z=\frac{\hat p_B-\hat p_A}{\sqrt{\hat p(1-\hat p)\left(\frac1{n_A}+\frac1{n_B}\right)}}\approx N(0,1)\qquad \hat p=\frac{x_A+x_B}{n_A+n_B}
+> Si guarda la differenza delle frazioni, divisa per il suo errore standard: le varianze si sommano, perché i gruppi sono indipendenti. Sotto {H₀} le due probabilità sono un unico valore, e lo stimi mettendo insieme i due gruppi: è la stima combinata. Serve che successi e insuccessi siano almeno 10 in ogni gruppo.
+
+--- clip: abtest
+@0 > Prima l'esempio con una sola proporzione. Con il vecchio cartellone entrava l'8% dei passanti; con il nuovo entrano in 96 su 1000, il 9,6%.
+@1 > Se non fosse cambiato niente, la frazione oscillerebbe attorno a 0,08. Successi e insuccessi attesi sono 80 e 920: la campana va bene.
+@2 > L'errore standard è 0,0086, calcolato con {p₀}, non con la stima.
+@3 > Allora {z} vale 1,865, e il {p-value::pi vàliu} 0,031: rifiuti al 5%, ma non all'1%.
+@4 > Ora le due vetrine, esposte in giorni scelti a caso: 2400 passanti per ciascuna.
+@5 > Con la vetrina attuale entrano in 96, il 4%. Con la nuova in 132, il 5,5%. La differenza è di 1,5 punti.
+@6 > Se le vetrine fossero equivalenti, avrebbero la stessa probabilità. La stimi con i due gruppi insieme: 228 su 4800, il 4,75%.
+@7 > L'errore standard della differenza è 0,00614, e la differenza osservata vale {z} uguale a 2,443.
+@8 > Il {p-value::pi vàliu} bilaterale è 0,0146: rifiuti al 5%, non all'1%.
+@9 > L'intervallo al 95% per la differenza va da 0,3 a 2,7 punti: non contiene lo zero, d'accordo con il test. Quello al 99% lo contiene.
+@10 > Il test dice se c'è una differenza. L'intervallo dice di quanto.
+
+--- L'intervallo per la differenza, e quanti dati
+[f] (\hat p_B-\hat p_A)\ \pm\ z_{1-\alpha/2}\sqrt{\frac{\hat p_A(1-\hat p_A)}{n_A}+\frac{\hat p_B(1-\hat p_B)}{n_B}}
+> Nell'intervallo ogni gruppo usa la propria stima, perché non stai supponendo che le due probabilità siano uguali. La stima combinata serve solo nel test.
+[es:Tocca a te] 250 ingressi su 5000 contro 285 su 5000: $z=\dfrac{0{,}007}{0{,}004501}=1{,}555$, p-value $0{,}120$, intervallo $[-0{,}0018;\ 0{,}0158]$.
+> Un secondo esperimento: 250 ingressi su 5000 contro 285 su altri 5000. Viene {z} uguale a 1,555, e {p-value::pi vàliu} 0,12: non rifiuti, e l'intervallo contiene lo zero. Non è la prova che le vetrine siano uguali: servono più dati.
+[f] n\ge\frac{(z_{1-\alpha/2}+z_{1-\beta})^2\,\big[p_A(1-p_A)+p_B(1-p_B)\big]}{(p_B-p_A)^2}\ \text{ per gruppo}
+> Quanti? Si decide prima, con la formula della potenza e la varianza della differenza. Per accorgersi di un passaggio dal 4 al 5%, con potenza 80%, servono circa 6750 passanti per gruppo.
+
+=== 6.38
+--- Due campioni indipendenti
+[f] H_0:\mu_X=\mu_Y\qquad Z=\frac{M_X-M_Y}{\sqrt{\dfrac{S_X^2}{n_X}+\dfrac{S_Y^2}{n_Y}}}\approx N(0,1)
+> Con due medie l'idea è la stessa. I campioni sono indipendenti, quindi le varianze delle due medie si sommano. Per campioni grandi, sotto l'ipotesi che le medie siano uguali, il rapporto è circa normale. Lo stesso errore standard serve per l'intervallo della differenza.
+[es:Due casse] A: $n=50$, media 210, $S=40$. B: $n=60$, media 198, $S=36$. Errore standard $\sqrt{\frac{1600}{50}+\frac{1296}{60}}=\sqrt{53{,}6}=7{,}32$.
+> Due casse. La prima, su 50 clienti, ha media 210 secondi e deviazione 40; la seconda, su 60, media 198 e deviazione 36. L'errore standard della differenza è 7,32.
+[f] z=\frac{198-210}{7{,}32}=-1{,}64\qquad \text{p-value}=0{,}101
+> Allora {z} è meno 1,64, con {p-value::pi vàliu} bilaterale 0,101: al 5% non rifiuti.
+[f] -12\pm1{,}96\cdot7{,}32\ \Rightarrow\ [-26{,}3;\ 2{,}3]
+> L'intervallo va da meno 26,3 a 2,3 secondi, e contiene lo zero: i due risultati sono coerenti.
+[nota] Campioni piccoli e dati normali: stessa statistica, con una $t$ a gradi di libertà approssimati (t di Welch).
+> Con campioni piccoli e dati normali si usa la stessa statistica, ma con una {t::ti} dai gradi di libertà approssimati: è la {t::ti} di Welch, che i programmi calcolano da soli.
+
+=== 6.39
+--- clip: dualita
+@0 > Finora test e intervallo sono sempre stati d'accordo. Non è un caso. Torniamo ai 25 clienti con media 212 e errore standard 4.
+@1 > Proviamo {μ₀} uguale a 200. Dista 12 secondi, tre errori standard: più di 1,96, quindi il test rifiuta.
+@2 > Proviamo 215. Dista 3 secondi, 0,75 errori standard: il test non rifiuta.
+@3 > E tutti gli altri valori? Facciamo scorrere {μ₀}, e disegniamo quanti errori standard dista dalla media.
+@4 > Dove la barra supera 1,96, il test rifiuta. Succede fuori da 212 più o meno 7,84.
+@5 > I valori che il test non rifiuta formano proprio l'intervallo di confidenza al 95%, da 204,16 a 219,84.
+@6 > È la stessa disuguaglianza, letta in due modi: {μ₀} è lontano dalla media più di 1,96 errori standard, cioè {μ₀} sta fuori dall'intervallo.
+@7 > Però l'intervallo dice di più. Il test esclude 200; l'intervallo dice anche che la media è fra circa 4 e 20 secondi sopra 200.
+@8 > Lo stesso legame c'è fra il test {t::ti} e l'intervallo {t::ti}, e fra i test unilaterali e i limiti da una parte sola.
+@9 > Per le proporzioni la corrispondenza è esatta con l'intervallo di Wilson, e solo approssimata con quello di Wald.
+
+--- L'enunciato
+[teo:Dualità] Il test bilaterale di livello $\alpha$ rifiuta $\mu_0$ $\iff$ $\mu_0$ sta <b>fuori</b> dall'intervallo di confidenza di livello $1-\alpha$.
+> Il test bilaterale di livello {α} rifiuta un valore se e solo se quel valore sta fuori dall'intervallo di livello {1 − α}. L'intervallo contiene quindi le decisioni di tutti i test bilaterali di quel livello.
+[att] Due proporzioni: il test usa la stima combinata, l'intervallo no. Ai margini possono non concordare.
+> Con due proporzioni c'è una piccola differenza: il test usa la stima combinata e l'intervallo no, quindi nei casi al limite possono non concordare.
+
+=== 6.40
+--- clip: trappole
+@0 > I conti di un test possono essere giusti e la conclusione sbagliata. Prima trappola: guardare i dati ogni giorno. Anche se {H₀} è vera, {z} oscilla.
+@1 > Al sesto giorno supera 1,96, e ti fermi: rifiuti un'ipotesi vera. Al decimo giorno sarebbe già rientrato.
+@2 > Ripetiamo 100 esperimenti, tutti con {H₀} vera. Guardando solo alla fine ne rifiuti 5; guardando ogni giorno, 19.
+@3 > Il livello reale è salito dal 5 al 19%. Fissa {n} in anticipo, e guarda il risultato una volta sola.
+@4 > Seconda trappola: tanti test. Venti idee di vetrina, nessuna con un effetto reale. Ogni test sbaglia con probabilità 0,05.
+@5 > Ripetiamo più volte: qui, in 7 giri su 10, almeno un'idea risulta significativa per puro caso.
+@6 > In generale la probabilità è 1 meno 0,95 alla 20, cioè 0,64. Il rimedio è la correzione di Bonferroni: con {m} test, ciascuno a livello {α/m::alfa fratto emme}, il rischio complessivo non supera {α}.
+@7 > Terza trappola: significativo non vuol dire importante. Due pagine hanno il 5,0 e il 5,1% di clic: lo scarto è un decimo di punto.
+@8 > Aumentando i dati, il {p-value::pi vàliu} crolla da 0,75 a 0,0012, e poi quasi a zero. Ma lo scarto è sempre quello.
+@9 > Un {p-value::pi vàliu} minuscolo non dice se la differenza conta. Quello lo dice l'intervallo.
+
+--- Quale test usare
+[tab] Situazione | Statistica | Legge sotto $H_0$ // media, $\sigma$ nota | $(M_n-\mu_0)/(\sigma/\sqrt n)$ | $N(0,1)$ // media, $\sigma$ ignota | $(M_n-\mu_0)/(S/\sqrt n)$ | $t_{n-1}$ // una proporzione | $(\hat p-p_0)/\sqrt{p_0(1-p_0)/n}$ | circa $N(0,1)$ // due proporzioni | $(\hat p_B-\hat p_A)/\sqrt{\hat p(1-\hat p)(1/n_A+1/n_B)}$ | circa $N(0,1)$ // due medie | $(M_X-M_Y)/\sqrt{S_X^2/n_X+S_Y^2/n_Y}$ | circa $N(0,1)$
+> Lo schema per scegliere. Una media o due? Una proporzione o due? E se è una media, sigma è nota? La risposta ti dà la riga. Nelle prime due i dati sono normali, oppure sono tanti; nelle altre servono campioni grandi.
+[ric:Il procedimento] <b>1.</b> $H_0$ e $H_1$, prima dei dati. &nbsp; <b>2.</b> Il livello. &nbsp; <b>3.</b> La statistica. &nbsp; <b>4.</b> Soglia o p-value. &nbsp; <b>5.</b> L'intervallo, per dire di quanto.
+> E il procedimento è sempre questo: scrivi le ipotesi prima di guardare i dati, fissi il livello, calcoli la statistica, la confronti con la soglia, oppure calcoli il {p-value::pi vàliu}. Poi affianchi l'intervallo.
+
+=== 6.42
+--- Rispondi prima di ascoltare
+[] <b>1.</b> Hai un solo dato. Che cosa dà la varianza campionaria dividendo per $n$? E per $n-1$?
+> Sei domande. Dopo ognuna ferma il video e rispondi a voce. Prima: hai un solo dato. Quanto viene la varianza se dividi per {n}? E se dividi per {n − 1}?
+[li] Per $n$: zero, cioè «nessuna variabilità». Per $n-1$: $\frac00$, cioè nessuna informazione. La risposta onesta è la seconda.
+> Lo scarto è zero. Dividendo per {n} ottieni zero, come se non ci fosse variabilità. Dividendo per {n − 1} ottieni zero su zero, cioè niente: ed è giusto, perché un dato solo non dice nulla sulla dispersione.
+[] <b>2.</b> Vero o falso: uno stimatore consistente è non distorto.
+> Seconda. Vero o falso: se uno stimatore è consistente, allora è non distorto.
+[li] Falso: $M_n+\frac1n$ ha distorsione $\frac1n\ne0$, ma è consistente. Al contrario, $X_1$ è non distorto e non consistente.
+> Falso. La media campionaria più 1 fratto {n} è distorta per ogni {n}, ma la distorsione svanisce, ed è consistente. Il primo dato da solo, invece, è non distorto ma non consistente. Nessuna delle due proprietà implica l'altra.
+[] <b>3.</b> Tempi esponenziali: trovi $L(\hat\lambda)\approx674$. Una probabilità non può superare 1: hai sbagliato?
+> Terza. Con cinque tempi esponenziali la verosimiglianza nel massimo vale 674. Hai sbagliato i conti?
+[li] No: con dati continui $L$ è un prodotto di <b>densità</b>, e dipende dall'unità di misura. Conta il rapporto fra due valori.
+> No. Con dati continui è un prodotto di densità, che possono superare 1. Il valore cambia passando da ore a minuti; i rapporti, e quindi la stima, no.
+
+--- Domande sui test
+[] <b>4.</b> Se $H_0$ è vera, un p-value di 0,03 è un evento raro?
+> Quarta. Se l'ipotesi nulla è vera, un {p-value::pi vàliu} vicino a 0,03 è più raro di uno vicino a 0,98?
+[li] No: è uniforme, ogni intervallo della stessa lunghezza ha la stessa probabilità. È un indizio perché sotto $H_1$ i valori piccoli sono molto più probabili.
+> No: sotto {H₀} è uniforme. Cadere sotto 0,03 ha probabilità 3%, esattamente come cadere sopra 0,97. Il valore piccolo è un indizio perché sotto l'alternativa diventa molto più probabile.
+[] <b>5.</b> Un impianto di irrigazione riduce davvero il consumo, ma il test non rifiuta «non cambia niente». Che errore è?
+> Quinta. Un nuovo impianto di irrigazione riduce davvero il consumo d'acqua, ma il test non rifiuta l'ipotesi che non cambi niente. Che errore è?
+[li] Di II specie: $H_1$ era vera e non hai rifiutato $H_0$. Per ridurlo servono più dati, o misure meno rumorose.
+> Di seconda specie: era vera l'alternativa, e non hai rifiutato. La specie non dipende da quale errore costa di più, ma da che cosa hai messo in {H₀}.
+[] <b>6.</b> Per la potenza, che cosa equivale a quadruplicare $n$?
+> Sesta. Nel test {z}, quale modifica ha sulla potenza lo stesso effetto di quadruplicare i dati?
+[li] Dimezzare $\sigma$: conta solo la combinazione $\dfrac{\delta\sqrt n}{\sigma}$.
+> Dimezzare sigma, cioè misurare con uno strumento due volte più preciso. Conta solo l'effetto, per radice di {n}, fratto sigma. Raddoppiare i dati, invece, la aumenta solo di radice di 2.
+
+=== 6.43
+--- Esercizio 1. Il primo momento non basta
+[es:Il testo] Errori di taglio uniformi su $[-\theta,\theta]$: $-2{,}1;\ 0{,}8;\ 3{,}4;\ -0{,}5;\ 1{,}9;\ -3{,}0$ mm. Stima $\theta$.
+> Primo esercizio, sugli stimatori. Una macchina taglia barre con un errore uniforme fra meno {θ} e {θ}. Hai sei errori: stima {θ} con i due metodi.
+[f] E[X]=0,\quad E[X^2]=\frac{\theta^2}{3}\ \Rightarrow\ \hat\theta=\sqrt{\tfrac3n\sum X_i^2}=\sqrt{3\cdot4{,}912}\approx3{,}839
+> Momenti: la media teorica è zero per ogni {θ}, quindi la prima equazione non serve. Si passa alla seconda: la media dei quadrati è {θ²} fratto 3. Quella dei dati è 4,912, e la stima 3,839.
+[f] L(\theta)=(2\theta)^{-n}\ \text{ se }\theta\ge\max|x_i|\ \Rightarrow\ \hat\theta=\max|X_i|=3{,}4
+> Massima verosimiglianza: il parametro sta nel supporto, quindi si guarda il salto. La stima è il più grande dei valori assoluti, 3,4.
+[f] \frac{n+1}{n}\,\max|X_i|=\frac{7}{6}\cdot3{,}4\approx3{,}967
+> I valori assoluti sono uniformi fra zero e {θ}, quindi la correzione è quella di prima: per sette sesti fa 3,967.
+
+--- Esercizio 2. Dati che non sono indipendenti
+[es:Il testo] 50 punteggi della stessa scuola, $\sigma=12$, correlazione $\rho=0{,}3$ fra ogni coppia. Quanto è incerta $M_{50}$?
+> Secondo: che cosa succede se manca l'indipendenza. 50 studenti della stessa scuola, sigma 12, e ogni coppia di punteggi ha correlazione 0,3.
+[f] \mathrm{Var}(M_n)=\frac{\sigma^2}{n}\big[1+(n-1)\rho\big]=2{,}88\cdot15{,}7\approx45{,}22
+> Nella varianza della somma entrano le covarianze di tutte le coppie. Il risultato è la formula solita, moltiplicata per 15,7. La deviazione standard della media è 6,72 punti, invece di 1,697.
+[li] Dati equivalenti: $\frac{50}{15{,}7}\approx3{,}18$. L'intervallo $M_{50}\pm1{,}96\,\sigma/\sqrt{50}$ copre solo il <b>38%</b>.
+> Quei 50 punteggi informano quanto 3 punteggi indipendenti. Chi usa la formula solita dichiara il 95%, e copre circa il 38%. E aumentare {n} non basta: la varianza tende a 43,2, non a zero.
+
+--- Esercizio 3. Leggere l'output di un programma
+[es:Il testo] $n=26$, media $51{,}8$, intervallo $t$ al 95%: $[49{,}17;\ 54{,}43]$. Il test bilaterale al 5% rifiuta $\mu=50$? E $\mu=56$?
+> Terzo. Un programma stampa la media di 26 tempi di avvio, e l'intervallo al 95%. Senza altri calcoli, per la dualità: 50 sta dentro, quindi non si rifiuta. 56 sta fuori, quindi si rifiuta.
+[f] 2{,}63=t_{25;\,0{,}975}\cdot\frac{S}{\sqrt{26}}=2{,}060\cdot\frac{S}{5{,}099}\ \Rightarrow\ S\approx6{,}5
+> Dalla semi-ampiezza, 2,63, ricostruisci {S}: circa 6,5.
+[f] t=\frac{51{,}8-50}{6{,}5/\sqrt{26}}=\frac{1{,}8}{1{,}275}\approx1{,}412
+> L'errore standard è 1,275 e la statistica 1,412. Nella riga 25 della tavola cade fra 1,316 e 1,708: una coda fra 0,05 e 0,10, cioè un {p-value::pi vàliu} bilaterale fra 0,10 e 0,20.
+
+--- Esercizio 4. Intervalli che si sovrappongono
+[es:Il testo] A: 200 su 4000, $[4{,}32\%;\ 5{,}68\%]$. B: 244 su 4000, $[5{,}36\%;\ 6{,}84\%]$. «Si sovrappongono, quindi la differenza non è significativa.»
+> Quarto: trova l'errore. Due vetrine hanno intervalli che si sovrappongono, e un analista conclude che la differenza non è significativa.
+[f] z=\frac{0{,}011}{0{,}00512}\approx2{,}15\qquad \text{p-value}=0{,}0316
+> È sbagliato: il test dà {z} uguale a 2,15 e {p-value::pi vàliu} 0,0316, quindi rifiuti al 5%.
+[f] 0{,}011\pm1{,}96\cdot0{,}00512\ \Rightarrow\ [0{,}0010;\ 0{,}0210]
+> Si deve guardare l'intervallo per la differenza, non i due separati, perché si sommano le varianze, non gli errori standard. E questo intervallo non contiene lo zero.
+
+--- Esercizio 5. La potenza di un test
+[es:Il testo] Cambio gomme: $\mu_0=45$ minuti, $\sigma=8$, $n=25$, $H_1:\mu<45$, livello 5%. Potenza se $\mu=42$? Quanti dati per il 90%?
+> Quinto. Un cambio gomme dura in media 45 minuti, con sigma 8. Un nuovo attrezzo dovrebbe ridurre la durata, e fai 25 prove. Se la media vera è 42, te ne accorgi?
+[f] \text{rifiuto se }\ M_{25}<45-1{,}645\cdot1{,}6\approx42{,}37
+> Prima scrivi la regola per la media: l'errore standard è 1,6, quindi rifiuti sotto 42,37.
+[f] \text{potenza}=\Phi\!\left(\frac{42{,}37-42}{1{,}6}\right)=\Phi(0{,}23)=0{,}5910
+> Poi calcoli la probabilità di starci, se la media vera è 42: circa 0,59. Solo sei volte su dieci.
+[f] n\ge\frac{(1{,}645+1{,}282)^2\cdot64}{3^2}=60{,}9\ \Rightarrow\ n=61
+> Per una potenza del 90% usi la formula, con i quantili 1,645 e 1,282 e l'effetto di 3 minuti: servono 61 prove.
+
+=== 6.44
+--- Il compito: il panificio
+[es:Il testo] Un panificio dichiara pagnotte da 500 g in media. Nove pesate, normali: 492, 505, 488, 497, 501, 490, 495, 499, 488 g.
+> Un compito completo. Un panificio dichiara 500 grammi in media. Un'ispettrice pesa 9 pagnotte scelte a caso, e i pesi sono normali.
+[f] M_9=\frac{4455}{9}=495\qquad S^2=\frac{288}{8}=36\qquad S=6\qquad \frac{S}{\sqrt9}=2
+> Primo punto, le statistiche. La media è 495. La somma dei quadrati degli scarti è 288, diviso 8 fa 36: {S} è 6 grammi, e l'errore standard stimato è 2.
+[f] \text{media: }\ 495\pm2{,}306\cdot2=[490{,}39;\ 499{,}61]
+> Secondo, l'intervallo al 95% per la media. Sigma è ignota: {t::ti} con 8 gradi di libertà, quantile 2,306. Il 500 resta fuori.
+[f] H_1:\mu<500\qquad T=\frac{495-500}{2}=-2{,}5<-t_{8;\,0{,}95}=-1{,}860
+> Terzo: le pagnotte pesano meno di 500 grammi? Il test è unilaterale. La statistica è meno 2,5, la soglia meno 1,860: si rifiuta al 5%. Dalla tavola, il {p-value::pi vàliu} è fra 0,01 e 0,025.
+
+--- Il panificio: variabilità, proporzione, quanti dati
+[f] \sigma^2\in\left[\frac{288}{17{,}535};\ \frac{288}{2{,}180}\right]=[16{,}4;\ 132{,}1]\ \Rightarrow\ \sigma\in[4{,}05;\ 11{,}49]
+> Quarto, l'intervallo per sigma: chi quadro con 8 gradi di libertà. Viene da 4,05 a 11,49 grammi. Con 9 pagnotte la variabilità si conosce male.
+[f] 6 \text{ su } 150:\quad \text{Wilson}=0{,}05149\pm0{,}03303=[0{,}0185;\ 0{,}0845]
+> Quinto. In un altro controllo, 6 pagnotte su 150 pesano meno di 480 grammi. I successi sono meno di 10, quindi Wald non è affidabile. Wilson dà fra circa 2 e 8,5%.
+[f] n\ge\left(\frac{1{,}96\cdot6}{1{,}5}\right)^2=61{,}5\ \Rightarrow\ n=62
+> Sesto: per stimare la media entro un grammo e mezzo, con sigma circa 6, servono 62 pagnotte.
+[idea] Stessi nove dati, domande diverse. Media: intervallo $t$. Variabilità: chi-quadro. Decisione: test.
+> Gli stessi nove dati rispondono a domande diverse con strumenti diversi.
+
+=== 6.45
+--- La mappa del capitolo
+[li] <b>Campione</b>: $E[M_n]=\mu$, errore standard $\sigma/\sqrt n$; dati normali: $\chi^2_{n-1}$ e $t_{n-1}$.
+> Ripercorriamo il capitolo. La media campionaria è aleatoria, è centrata su {μ}, e il suo errore standard scende come 1 fratto radice di {n}. Per dati normali, il teorema di Student dà le leggi esatte.
+[li] <b>Stime</b>: $\mathrm{EQM}=\mathrm{Var}+b^2$; momenti e massima verosimiglianza.
+> Uno stimatore si giudica con l'errore quadratico medio, e si costruisce con i momenti o con la massima verosimiglianza.
+[li] <b>Intervalli</b>: un pivot, due quantili, una disuguaglianza da rovesciare. Il 95% riguarda il procedimento.
+> Un intervallo nasce da un pivot, e il livello descrive il procedimento.
+[li] <b>Test</b>: ipotesi prima dei dati, livello, statistica, p-value. Si affianca l'intervallo.
+> Un test controlla l'errore di prima specie. La potenza si conquista con i dati.
+
+--- Gli errori che costano di più
+[att] Dividere per $n$ nella varianza &nbsp;·&nbsp; $z$ al posto di $t$ con pochi dati &nbsp;·&nbsp; Wald con pochi successi
+> E gli errori da evitare. Dividere per {n} invece che per {n − 1}. Usare la normale al posto della {t::ti} con pochi dati. Usare Wald con pochi successi.
+[att] «$\mu$ sta lì con probabilità 95%» &nbsp;·&nbsp; «il p-value è la probabilità di $H_0$» &nbsp;·&nbsp; «non rifiuto, quindi $H_0$ è vera»
+> Dire che il parametro sta nell'intervallo con probabilità 95%. Prendere il {p-value::pi vàliu} per la probabilità dell'ipotesi nulla. Credere che non rifiutare voglia dire dimostrare.
+[att] Scegliere il verso di $H_1$ dopo i dati &nbsp;·&nbsp; guardare i dati più volte &nbsp;·&nbsp; scambiare significativo con importante
+> Infine: scegliere il verso dell'alternativa dopo aver visto i dati, controllarli più volte, e scambiare significativo con importante.

@@ -1,0 +1,3973 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.523
+Capitolo 6. Statistica di base:
+
+00:00:02.563 --> 00:00:06.444
+stime puntuali, intervalli di confidenza e test d'ipotesi.
+
+00:00:07.500 --> 00:00:10.171
+Nei capitoli precedenti il parametro era dato:
+
+00:00:10.211 --> 00:00:12.449
+la moneta equa, le 3 chiamate all'ora.
+
+00:00:12.489 --> 00:00:14.564
+Nella pratica succede il contrario:
+
+00:00:14.604 --> 00:00:18.034
+hai i dati, e il parametro è proprio quello che non conosci.
+
+00:00:18.074 --> 00:00:21.451
+La statistica percorre la strada inversa della probabilità,
+
+00:00:21.491 --> 00:00:24.434
+e ti dice anche quanto puoi fidarti della risposta.
+
+00:00:25.129 --> 00:00:26.932
+Le domande sono tre. La prima:
+
+00:00:26.972 --> 00:00:29.533
+che numero scrivo come valore del parametro?
+
+00:00:29.573 --> 00:00:30.834
+È la stima puntuale.
+
+00:00:31.530 --> 00:00:32.335
+La seconda:
+
+00:00:32.375 --> 00:00:36.335
+fra quali valori posso dire che si trova, e con quale affidabilità?
+
+00:00:36.375 --> 00:00:38.194
+È l'intervallo di confidenza.
+
+00:00:38.890 --> 00:00:39.593
+La terza:
+
+00:00:39.633 --> 00:00:45.087
+i dati sono compatibili con un'affermazione, per esempio la nuova vetrina non cambia niente?
+
+00:00:45.127 --> 00:00:46.460
+È il test d'ipotesi.
+
+00:00:47.170 --> 00:00:48.714
+Gli strumenti li hai già:
+
+00:00:48.754 --> 00:00:53.630
+media e varianza, la normale, la legge dei grandi numeri e il teorema limite centrale.
+
+00:00:53.670 --> 00:00:57.617
+Di nuovo ci sono soltanto due leggi, il chi quadro e la t di Student.
+
+00:00:58.789 --> 00:00:59.772
+Sezione 6.1.
+
+00:00:59.812 --> 00:01:02.839
+Il modello statistico e il campione casuale.
+
+00:01:03.859 --> 00:01:09.670
+Vuoi sapere quanto tempo impiega una cassa a servire un cliente.
+
+00:01:09.710 --> 00:01:13.972
+Ne misuri cinque: 42, 51, 47, 39 e 56 secondi.
+
+00:01:14.439 --> 00:01:17.349
+La media delle cinque misure è 47 secondi.
+
+00:01:17.799 --> 00:01:21.658
+Domani ne misuri altri cinque e la media viene 45.
+
+00:01:21.698 --> 00:01:23.318
+Il giorno dopo, 52.
+
+00:01:23.358 --> 00:01:25.845
+Quanto puoi fidarti di quel 47?
+
+00:01:26.319 --> 00:01:28.738
+Per rispondere serve un passo di astrazione:
+
+00:01:28.778 --> 00:01:32.886
+vedere le cinque misure come l'esito di un esperimento che potresti ripetere.
+
+00:01:33.359 --> 00:01:37.574
+Prima di misurare sono variabili aleatorie, e si scrivono con la maiuscola:
+
+00:01:37.614 --> 00:01:39.943
+ogni ripetizione darebbe valori diversi.
+
+00:01:40.400 --> 00:01:44.914
+Dopo aver misurato sono numeri, cioè i dati, e si scrivono con la minuscola.
+
+00:01:45.359 --> 00:01:48.990
+Una frase con dentro una probabilità riguarda sempre le maiuscole.
+
+00:01:49.030 --> 00:01:52.188
+Sui numeri già osservati non c'è più niente di aleatorio.
+
+00:01:52.640 --> 00:01:56.993
+Un modello statistico è una famiglia di leggi che dipende da un parametro ignoto:
+
+00:01:57.033 --> 00:01:59.112
+qui la media μ dei tempi di servizio.
+
+00:01:59.560 --> 00:02:02.580
+Il valore vero del parametro è uno solo, ed è fisso.
+
+00:02:02.620 --> 00:02:06.514
+Un campione casuale pesca cinque tempi indipendenti da quella legge.
+
+00:02:06.959 --> 00:02:08.773
+Ogni campione ha la sua media.
+
+00:02:08.813 --> 00:02:10.353
+Il parametro resta fermo:
+
+00:02:10.393 --> 00:02:12.588
+cambiano i dati, e con loro le medie.
+
+00:02:13.700 --> 00:02:15.178
+Fissiamo le definizioni.
+
+00:02:15.218 --> 00:02:20.115
+Un modello statistico parametrico è una famiglia di leggi per una singola osservazione.
+
+00:02:20.155 --> 00:02:25.485
+Il parametro si indica con θ, può essere uno o più numeri, e il suo valore vero non lo conosci.
+
+00:02:26.210 --> 00:02:29.257
+Un campione casuale di ampiezza n è una sequenza di n
+
+00:02:29.297 --> 00:02:32.181
+variabili indipendenti, tutte con la stessa legge.
+
+00:02:32.221 --> 00:02:34.023
+Si dice in breve che sono iid:
+
+00:02:34.063 --> 00:02:36.460
+indipendenti e identicamente distribuite.
+
+00:02:37.169 --> 00:02:40.325
+I modelli che useremo sono cinque, e li conosci tutti.
+
+00:02:40.365 --> 00:02:44.017
+La Bernoulli per gli eventi sì o no, la Poisson per i conteggi,
+
+00:02:44.057 --> 00:02:47.709
+l'esponenziale per le attese, la normale, che ha due parametri,
+
+00:02:47.749 --> 00:02:50.244
+e l'uniforme fra zero e un massimo ignoto.
+
+00:02:50.969 --> 00:02:51.759
+Attenzione:
+
+00:02:51.799 --> 00:02:54.138
+l'indipendenza è una scelta di modello.
+
+00:02:54.178 --> 00:02:57.402
+Regge per clienti diversi, misurati in momenti diversi.
+
+00:02:57.442 --> 00:03:02.712
+Non regge per un gruppo che fa la spesa insieme, o per misure prese tutte nell'ora di punta.
+
+00:03:02.752 --> 00:03:06.363
+In quei casi le formule che vedremo sottostimano l'incertezza.
+
+00:03:07.549 --> 00:03:09.689
+Sezione 6.2. Le statistiche:
+
+00:03:09.729 --> 00:03:11.936
+media e varianza campionarie.
+
+00:03:12.980 --> 00:03:17.914
+Un campione è un elenco di n valori, e per ragionarci servono dei numeri riassuntivi.
+
+00:03:17.954 --> 00:03:20.821
+Una statistica è una funzione del solo campione:
+
+00:03:20.861 --> 00:03:23.168
+non può contenere parametri incogniti.
+
+00:03:23.208 --> 00:03:26.131
+Il massimo, il minimo, la media sono statistiche.
+
+00:03:26.171 --> 00:03:31.720
+Poiché dipende da variabili aleatorie, una statistica è aleatoria anche lei, e ha una sua legge.
+
+00:03:32.449 --> 00:03:38.087
+Le due più importanti sono la media campionaria, M_n, e la varianza campionaria, S²:
+
+00:03:38.127 --> 00:03:42.539
+la somma dei quadrati degli scarti dalla media, divisa per n − 1.
+
+00:03:42.579 --> 00:03:45.378
+Perché meno uno lo dimostriamo fra poco.
+
+00:03:45.418 --> 00:03:48.927
+La radice, S, è la deviazione standard campionaria.
+
+00:03:49.650 --> 00:03:52.908
+Calcoliamole sui cinque tempi di servizio.
+
+00:03:52.948 --> 00:03:54.198
+La media è 47.
+
+00:03:54.238 --> 00:03:58.285
+Gli scarti dalla media sono meno 5, 4, 0, meno 8 e 9.
+
+00:03:58.325 --> 00:04:01.009
+La loro somma è zero, come sempre:
+
+00:04:01.049 --> 00:04:02.730
+è un buon controllo.
+
+00:04:03.449 --> 00:04:06.322
+La somma dei quadrati è 186.
+
+00:04:06.362 --> 00:04:11.328
+Diviso 4 fa 46,5, e la radice è circa 6,82 secondi.
+
+00:04:12.050 --> 00:04:14.665
+Se usi il computer, controlla il divisore.
+
+00:04:14.705 --> 00:04:19.687
+In Python la funzione di numpy divide per n, a meno che tu non chieda il contrario;
+
+00:04:19.727 --> 00:04:21.649
+pandas e R dividono per n − 1.
+
+00:04:22.830 --> 00:04:23.821
+Sezione 6.3.
+
+00:04:23.861 --> 00:04:26.464
+Un'identità sugli scarti dalla media.
+
+00:04:27.500 --> 00:04:30.701
+Ecco un'identità semplice, che tornerà più volte.
+
+00:04:30.741 --> 00:04:34.616
+Prendi n numeri qualsiasi, con media m, e un altro numero a.
+
+00:04:35.329 --> 00:04:39.818
+La somma dei quadrati degli scarti da a è la somma dei quadrati degli scarti dalla media,
+
+00:04:39.858 --> 00:04:42.740
+più n volte il quadrato della distanza fra la media e a.
+
+00:04:43.449 --> 00:04:48.652
+Per dimostrarla, aggiungi e togli la media dentro ogni parentesi, e sviluppa il quadrato.
+
+00:04:48.692 --> 00:04:53.161
+Il doppio prodotto sparisce, perché gli scarti dalla media hanno somma zero.
+
+00:04:53.201 --> 00:04:55.810
+Il quadrato della distanza compare n volte.
+
+00:04:56.529 --> 00:04:58.135
+Prima conseguenza:
+
+00:04:58.175 --> 00:05:02.549
+con a uguale a zero ottieni una scorciatoia di calcolo.
+
+00:05:02.589 --> 00:05:07.112
+Somma dei quadrati, meno n volte il quadrato della media.
+
+00:05:07.152 --> 00:05:11.825
+Sui cinque tempi fa 11231 meno 11045, cioè 186, come prima.
+
+00:05:12.529 --> 00:05:13.776
+Seconda conseguenza:
+
+00:05:13.816 --> 00:05:19.029
+la somma dei quadrati è la più piccola possibile proprio quando misuri gli scarti dalla media.
+
+00:05:19.069 --> 00:05:22.675
+La media è il numero più vicino ai dati, nel senso dei quadrati.
+
+00:05:23.830 --> 00:05:24.845
+Sezione 6.4.
+
+00:05:24.885 --> 00:05:28.211
+La media campionaria è una variabile aleatoria.
+
+00:05:29.259 --> 00:05:32.315
+Cambiando campione cambia la media campionaria:
+
+00:05:32.355 --> 00:05:34.136
+è una variabile aleatoria.
+
+00:05:34.176 --> 00:05:38.143
+Se i dati sono indipendenti, con media μ e varianza σ² finita,
+
+00:05:38.183 --> 00:05:42.149
+il suo valore atteso è μ, e la sua varianza è σ² divisa per n.
+
+00:05:42.189 --> 00:05:45.063
+Non serve sapere altro sulla legge dei dati.
+
+00:05:45.769 --> 00:05:47.774
+La media segue dalla linearità.
+
+00:05:47.814 --> 00:05:50.928
+Per la varianza, la costante 1/n esce al quadrato,
+
+00:05:50.968 --> 00:05:54.842
+e le varianze si sommano perché le variabili sono indipendenti:
+
+00:05:54.882 --> 00:05:57.529
+restano n sigma quadro fratto enne quadro.
+
+00:05:58.250 --> 00:06:03.483
+La deviazione standard della media campionaria si chiama errore standard, ed è σ/√n.
+
+00:06:03.523 --> 00:06:08.997
+È l'ordine di grandezza dell'errore che commetti usando la media dei dati al posto di μ.
+
+00:06:09.037 --> 00:06:11.934
+Se sigma non è nota, al suo posto si mette S.
+
+00:06:12.649 --> 00:06:19.365
+Con sigma uguale a 20 secondi, l'errore standard è 4 con 25 dati, 2 con 100, 1 con 400.
+
+00:06:19.405 --> 00:06:22.929
+Per dimezzarlo servono quattro volte i dati.
+
+00:06:22.969 --> 00:06:28.719
+Per i cinque tempi di servizio è 6,82 fratto radice di 5, circa 3 secondi.
+
+00:06:29.410 --> 00:06:31.116
+Non confondere le due cose.
+
+00:06:31.156 --> 00:06:36.579
+La deviazione standard dice quanto sono sparsi i dati, e non diminuisce raccogliendone altri.
+
+00:06:36.619 --> 00:06:40.128
+L'errore standard dice quanto è incerta la media, e scende.
+
+00:06:41.310 --> 00:06:44.948
+Sezione 6.5. La legge della media campionaria.
+
+00:06:45.980 --> 00:06:48.864
+Conosci media e varianza della media campionaria.
+
+00:06:48.904 --> 00:06:49.913
+Resta la legge.
+
+00:06:49.953 --> 00:06:53.279
+Se i dati sono normali, è esattamente normale per ogni n,
+
+00:06:53.319 --> 00:06:56.591
+perché è una somma di normali indipendenti divisa per n.
+
+00:06:57.290 --> 00:07:00.696
+Se non lo sono, per n grande è approssimativamente normale:
+
+00:07:00.736 --> 00:07:02.502
+è il teorema limite centrale.
+
+00:07:03.620 --> 00:07:05.202
+Guardiamolo succedere.
+
+00:07:05.242 --> 00:07:07.074
+Un campione di 25 clienti:
+
+00:07:07.114 --> 00:07:10.755
+i tempi sono molto dispersi, con σ uguale a 20 secondi.
+
+00:07:10.795 --> 00:07:13.063
+Il triangolo segna la loro media.
+
+00:07:13.519 --> 00:07:15.954
+Con altri 25 clienti la media cambia.
+
+00:07:15.994 --> 00:07:19.333
+Le medie si accumulano sotto, una per ogni campione.
+
+00:07:19.800 --> 00:07:23.349
+Si ammucchiano attorno a μ, molto meno disperse dei dati:
+
+00:07:23.389 --> 00:07:25.644
+la media oscilla di soli 4 secondi.
+
+00:07:26.120 --> 00:07:28.623
+Ingrandiamo la zona attorno a μ:
+
+00:07:28.663 --> 00:07:32.580
+400 medie, ciascuna su 25 dati, formano una campana.
+
+00:07:33.040 --> 00:07:36.607
+Con dati normali è esattamente una normale.
+
+00:07:36.647 --> 00:07:41.750
+La sua deviazione standard è σ/√n, cioè 20 fratto 5, 4 secondi.
+
+00:07:42.199 --> 00:07:46.692
+Allora sai quanto è probabile un errore piccolo:
+
+00:07:46.732 --> 00:07:52.272
+la media dista da μ meno di 5 secondi con probabilità 0,789.
+
+00:07:52.312 --> 00:07:56.281
+È 2Φ(1,25) − 1, perché 5 fratto 4 fa 1,25.
+
+00:07:56.759 --> 00:07:59.493
+Con 100 dati la campana si stringe:
+
+00:07:59.533 --> 00:08:01.484
+20 fratto 10, 2 secondi.
+
+00:08:01.959 --> 00:08:03.661
+Con 400 dati, 1 secondo.
+
+00:08:03.701 --> 00:08:07.143
+Per dimezzare l'errore servono quattro volte i dati.
+
+00:08:07.600 --> 00:08:12.343
+Se invece i dati sono asimmetrici, la legge della media non è più esattamente normale.
+
+00:08:12.800 --> 00:08:18.398
+Con 2 dati è ancora asimmetrica, con 10 la coda si accorcia, con 50 è quasi normale.
+
+00:08:18.839 --> 00:08:20.670
+È il teorema limite centrale.
+
+00:08:20.710 --> 00:08:23.333
+Che bastino 30 dati è solo una convenzione:
+
+00:08:23.373 --> 00:08:25.260
+conta quanto sono asimmetrici.
+
+00:08:26.379 --> 00:08:29.468
+Un esercizio per fissare i conti.
+
+00:08:29.508 --> 00:08:36.063
+Un ciclista percorre sei giri di pista in 31, 28, 35, 30, 33 e 29 secondi.
+
+00:08:36.769 --> 00:08:39.578
+La media è 186 diviso 6, cioè 31.
+
+00:08:39.618 --> 00:08:44.198
+Gli scarti hanno somma zero, e i loro quadrati danno 34.
+
+00:08:44.238 --> 00:08:46.354
+Divido per 5, non per 6:
+
+00:08:46.394 --> 00:08:48.971
+la varianza campionaria è 6,8.
+
+00:08:49.690 --> 00:08:53.800
+La deviazione standard campionaria è circa 2,61 secondi,
+
+00:08:53.840 --> 00:08:56.913
+e l'errore standard stimato è circa 1,06.
+
+00:08:56.953 --> 00:09:00.856
+Il 31, quindi, ha un'incertezza tipica di un secondo.
+
+00:09:02.029 --> 00:09:04.808
+Sezione 6.6. La legge chi-quadro.
+
+00:09:05.859 --> 00:09:09.410
+Se conosci sigma, per parlare della media basta la normale.
+
+00:09:09.450 --> 00:09:11.006
+Ma quasi mai la conosci.
+
+00:09:11.046 --> 00:09:15.451
+Al suo posto metti S, che però è casuale, e il rapporto non è più normale.
+
+00:09:15.491 --> 00:09:21.036
+Dentro S c'è una somma di quadrati, quindi serve la legge di una somma di quadrati di normali.
+
+00:09:21.730 --> 00:09:25.623
+Prendi ν normali standard indipendenti, elevale al quadrato e somma.
+
+00:09:25.663 --> 00:09:29.721
+Quello che ottieni ha la legge chi quadro, e il numero dei quadrati, ν,
+
+00:09:29.761 --> 00:09:31.961
+si chiama numero di gradi di libertà.
+
+00:09:32.690 --> 00:09:38.625
+Ecco la densità con 2 gradi di libertà, in blu, con 4, in arancione, e con 9, in viola.
+
+00:09:38.665 --> 00:09:42.171
+Vive solo sui numeri positivi, e non è simmetrica:
+
+00:09:42.211 --> 00:09:44.075
+ha una coda verso destra.
+
+00:09:44.769 --> 00:09:46.265
+Non è del tutto nuova:
+
+00:09:46.305 --> 00:09:49.336
+è una legge Gamma, con parametri ν/2 e un mezzo.
+
+00:09:49.376 --> 00:09:54.061
+Dalle formule della Gamma ricavi la media, che è ν, e la varianza, che è 2ν.
+
+00:09:55.230 --> 00:09:58.164
+Sezione 6.7. La t di Student.
+
+00:09:59.219 --> 00:10:02.360
+La seconda legge nuova si costruisce con una normale
+
+00:10:02.400 --> 00:10:05.313
+standard e un chi quadro, indipendenti fra loro.
+
+00:10:05.353 --> 00:10:09.970
+Dividi la normale per la radice del chi quadro diviso i suoi gradi di libertà:
+
+00:10:10.010 --> 00:10:11.560
+ottieni la t di Student.
+
+00:10:11.600 --> 00:10:15.650
+La trovò Gosset, che nel 1908 la pubblicò con lo pseudonimo Student.
+
+00:10:16.779 --> 00:10:21.223
+Il quadrato di una normale standard è sempre positivo, e di solito piccolo.
+
+00:10:21.679 --> 00:10:25.504
+Sommo i quadrati di 4 normali indipendenti e ripeto tante volte:
+
+00:10:25.544 --> 00:10:27.323
+viene una curva asimmetrica.
+
+00:10:27.799 --> 00:10:30.519
+Con 9 quadrati la curva si sposta e si allarga:
+
+00:10:30.559 --> 00:10:32.791
+la media è ν, la varianza è il doppio.
+
+00:10:32.831 --> 00:10:33.873
+È il chi quadro.
+
+00:10:34.320 --> 00:10:35.042
+Ora la t.
+
+00:10:35.082 --> 00:10:39.323
+Al posto di σ uso S, quindi divido una normale per un numero casuale.
+
+00:10:39.799 --> 00:10:42.559
+Ogni punto va diviso per il suo denominatore.
+
+00:10:42.599 --> 00:10:45.301
+Se è piccolo, il punto si allontana da zero;
+
+00:10:45.341 --> 00:10:46.958
+se è grande, si avvicina.
+
+00:10:47.399 --> 00:10:51.236
+Il risultato è una campana con le code più pesanti.
+
+00:10:51.276 --> 00:10:55.324
+Con 4 gradi di libertà, oltre più o meno 2 c'è l'11,6%
+
+00:10:55.364 --> 00:10:58.989
+della probabilità, contro il 4,6% della normale.
+
+00:10:59.440 --> 00:11:03.372
+Con un solo grado di libertà la t è la Cauchy, che non ha nemmeno la media.
+
+00:11:03.412 --> 00:11:06.490
+Al crescere dei gradi di libertà si avvicina alla normale.
+
+00:11:06.960 --> 00:11:10.690
+Lo vedi dal quantile 0,975:
+
+00:11:10.730 --> 00:11:19.813
+vale 2,776 con 4 gradi di libertà, 2,262 con 9, e 1,960 per la normale.
+
+00:11:20.279 --> 00:11:22.607
+Il motivo è la legge dei grandi numeri:
+
+00:11:22.647 --> 00:11:27.066
+per ν grande il denominatore tende a 1, non oscilla più, e T si avvicina a Z.
+
+00:11:28.179 --> 00:11:29.088
+Ricapitoliamo.
+
+00:11:29.128 --> 00:11:32.565
+La t è simmetrica attorno a zero e ha la forma di una campana,
+
+00:11:32.605 --> 00:11:36.358
+ma è meno concentrata al centro e lascia più probabilità nelle code.
+
+00:11:37.049 --> 00:11:40.745
+La densità scende come una potenza, non come un esponenziale:
+
+00:11:40.785 --> 00:11:42.814
+per questo le code sono pesanti.
+
+00:11:42.854 --> 00:11:46.952
+La varianza esiste con più di 2 gradi di libertà, e supera sempre 1.
+
+00:11:48.110 --> 00:11:51.216
+Sezione 6.8. Il teorema di Student.
+
+00:11:52.259 --> 00:11:54.583
+Ecco il teorema centrale del capitolo.
+
+00:11:54.623 --> 00:11:55.820
+L'ipotesi è forte:
+
+00:11:55.860 --> 00:11:57.621
+dati indipendenti e normali.
+
+00:11:57.661 --> 00:11:59.421
+Le conclusioni sono quattro.
+
+00:12:00.129 --> 00:12:01.530
+La prima la conosci:
+
+00:12:01.570 --> 00:12:03.630
+la media campionaria è normale.
+
+00:12:03.670 --> 00:12:05.430
+La seconda è sorprendente:
+
+00:12:05.470 --> 00:12:10.290
+media e varianza campionarie, calcolate sugli stessi dati, sono indipendenti.
+
+00:12:10.330 --> 00:12:14.671
+Si accetta senza dimostrazione, ed è una particolarità della normale:
+
+00:12:14.711 --> 00:12:17.071
+con altre leggi, in genere, è falsa.
+
+00:12:17.769 --> 00:12:20.962
+La terza dice che la varianza campionaria, riscalata,
+
+00:12:21.002 --> 00:12:23.627
+è un chi quadro con n − 1 gradi di libertà.
+
+00:12:23.667 --> 00:12:25.726
+La quarta è quella che cercavamo:
+
+00:12:25.766 --> 00:12:30.149
+il rapporto con S al posto di sigma ha legge t con n − 1 gradi di libertà.
+
+00:12:30.189 --> 00:12:32.644
+Il sigma ignoto è sparito dalla formula.
+
+00:12:33.779 --> 00:12:35.230
+Perché n − 1 e non n?
+
+00:12:35.270 --> 00:12:40.835
+Perché gli scarti dalla media campionaria hanno sempre somma zero, quindi non sono liberi:
+
+00:12:40.875 --> 00:12:43.518
+conoscendone n − 1, l'ultimo è obbligato.
+
+00:12:44.210 --> 00:12:49.706
+Nei cinque tempi di servizio i primi quattro scarti sono meno 5, 4, 0 e meno 8.
+
+00:12:49.746 --> 00:12:53.642
+La loro somma è meno 9, quindi il quinto deve essere 9.
+
+00:12:53.682 --> 00:12:57.377
+Su cinque scarti, solo quattro portano informazione.
+
+00:12:58.500 --> 00:13:01.997
+Vediamo come i punti (c) e (d) seguono dai primi due.
+
+00:13:02.037 --> 00:13:06.093
+Si parte dall'identità sugli scarti, con a = μ, divisa per σ².
+
+00:13:06.133 --> 00:13:08.513
+Il totale A si spezza in due pezzi:
+
+00:13:08.553 --> 00:13:11.120
+B, che è quello che ci interessa, e C.
+
+00:13:11.850 --> 00:13:15.163
+A è la somma dei quadrati di n normali standard indipendenti,
+
+00:13:15.203 --> 00:13:17.743
+quindi è un chi quadro con n gradi di libertà.
+
+00:13:17.783 --> 00:13:21.716
+C è il quadrato della media campionaria standardizzata, quindi ne ha uno.
+
+00:13:22.409 --> 00:13:26.435
+B dipende solo da S² e C solo da M_n, quindi sono indipendenti,
+
+00:13:26.475 --> 00:13:29.469
+e le funzioni caratteristiche si moltiplicano.
+
+00:13:29.509 --> 00:13:32.442
+Quella che ci interessa si ottiene dividendo.
+
+00:13:33.169 --> 00:13:37.893
+La funzione caratteristica del chi quadro è una potenza, con esponente meno ν/2.
+
+00:13:37.933 --> 00:13:40.672
+Nella divisione gli esponenti si sottraggono,
+
+00:13:40.712 --> 00:13:44.245
+e resta quella di un chi quadro con n − 1 gradi di libertà.
+
+00:13:44.285 --> 00:13:46.798
+Per l'unicità, il punto (c) è dimostrato.
+
+00:13:47.490 --> 00:13:49.353
+Il punto (d) adesso è immediato.
+
+00:13:49.393 --> 00:13:51.203
+Dividi sopra e sotto per sigma:
+
+00:13:51.243 --> 00:13:55.380
+al numeratore c'è una normale standard, al denominatore la radice di un chi
+
+00:13:55.420 --> 00:13:59.028
+quadro diviso i suoi gradi di libertà, e i due sono indipendenti.
+
+00:13:59.068 --> 00:14:01.143
+È la definizione della t di Student.
+
+00:14:02.310 --> 00:14:05.291
+Sezione 6.9. Le tavole dei quantili.
+
+00:14:06.339 --> 00:14:10.558
+Queste leggi si usano attraverso i loro quantili, che si leggono sulle tavole.
+
+00:14:10.598 --> 00:14:14.557
+Il quantile di livello q è il numero che lascia a sinistra probabilità q.
+
+00:14:14.597 --> 00:14:18.453
+Scegli la riga con i gradi di libertà, e la colonna con la probabilità.
+
+00:14:19.169 --> 00:14:24.312
+Queste sono alcune righe della tavola della t.
+
+00:14:24.352 --> 00:14:29.805
+Con 9 gradi di libertà il quantile 0,975 è 2,262:
+
+00:14:29.845 --> 00:14:37.475
+per la simmetria, fra meno 2,262 e 2,262 c'è il 95% della probabilità.
+
+00:14:37.515 --> 00:14:40.688
+L'ultima riga è la normale:
+
+00:14:40.728 --> 00:14:47.321
+1,645, 1,960, 2,326 e 2,576 sono numeri da sapere a memoria.
+
+00:14:48.459 --> 00:14:55.214
+Il chi quadro non è simmetrico, quindi servono due quantili diversi, uno per coda.
+
+00:14:55.254 --> 00:15:00.428
+Con 9 gradi di libertà il 95% centrale sta fra 2,700 e 19,023.
+
+00:15:01.129 --> 00:15:02.788
+Un esempio di lettura.
+
+00:15:02.828 --> 00:15:06.447
+Con 16 dati normali, per quale valore il rapporto di
+
+00:15:06.487 --> 00:15:09.584
+Student viene superato con probabilità 0,05?
+
+00:15:10.289 --> 00:15:13.758
+I gradi di libertà sono 15, non 16.
+
+00:15:13.798 --> 00:15:20.056
+Avere 0,05 a destra vuol dire 0,95 a sinistra, quindi leggi 1,753.
+
+00:15:20.096 --> 00:15:23.025
+Con la normale sarebbe 1,645:
+
+00:15:23.065 --> 00:15:27.433
+la t chiede di più, perché non conosci sigma.
+
+00:15:28.590 --> 00:15:31.512
+Sezione 6.10. Stimatore e stima.
+
+00:15:32.539 --> 00:15:36.021
+Su 200 lampadine di un lotto, 7 non si accendono.
+
+00:15:36.061 --> 00:15:38.678
+Quale probabilità di difetto scrivi?
+
+00:15:38.718 --> 00:15:41.402
+Viene spontaneo 7 su 200, cioè 0,035.
+
+00:15:41.442 --> 00:15:44.192
+Ma viene spontaneo non è un argomento:
+
+00:15:44.232 --> 00:15:49.307
+è una regola di calcolo, e un'altra regola potrebbe dare un altro numero.
+
+00:15:50.009 --> 00:15:54.149
+Uno stimatore di un parametro è una statistica usata per approssimarlo.
+
+00:15:54.189 --> 00:15:56.044
+Si indica con il cappello: θ̂.
+
+00:15:56.084 --> 00:15:59.890
+Lo stimatore è una variabile aleatoria, prima di guardare i dati.
+
+00:15:59.930 --> 00:16:02.230
+La stima è il numero che ottieni dopo.
+
+00:16:02.270 --> 00:16:06.967
+Un solo numero proposto come valore del parametro si chiama anche stima puntuale.
+
+00:16:07.690 --> 00:16:11.839
+Qui lo stimatore è la frazione di lampadine difettose.
+
+00:16:11.879 --> 00:16:17.184
+Un altro lotto con 4 difettose darebbe 0,02, uno con 11 darebbe 0,055.
+
+00:16:17.224 --> 00:16:20.652
+Lo stimatore è lo stesso, le stime cambiano.
+
+00:16:21.370 --> 00:16:26.599
+Non puoi sapere se la tua stima è vicina al valore vero, perché il valore vero è ignoto.
+
+00:16:26.639 --> 00:16:28.546
+La domanda sensata è un'altra:
+
+00:16:28.586 --> 00:16:31.983
+il metodo, ripetuto su tanti campioni, si comporta bene?
+
+00:16:33.149 --> 00:16:34.416
+Sezione 6.11.
+
+00:16:34.456 --> 00:16:38.564
+Distorsione, errore quadratico medio, consistenza.
+
+00:16:39.620 --> 00:16:40.926
+Servono tre criteri.
+
+00:16:40.966 --> 00:16:43.564
+Il primo è la distorsione, in inglese bias:
+
+00:16:43.604 --> 00:16:46.762
+il valore atteso dello stimatore meno il valore vero.
+
+00:16:46.802 --> 00:16:50.858
+Se è zero per ogni valore del parametro, lo stimatore è non distorto:
+
+00:16:50.898 --> 00:16:54.225
+in media, sui campioni possibili, coglie il valore vero.
+
+00:16:54.929 --> 00:16:59.172
+Il secondo è l'errore quadratico medio, cioè la media del quadrato dell'errore.
+
+00:16:59.889 --> 00:17:01.664
+Il terzo riguarda tanti dati:
+
+00:17:01.704 --> 00:17:06.834
+uno stimatore è consistente se converge in probabilità al valore vero, qualunque esso sia.
+
+00:17:07.940 --> 00:17:09.417
+Pensa a un tiro a segno.
+
+00:17:09.457 --> 00:17:14.079
+Il centro del bersaglio è il parametro, e ogni campione è un tiro, cioè una stima.
+
+00:17:14.519 --> 00:17:15.994
+I tiri formano una nuvola.
+
+00:17:16.034 --> 00:17:20.336
+La distanza fra il centro della nuvola e il centro del bersaglio è la distorsione.
+
+00:17:20.799 --> 00:17:23.184
+La larghezza della nuvola è la varianza.
+
+00:17:23.224 --> 00:17:27.481
+Distorsione, dispersione ed errore tipico formano un triangolo rettangolo:
+
+00:17:27.521 --> 00:17:29.575
+ecco perché i quadrati si sommano.
+
+00:17:30.039 --> 00:17:31.695
+Nuvola stretta e centrata:
+
+00:17:31.735 --> 00:17:35.141
+è il caso ideale, con un errore quadratico medio piccolo.
+
+00:17:35.599 --> 00:17:37.342
+Nuvola stretta ma spostata:
+
+00:17:37.382 --> 00:17:40.043
+la varianza è poca, ma la distorsione pesa.
+
+00:17:40.519 --> 00:17:42.380
+Nuvola centrata ma larghissima:
+
+00:17:42.420 --> 00:17:45.964
+lo stimatore è giusto in media, e pessimo a ogni singolo tiro.
+
+00:17:46.440 --> 00:17:48.433
+E questi sono i due difetti insieme.
+
+00:17:48.473 --> 00:17:52.601
+L'errore quadratico medio è sempre la varianza più la distorsione al quadrato.
+
+00:17:53.079 --> 00:17:54.334
+Ora la consistenza:
+
+00:17:54.374 --> 00:17:58.895
+aumentiamo i dati e contiamo i tiri che cadono fuori dal cerchio di raggio ε.
+
+00:17:59.359 --> 00:18:03.987
+Con la media campionaria la nuvola si stringe, e i tiri fuori spariscono.
+
+00:18:04.027 --> 00:18:09.200
+Se invece usi solo il primo dato, X₁, la nuvola è centrata, ma non si stringe mai.
+
+00:18:09.680 --> 00:18:13.039
+Quindi la non distorsione da sola non garantisce la consistenza.
+
+00:18:14.139 --> 00:18:17.023
+Dimostriamo la formula che hai visto nel bersaglio.
+
+00:18:17.063 --> 00:18:19.574
+Vale per ogni stimatore con varianza finita.
+
+00:18:20.289 --> 00:18:23.104
+Aggiungi e togli il valore atteso dello stimatore.
+
+00:18:23.144 --> 00:18:27.914
+La prima parentesi è aleatoria e ha media zero, la seconda è un numero, la distorsione.
+
+00:18:27.954 --> 00:18:32.090
+Quando sviluppi il quadrato e prendi la media, il doppio prodotto sparisce.
+
+00:18:32.130 --> 00:18:34.892
+Restano la varianza e la distorsione al quadrato.
+
+00:18:35.609 --> 00:18:37.276
+Da qui un criterio comodo:
+
+00:18:37.316 --> 00:18:41.430
+se distorsione e varianza tendono a zero, lo stimatore è consistente.
+
+00:18:41.470 --> 00:18:45.241
+Si applica la disuguaglianza di Markov al quadrato dell'errore.
+
+00:18:45.281 --> 00:18:48.314
+La consistenza, però, è una promessa per n grande:
+
+00:18:48.354 --> 00:18:51.329
+non dice quanto è buono lo stimatore con 20 dati.
+
+00:18:52.509 --> 00:18:53.621
+Sezione 6.12.
+
+00:18:53.661 --> 00:18:56.874
+Media e varianza campionaria come stimatori.
+
+00:18:57.899 --> 00:19:00.886
+Mettiamo alla prova i due stimatori che conosci già.
+
+00:19:00.926 --> 00:19:03.263
+Con dati indipendenti e varianza finita,
+
+00:19:03.303 --> 00:19:07.208
+la media campionaria è uno stimatore non distorto e consistente di μ,
+
+00:19:07.248 --> 00:19:11.477
+e la varianza campionaria è uno stimatore non distorto e consistente di σ².
+
+00:19:11.517 --> 00:19:12.936
+La normalità non serve.
+
+00:19:13.650 --> 00:19:15.227
+Per la media è immediato:
+
+00:19:15.267 --> 00:19:20.803
+il valore atteso è μ, quindi l'errore quadratico medio coincide con la varianza, e tende a zero.
+
+00:19:20.843 --> 00:19:23.870
+Per la varianza bisogna capire da dove viene n − 1.
+
+00:19:24.980 --> 00:19:27.002
+Riprendiamo le cinque misure.
+
+00:19:27.042 --> 00:19:31.378
+Per un momento immagina di conoscere la media vera, μ uguale a 50.
+
+00:19:31.418 --> 00:19:33.316
+La media del campione è 47.
+
+00:19:33.759 --> 00:19:38.736
+La varianza campionaria somma i quadrati degli scarti dalla media del campione:
+
+00:19:38.776 --> 00:19:39.219
+186.
+
+00:19:39.680 --> 00:19:43.305
+Dagli scarti dalla media vera la somma sarebbe 231.
+
+00:19:43.345 --> 00:19:46.370
+Ne mancano 45, cioè 5 volte 3 al quadrato:
+
+00:19:46.410 --> 00:19:50.102
+la media del campione sta sempre più vicina ai dati.
+
+00:19:50.559 --> 00:19:53.224
+Divido 186 per 5 o per 4?
+
+00:19:53.264 --> 00:19:55.743
+Viene 37,2 oppure 46,5.
+
+00:19:55.783 --> 00:19:59.287
+Un campione solo non può decidere.
+
+00:19:59.759 --> 00:20:03.336
+Allora simuliamo un mondo in cui la varianza vera è 64.
+
+00:20:03.376 --> 00:20:07.688
+Estraggo tanti campioni da 5, e per ognuno calcolo le due versioni.
+
+00:20:08.160 --> 00:20:09.624
+Le medie si assestano.
+
+00:20:09.664 --> 00:20:12.112
+Dividendo per n stanno troppo in basso;
+
+00:20:12.152 --> 00:20:14.832
+dividendo per n − 1 cadono sul valore vero.
+
+00:20:15.279 --> 00:20:17.531
+Il difetto è sistematico:
+
+00:20:17.571 --> 00:20:21.324
+circa 51,2, cioè 0,8 volte la varianza vera.
+
+00:20:21.364 --> 00:20:23.853
+Il fattore è n − 1 fratto n.
+
+00:20:24.319 --> 00:20:25.362
+Il motivo:
+
+00:20:25.402 --> 00:20:31.470
+in media la somma dei quadrati degli scarti è 5 volte 64 meno 64, cioè 256.
+
+00:20:31.510 --> 00:20:34.408
+Manca esattamente un sigma quadro.
+
+00:20:34.880 --> 00:20:37.835
+Dividendo per n − 1 il conto torna.
+
+00:20:37.875 --> 00:20:40.907
+Con più dati la differenza svanisce:
+
+00:20:40.947 --> 00:20:44.517
+il fattore è 0,9 con 10 dati, 0,99 con 100.
+
+00:20:45.619 --> 00:20:46.429
+In formule:
+
+00:20:46.469 --> 00:20:49.715
+si parte ancora dall'identità sugli scarti, con a = μ.
+
+00:20:49.755 --> 00:20:53.170
+Di tutti e due i pezzi a destra conosci il valore atteso.
+
+00:20:53.890 --> 00:20:55.834
+Il primo è n volte la varianza.
+
+00:20:55.874 --> 00:21:00.653
+Il secondo è n volte la varianza della media campionaria, cioè una sola varianza.
+
+00:21:01.369 --> 00:21:04.062
+La differenza è n − 1 volte sigma quadro.
+
+00:21:04.102 --> 00:21:07.523
+Dividendo per n − 1 ottieni esattamente sigma quadro.
+
+00:21:08.250 --> 00:21:12.485
+Per la consistenza basta la legge dei grandi numeri, applicata due volte:
+
+00:21:12.525 --> 00:21:17.537
+la media dei quadrati tende a sigma quadro più mu quadro, la media dei dati tende a mu.
+
+00:21:17.577 --> 00:21:22.035
+Somme, prodotti e funzioni continue conservano la convergenza in probabilità.
+
+00:21:23.139 --> 00:21:25.189
+Prima conseguenza, una trappola.
+
+00:21:25.229 --> 00:21:28.904
+La varianza campionaria è non distorta, ma la sua radice no:
+
+00:21:28.944 --> 00:21:31.284
+in media S sottostima sigma, di poco.
+
+00:21:31.324 --> 00:21:35.231
+La non distorsione non passa attraverso le funzioni non lineari.
+
+00:21:35.930 --> 00:21:36.655
+Seconda:
+
+00:21:36.695 --> 00:21:41.372
+per dati Bernoulli la media campionaria è la frazione di successi, p̂.
+
+00:21:41.412 --> 00:21:45.516
+È non distorta e consistente, con varianza p(1 − p) fratto n.
+
+00:21:45.556 --> 00:21:51.764
+Poiché p(1 − p) non supera un quarto, l'errore standard non supera mai 1 fratto 2 radice di n.
+
+00:21:52.490 --> 00:21:53.110
+Terza:
+
+00:21:53.150 --> 00:21:56.346
+confrontiamo due stimatori di mu su tre dati,
+
+00:21:56.386 --> 00:22:00.573
+la media semplice e una media con pesi uno, due e tre sesti.
+
+00:22:00.613 --> 00:22:04.733
+I pesi hanno somma 1, quindi sono tutti e due non distorti.
+
+00:22:04.773 --> 00:22:08.233
+Le varianze però sono 0,333 e 0,389 sigma quadro:
+
+00:22:08.273 --> 00:22:10.082
+vince la media semplice.
+
+00:22:10.122 --> 00:22:14.771
+Fra le medie pesate, i pesi uguali danno sempre la varianza minima.
+
+00:22:15.949 --> 00:22:19.221
+Sezione 6.13. Il metodo dei momenti.
+
+00:22:20.259 --> 00:22:22.982
+Finora abbiamo giudicato stimatori già pronti.
+
+00:22:23.022 --> 00:22:25.469
+Come se ne costruisce uno? Prima ricetta:
+
+00:22:25.509 --> 00:22:29.890
+la media dei dati si avvicina alla media teorica, che dipende dal parametro.
+
+00:22:29.930 --> 00:22:33.095
+Allora imponi che siano uguali, e ricavi il parametro.
+
+00:22:33.809 --> 00:22:37.227
+Se i parametri incogniti sono due, servono due equazioni:
+
+00:22:37.267 --> 00:22:39.324
+la media e la media dei quadrati.
+
+00:22:39.364 --> 00:22:42.555
+In generale, tante equazioni quanti sono i parametri.
+
+00:22:43.250 --> 00:22:44.364
+Ecco i risultati.
+
+00:22:44.404 --> 00:22:47.223
+Per Bernoulli e Poisson lo stimatore è la media.
+
+00:22:47.263 --> 00:22:49.531
+Per l'esponenziale è il suo reciproco.
+
+00:22:49.571 --> 00:22:53.050
+Per l'uniforme fra zero e θ la media teorica è la metà di θ,
+
+00:22:53.090 --> 00:22:55.688
+quindi lo stimatore è il doppio della media.
+
+00:22:55.728 --> 00:22:59.097
+Per la normale esce la varianza con divisore n, non n − 1.
+
+00:22:59.809 --> 00:23:03.408
+Il metodo è semplice, e di solito consistente.
+
+00:23:03.448 --> 00:23:05.300
+Ma non sempre è buono.
+
+00:23:05.340 --> 00:23:11.049
+Il ritardo di un treno è uniforme fra zero e θ minuti, e ne osservi cinque:
+
+00:23:11.089 --> 00:23:12.723
+12, 37, 8, 91 e 15.
+
+00:23:12.763 --> 00:23:16.362
+Il metodo dei momenti stima 65,2. Impossibile:
+
+00:23:16.402 --> 00:23:20.437
+hai visto un ritardo di 91, quindi θ vale almeno 91.
+
+00:23:20.477 --> 00:23:25.313
+Il metodo guarda solo la media, e non controlla i singoli dati.
+
+00:23:26.469 --> 00:23:29.805
+Sezione 6.14. La verosimiglianza.
+
+00:23:30.859 --> 00:23:34.123
+Serve un'idea che tenga conto di tutto ciò che i dati dicono,
+
+00:23:34.163 --> 00:23:36.105
+ed è la più usata della statistica:
+
+00:23:36.145 --> 00:23:38.494
+fra tutti i valori possibili del parametro,
+
+00:23:38.534 --> 00:23:42.001
+scegli quello che rendeva più probabili i dati che hai osservato.
+
+00:23:43.139 --> 00:23:46.382
+Torniamo alle 200 lampadine, con 7 difettose.
+
+00:23:46.422 --> 00:23:49.664
+La probabilità di difetto, p, non la conosci.
+
+00:23:50.119 --> 00:23:52.790
+Provane un valore alla volta.
+
+00:23:52.830 --> 00:23:58.293
+Se fosse 0,01 ne aspetteresti 2, e vederne 7 sarebbe rarissimo:
+
+00:23:58.333 --> 00:23:59.196
+0,0033.
+
+00:23:59.640 --> 00:24:05.948
+Con 0,02 ne aspetti 4, e vederne 7 è già più plausibile:
+
+00:24:05.988 --> 00:24:07.112
+0,0592.
+
+00:24:07.559 --> 00:24:14.373
+Con 0,035 ne aspetti proprio 7, e la probabilità è la più alta:
+
+00:24:14.413 --> 00:24:15.498
+0,1517.
+
+00:24:15.960 --> 00:24:22.587
+Con 0,05 ne aspetti 10, e la probabilità scende a 0,0896.
+
+00:24:23.039 --> 00:24:26.501
+Con 0,07 ne aspetti 14:
+
+00:24:26.541 --> 00:24:30.132
+scende ancora, a 0,0155.
+
+00:24:30.599 --> 00:24:33.330
+Unendo tutti i valori ottieni una curva:
+
+00:24:33.370 --> 00:24:35.282
+è la verosimiglianza, L(p).
+
+00:24:35.322 --> 00:24:37.927
+I dati sono fissi, varia il parametro.
+
+00:24:37.967 --> 00:24:39.753
+Il massimo è in 7 su 200.
+
+00:24:40.200 --> 00:24:40.964
+Attenzione:
+
+00:24:41.004 --> 00:24:43.108
+non è una legge di probabilità su p.
+
+00:24:43.148 --> 00:24:44.985
+L'area sotto la curva non fa 1.
+
+00:24:45.440 --> 00:24:50.686
+Per trovare il massimo si passa al logaritmo, che è crescente e quindi non lo sposta.
+
+00:24:50.726 --> 00:24:52.705
+Il prodotto diventa una somma:
+
+00:24:52.745 --> 00:24:55.734
+k logaritmo di p, più n − k logaritmo di 1 − p.
+
+00:24:56.200 --> 00:24:57.492
+Guarda la pendenza.
+
+00:24:57.532 --> 00:25:02.763
+A sinistra del massimo la derivata è positiva, nel massimo è zero, a destra è negativa.
+
+00:25:03.240 --> 00:25:09.487
+Uguagliando la derivata a zero si ricava k/n, cioè la frazione osservata:
+
+00:25:09.527 --> 00:25:10.304
+0,035.
+
+00:25:11.419 --> 00:25:16.547
+In generale, la verosimiglianza è il prodotto delle densità calcolate nei dati osservati,
+
+00:25:16.587 --> 00:25:19.825
+discrete o continue, visto come funzione del parametro.
+
+00:25:19.865 --> 00:25:22.602
+È un prodotto perché i dati sono indipendenti.
+
+00:25:22.642 --> 00:25:26.103
+Il suo logaritmo è una somma, molto più facile da derivare.
+
+00:25:26.809 --> 00:25:30.861
+Lo stimatore di massima verosimiglianza, MLE dalle iniziali inglesi,
+
+00:25:30.901 --> 00:25:33.760
+è il valore del parametro che la rende massima.
+
+00:25:34.490 --> 00:25:38.176
+Non leggerla come la probabilità che il parametro abbia quel valore:
+
+00:25:38.216 --> 00:25:40.092
+qui il parametro non è aleatorio.
+
+00:25:40.132 --> 00:25:43.353
+La verosimiglianza serve a confrontare due valori fra loro,
+
+00:25:43.393 --> 00:25:46.096
+quindi conta il rapporto, non il valore assoluto.
+
+00:25:47.269 --> 00:25:50.653
+Sezione 6.15. La massima verosimiglianza:
+
+00:25:50.693 --> 00:25:52.327
+ricetta ed esempi.
+
+00:25:53.379 --> 00:25:56.138
+Per quasi tutti i modelli la strada è la stessa.
+
+00:25:56.178 --> 00:25:59.904
+Scrivi il prodotto, prendi il logaritmo, deriva e uguaglia a zero.
+
+00:25:59.944 --> 00:26:01.680
+Il quarto passo non saltarlo:
+
+00:26:01.720 --> 00:26:06.308
+controlla che sia un massimo, per esempio con la derivata seconda sempre negativa,
+
+00:26:06.348 --> 00:26:09.859
+oppure con la derivata prima che passa da positiva a negativa.
+
+00:26:10.569 --> 00:26:11.730
+C'è un'eccezione.
+
+00:26:11.770 --> 00:26:16.762
+Se il parametro decide quali valori sono possibili, come nell'uniforme fra zero e θ,
+
+00:26:16.802 --> 00:26:20.364
+la derivata può non bastare, e bisogna guardare il grafico.
+
+00:26:21.500 --> 00:26:25.797
+Per la Bernoulli, con k successi su n prove, è il conto delle lampadine:
+
+00:26:25.837 --> 00:26:28.307
+ecco il logaritmo della verosimiglianza.
+
+00:26:29.009 --> 00:26:33.022
+La derivata si annulla quando k per 1 − p è uguale a n − k per p,
+
+00:26:33.062 --> 00:26:35.136
+cioè nella frazione di successi.
+
+00:26:35.176 --> 00:26:37.720
+La formula vale anche con zero successi:
+
+00:26:37.760 --> 00:26:39.188
+il massimo è in zero.
+
+00:26:39.890 --> 00:26:42.575
+Per la Poisson il logaritmo ha tre termini.
+
+00:26:42.615 --> 00:26:47.271
+L'ultimo, con i fattoriali, non dipende da λ, quindi sparisce nella derivata.
+
+00:26:47.970 --> 00:26:50.776
+Uguagliando a zero ottieni la media dei conteggi.
+
+00:26:50.816 --> 00:26:53.783
+La derivata seconda è negativa, quindi è un massimo.
+
+00:26:54.490 --> 00:26:56.119
+Una proprietà comodissima:
+
+00:26:56.159 --> 00:27:01.239
+lo stimatore di massima verosimiglianza segue le trasformazioni biiettive del parametro.
+
+00:27:01.279 --> 00:27:04.800
+Nella Poisson la probabilità di zero eventi è e alla meno λ:
+
+00:27:04.840 --> 00:27:08.807
+la stima è e alla meno la media dei dati, senza rifare nessun conto.
+
+00:27:09.940 --> 00:27:12.403
+Applichiamo la ricetta all'esponenziale.
+
+00:27:12.443 --> 00:27:16.328
+A uno sportello osservi otto tempi fra un arrivo e il successivo.
+
+00:27:16.368 --> 00:27:18.091
+La loro somma è 9,6 minuti.
+
+00:27:18.809 --> 00:27:23.868
+La verosimiglianza è λ alla n, per l'esponenziale di meno λ volte la somma dei dati.
+
+00:27:23.908 --> 00:27:25.722
+Il logaritmo ha due termini.
+
+00:27:26.450 --> 00:27:30.589
+La derivata si annulla nel reciproco della media:
+
+00:27:30.629 --> 00:27:34.295
+8 diviso 9,6, cioè 0,833 clienti al minuto.
+
+00:27:35.009 --> 00:27:37.823
+La derivata seconda è negativa: è il massimo.
+
+00:27:38.529 --> 00:27:42.831
+Per invarianza, la probabilità che il prossimo cliente arrivi
+
+00:27:42.871 --> 00:27:46.905
+entro un minuto si stima mettendo la stima nella formula:
+
+00:27:46.945 --> 00:27:47.573
+0,565.
+
+00:27:48.289 --> 00:27:49.696
+È non distorto? No.
+
+00:27:49.736 --> 00:27:53.471
+La somma ha legge Gamma, e da lì si ricava che il valore
+
+00:27:53.511 --> 00:27:56.490
+atteso della stima è n fratto n − 1 volte λ:
+
+00:27:56.530 --> 00:27:58.754
+in media è un po' troppo grande.
+
+00:27:58.794 --> 00:28:03.535
+Basta sostituire n con n − 1 al numeratore, e la stima corretta è 0,729.
+
+00:28:03.575 --> 00:28:06.932
+Con tanti dati la correzione diventa trascurabile.
+
+00:28:07.650 --> 00:28:11.713
+Prova da solo con la legge di Pareto, che descrive i redditi.
+
+00:28:11.753 --> 00:28:15.375
+Il logaritmo della verosimiglianza è n logaritmo di θ,
+
+00:28:15.415 --> 00:28:18.720
+meno θ più 1 per la somma dei logaritmi dei dati.
+
+00:28:18.760 --> 00:28:21.183
+Il massimo è n diviso quella somma:
+
+00:28:21.223 --> 00:28:22.193
+circa 1,536.
+
+00:28:23.349 --> 00:28:24.421
+Sezione 6.16.
+
+00:28:24.461 --> 00:28:29.062
+La massima verosimiglianza per la normale, e le proprietà generali.
+
+00:28:30.099 --> 00:28:34.537
+La normale ha due parametri, quindi la verosimiglianza è funzione di tutti e due.
+
+00:28:34.577 --> 00:28:36.171
+Si massimizza in due passi.
+
+00:28:36.890 --> 00:28:39.180
+Primo passo: tieni fissa la varianza.
+
+00:28:39.220 --> 00:28:43.158
+La media compare solo nella somma dei quadrati, con il segno meno:
+
+00:28:43.198 --> 00:28:46.455
+per massimizzare il tutto, la somma dev'essere minima.
+
+00:28:46.495 --> 00:28:50.376
+L'identità sugli scarti dice che succede nella media campionaria.
+
+00:28:51.089 --> 00:28:52.073
+Secondo passo:
+
+00:28:52.113 --> 00:28:56.508
+metti la media campionaria al posto di μ, e deriva rispetto alla varianza.
+
+00:28:56.548 --> 00:29:00.090
+La derivata è positiva prima di D fratto n e negativa dopo:
+
+00:29:00.130 --> 00:29:01.341
+lì c'è il massimo.
+
+00:29:02.049 --> 00:29:07.038
+Per la varianza, quindi, la massima verosimiglianza divide per n, ed è distorta:
+
+00:29:07.078 --> 00:29:08.474
+in media sottostima.
+
+00:29:08.514 --> 00:29:11.407
+È lo stesso risultato del metodo dei momenti.
+
+00:29:12.130 --> 00:29:14.563
+Due fatti generali, senza dimostrazione.
+
+00:29:14.603 --> 00:29:18.216
+Uno stimatore di massima verosimiglianza può essere distorto,
+
+00:29:18.256 --> 00:29:20.857
+ma di solito la distorsione svanisce con n.
+
+00:29:20.897 --> 00:29:26.141
+E sotto condizioni di regolarità è consistente, con varianza vicina alla minima possibile.
+
+00:29:26.181 --> 00:29:28.558
+Per questo è il metodo da cui si parte.
+
+00:29:29.709 --> 00:29:33.139
+Sezione 6.17. Quando la derivata non serve:
+
+00:29:33.179 --> 00:29:35.206
+l'uniforme fra zero e θ.
+
+00:29:36.259 --> 00:29:39.189
+Riprendiamo i ritardi del treno:
+
+00:29:39.229 --> 00:29:45.045
+12, 37, 8, 91 e 15 minuti, uniformi fra zero e un massimo θ ignoto.
+
+00:29:45.519 --> 00:29:47.466
+Sposta θ come se fosse un muro.
+
+00:29:47.506 --> 00:29:52.687
+Se anche un solo dato lo supera, la sua densità è zero, e la verosimiglianza si annulla.
+
+00:29:53.160 --> 00:29:56.664
+Il metodo dei momenti metteva il muro a 65,2.
+
+00:29:56.704 --> 00:29:59.629
+Il 91 resta fuori: stima impossibile.
+
+00:30:00.079 --> 00:30:02.853
+Appena θ arriva a 91 tutti i dati sono dentro,
+
+00:30:02.893 --> 00:30:06.341
+e la verosimiglianza salta da zero al suo valore più alto.
+
+00:30:06.799 --> 00:30:09.197
+Poi scende, perché è θ alla meno 5.
+
+00:30:09.237 --> 00:30:11.634
+Il massimo sta nel punto del salto:
+
+00:30:11.674 --> 00:30:14.696
+la stima è il più grande dei dati, 91 minuti.
+
+00:30:15.160 --> 00:30:16.866
+La derivata qui non aiuta.
+
+00:30:16.906 --> 00:30:22.455
+A sinistra la funzione è costante, a destra decresce sempre, e nel massimo non è derivabile.
+
+00:30:22.920 --> 00:30:24.743
+È uno stimatore distorto?
+
+00:30:24.783 --> 00:30:29.500
+Facciamo finta che θ valga 100, e simuliamo 300 campioni di 5 ritardi.
+
+00:30:29.540 --> 00:30:31.750
+Di ciascuno teniamo il massimo.
+
+00:30:32.200 --> 00:30:34.511
+Il massimo sta sempre sotto θ.
+
+00:30:34.551 --> 00:30:37.762
+In media vale 83,3, cioè cinque sesti di θ:
+
+00:30:37.802 --> 00:30:39.837
+la distorsione è negativa.
+
+00:30:40.279 --> 00:30:44.380
+Per correggerlo basta riscalare, moltiplicando per sei quinti.
+
+00:30:44.420 --> 00:30:47.767
+Le stesse simulazioni, allargate, hanno media 100.
+
+00:30:48.240 --> 00:30:49.639
+Sui dati veri:
+
+00:30:49.679 --> 00:30:57.155
+65,2 era impossibile, la massima verosimiglianza dà 91, la versione corretta 109,2 minuti.
+
+00:30:58.259 --> 00:30:59.090
+In formule:
+
+00:30:59.130 --> 00:31:04.137
+la verosimiglianza è θ alla meno n quando θ supera tutti i dati, e zero altrimenti.
+
+00:31:04.177 --> 00:31:06.515
+Il massimo è nel più grande dei dati.
+
+00:31:07.210 --> 00:31:09.843
+Per la distorsione serve la legge del massimo.
+
+00:31:09.883 --> 00:31:12.892
+Il massimo è minore di x quando lo sono tutti i dati:
+
+00:31:12.932 --> 00:31:16.742
+per l'indipendenza si moltiplica, e derivando si ottiene la densità.
+
+00:31:17.450 --> 00:31:20.181
+Il valore atteso è n fratto n + 1 volte θ.
+
+00:31:20.221 --> 00:31:23.013
+La distorsione è negativa, ma tende a zero.
+
+00:31:23.730 --> 00:31:28.327
+Moltiplicando il massimo per n + 1 fratto n ottieni uno stimatore non distorto.
+
+00:31:29.509 --> 00:31:33.137
+Sezione 6.18. Tre stimatori per l'uniforme.
+
+00:31:34.180 --> 00:31:37.406
+Adesso per lo stesso parametro hai tre stimatori.
+
+00:31:37.446 --> 00:31:38.823
+Mettiamoli in gara:
+
+00:31:38.863 --> 00:31:41.658
+400 campioni di 10 dati, con θ uguale a 1.
+
+00:31:42.119 --> 00:31:44.712
+Metodo dei momenti, il doppio della media:
+
+00:31:44.752 --> 00:31:48.488
+le stime sono centrate sul valore vero, ma molto sparpagliate.
+
+00:31:48.960 --> 00:31:50.354
+Massimo dei dati:
+
+00:31:50.394 --> 00:31:53.292
+molto più strette, ma tutte a sinistra.
+
+00:31:53.332 --> 00:31:55.820
+La distorsione è circa meno 0,09.
+
+00:31:56.279 --> 00:31:59.296
+Massimo corretto, moltiplicato per 1,1:
+
+00:31:59.336 --> 00:32:02.140
+stretto come il massimo, e centrato.
+
+00:32:02.599 --> 00:32:08.628
+Guardiamo l'errore quadratico medio, in unità di θ²:
+
+00:32:08.668 --> 00:32:17.298
+0,0333 per i momenti, 0,0152 per il massimo, 0,0083 per il massimo corretto.
+
+00:32:17.759 --> 00:32:21.209
+Il massimo è distorto, ma la sua varianza è così piccola che il
+
+00:32:21.249 --> 00:32:24.698
+totale batte lo stimatore dei momenti, che pure è non distorto.
+
+00:32:25.160 --> 00:32:29.321
+Lo batte di più del doppio, e la versione corretta di quattro volte.
+
+00:32:29.361 --> 00:32:31.656
+La distorsione, da sola, non decide.
+
+00:32:32.119 --> 00:32:35.300
+Al crescere di n tutti e tre gli errori tendono a zero:
+
+00:32:35.340 --> 00:32:36.774
+sono tutti consistenti.
+
+00:32:37.240 --> 00:32:42.142
+Ma quello dei momenti scende come 1 fratto n, gli altri come 1 fratto n²:
+
+00:32:42.182 --> 00:32:43.683
+molto più in fretta.
+
+00:32:44.819 --> 00:32:47.351
+Ecco le formule. Per i momenti:
+
+00:32:47.391 --> 00:32:52.860
+la varianza di una uniforme è θ²/12, moltiplicata per 4 e divisa per n.
+
+00:32:53.569 --> 00:32:57.124
+Per il massimo calcoli la media del quadrato con la stessa densità,
+
+00:32:57.164 --> 00:32:59.047
+e sottrai il quadrato della media.
+
+00:32:59.087 --> 00:33:02.844
+All'errore quadratico medio va poi aggiunta la distorsione al quadrato.
+
+00:33:02.884 --> 00:33:07.754
+Per la versione corretta la varianza si moltiplica per il quadrato del fattore di correzione.
+
+00:33:08.450 --> 00:33:10.840
+Un altro caso dello stesso tipo.
+
+00:33:10.880 --> 00:33:15.701
+La distanza di un lancio sta fra zero e θ, con densità 2x fratto θ².
+
+00:33:15.741 --> 00:33:22.317
+La media teorica è due terzi di θ, quindi il metodo dei momenti dà una volta e mezza la media:
+
+00:33:22.357 --> 00:33:25.626
+8,625 metri. Ma un lancio è stato di 9 metri!
+
+00:33:25.666 --> 00:33:31.634
+La massima verosimiglianza, invece, dà il massimo dei dati, che è sempre compatibile.
+
+00:33:32.789 --> 00:33:36.463
+Sezione 6.19. Tre stimatori della varianza.
+
+00:33:37.500 --> 00:33:40.843
+Stesso confronto per la varianza, con dati normali.
+
+00:33:40.883 --> 00:33:42.688
+Cambiamo solo il divisore:
+
+00:33:42.728 --> 00:33:44.349
+n − 1, n, oppure n + 1.
+
+00:33:44.389 --> 00:33:48.717
+Il punto (c) del teorema di Student dice che la somma dei quadrati,
+
+00:33:48.757 --> 00:33:53.146
+divisa per sigma quadro, è un chi quadro con n − 1 gradi di libertà:
+
+00:33:53.186 --> 00:33:55.052
+media e varianza sono note.
+
+00:33:55.769 --> 00:33:59.495
+Con 10 dati, e in unità di sigma alla quarta,
+
+00:33:59.535 --> 00:34:04.107
+gli errori quadratici medi sono 0,2222, 0,1900 e 0,1818.
+
+00:34:04.147 --> 00:34:08.564
+Anche qui lo stimatore non distorto non è il migliore:
+
+00:34:08.604 --> 00:34:14.866
+dividere per n + 1 fa diminuire la varianza più di quanto pesi la distorsione.
+
+00:34:15.570 --> 00:34:20.302
+Per la varianza si usa comunque S², per la sua non distorsione e per convenzione.
+
+00:34:20.342 --> 00:34:21.200
+In generale:
+
+00:34:21.240 --> 00:34:25.748
+parti dalla massima verosimiglianza, correggi la distorsione quando è facile,
+
+00:34:25.788 --> 00:34:28.724
+e per scegliere guarda l'errore quadratico medio.
+
+00:34:29.909 --> 00:34:30.976
+Sezione 6.20.
+
+00:34:31.016 --> 00:34:33.904
+Dalla stima all'intervallo di confidenza.
+
+00:34:34.940 --> 00:34:38.058
+Passiamo alla seconda domanda del capitolo.
+
+00:34:38.098 --> 00:34:40.880
+La stima 0,035 viene da un solo lotto:
+
+00:34:40.920 --> 00:34:44.173
+con un altro poteva venire 0,02 oppure 0,055.
+
+00:34:44.213 --> 00:34:46.727
+Da sola non dice quanto è precisa.
+
+00:34:46.767 --> 00:34:50.759
+L'intervallo di confidenza la accompagna con una fascia,
+
+00:34:50.799 --> 00:34:54.388
+e dichiara quanto ti puoi fidare del procedimento.
+
+00:34:55.090 --> 00:35:00.957
+È un intervallo i cui estremi sono due statistiche, quindi due numeri calcolati dai dati.
+
+00:35:00.997 --> 00:35:02.672
+La condizione è questa:
+
+00:35:02.712 --> 00:35:05.657
+qualunque sia il valore vero del parametro,
+
+00:35:05.697 --> 00:35:09.342
+l'intervallo lo contiene con probabilità almeno 1 − α.
+
+00:35:09.382 --> 00:35:11.819
+I livelli usuali sono 90, 95 e 99%.
+
+00:35:12.530 --> 00:35:13.970
+Guarda bene la formula:
+
+00:35:14.010 --> 00:35:16.987
+di aleatorio ci sono gli estremi, non il parametro.
+
+00:35:17.027 --> 00:35:20.168
+E la probabilità è calcolata prima di guardare i dati:
+
+00:35:20.208 --> 00:35:21.758
+riguarda il procedimento.
+
+00:35:22.449 --> 00:35:25.037
+La probabilità effettiva si chiama copertura.
+
+00:35:25.077 --> 00:35:27.289
+Se la costruzione è solo approssimata,
+
+00:35:27.329 --> 00:35:30.614
+può essere diversa dal livello dichiarato, anche di molto.
+
+00:35:31.789 --> 00:35:32.874
+Sezione 6.21.
+
+00:35:32.914 --> 00:35:37.107
+La quantità pivotale e l'intervallo per la media con σ noto.
+
+00:35:38.140 --> 00:35:42.553
+Per costruire gli estremi si parte da una quantità pivotale, in breve un pivot.
+
+00:35:42.593 --> 00:35:47.329
+È una funzione dei dati e del parametro, la cui legge però non dipende dal parametro:
+
+00:35:47.369 --> 00:35:50.173
+è sempre la stessa, qualunque sia il valore vero.
+
+00:35:50.889 --> 00:35:52.104
+Ne conosci già una:
+
+00:35:52.144 --> 00:35:54.067
+per dati normali con sigma nota,
+
+00:35:54.107 --> 00:35:58.484
+la media campionaria standardizzata è una normale standard, qualunque sia mu.
+
+00:35:59.620 --> 00:36:01.985
+Ricominciamo dalle lampadine:
+
+00:36:02.025 --> 00:36:03.662
+7 difettose su 200.
+
+00:36:03.702 --> 00:36:07.234
+Con altre 200 potresti trovarne 4, oppure 11.
+
+00:36:07.679 --> 00:36:08.768
+Serve una fascia:
+
+00:36:08.808 --> 00:36:10.971
+p sta fra un certo valore e un altro.
+
+00:36:11.920 --> 00:36:15.316
+Gli estremi dipendono dal campione, quindi sono aleatori.
+
+00:36:15.356 --> 00:36:18.133
+Dopo aver guardato i dati, restano due numeri.
+
+00:36:18.599 --> 00:36:23.106
+Costruiamola per la media di 25 clienti, con σ uguale a 20 secondi.
+
+00:36:23.146 --> 00:36:28.932
+La media campionaria è una campana attorno a μ, che non conosci, con errore standard 4.
+
+00:36:29.400 --> 00:36:31.087
+Sottrai μ e dividi per 4:
+
+00:36:31.127 --> 00:36:34.781
+tutte le campane diventano la stessa, la normale standard.
+
+00:36:34.821 --> 00:36:36.091
+Questo è il pivot.
+
+00:36:36.559 --> 00:36:42.862
+La normale standard cade fra meno 1,96 e 1,96 con probabilità 0,95.
+
+00:36:42.902 --> 00:36:48.669
+Moltiplicando per 4, la media dista da μ al più 7,84 secondi.
+
+00:36:49.119 --> 00:36:50.472
+Ora isola μ:
+
+00:36:50.512 --> 00:36:54.561
+cambi segno, e le disuguaglianze si girano.
+
+00:36:54.601 --> 00:36:59.782
+Con una media di 212 l'intervallo va da 204,16 a 219,84.
+
+00:37:00.239 --> 00:37:03.637
+Un altro campione dà un'altra media e un altro intervallo.
+
+00:37:03.677 --> 00:37:05.965
+Gli estremi si muovono, μ resta fermo.
+
+00:37:06.440 --> 00:37:11.005
+I tre passaggi sono equivalenti, quindi hanno la stessa probabilità:
+
+00:37:11.045 --> 00:37:14.395
+per dati normali la copertura è esattamente 0,95.
+
+00:37:15.500 --> 00:37:16.296
+La formula:
+
+00:37:16.336 --> 00:37:20.867
+media campionaria, più o meno il quantile della normale per l'errore standard.
+
+00:37:20.907 --> 00:37:25.772
+La quantità che si aggiunge e si toglie si chiama semi-ampiezza, o margine d'errore.
+
+00:37:25.812 --> 00:37:30.120
+Vale per dati normali con sigma nota, e in modo approssimato per n grande.
+
+00:37:30.849 --> 00:37:32.510
+Attento al quantile:
+
+00:37:32.550 --> 00:37:37.258
+al 95% lasci 2,5% in ogni coda, quindi serve il quantile 0,975.
+
+00:37:37.298 --> 00:37:40.589
+Più livello vuol dire intervallo più largo:
+
+00:37:40.629 --> 00:37:44.699
+per sbagliare meno spesso devi dire cose meno precise.
+
+00:37:44.739 --> 00:37:49.731
+A parità di livello, l'unico modo per stringere è aumentare i dati.
+
+00:37:50.449 --> 00:37:53.031
+Se ti interessa un limite da una parte sola,
+
+00:37:53.071 --> 00:37:57.784
+per esempio il tempo medio è al più tanto, usi il quantile 1 − α e un solo estremo:
+
+00:37:57.824 --> 00:38:00.679
+tutta la probabilità di sbagliare sta da un lato.
+
+00:38:01.829 --> 00:38:06.555
+Sezione 6.22. Che cosa vuol dire livello 95%.
+
+00:38:07.580 --> 00:38:10.540
+Questo è il punto su cui quasi tutti sbagliano.
+
+00:38:10.580 --> 00:38:13.600
+Una cassa ha tempo medio μ uguale a 200 secondi.
+
+00:38:13.640 --> 00:38:16.013
+Prendi 25 clienti e calcoli la media.
+
+00:38:16.480 --> 00:38:19.347
+Costruisci l'intervallo al 95%:
+
+00:38:19.387 --> 00:38:22.504
+la media, più o meno 7,84 secondi.
+
+00:38:22.960 --> 00:38:24.675
+Ripeti con altri campioni.
+
+00:38:24.715 --> 00:38:27.192
+Media e intervallo cambiano ogni volta;
+
+00:38:27.232 --> 00:38:29.884
+la linea tratteggiata, il valore vero, no.
+
+00:38:30.360 --> 00:38:33.810
+Dopo venti campioni, 19 intervalli contengono μ e uno no.
+
+00:38:33.850 --> 00:38:35.412
+È l'esito più probabile.
+
+00:38:35.880 --> 00:38:37.942
+Quell'errore non è un difetto.
+
+00:38:37.982 --> 00:38:40.663
+In media un intervallo su venti sbaglia:
+
+00:38:40.703 --> 00:38:42.889
+è proprio il significato di 95%.
+
+00:38:43.360 --> 00:38:45.397
+La frase sbagliata è:
+
+00:38:45.437 --> 00:38:49.551
+con probabilità 95% μ sta fra 204,16 e 219,84.
+
+00:38:49.591 --> 00:38:51.628
+Il parametro è fisso:
+
+00:38:51.668 --> 00:38:55.783
+o c'è o non c'è, e tu non sai quale delle due.
+
+00:38:56.239 --> 00:38:57.518
+La frase giusta è:
+
+00:38:57.558 --> 00:39:03.513
+ho ottenuto questo intervallo con un procedimento che contiene μ nel 95% dei campioni possibili.
+
+00:39:03.960 --> 00:39:10.649
+Con 20 campioni indipendenti, il numero di intervalli buoni è binomiale di parametri 20 e 0,95.
+
+00:39:11.119 --> 00:39:18.406
+Quindi 19 ha probabilità 0,377, 20 ha 0,358, 18 ha 0,189.
+
+00:39:18.446 --> 00:39:22.370
+Anche 18 è del tutto normale.
+
+00:39:23.500 --> 00:39:26.880
+All'esame questa distinzione viene chiesta spesso.
+
+00:39:26.920 --> 00:39:30.808
+Non puoi dire che il parametro sta lì con probabilità 95%.
+
+00:39:30.848 --> 00:39:33.976
+E non puoi dire che ci sta il 95% dei clienti:
+
+00:39:34.016 --> 00:39:37.143
+l'intervallo riguarda la media, non i singoli.
+
+00:39:37.849 --> 00:39:42.382
+Assegnare una probabilità al parametro si può fare solo in un approccio diverso,
+
+00:39:42.422 --> 00:39:46.083
+quello bayesiano, che parte da una legge iniziale sul parametro.
+
+00:39:47.269 --> 00:39:50.086
+Sezione 6.23. Quando σ non è noto:
+
+00:39:50.126 --> 00:39:51.514
+l'intervallo t.
+
+00:39:52.539 --> 00:39:57.121
+Nella pratica sigma non si conosce, e il pivot di prima non si può calcolare.
+
+00:39:57.161 --> 00:39:59.973
+Per dati normali ne esiste uno gemello, con S:
+
+00:40:00.013 --> 00:40:03.853
+per il teorema di Student ha legge t con n − 1 gradi di libertà.
+
+00:40:03.893 --> 00:40:07.048
+La costruzione è identica, cambiano solo i quantili.
+
+00:40:08.180 --> 00:40:13.917
+Il supermercato ha cambiato il lettore di codici, e i vecchi registri non valgono più.
+
+00:40:13.957 --> 00:40:17.577
+Su 9 clienti trovi media 212 e S uguale a 24 secondi.
+
+00:40:18.039 --> 00:40:22.310
+L'errore standard stimato è 24 fratto 3, cioè 8 secondi.
+
+00:40:22.760 --> 00:40:24.320
+Il pivot non è più normale:
+
+00:40:24.360 --> 00:40:26.282
+ha legge t con 8 gradi di libertà.
+
+00:40:28.159 --> 00:40:31.853
+Assomiglia alla normale, ma ha più probabilità lontano dal centro.
+
+00:40:32.760 --> 00:40:37.343
+Per tenere il 95% al centro la fascia si allarga:
+
+00:40:37.383 --> 00:40:40.832
+il quantile è 2,306, invece di 1,96.
+
+00:40:41.280 --> 00:40:46.136
+Se usassi 1,96, al centro ci sarebbe solo il 91%.
+
+00:40:46.599 --> 00:40:52.635
+L'intervallo è 212 più o meno 2,306 per 8:
+
+00:40:52.675 --> 00:40:55.672
+da 193,55 a 230,45.
+
+00:40:56.119 --> 00:40:59.838
+Con 1,96 andrebbe da 196,32 a 227,68:
+
+00:40:59.878 --> 00:41:01.579
+troppo stretto.
+
+00:41:01.619 --> 00:41:06.987
+Un intervallo più largo è il prezzo di non conoscere σ.
+
+00:41:07.440 --> 00:41:10.132
+E se i dati non sono normali?
+
+00:41:10.172 --> 00:41:18.163
+Con dati esponenziali la copertura è circa il 90% con 10 dati, il 93% con 30, il 94% con 100.
+
+00:41:19.300 --> 00:41:24.160
+Con tanti dati l'intervallo funziona, in modo approssimato, anche senza normalità.
+
+00:41:24.200 --> 00:41:28.034
+Il numeratore tende alla normale per il teorema limite centrale;
+
+00:41:28.074 --> 00:41:31.111
+il denominatore tende a 1, perché S è consistente.
+
+00:41:31.151 --> 00:41:33.960
+Il lemma di Slutsky mette insieme le due cose.
+
+00:41:34.690 --> 00:41:35.619
+Esercizio.
+
+00:41:35.659 --> 00:41:41.156
+In 12 preparazioni una moka impiega in media 3,4 minuti, con S uguale a 0,6.
+
+00:41:41.196 --> 00:41:43.994
+I tempi sono normali, sigma è ignota:
+
+00:41:44.034 --> 00:41:46.832
+si usa la t, con 11 gradi di libertà.
+
+00:41:47.530 --> 00:41:53.541
+Il quantile 0,975 è 2,201, l'errore standard stimato 0,1732.
+
+00:41:53.581 --> 00:41:57.512
+L'intervallo va da 3,02 a 3,78 minuti.
+
+00:41:57.552 --> 00:42:00.443
+Gli errori tipici sono due:
+
+00:42:00.483 --> 00:42:06.115
+usare 1,96, oppure leggere la riga 12 al posto della 11.
+
+00:42:07.269 --> 00:42:08.541
+Sezione 6.24.
+
+00:42:08.581 --> 00:42:11.857
+L'intervallo per una proporzione: Wald.
+
+00:42:12.900 --> 00:42:15.252
+Spesso il parametro è una proporzione:
+
+00:42:15.292 --> 00:42:19.011
+la frazione di lampadine difettose, o di clienti che comprano.
+
+00:42:19.051 --> 00:42:22.770
+La frazione osservata ha media p e varianza p(1 − p) fratto n,
+
+00:42:22.810 --> 00:42:25.561
+quindi per n grande il pivot è circa normale.
+
+00:42:25.601 --> 00:42:28.465
+Ma l'incognita p compare anche al denominatore.
+
+00:42:29.170 --> 00:42:31.416
+La soluzione più semplice è di Wald:
+
+00:42:31.456 --> 00:42:34.504
+nell'errore standard metti la stima al posto di p.
+
+00:42:34.544 --> 00:42:37.705
+Per il lemma di Slutsky, con tanti dati si può fare.
+
+00:42:37.745 --> 00:42:41.936
+La regola minima è avere almeno 10 successi e 10 insuccessi osservati.
+
+00:42:41.976 --> 00:42:44.223
+È una convenzione, non una garanzia.
+
+00:42:44.929 --> 00:42:48.809
+Esempio: 42 lampadine difettose su 600.
+
+00:42:48.849 --> 00:42:54.459
+La frazione è 0,07, successi e insuccessi sono abbastanza.
+
+00:42:54.499 --> 00:43:00.566
+L'errore standard è 0,01042, la semi-ampiezza 1,96 volte tanto:
+
+00:43:00.606 --> 00:43:04.485
+l'intervallo va da circa 5% a circa 9%.
+
+00:43:05.670 --> 00:43:09.246
+Sezione 6.25. L'intervallo di Wilson.
+
+00:43:10.300 --> 00:43:12.115
+Wilson segue un'altra strada.
+
+00:43:12.155 --> 00:43:17.177
+Invece di sostituire p con la stima, risolve la disuguaglianza del pivot rispetto a p.
+
+00:43:17.889 --> 00:43:20.566
+Eleva al quadrato e porta tutto da una parte:
+
+00:43:20.606 --> 00:43:25.112
+ottieni un trinomio di secondo grado in p, con il primo coefficiente positivo.
+
+00:43:25.152 --> 00:43:30.600
+Il discriminante è positivo, quindi le radici sono due, e il trinomio è negativo fra le radici:
+
+00:43:30.640 --> 00:43:31.820
+ecco l'intervallo.
+
+00:43:32.530 --> 00:43:36.816
+La formula è più lunga di quella di Wald, ma si calcola in tre pezzi:
+
+00:43:36.856 --> 00:43:40.135
+il denominatore comune, il centro, la semi-ampiezza.
+
+00:43:40.175 --> 00:43:43.869
+Il centro non è la stima, è un po' spostato verso un mezzo.
+
+00:43:44.570 --> 00:43:53.082
+Sulle 600 lampadine il centro è 0,0727 e la semi-ampiezza 0,0205:
+
+00:43:53.122 --> 00:43:57.916
+l'intervallo va da 0,0522 a 0,0933.
+
+00:43:57.956 --> 00:44:02.006
+Wald dava da 0,0496 a 0,0904.
+
+00:44:02.046 --> 00:44:07.956
+Con tanti successi, i due metodi concordano.
+
+00:44:09.110 --> 00:44:12.061
+Sezione 6.26. Wald o Wilson?.
+
+00:44:13.100 --> 00:44:17.868
+Confrontiamo i due metodi sulle 600 lampadine, 42 difettose:
+
+00:44:17.908 --> 00:44:20.422
+la proporzione stimata è 0,07.
+
+00:44:20.880 --> 00:44:26.665
+Wald mette la stima nell'errore standard, e trova 0,01042.
+
+00:44:27.119 --> 00:44:31.473
+L'intervallo va da 0,0496 a 0,0904.
+
+00:44:31.513 --> 00:44:38.119
+La regola dei 10 successi e 10 insuccessi è rispettata:
+
+00:44:38.159 --> 00:44:39.584
+42 e 558.
+
+00:44:40.039 --> 00:44:42.610
+Wilson invece risolve la disuguaglianza.
+
+00:44:42.650 --> 00:44:48.186
+Per ogni p possibile, sull'asse orizzontale, guarda dove può cadere la frazione osservata.
+
+00:44:48.639 --> 00:44:53.872
+Nel 95% dei campioni cade in questa fascia, che si allarga al crescere di p.
+
+00:44:54.320 --> 00:45:00.373
+Taglia la fascia all'altezza della frazione osservata, 0,07:
+
+00:45:00.413 --> 00:45:05.610
+i valori di p compatibili vanno da 0,0522 a 0,0933.
+
+00:45:06.079 --> 00:45:08.385
+Wald usa una fascia di larghezza fissa.
+
+00:45:08.425 --> 00:45:11.057
+Con tanti dati i due metodi quasi coincidono.
+
+00:45:11.519 --> 00:45:18.271
+Con 7 difettose su 200 i successi sono meno di 10.
+
+00:45:18.311 --> 00:45:25.565
+Wald va da 0,0095 a 0,0605, Wilson da 0,0171 a 0,0705:
+
+00:45:25.605 --> 00:45:28.458
+non concordano più.
+
+00:45:28.920 --> 00:45:30.751
+Di quale fidarsi?
+
+00:45:30.791 --> 00:45:35.028
+Contiamo la copertura vera con la binomiale.
+
+00:45:35.068 --> 00:45:41.889
+Con p uguale a 0,02 e 50 dati, Wald copre solo il 63,5%, Wilson il 92,2%.
+
+00:45:42.360 --> 00:45:45.763
+Con 1000 dati tutti e due sono vicini al 95%.
+
+00:45:45.803 --> 00:45:49.558
+Quindi, con p piccolo e pochi dati, scegli Wilson.
+
+00:45:50.660 --> 00:45:54.360
+Nella tabella il primo numero è Wald, il secondo Wilson.
+
+00:45:54.400 --> 00:45:57.166
+Wilson resta vicino al 95% quasi ovunque.
+
+00:45:57.206 --> 00:46:00.595
+Wald crolla quando p è piccolo e i dati sono pochi.
+
+00:46:00.635 --> 00:46:03.214
+La regola pratica: nel dubbio, Wilson.
+
+00:46:03.254 --> 00:46:09.137
+Esiste anche un intervallo esatto, di Clopper e Pearson, che i programmi calcolano da soli.
+
+00:46:10.260 --> 00:46:12.760
+Un caso limite che capita davvero:
+
+00:46:12.800 --> 00:46:15.768
+provi n pezzi e non trovi nessun difetto.
+
+00:46:15.808 --> 00:46:19.378
+Wald dà un intervallo di larghezza nulla, assurdo.
+
+00:46:19.418 --> 00:46:20.514
+Ragiona così:
+
+00:46:20.554 --> 00:46:25.795
+p è plausibile finché la probabilità di zero difetti non scende sotto 0,05.
+
+00:46:25.835 --> 00:46:28.469
+Viene un limite di circa 3 fratto n:
+
+00:46:28.509 --> 00:46:30.073
+è la regola del tre.
+
+00:46:30.113 --> 00:46:34.285
+Con 0 difetti su 300 pezzi, p è sotto l'1%, al livello 95%.
+
+00:46:35.010 --> 00:46:37.251
+Un altro segnale d'allarme.
+
+00:46:37.291 --> 00:46:39.459
+Su 30 clienti, 2 comprano.
+
+00:46:39.499 --> 00:46:44.611
+Wald darebbe un estremo negativo, impossibile per una probabilità.
+
+00:46:44.651 --> 00:46:47.040
+Wilson va da 0,0185 a 0,2132:
+
+00:46:47.080 --> 00:46:54.180
+sta fra 0 e 1, ed è più lungo a destra della stima, com'è giusto per una proporzione piccola.
+
+00:46:55.349 --> 00:46:59.112
+Sezione 6.27. L'intervallo per la varianza.
+
+00:47:00.140 --> 00:47:03.380
+Anche la varianza si può accompagnare con un intervallo.
+
+00:47:03.420 --> 00:47:06.387
+Il pivot lo dà il punto (c) del teorema di Student:
+
+00:47:06.427 --> 00:47:08.957
+è un chi quadro con n − 1 gradi di libertà.
+
+00:47:08.997 --> 00:47:12.128
+Non è simmetrico, quindi servono due quantili diversi.
+
+00:47:12.849 --> 00:47:17.230
+Per isolare sigma quadro si prendono i reciproci, e le disuguaglianze si girano.
+
+00:47:17.270 --> 00:47:20.704
+Il quantile grande sta al denominatore dell'estremo inferiore,
+
+00:47:20.744 --> 00:47:23.756
+quello piccolo al denominatore dell'estremo superiore.
+
+00:47:23.796 --> 00:47:26.387
+Per sigma basta poi la radice dei due estremi.
+
+00:47:27.090 --> 00:47:28.006
+Esempio:
+
+00:47:28.046 --> 00:47:32.711
+i punteggi di 10 compiti hanno varianza campionaria 25.
+
+00:47:32.751 --> 00:47:37.336
+Con 9 gradi di libertà i quantili sono 2,700 e 19,023.
+
+00:47:37.376 --> 00:47:42.918
+La varianza sta fra 11,8 e 83,3, cioè sigma fra 3,44 e 9,13 punti.
+
+00:47:42.958 --> 00:47:45.390
+L'intervallo è larghissimo:
+
+00:47:45.430 --> 00:47:49.138
+con 10 dati la variabilità si conosce male.
+
+00:47:49.849 --> 00:47:50.748
+E attenzione:
+
+00:47:50.788 --> 00:47:53.894
+questo intervallo vale solo per dati davvero normali.
+
+00:47:53.934 --> 00:47:57.591
+A differenza di quello per la media, non si salva con n grande.
+
+00:47:58.750 --> 00:48:01.999
+Sezione 6.28. Quanti dati servono.
+
+00:48:03.019 --> 00:48:04.912
+La semi-ampiezza dipende da n.
+
+00:48:04.952 --> 00:48:09.574
+Allora puoi decidere prima quanto deve valere, e ricavare quanti dati servono.
+
+00:48:09.614 --> 00:48:11.677
+Per la media la formula è questa.
+
+00:48:11.717 --> 00:48:13.723
+Si arrotonda sempre per eccesso.
+
+00:48:14.449 --> 00:48:17.642
+Per una proporzione, sigma quadro diventa p(1 − p).
+
+00:48:17.682 --> 00:48:22.343
+Se di p non sai niente, usi il fatto che quel prodotto non supera un quarto.
+
+00:48:23.460 --> 00:48:26.514
+Il guaio è che la formula contiene ciò che non conosci.
+
+00:48:26.554 --> 00:48:29.609
+Per una proporzione, il numero di persone dipende da p.
+
+00:48:30.079 --> 00:48:34.878
+Senza nessuna idea si prende il caso peggiore, p uguale a un mezzo.
+
+00:48:34.918 --> 00:48:39.309
+Con una semi-ampiezza di 3 punti al 95% servono 1068 persone.
+
+00:48:39.760 --> 00:48:42.729
+È il classico sondaggio da mille.
+
+00:48:42.769 --> 00:48:47.366
+Se invece sai già che p è circa 0,07, ne bastano 278.
+
+00:48:47.840 --> 00:48:52.023
+Per la media serve σ, che si stima con un campione pilota.
+
+00:48:52.063 --> 00:48:57.542
+Se dà 30 secondi, e vuoi un errore di 5, il conto con la normale dà 139 dati.
+
+00:48:58.000 --> 00:49:01.801
+Ma l'intervallo finale userà la t, che è più larga:
+
+00:49:01.841 --> 00:49:04.595
+con 139 dati saresti a 5,03 secondi.
+
+00:49:04.635 --> 00:49:07.179
+Per stare sotto 5 ne servono 141.
+
+00:49:07.639 --> 00:49:11.348
+E dimezzare l'errore costa il quadruplo:
+
+00:49:11.388 --> 00:49:15.607
+da 5 secondi a 2,5 si passa da 139 a 554 dati.
+
+00:49:16.740 --> 00:49:20.232
+Un esercizio che mette insieme tutto.
+
+00:49:20.272 --> 00:49:26.263
+Una vetrina è stata guardata da 2400 passanti, e 132 sono entrati.
+
+00:49:26.303 --> 00:49:31.174
+La stima è 0,055, con 132 successi e 2268 insuccessi:
+
+00:49:31.214 --> 00:49:32.639
+Wald va bene.
+
+00:49:33.329 --> 00:49:37.363
+L'errore standard è 0,004654.
+
+00:49:37.403 --> 00:49:45.264
+Moltiplicato per 1,96 dà l'intervallo al 95%, da 4,6 a 6,4%.
+
+00:49:45.304 --> 00:49:52.054
+Moltiplicato per 2,576 dà quello al 99%, più largo.
+
+00:49:52.769 --> 00:49:59.487
+Per scendere a mezzo punto servono 7987 passanti, circa 3,3 volte quelli attuali.
+
+00:49:59.527 --> 00:50:05.768
+Senza la stima iniziale, con il caso peggiore, ne servirebbero circa 38400.
+
+00:50:06.949 --> 00:50:08.013
+Sezione 6.29.
+
+00:50:08.053 --> 00:50:11.192
+Schema degli intervalli e quando non reggono.
+
+00:50:12.220 --> 00:50:14.896
+Ecco lo schema per riconoscere il problema.
+
+00:50:14.936 --> 00:50:17.150
+Chiediti prima qual è il parametro:
+
+00:50:17.190 --> 00:50:19.751
+una media, una proporzione, una varianza.
+
+00:50:19.791 --> 00:50:22.352
+Se è una media, chiediti se sigma è nota.
+
+00:50:22.392 --> 00:50:25.474
+Se è una proporzione, conta successi e insuccessi.
+
+00:50:25.514 --> 00:50:28.826
+Se è una varianza, controlla che i dati siano normali.
+
+00:50:29.940 --> 00:50:31.940
+Il meccanismo è sempre lo stesso:
+
+00:50:31.980 --> 00:50:36.187
+un pivot, due quantili della sua legge, una disuguaglianza da rovesciare.
+
+00:50:36.889 --> 00:50:40.757
+Se i dati sono pochi e molto asimmetrici, o dipendenti fra loro,
+
+00:50:40.797 --> 00:50:43.228
+nessuna di queste formule è affidabile.
+
+00:50:43.268 --> 00:50:47.135
+Esistono altri metodi, come il bootstrap, che qui non trattiamo.
+
+00:50:48.309 --> 00:50:49.354
+Sezione 6.30.
+
+00:50:49.394 --> 00:50:53.181
+Il ragionamento del test d'ipotesi e il suo vocabolario.
+
+00:50:54.220 --> 00:50:56.121
+Terza domanda del capitolo.
+
+00:50:56.161 --> 00:51:02.069
+Un negozio cambia la vetrina, e la percentuale di passanti che entrano passa dal 4 al 5,5%.
+
+00:51:02.109 --> 00:51:06.452
+È un miglioramento vero, o la normale fluttuazione di un campione?
+
+00:51:06.492 --> 00:51:09.582
+Qui devi decidere, sapendo che puoi sbagliare.
+
+00:51:10.289 --> 00:51:14.144
+Il ragionamento è quello di un processo con presunzione di innocenza.
+
+00:51:14.184 --> 00:51:16.864
+Parti dall'ipotesi che non sia cambiato niente,
+
+00:51:16.904 --> 00:51:20.385
+e la tieni finché i dati non la rendono troppo poco credibile.
+
+00:51:20.425 --> 00:51:24.065
+Come in tribunale, non colpevole non vuol dire innocenza provata:
+
+00:51:24.105 --> 00:51:25.879
+vuol dire prove insufficienti.
+
+00:51:26.980 --> 00:51:30.410
+Un test contrappone due affermazioni sul parametro.
+
+00:51:30.450 --> 00:51:33.312
+L'ipotesi nulla, H₀, è quella di partenza.
+
+00:51:33.352 --> 00:51:37.098
+L'ipotesi alternativa, H₁, è quella che vuoi dimostrare:
+
+00:51:37.138 --> 00:51:40.883
+come nel processo, è l'accusa che deve portare le prove.
+
+00:51:41.610 --> 00:51:43.671
+Poi si sceglie una statistica test:
+
+00:51:43.711 --> 00:51:47.767
+un numero che misura quanto i dati si allontanano da ciò che prevede H₀,
+
+00:51:47.807 --> 00:51:50.301
+e di cui conosci la legge quando H₀ è vera.
+
+00:51:50.341 --> 00:51:53.912
+La regione di rifiuto è l'insieme dei valori troppo lontani per
+
+00:51:53.952 --> 00:51:57.199
+attribuirli al caso, e si fissa prima di guardare i dati.
+
+00:51:57.889 --> 00:52:03.126
+L'alternativa può essere da una parte sola, unilaterale, o da tutte e due, bilaterale.
+
+00:52:03.166 --> 00:52:07.640
+Se ti interessa solo se il nuovo lettore accorcia i tempi, è unilaterale.
+
+00:52:07.680 --> 00:52:10.513
+Se conta qualunque cambiamento, è bilaterale.
+
+00:52:10.553 --> 00:52:12.213
+Si decide prima dei dati.
+
+00:52:12.929 --> 00:52:15.971
+Se non rifiuti l'ipotesi nulla, non l'hai dimostrata.
+
+00:52:16.011 --> 00:52:19.107
+Hai soltanto dati insufficienti per dire il contrario.
+
+00:52:20.269 --> 00:52:21.418
+Sezione 6.31.
+
+00:52:21.458 --> 00:52:25.331
+Errori di prima e seconda specie, livello e potenza.
+
+00:52:26.380 --> 00:52:29.096
+Mettiamo i numeri sulla vetrina:
+
+00:52:29.136 --> 00:52:33.921
+su 600 passanti, la frazione che entra passa dal 4 al 5,5%.
+
+00:52:34.400 --> 00:52:39.310
+L'ipotesi nulla dice che la vetrina non cambia niente, cioè p è ancora il 4%.
+
+00:52:39.350 --> 00:52:41.877
+L'alternativa dice che p è più grande.
+
+00:52:42.320 --> 00:52:45.316
+La statistica test è la frazione osservata.
+
+00:52:45.356 --> 00:52:49.192
+La regione di rifiuto, fissata prima, è quella a destra:
+
+00:52:49.232 --> 00:52:51.324
+valori troppo lontani dal 4%.
+
+00:52:51.800 --> 00:52:54.061
+Ma improbabile non è impossibile.
+
+00:52:54.101 --> 00:52:57.234
+Anche se H₀ è vera, il 5% dei campioni cade lì.
+
+00:52:57.274 --> 00:53:02.397
+Rifiutare un'ipotesi nulla vera è l'errore di prima specie, e ha probabilità α.
+
+00:53:02.840 --> 00:53:07.603
+Se invece la vetrina funziona, i dati seguono la seconda campana.
+
+00:53:07.643 --> 00:53:13.589
+Non rifiutare H₀, in questo caso, è l'errore di seconda specie, con probabilità β:
+
+00:53:13.629 --> 00:53:14.494
+qui 0,42.
+
+00:53:14.960 --> 00:53:17.182
+Le altre due decisioni sono giuste.
+
+00:53:17.222 --> 00:53:22.345
+La probabilità di rifiutare quando è vera l'alternativa è 1 − β, e si chiama potenza.
+
+00:53:22.800 --> 00:53:24.011
+Sposta la soglia.
+
+00:53:24.051 --> 00:53:27.826
+A destra α scende e β sale, a sinistra succede il contrario.
+
+00:53:27.866 --> 00:53:30.687
+A parità di dati non puoi azzerare entrambi.
+
+00:53:31.159 --> 00:53:33.260
+Per questo si fissa α in anticipo.
+
+00:53:33.300 --> 00:53:36.527
+β, invece, dipende dal valore vero e dai dati che hai.
+
+00:53:39.100 --> 00:53:41.147
+Riassumiamo le quattro situazioni.
+
+00:53:41.187 --> 00:53:43.728
+Le colonne sono la verità, che non conosci;
+
+00:53:43.768 --> 00:53:45.651
+le righe sono la tua decisione.
+
+00:53:46.369 --> 00:53:49.582
+Il test ha livello α se la probabilità di rifiutare a
+
+00:53:49.622 --> 00:53:52.664
+torto non supera α, per ogni valore ammesso da H₀.
+
+00:53:52.704 --> 00:53:57.343
+La potenza è la probabilità di rifiutare a ragione, e dipende dal valore vero:
+
+00:53:57.383 --> 00:53:59.683
+si migliora soprattutto aumentando n.
+
+00:54:00.409 --> 00:54:03.794
+Ora capisci perché le due ipotesi non si possono scambiare.
+
+00:54:03.834 --> 00:54:06.348
+Tu controlli solo l'errore di prima specie.
+
+00:54:06.388 --> 00:54:10.207
+In H₀ va quindi l'affermazione che non vuoi respingere per sbaglio.
+
+00:54:10.929 --> 00:54:12.708
+Pensa a un allarme antincendio.
+
+00:54:12.748 --> 00:54:16.502
+L'errore di prima specie è l'allarme che suona per un toast bruciato;
+
+00:54:16.542 --> 00:54:19.464
+quello di seconda è l'incendio che non lo fa suonare.
+
+00:54:19.504 --> 00:54:22.893
+Un sensore più sensibile riduce il secondo e aumenta il primo.
+
+00:54:22.933 --> 00:54:25.232
+La scelta di α è una decisione sui costi.
+
+00:54:26.389 --> 00:54:29.859
+Sezione 6.32. Il test z sulla media.
+
+00:54:30.900 --> 00:54:31.987
+Il primo test:
+
+00:54:32.027 --> 00:54:35.807
+la media, con sigma nota, e dati normali oppure n grande.
+
+00:54:35.847 --> 00:54:41.381
+La statistica è il pivot dell'intervallo, calcolato nel valore μ₀ dell'ipotesi nulla.
+
+00:54:41.421 --> 00:54:43.948
+Se H₀ è vera, è una normale standard.
+
+00:54:44.650 --> 00:54:48.729
+Se la media vera è più grande di μ₀, Z tende a essere positiva;
+
+00:54:48.769 --> 00:54:50.635
+se è più piccola, negativa.
+
+00:54:50.675 --> 00:54:56.169
+Quindi rifiuti a destra, a sinistra, o da tutte e due le parti, secondo l'alternativa.
+
+00:54:56.889 --> 00:55:01.962
+Nel test bilaterale il livello si divide fra le due code:
+
+00:55:02.002 --> 00:55:06.236
+al 5% ne va 2,5% per parte, e la soglia è 1,96.
+
+00:55:06.276 --> 00:55:12.438
+In quello unilaterale il 5% sta tutto da un lato, e la soglia è 1,645.
+
+00:55:13.130 --> 00:55:17.522
+Se l'ipotesi nulla contiene più valori, per esempio mu minore o uguale a μ₀,
+
+00:55:17.562 --> 00:55:20.846
+la probabilità di rifiutare a torto è massima sul bordo.
+
+00:55:20.886 --> 00:55:23.838
+Basta controllare il bordo, e il test è lo stesso.
+
+00:55:23.878 --> 00:55:26.110
+Fra un momento lo vediamo sui numeri.
+
+00:55:27.269 --> 00:55:29.938
+Sezione 6.33. Il p-value.
+
+00:55:30.980 --> 00:55:33.988
+Il p-value riassume le decisioni a tutti i livelli:
+
+00:55:34.028 --> 00:55:36.981
+è la probabilità, supponendo vera l'ipotesi nulla,
+
+00:55:37.021 --> 00:55:40.916
+di ottenere un valore almeno tanto estremo quanto quello osservato.
+
+00:55:40.956 --> 00:55:43.299
+Se è piccolo, i dati sono sorprendenti.
+
+00:55:43.339 --> 00:55:45.295
+Si rifiuta quando è minore di α.
+
+00:55:46.420 --> 00:55:50.523
+Vediamo il test sulla media e il suo p-value su un esempio.
+
+00:55:50.563 --> 00:55:54.864
+Il tempo di servizio storico è 120 secondi, con σ uguale a 30.
+
+00:55:54.904 --> 00:55:58.810
+Con il nuovo lettore, 36 clienti danno una media di 111.
+
+00:55:59.280 --> 00:56:03.537
+L'errore standard è 30 fratto 6, cioè 5 secondi.
+
+00:56:03.577 --> 00:56:08.744
+La media osservata sta a z uguale a 111 meno 120, diviso 5:
+
+00:56:08.784 --> 00:56:09.818
+meno 1,8.
+
+00:56:10.280 --> 00:56:12.536
+Quale delle tre regioni di rifiuto serve?
+
+00:56:12.576 --> 00:56:14.017
+Dipende dall'alternativa.
+
+00:56:15.199 --> 00:56:18.860
+Vuoi sapere se il lettore accorcia i tempi:
+
+00:56:18.900 --> 00:56:21.222
+è unilaterale, a sinistra.
+
+00:56:21.262 --> 00:56:23.820
+Al 5% la soglia è meno 1,645.
+
+00:56:23.860 --> 00:56:27.285
+Meno 1,8 è più in là, quindi rifiuti H₀.
+
+00:56:27.760 --> 00:56:31.870
+All'1% la soglia è meno 2,326, e non la superi:
+
+00:56:31.910 --> 00:56:35.776
+non rifiuti. Stessi dati, decisioni diverse.
+
+00:56:36.239 --> 00:56:42.804
+Il p-value è l'area a sinistra di meno 1,8, sotto la campana di H₀:
+
+00:56:42.844 --> 00:56:43.828
+0,0359.
+
+00:56:44.280 --> 00:56:48.941
+È il più piccolo livello al quale rifiuteresti.
+
+00:56:48.981 --> 00:56:52.904
+Vale 0,0359: rifiuti al 5%, non all'1%.
+
+00:56:53.360 --> 00:56:56.133
+Ma non è la probabilità che H₀ sia vera.
+
+00:56:56.173 --> 00:57:00.800
+È la probabilità di dati così, data H₀, non quella di H₀ dati i dati.
+
+00:57:00.840 --> 00:57:03.996
+Per scambiarle servirebbe la formula di Bayes.
+
+00:57:04.440 --> 00:57:06.577
+Guarda che differenza fa.
+
+00:57:06.617 --> 00:57:09.881
+Su 1000 idee di vetrina, 100 funzionano.
+
+00:57:09.921 --> 00:57:15.438
+Con livello 5% e potenza 80%, rifiuti 80 volte a ragione e 45 a torto:
+
+00:57:15.478 --> 00:57:18.592
+il 36% dei rifiuti è un falso allarme.
+
+00:57:19.700 --> 00:57:22.267
+Per il test sulla media è l'area della coda:
+
+00:57:22.307 --> 00:57:26.288
+a destra, a sinistra, oppure il doppio della coda nel caso bilaterale.
+
+00:57:27.010 --> 00:57:30.886
+Perché rifiutare quando è minore di α dà proprio livello α?
+
+00:57:30.926 --> 00:57:34.243
+Perché, sotto H₀, il p-value è uniforme fra 0 e 1.
+
+00:57:34.283 --> 00:57:39.216
+Una ripartizione continua, calcolata nella sua stessa variabile, è uniforme;
+
+00:57:39.256 --> 00:57:42.759
+e la probabilità che un'uniforme sia minore di α è α.
+
+00:57:43.449 --> 00:57:45.300
+Un conto veloce.
+
+00:57:45.340 --> 00:57:50.500
+In un test bilaterale ottieni z uguale a meno 2,17.
+
+00:57:50.540 --> 00:57:54.565
+La coda vale 0,0150, il doppio è 0,030:
+
+00:57:54.605 --> 00:57:57.496
+rifiuti al 5% e non all'1%.
+
+00:57:58.210 --> 00:57:59.625
+Ricorda che cosa non è.
+
+00:57:59.665 --> 00:58:01.834
+Non è la probabilità che H₀ sia vera.
+
+00:58:01.874 --> 00:58:04.151
+Non è la frazione di rifiuti sbagliati.
+
+00:58:04.191 --> 00:58:06.361
+Non misura quanto è grande l'effetto.
+
+00:58:06.401 --> 00:58:09.109
+E quando è grande non dimostra l'ipotesi nulla.
+
+00:58:10.269 --> 00:58:11.514
+Sezione 6.34.
+
+00:58:11.554 --> 00:58:14.386
+Potenza e dimensione del campione.
+
+00:58:15.420 --> 00:58:22.764
+Se il nuovo lettore ha davvero portato la media a 110 secondi, il nostro test se ne accorge?
+
+00:58:22.804 --> 00:58:26.302
+Al 5% rifiuta quando Z è sotto meno 1,645.
+
+00:58:26.760 --> 00:58:29.562
+Traduciamolo in secondi:
+
+00:58:29.602 --> 00:58:37.581
+la media di 36 clienti dev'essere sotto 120 meno 1,645 per 5, cioè 111,775.
+
+00:58:37.621 --> 00:58:41.641
+Sotto H₀ quella fascia ha area 0,05.
+
+00:58:42.119 --> 00:58:47.197
+Se la media vera è 110, vale la campana tratteggiata.
+
+00:58:47.237 --> 00:58:51.327
+La potenza è la sua area dentro la fascia:
+
+00:58:51.367 --> 00:58:53.572
+Φ(0,355), cioè 0,639.
+
+00:58:54.039 --> 00:58:55.247
+Solo il 64%.
+
+00:58:55.287 --> 00:59:00.938
+Nel 36% dei casi il test non vede un miglioramento di ben 10 secondi.
+
+00:59:01.400 --> 00:59:03.526
+Spostiamo la media vera.
+
+00:59:03.566 --> 00:59:09.097
+In 120 la potenza vale α, 0,05, e sale man mano che la media scende.
+
+00:59:09.559 --> 00:59:14.566
+Vale 0,26 a 115, 0,64 a 110, 0,91 a 105:
+
+00:59:14.606 --> 00:59:20.185
+più grande è l'effetto, più facile è vederlo.
+
+00:59:20.639 --> 00:59:22.920
+La potenza cresce anche con n:
+
+00:59:22.960 --> 00:59:26.673
+l'errore standard scende, e le campane si separano.
+
+00:59:26.713 --> 00:59:29.198
+Con 56 clienti si arriva all'80%.
+
+00:59:29.639 --> 00:59:32.910
+Quel 56 viene da una formula:
+
+00:59:32.950 --> 00:59:41.639
+la somma di due quantili, 1,645 e 0,842, per σ fratto l'effetto, tutto al quadrato.
+
+00:59:41.679 --> 00:59:42.842
+Fa 55,6.
+
+00:59:43.320 --> 00:59:45.837
+L'effetto sta al denominatore, al quadrato:
+
+00:59:45.877 --> 00:59:49.755
+per rilevarne uno grande la metà servono circa quattro volte i dati.
+
+00:59:50.860 --> 00:59:51.815
+Da dove viene.
+
+00:59:51.855 --> 00:59:54.911
+Rifiuti se la media campionaria sta sotto la soglia.
+
+00:59:54.951 --> 00:59:58.394
+Se la media vera è più bassa di δ, standardizzi con quella,
+
+00:59:58.434 --> 01:00:04.587
+e la probabilità di rifiutare è la Φ dell'effetto misurato in errori standard, meno il quantile del livello.
+
+01:00:05.289 --> 01:00:07.687
+Imponi che la potenza sia almeno 1 − β:
+
+01:00:07.727 --> 01:00:11.200
+l'argomento di Φ deve superare il quantile corrispondente.
+
+01:00:11.929 --> 01:00:15.753
+Isoli la radice di n, elevi al quadrato, e hai la formula.
+
+01:00:15.793 --> 01:00:20.801
+Per il test bilaterale si usa il quantile 1 − α/2, con buona approssimazione,
+
+01:00:20.841 --> 01:00:23.419
+perché la coda opposta è trascurabile.
+
+01:00:24.130 --> 01:00:25.011
+Riassumendo:
+
+01:00:25.051 --> 01:00:28.869
+aiutano più dati, un effetto più grande, una sigma più piccola.
+
+01:00:28.909 --> 01:00:33.417
+Aiuta anche un livello più alto, ma si paga con più errori di prima specie.
+
+01:00:34.589 --> 01:00:38.095
+Sezione 6.35. Il test t sulla media.
+
+01:00:39.140 --> 01:00:43.084
+Se sigma è ignota la sostituisci con S, come per l'intervallo.
+
+01:00:43.124 --> 01:00:48.156
+Per dati normali, sotto H₀, la statistica ha legge t con n − 1 gradi di libertà.
+
+01:00:48.196 --> 01:00:52.623
+Le regioni di rifiuto sono le stesse di prima, con i quantili della t.
+
+01:00:53.740 --> 01:00:57.261
+Una lavanderia dichiara di consegnare in media in 2 giorni.
+
+01:00:57.301 --> 01:01:00.370
+Tu sospetti che sia più lenta, e segui 10 consegne.
+
+01:01:00.840 --> 01:01:03.994
+La media è 2,26 giorni.
+
+01:01:04.034 --> 01:01:09.317
+S² è 1,484 diviso 9, quindi S vale 0,406.
+
+01:01:09.760 --> 01:01:13.268
+L'errore standard stimato è 0,1284.
+
+01:01:13.308 --> 01:01:16.817
+La media dista da 2 di 0,26 giorni:
+
+01:01:16.857 --> 01:01:19.547
+sono 2,02 errori standard.
+
+01:01:20.000 --> 01:01:25.118
+La legge di riferimento è la t con 9 gradi di libertà, che ha le code più pesanti della normale.
+
+01:01:25.559 --> 01:01:27.901
+Alternativa unilaterale:
+
+01:01:27.941 --> 01:01:30.283
+la soglia al 5% è 1,833.
+
+01:01:30.323 --> 01:01:34.111
+Il valore 2,02 la supera, quindi rifiuti.
+
+01:01:34.559 --> 01:01:39.117
+All'1% la soglia è 2,821, e non la superi.
+
+01:01:39.157 --> 01:01:44.014
+Dalla tavola, il p-value sta fra 0,01 e 0,05;
+
+01:01:44.054 --> 01:01:46.612
+quello esatto è 0,037.
+
+01:01:47.079 --> 01:01:52.882
+Con l'alternativa bilaterale la soglia al 5% diventa 2,262.
+
+01:01:52.922 --> 01:01:57.983
+Ora 2,02 non basta, e il p-value raddoppia a 0,074.
+
+01:01:58.440 --> 01:02:00.402
+Stessi dati, conclusioni opposte.
+
+01:02:00.442 --> 01:02:04.569
+Per questo il verso dell'alternativa si sceglie prima di guardare i dati.
+
+01:02:05.039 --> 01:02:07.868
+Decidere unilaterale dopo aver visto che la media è
+
+01:02:07.908 --> 01:02:10.527
+sopra 2 dimezza il p-value, e falsa il livello.
+
+01:02:11.660 --> 01:02:12.546
+Prova tu.
+
+01:02:12.586 --> 01:02:17.176
+Una cassa automatica dovrebbe impiegare 250 secondi in media.
+
+01:02:17.216 --> 01:02:20.667
+Su 8 clienti ne trovi 262, con S uguale a 15.
+
+01:02:20.707 --> 01:02:22.876
+L'alternativa è bilaterale.
+
+01:02:23.570 --> 01:02:26.221
+La statistica vale 2,263.
+
+01:02:26.261 --> 01:02:31.140
+Al 5% la soglia, con 7 gradi di libertà, è 2,365:
+
+01:02:31.180 --> 01:02:34.945
+non rifiuti. Al 10% è 1,895: rifiuti.
+
+01:02:34.985 --> 01:02:38.843
+Il p-value sta quindi fra 0,05 e 0,10.
+
+01:02:38.883 --> 01:02:43.668
+Non rifiutare non dimostra che la media sia 250:
+
+01:02:43.708 --> 01:02:50.072
+con 8 misure, uno scarto di 12 secondi è compatibile con il caso.
+
+01:02:51.230 --> 01:02:54.872
+Sezione 6.36. Un test su una proporzione.
+
+01:02:55.900 --> 01:02:57.505
+Test su una proporzione.
+
+01:02:57.545 --> 01:03:00.562
+Se H₀ è vera, il numero di successi è binomiale,
+
+01:03:00.602 --> 01:03:04.206
+e per n grande la frazione standardizzata è circa normale.
+
+01:03:04.246 --> 01:03:07.086
+Le regioni di rifiuto sono quelle del test z.
+
+01:03:07.809 --> 01:03:09.692
+Attenzione al denominatore:
+
+01:03:09.732 --> 01:03:11.243
+c'è p₀, non la stima.
+
+01:03:11.283 --> 01:03:15.461
+Nel test stai supponendo vera l'ipotesi nulla, quindi p vale p₀.
+
+01:03:15.501 --> 01:03:19.927
+Nell'intervallo di Wald, invece, non supponi niente, e usi la stima.
+
+01:03:19.967 --> 01:03:22.160
+È un errore frequente all'esame.
+
+01:03:22.889 --> 01:03:25.696
+L'approssimazione non è perfetta.
+
+01:03:25.736 --> 01:03:31.467
+Con 96 successi su 1000 contro un'ipotesi dell'8%, la normale dà 0,031,
+
+01:03:31.507 --> 01:03:34.929
+il calcolo esatto con la binomiale 0,038.
+
+01:03:34.969 --> 01:03:37.930
+Qui la decisione al 5% è la stessa.
+
+01:03:39.110 --> 01:03:42.850
+Sezione 6.37. Confronto fra due proporzioni:
+
+01:03:42.890 --> 01:03:44.110
+il test A/B.
+
+01:03:45.140 --> 01:03:50.248
+Confrontiamo due vetrine, quella attuale e quella nuova, esposte in giorni scelti a caso.
+
+01:03:50.288 --> 01:03:53.403
+I due gruppi di passanti sono diversi e indipendenti.
+
+01:03:53.443 --> 01:03:58.496
+L'ipotesi nulla dice che le due probabilità sono uguali, l'alternativa che sono diverse.
+
+01:03:59.210 --> 01:04:03.557
+Si guarda la differenza delle frazioni, divisa per il suo errore standard:
+
+01:04:03.597 --> 01:04:07.044
+le varianze si sommano, perché i gruppi sono indipendenti.
+
+01:04:07.084 --> 01:04:12.388
+Sotto H₀ le due probabilità sono un unico valore, e lo stimi mettendo insieme i due gruppi:
+
+01:04:12.428 --> 01:04:13.794
+è la stima combinata.
+
+01:04:13.834 --> 01:04:17.563
+Serve che successi e insuccessi siano almeno 10 in ogni gruppo.
+
+01:04:18.700 --> 01:04:21.779
+Prima l'esempio con una sola proporzione.
+
+01:04:21.819 --> 01:04:25.662
+Con il vecchio cartellone entrava l'8% dei passanti;
+
+01:04:25.702 --> 01:04:28.990
+con il nuovo entrano in 96 su 1000, il 9,6%.
+
+01:04:29.440 --> 01:04:34.535
+Se non fosse cambiato niente, la frazione oscillerebbe attorno a 0,08.
+
+01:04:34.575 --> 01:04:37.797
+Successi e insuccessi attesi sono 80 e 920:
+
+01:04:37.837 --> 01:04:39.393
+la campana va bene.
+
+01:04:39.840 --> 01:04:46.005
+L'errore standard è 0,0086, calcolato con p₀, non con la stima.
+
+01:04:46.480 --> 01:04:51.624
+Allora z vale 1,865, e il p-value 0,031:
+
+01:04:51.664 --> 01:04:55.513
+rifiuti al 5%, ma non all'1%.
+
+01:04:55.960 --> 01:04:59.615
+Ora le due vetrine, esposte in giorni scelti a caso:
+
+01:04:59.655 --> 01:05:01.661
+2400 passanti per ciascuna.
+
+01:05:02.119 --> 01:05:06.527
+Con la vetrina attuale entrano in 96, il 4%.
+
+01:05:06.567 --> 01:05:09.584
+Con la nuova in 132, il 5,5%.
+
+01:05:09.624 --> 01:05:12.641
+La differenza è di 1,5 punti.
+
+01:05:13.119 --> 01:05:19.026
+Se le vetrine fossero equivalenti, avrebbero la stessa probabilità.
+
+01:05:19.066 --> 01:05:22.209
+La stimi con i due gruppi insieme:
+
+01:05:22.249 --> 01:05:24.387
+228 su 4800, il 4,75%.
+
+01:05:24.840 --> 01:05:33.903
+L'errore standard della differenza è 0,00614, e la differenza osservata vale z uguale a 2,443.
+
+01:05:34.360 --> 01:05:38.085
+Il p-value bilaterale è 0,0146:
+
+01:05:38.125 --> 01:05:41.312
+rifiuti al 5%, non all'1%.
+
+01:05:41.760 --> 01:05:46.756
+L'intervallo al 95% per la differenza va da 0,3 a 2,7 punti:
+
+01:05:46.796 --> 01:05:50.533
+non contiene lo zero, d'accordo con il test.
+
+01:05:50.573 --> 01:05:52.894
+Quello al 99% lo contiene.
+
+01:05:53.360 --> 01:05:55.475
+Il test dice se c'è una differenza.
+
+01:05:55.515 --> 01:05:57.244
+L'intervallo dice di quanto.
+
+01:05:58.380 --> 01:06:01.106
+Nell'intervallo ogni gruppo usa la propria stima,
+
+01:06:01.146 --> 01:06:04.604
+perché non stai supponendo che le due probabilità siano uguali.
+
+01:06:04.644 --> 01:06:06.849
+La stima combinata serve solo nel test.
+
+01:06:07.570 --> 01:06:09.671
+Un secondo esperimento:
+
+01:06:09.711 --> 01:06:13.637
+250 ingressi su 5000 contro 285 su altri 5000.
+
+01:06:13.677 --> 01:06:17.047
+Viene z uguale a 1,555, e p-value 0,12:
+
+01:06:17.087 --> 01:06:20.934
+non rifiuti, e l'intervallo contiene lo zero.
+
+01:06:20.974 --> 01:06:24.661
+Non è la prova che le vetrine siano uguali:
+
+01:06:24.701 --> 01:06:26.327
+servono più dati.
+
+01:06:27.050 --> 01:06:27.818
+Quanti?
+
+01:06:27.858 --> 01:06:33.770
+Si decide prima, con la formula della potenza e la varianza della differenza.
+
+01:06:33.810 --> 01:06:38.473
+Per accorgersi di un passaggio dal 4 al 5%, con potenza 80%,
+
+01:06:38.513 --> 01:06:41.633
+servono circa 6750 passanti per gruppo.
+
+01:06:42.789 --> 01:06:46.440
+Sezione 6.38. Il confronto fra due medie.
+
+01:06:47.500 --> 01:06:49.483
+Con due medie l'idea è la stessa.
+
+01:06:49.523 --> 01:06:53.857
+I campioni sono indipendenti, quindi le varianze delle due medie si sommano.
+
+01:06:53.897 --> 01:06:59.106
+Per campioni grandi, sotto l'ipotesi che le medie siano uguali, il rapporto è circa normale.
+
+01:06:59.146 --> 01:07:02.933
+Lo stesso errore standard serve per l'intervallo della differenza.
+
+01:07:03.650 --> 01:07:04.780
+Due casse.
+
+01:07:04.820 --> 01:07:10.299
+La prima, su 50 clienti, ha media 210 secondi e deviazione 40;
+
+01:07:10.339 --> 01:07:14.396
+la seconda, su 60, media 198 e deviazione 36.
+
+01:07:14.436 --> 01:07:18.243
+L'errore standard della differenza è 7,32.
+
+01:07:18.969 --> 01:07:24.417
+Allora z è meno 1,64, con p-value bilaterale 0,101:
+
+01:07:24.457 --> 01:07:26.612
+al 5% non rifiuti.
+
+01:07:27.329 --> 01:07:31.955
+L'intervallo va da meno 26,3 a 2,3 secondi, e contiene lo zero:
+
+01:07:31.995 --> 01:07:34.323
+i due risultati sono coerenti.
+
+01:07:35.050 --> 01:07:38.654
+Con campioni piccoli e dati normali si usa la stessa statistica,
+
+01:07:38.694 --> 01:07:41.387
+ma con una t dai gradi di libertà approssimati:
+
+01:07:41.427 --> 01:07:44.334
+è la t di Welch, che i programmi calcolano da soli.
+
+01:07:45.509 --> 01:07:49.179
+Sezione 6.39. Test e intervalli di confidenza:
+
+01:07:49.219 --> 01:07:50.292
+la dualità.
+
+01:07:51.340 --> 01:07:55.052
+Finora test e intervallo sono sempre stati d'accordo.
+
+01:07:55.092 --> 01:07:56.237
+Non è un caso.
+
+01:07:56.277 --> 01:08:00.253
+Torniamo ai 25 clienti con media 212 e errore standard 4.
+
+01:08:00.719 --> 01:08:02.888
+Proviamo μ₀ uguale a 200.
+
+01:08:02.928 --> 01:08:06.086
+Dista 12 secondi, tre errori standard:
+
+01:08:06.126 --> 01:08:09.132
+più di 1,96, quindi il test rifiuta.
+
+01:08:09.599 --> 01:08:11.071
+Proviamo 215.
+
+01:08:11.111 --> 01:08:14.807
+Dista 3 secondi, 0,75 errori standard:
+
+01:08:14.847 --> 01:08:16.941
+il test non rifiuta.
+
+01:08:17.399 --> 01:08:18.993
+E tutti gli altri valori?
+
+01:08:19.033 --> 01:08:23.501
+Facciamo scorrere μ₀, e disegniamo quanti errori standard dista dalla media.
+
+01:08:23.960 --> 01:08:28.274
+Dove la barra supera 1,96, il test rifiuta.
+
+01:08:28.314 --> 01:08:32.072
+Succede fuori da 212 più o meno 7,84.
+
+01:08:32.520 --> 01:08:37.279
+I valori che il test non rifiuta formano proprio
+
+01:08:37.319 --> 01:08:42.632
+l'intervallo di confidenza al 95%, da 204,16 a 219,84.
+
+01:08:43.079 --> 01:08:46.378
+È la stessa disuguaglianza, letta in due modi:
+
+01:08:46.418 --> 01:08:52.522
+μ₀ è lontano dalla media più di 1,96 errori standard, cioè μ₀ sta fuori dall'intervallo.
+
+01:08:53.000 --> 01:08:55.034
+Però l'intervallo dice di più.
+
+01:08:55.074 --> 01:08:56.499
+Il test esclude 200;
+
+01:08:56.539 --> 01:09:01.259
+l'intervallo dice anche che la media è fra circa 4 e 20 secondi sopra 200.
+
+01:09:01.720 --> 01:09:04.519
+Lo stesso legame c'è fra il test t e l'intervallo t,
+
+01:09:04.559 --> 01:09:07.461
+e fra i test unilaterali e i limiti da una parte sola.
+
+01:09:07.920 --> 01:09:11.794
+Per le proporzioni la corrispondenza è esatta con l'intervallo di Wilson,
+
+01:09:11.834 --> 01:09:13.980
+e solo approssimata con quello di Wald.
+
+01:09:15.100 --> 01:09:18.529
+Il test bilaterale di livello α rifiuta un valore se e solo se
+
+01:09:18.569 --> 01:09:21.630
+quel valore sta fuori dall'intervallo di livello 1 − α.
+
+01:09:21.670 --> 01:09:26.308
+L'intervallo contiene quindi le decisioni di tutti i test bilaterali di quel livello.
+
+01:09:27.010 --> 01:09:29.586
+Con due proporzioni c'è una piccola differenza:
+
+01:09:29.626 --> 01:09:32.305
+il test usa la stima combinata e l'intervallo no,
+
+01:09:32.345 --> 01:09:35.025
+quindi nei casi al limite possono non concordare.
+
+01:09:36.190 --> 01:09:37.345
+Sezione 6.40.
+
+01:09:37.385 --> 01:09:40.019
+Tre trappole e lo schema dei test.
+
+01:09:41.060 --> 01:09:45.339
+I conti di un test possono essere giusti e la conclusione sbagliata.
+
+01:09:45.379 --> 01:09:48.218
+Prima trappola: guardare i dati ogni giorno.
+
+01:09:48.258 --> 01:09:50.258
+Anche se H₀ è vera, z oscilla.
+
+01:09:50.720 --> 01:09:53.535
+Al sesto giorno supera 1,96, e ti fermi:
+
+01:09:53.575 --> 01:09:55.353
+rifiuti un'ipotesi vera.
+
+01:09:55.393 --> 01:09:58.144
+Al decimo giorno sarebbe già rientrato.
+
+01:09:58.600 --> 01:10:01.960
+Ripetiamo 100 esperimenti, tutti con H₀ vera.
+
+01:10:02.000 --> 01:10:04.874
+Guardando solo alla fine ne rifiuti 5;
+
+01:10:04.914 --> 01:10:06.956
+guardando ogni giorno, 19.
+
+01:10:07.399 --> 01:10:10.279
+Il livello reale è salito dal 5 al 19%.
+
+01:10:10.319 --> 01:10:14.489
+Fissa n in anticipo, e guarda il risultato una volta sola.
+
+01:10:14.960 --> 01:10:17.222
+Seconda trappola: tanti test.
+
+01:10:17.262 --> 01:10:21.130
+Venti idee di vetrina, nessuna con un effetto reale.
+
+01:10:21.170 --> 01:10:24.131
+Ogni test sbaglia con probabilità 0,05.
+
+01:10:24.600 --> 01:10:26.110
+Ripetiamo più volte:
+
+01:10:26.150 --> 01:10:31.083
+qui, in 7 giri su 10, almeno un'idea risulta significativa per puro caso.
+
+01:10:31.560 --> 01:10:36.538
+In generale la probabilità è 1 meno 0,95 alla 20, cioè 0,64.
+
+01:10:36.578 --> 01:10:40.066
+Il rimedio è la correzione di Bonferroni:
+
+01:10:40.106 --> 01:10:46.025
+con m test, ciascuno a livello α/m, il rischio complessivo non supera α.
+
+01:10:46.479 --> 01:10:47.776
+Terza trappola:
+
+01:10:47.816 --> 01:10:50.800
+significativo non vuol dire importante.
+
+01:10:50.840 --> 01:10:54.035
+Due pagine hanno il 5,0 e il 5,1% di clic:
+
+01:10:54.075 --> 01:10:56.496
+lo scarto è un decimo di punto.
+
+01:10:56.960 --> 01:11:03.453
+Aumentando i dati, il p-value crolla da 0,75 a 0,0012, e poi quasi a zero.
+
+01:11:03.493 --> 01:11:06.218
+Ma lo scarto è sempre quello.
+
+01:11:06.680 --> 01:11:09.712
+Un p-value minuscolo non dice se la differenza conta.
+
+01:11:09.752 --> 01:11:11.437
+Quello lo dice l'intervallo.
+
+01:11:12.539 --> 01:11:15.029
+Lo schema per scegliere. Una media o due?
+
+01:11:15.069 --> 01:11:16.491
+Una proporzione o due?
+
+01:11:16.531 --> 01:11:18.459
+E se è una media, sigma è nota?
+
+01:11:18.499 --> 01:11:20.145
+La risposta ti dà la riga.
+
+01:11:20.185 --> 01:11:23.462
+Nelle prime due i dati sono normali, oppure sono tanti;
+
+01:11:23.502 --> 01:11:25.711
+nelle altre servono campioni grandi.
+
+01:11:26.409 --> 01:11:28.554
+E il procedimento è sempre questo:
+
+01:11:28.594 --> 01:11:33.613
+scrivi le ipotesi prima di guardare i dati, fissi il livello, calcoli la statistica,
+
+01:11:33.653 --> 01:11:36.948
+la confronti con la soglia, oppure calcoli il p-value.
+
+01:11:36.988 --> 01:11:38.730
+Poi affianchi l'intervallo.
+
+01:11:39.910 --> 01:11:43.149
+Sezione 6.42. Domande di verifica.
+
+01:11:44.180 --> 01:11:45.064
+Sei domande.
+
+01:11:45.104 --> 01:11:47.895
+Dopo ognuna ferma il video e rispondi a voce.
+
+01:11:47.935 --> 01:11:49.512
+Prima: hai un solo dato.
+
+01:11:49.552 --> 01:11:52.112
+Quanto viene la varianza se dividi per n?
+
+01:11:52.152 --> 01:11:53.614
+E se dividi per n − 1?
+
+01:11:54.329 --> 01:11:55.524
+Lo scarto è zero.
+
+01:11:55.564 --> 01:11:59.461
+Dividendo per n ottieni zero, come se non ci fosse variabilità.
+
+01:11:59.501 --> 01:12:02.869
+Dividendo per n − 1 ottieni zero su zero, cioè niente:
+
+01:12:02.909 --> 01:12:06.983
+ed è giusto, perché un dato solo non dice nulla sulla dispersione.
+
+01:12:07.689 --> 01:12:09.273
+Seconda. Vero o falso:
+
+01:12:09.313 --> 01:12:12.895
+se uno stimatore è consistente, allora è non distorto.
+
+01:12:13.609 --> 01:12:14.169
+Falso.
+
+01:12:14.209 --> 01:12:17.887
+La media campionaria più 1 fratto n è distorta per ogni n,
+
+01:12:17.927 --> 01:12:20.824
+ma la distorsione svanisce, ed è consistente.
+
+01:12:20.864 --> 01:12:24.962
+Il primo dato da solo, invece, è non distorto ma non consistente.
+
+01:12:25.002 --> 01:12:27.840
+Nessuna delle due proprietà implica l'altra.
+
+01:12:28.569 --> 01:12:29.203
+Terza.
+
+01:12:29.243 --> 01:12:34.183
+Con cinque tempi esponenziali la verosimiglianza nel massimo vale 674.
+
+01:12:34.223 --> 01:12:35.933
+Hai sbagliato i conti?
+
+01:12:36.649 --> 01:12:36.998
+No.
+
+01:12:37.038 --> 01:12:40.941
+Con dati continui è un prodotto di densità, che possono superare 1.
+
+01:12:40.981 --> 01:12:43.495
+Il valore cambia passando da ore a minuti;
+
+01:12:43.535 --> 01:12:45.605
+i rapporti, e quindi la stima, no.
+
+01:12:46.739 --> 01:12:47.525
+Quarta.
+
+01:12:47.565 --> 01:12:54.132
+Se l'ipotesi nulla è vera, un p-value vicino a 0,03 è più raro di uno vicino a 0,98?
+
+01:12:54.850 --> 01:12:56.843
+No: sotto H₀ è uniforme.
+
+01:12:56.883 --> 01:13:02.364
+Cadere sotto 0,03 ha probabilità 3%, esattamente come cadere sopra 0,97.
+
+01:13:02.404 --> 01:13:08.902
+Il valore piccolo è un indizio perché sotto l'alternativa diventa molto più probabile.
+
+01:13:09.609 --> 01:13:10.139
+Quinta.
+
+01:13:10.179 --> 01:13:13.816
+Un nuovo impianto di irrigazione riduce davvero il consumo d'acqua,
+
+01:13:13.856 --> 01:13:16.820
+ma il test non rifiuta l'ipotesi che non cambi niente.
+
+01:13:16.860 --> 01:13:17.700
+Che errore è?
+
+01:13:18.409 --> 01:13:19.611
+Di seconda specie:
+
+01:13:19.651 --> 01:13:22.319
+era vera l'alternativa, e non hai rifiutato.
+
+01:13:22.359 --> 01:13:27.227
+La specie non dipende da quale errore costa di più, ma da che cosa hai messo in H₀.
+
+01:13:27.930 --> 01:13:28.472
+Sesta.
+
+01:13:28.512 --> 01:13:33.719
+Nel test z, quale modifica ha sulla potenza lo stesso effetto di quadruplicare i dati?
+
+01:13:34.409 --> 01:13:39.063
+Dimezzare sigma, cioè misurare con uno strumento due volte più preciso.
+
+01:13:39.103 --> 01:13:42.568
+Conta solo l'effetto, per radice di n, fratto sigma.
+
+01:13:42.608 --> 01:13:46.511
+Raddoppiare i dati, invece, la aumenta solo di radice di 2.
+
+01:13:47.670 --> 01:13:50.439
+Sezione 6.43. Esercizi.
+
+01:13:51.460 --> 01:13:53.648
+Primo esercizio, sugli stimatori.
+
+01:13:53.688 --> 01:13:57.742
+Una macchina taglia barre con un errore uniforme fra meno θ e θ.
+
+01:13:57.782 --> 01:14:00.452
+Hai sei errori: stima θ con i due metodi.
+
+01:14:01.170 --> 01:14:02.033
+Momenti:
+
+01:14:02.073 --> 01:14:07.754
+la media teorica è zero per ogni θ, quindi la prima equazione non serve.
+
+01:14:07.794 --> 01:14:09.712
+Si passa alla seconda:
+
+01:14:09.752 --> 01:14:12.723
+la media dei quadrati è θ² fratto 3.
+
+01:14:12.763 --> 01:14:16.186
+Quella dei dati è 4,912, e la stima 3,839.
+
+01:14:16.890 --> 01:14:18.601
+Massima verosimiglianza:
+
+01:14:18.641 --> 01:14:22.418
+il parametro sta nel supporto, quindi si guarda il salto.
+
+01:14:22.458 --> 01:14:25.796
+La stima è il più grande dei valori assoluti, 3,4.
+
+01:14:26.489 --> 01:14:32.683
+I valori assoluti sono uniformi fra zero e θ, quindi la correzione è quella di prima:
+
+01:14:32.723 --> 01:14:34.714
+per sette sesti fa 3,967.
+
+01:14:35.820 --> 01:14:36.553
+Secondo:
+
+01:14:36.593 --> 01:14:39.454
+che cosa succede se manca l'indipendenza.
+
+01:14:39.494 --> 01:14:45.450
+50 studenti della stessa scuola, sigma 12, e ogni coppia di punteggi ha correlazione 0,3.
+
+01:14:46.170 --> 01:14:51.535
+Nella varianza della somma entrano le covarianze di tutte le coppie.
+
+01:14:51.575 --> 01:14:56.039
+Il risultato è la formula solita, moltiplicata per 15,7.
+
+01:14:56.079 --> 01:15:01.220
+La deviazione standard della media è 6,72 punti, invece di 1,697.
+
+01:15:01.930 --> 01:15:06.544
+Quei 50 punteggi informano quanto 3 punteggi indipendenti.
+
+01:15:06.584 --> 01:15:11.648
+Chi usa la formula solita dichiara il 95%, e copre circa il 38%.
+
+01:15:11.688 --> 01:15:13.750
+E aumentare n non basta:
+
+01:15:13.790 --> 01:15:16.828
+la varianza tende a 43,2, non a zero.
+
+01:15:17.940 --> 01:15:18.597
+Terzo.
+
+01:15:18.637 --> 01:15:23.965
+Un programma stampa la media di 26 tempi di avvio, e l'intervallo al 95%.
+
+01:15:24.005 --> 01:15:26.754
+Senza altri calcoli, per la dualità:
+
+01:15:26.794 --> 01:15:29.612
+50 sta dentro, quindi non si rifiuta.
+
+01:15:29.652 --> 01:15:32.122
+56 sta fuori, quindi si rifiuta.
+
+01:15:32.850 --> 01:15:37.465
+Dalla semi-ampiezza, 2,63, ricostruisci S:
+
+01:15:37.505 --> 01:15:38.881
+circa 6,5.
+
+01:15:39.609 --> 01:15:45.198
+L'errore standard è 1,275 e la statistica 1,412.
+
+01:15:45.238 --> 01:15:51.044
+Nella riga 25 della tavola cade fra 1,316 e 1,708:
+
+01:15:51.084 --> 01:15:58.946
+una coda fra 0,05 e 0,10, cioè un p-value bilaterale fra 0,10 e 0,20.
+
+01:16:00.060 --> 01:16:01.464
+Quarto: trova l'errore.
+
+01:16:01.504 --> 01:16:04.353
+Due vetrine hanno intervalli che si sovrappongono,
+
+01:16:04.393 --> 01:16:07.831
+e un analista conclude che la differenza non è significativa.
+
+01:16:08.529 --> 01:16:10.024
+È sbagliato:
+
+01:16:10.064 --> 01:16:16.736
+il test dà z uguale a 2,15 e p-value 0,0316, quindi rifiuti al 5%.
+
+01:16:17.449 --> 01:16:21.367
+Si deve guardare l'intervallo per la differenza, non i due separati,
+
+01:16:21.407 --> 01:16:24.610
+perché si sommano le varianze, non gli errori standard.
+
+01:16:24.650 --> 01:16:27.083
+E questo intervallo non contiene lo zero.
+
+01:16:28.220 --> 01:16:28.915
+Quinto.
+
+01:16:28.955 --> 01:16:32.727
+Un cambio gomme dura in media 45 minuti, con sigma 8.
+
+01:16:32.767 --> 01:16:37.075
+Un nuovo attrezzo dovrebbe ridurre la durata, e fai 25 prove.
+
+01:16:37.115 --> 01:16:39.817
+Se la media vera è 42, te ne accorgi?
+
+01:16:40.529 --> 01:16:43.459
+Prima scrivi la regola per la media:
+
+01:16:43.499 --> 01:16:47.616
+l'errore standard è 1,6, quindi rifiuti sotto 42,37.
+
+01:16:48.329 --> 01:16:53.232
+Poi calcoli la probabilità di starci, se la media vera è 42:
+
+01:16:53.272 --> 01:16:56.321
+circa 0,59. Solo sei volte su dieci.
+
+01:16:57.050 --> 01:17:05.797
+Per una potenza del 90% usi la formula, con i quantili 1,645 e 1,282 e l'effetto di 3 minuti:
+
+01:17:05.837 --> 01:17:07.700
+servono 61 prove.
+
+01:17:08.870 --> 01:17:12.721
+Sezione 6.44. Compiti sul capitolo 6.
+
+01:17:13.779 --> 01:17:15.232
+Un compito completo.
+
+01:17:15.272 --> 01:17:18.092
+Un panificio dichiara 500 grammi in media.
+
+01:17:18.132 --> 01:17:22.507
+Un'ispettrice pesa 9 pagnotte scelte a caso, e i pesi sono normali.
+
+01:17:23.210 --> 01:17:27.024
+Primo punto, le statistiche. La media è 495.
+
+01:17:27.064 --> 01:17:31.922
+La somma dei quadrati degli scarti è 288, diviso 8 fa 36:
+
+01:17:31.962 --> 01:17:35.937
+S è 6 grammi, e l'errore standard stimato è 2.
+
+01:17:36.649 --> 01:17:40.288
+Secondo, l'intervallo al 95% per la media.
+
+01:17:40.328 --> 01:17:41.807
+Sigma è ignota:
+
+01:17:41.847 --> 01:17:45.406
+t con 8 gradi di libertà, quantile 2,306.
+
+01:17:45.446 --> 01:17:47.245
+Il 500 resta fuori.
+
+01:17:47.970 --> 01:17:52.331
+Terzo: le pagnotte pesano meno di 500 grammi?
+
+01:17:52.371 --> 01:17:54.666
+Il test è unilaterale.
+
+01:17:54.706 --> 01:17:59.247
+La statistica è meno 2,5, la soglia meno 1,860:
+
+01:17:59.287 --> 01:18:01.134
+si rifiuta al 5%.
+
+01:18:01.174 --> 01:18:05.445
+Dalla tavola, il p-value è fra 0,01 e 0,025.
+
+01:18:06.579 --> 01:18:09.072
+Quarto, l'intervallo per sigma:
+
+01:18:09.112 --> 01:18:11.821
+chi quadro con 8 gradi di libertà.
+
+01:18:11.861 --> 01:18:14.209
+Viene da 4,05 a 11,49 grammi.
+
+01:18:14.249 --> 01:18:17.827
+Con 9 pagnotte la variabilità si conosce male.
+
+01:18:18.529 --> 01:18:19.358
+Quinto.
+
+01:18:19.398 --> 01:18:24.965
+In un altro controllo, 6 pagnotte su 150 pesano meno di 480 grammi.
+
+01:18:25.005 --> 01:18:29.782
+I successi sono meno di 10, quindi Wald non è affidabile.
+
+01:18:29.822 --> 01:18:32.388
+Wilson dà fra circa 2 e 8,5%.
+
+01:18:33.090 --> 01:18:33.710
+Sesto:
+
+01:18:33.750 --> 01:18:39.592
+per stimare la media entro un grammo e mezzo, con sigma circa 6, servono 62 pagnotte.
+
+01:18:40.289 --> 01:18:44.293
+Gli stessi nove dati rispondono a domande diverse con strumenti diversi.
+
+01:18:45.470 --> 01:18:48.920
+Sezione 6.45. Il capitolo in breve.
+
+01:18:49.980 --> 01:18:51.654
+Ripercorriamo il capitolo.
+
+01:18:51.694 --> 01:18:54.740
+La media campionaria è aleatoria, è centrata su μ,
+
+01:18:54.780 --> 01:18:58.283
+e il suo errore standard scende come 1 fratto radice di n.
+
+01:18:58.323 --> 01:19:01.883
+Per dati normali, il teorema di Student dà le leggi esatte.
+
+01:19:02.609 --> 01:19:05.643
+Uno stimatore si giudica con l'errore quadratico medio,
+
+01:19:05.683 --> 01:19:09.133
+e si costruisce con i momenti o con la massima verosimiglianza.
+
+01:19:09.850 --> 01:19:13.711
+Un intervallo nasce da un pivot, e il livello descrive il procedimento.
+
+01:19:14.409 --> 01:19:16.911
+Un test controlla l'errore di prima specie.
+
+01:19:16.951 --> 01:19:19.019
+La potenza si conquista con i dati.
+
+01:19:20.140 --> 01:19:21.677
+E gli errori da evitare.
+
+01:19:21.717 --> 01:19:23.930
+Dividere per n invece che per n − 1.
+
+01:19:23.970 --> 01:19:26.915
+Usare la normale al posto della t con pochi dati.
+
+01:19:26.955 --> 01:19:28.830
+Usare Wald con pochi successi.
+
+01:19:29.529 --> 01:19:33.276
+Dire che il parametro sta nell'intervallo con probabilità 95%.
+
+01:19:33.316 --> 01:19:36.833
+Prendere il p-value per la probabilità dell'ipotesi nulla.
+
+01:19:36.873 --> 01:19:39.874
+Credere che non rifiutare voglia dire dimostrare.
+
+01:19:40.569 --> 01:19:41.142
+Infine:
+
+01:19:41.182 --> 01:19:44.653
+scegliere il verso dell'alternativa dopo aver visto i dati,
+
+01:19:44.693 --> 01:19:48.497
+controllarli più volte, e scambiare significativo con importante.
